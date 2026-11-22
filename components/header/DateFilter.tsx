@@ -35,12 +35,13 @@ import {
   getOfficeToday,
   resolveDateRange,
 } from "@/lib/date-range";
-
+import { shouldShowDateFilter } from "@/lib/config/page-ui-config";
 function DateFilter() {
   const params = useSearchParams();
   const router = useRouter();
   const pathname = usePathname();
-
+  const showDateFilter = shouldShowDateFilter(pathname);
+  
   const [open, setOpen] = useState(false);
 
   const dateRange = resolveDateRange({
@@ -142,7 +143,10 @@ function DateFilter() {
           "dd MMM yyyy",
         )}`
       : "Select date range";
-
+  
+      if (!showDateFilter) {
+  return null;
+}
   return (
     <Popover
       open={open}
