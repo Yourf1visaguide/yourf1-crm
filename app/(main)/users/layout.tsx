@@ -1,13 +1,18 @@
-import React from 'react';
+import React from "react";
+
+import { PermissionGate } from "@/components/auth/permission-gate";
 import UserSheetProviders from "@/features/users/providers/user-sheet-providers";
 
-function Userlayout({children}:{children:React.ReactNode}) {
+// Users (employees): Admin + HR only.
+function UsersLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div>
-      {children}
-      <UserSheetProviders />
-    </div>
-  )
+    <PermissionGate anyOf={["EMPLOYEE_READ"]}>
+      <div>
+        {children}
+        <UserSheetProviders />
+      </div>
+    </PermissionGate>
+  );
 }
 
-export default Userlayout
+export default UsersLayout;

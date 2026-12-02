@@ -9,6 +9,8 @@ import type { LeadSummaryQuery } from "../schemas/lead-summary-schema";
 export type LeadSummaryAccess = {
   userId: string;
   canReadAll: boolean;
+  /** null = all branches (admin "All" mode); otherwise only this branch. */
+  branchId: string | null;
 };
 
 function officeDateStart(value: string) {
@@ -48,8 +50,12 @@ export async function getLeadSummary(
   };
 
   const accessWhere = buildAccessWhere(access);
+  const branchWhere: Prisma.LeadWhereInput = access.branchId
+    ? { branchId: access.branchId }
+    : {};
   const baseWhere: Prisma.LeadWhereInput = {
     createdAt,
+    ...branchWhere,
     ...(accessWhere ?? {}),
   };
 const [total, converted, unassigned] = await prisma.$transaction(
@@ -68,6 +74,7 @@ const [total, converted, unassigned] = await prisma.$transaction(
       ? tx.lead.count({
           where: {
             createdAt,
+            ...branchWhere,
             assignments: {
               none: { endedAt: null },
             },

@@ -2,42 +2,23 @@
 
 import type { ReactNode } from "react";
 
-import { usePermission } from "@/hooks/use-permission";
+import { useAnyPermission } from "@/hooks/use-permission";
 import type { Permission } from "@/lib/auth/permissions";
 
 type CanProps = {
-  permission: Permission;
+  // Shown when the user has at least one of these permissions.
+  anyOf: Permission | readonly Permission[];
   children: ReactNode;
   fallback?: ReactNode;
 };
 
-export function Can({
-  permission,
-  children,
-  fallback = null,
-}: CanProps) {
-  const allowed = usePermission(permission);
-
-  if (!allowed) {
-    return fallback;
-  }
-
-  return <>{children}</>;
+/**
+ * Show children only to users with the permission(s). For buttons/links a role never has.
+ * (UI convenience only; the API refuses the action anyway.)
+ *
+ *   <Can anyOf="EMPLOYEE_CREATE"><Button>Add employee</Button></Can>
+ */
+export function Can({ anyOf, children, fallback = null }: CanProps) {
+  const allowed = useAnyPermission(typeof anyOf === "string" ? [anyOf] : anyOf);
+  return <>{allowed ? children : fallback}</>;
 }
-
-
-// <Can permission={PERMISSIONS.EMPLOYEE_CREATE}>
-//   <Button>
-//     Create Employee
-//   </Button>
-// </Can>
-
-
-// <Can
-//   permission={PERMISSIONS.INVOICE_CREATE}
-//   fallback={<span>No access</span>}
-// >
-//   <Button>
-//     Create Invoice
-//   </Button>
-// </Can>

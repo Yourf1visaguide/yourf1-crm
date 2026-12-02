@@ -1,4 +1,5 @@
 import { apiFetch } from "@/lib/api-fetch";
+import { branchHeaders } from "@/lib/branch/branch-headers";
 
 import type {
   OfficeReportSummary,
@@ -12,7 +13,7 @@ export type GetOfficeReportSummaryParams = {
 export async function getOfficeReportSummary({
   from,
   to,
-}: GetOfficeReportSummaryParams): Promise<OfficeReportSummary> {
+}: GetOfficeReportSummaryParams, branchId: string): Promise<OfficeReportSummary> {
   const params =
     new URLSearchParams({
       from,
@@ -22,6 +23,7 @@ export async function getOfficeReportSummary({
   const response =
     await apiFetch<OfficeReportSummary>(
       `/api/office-reports/summary?${params.toString()}`,
+      { headers: branchHeaders(branchId) },
     );
 
   return response.data;

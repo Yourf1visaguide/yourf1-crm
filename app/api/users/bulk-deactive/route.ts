@@ -10,6 +10,9 @@ import {
 import { ApiError } from "@/lib/api-error";
 import { requirePermission } from "@/lib/auth/require-permission";
 import { prisma } from "@/lib/prisma";
+import { writeAudit } from "@/lib/audit/audit";
+import { isAdmin } from "@/lib/auth/admin-guard";
+import { assertEmployeesInActorBranches } from "@/features/users/services/employee-access";
 
 const deactivateUsersSchema = z.object({
   employeeIds: z
@@ -43,6 +46,8 @@ export async function POST(request: NextRequest) {
     const { employeeIds } =
       deactivateUsersSchema.parse(body);
 
+    await assertEmployeesInActorBranches(currentUser, employeeIds, "write");
+
     const result = await prisma.$transaction(
       async (tx) => {
         const employees =
@@ -56,6 +61,11 @@ export async function POST(request: NextRequest) {
               id: true,
               userId: true,
               employmentStatus: true,
+              user: {
+                select: {
+                  roles: true,
+                },
+              },
             },
           });
 
@@ -64,6 +74,18 @@ export async function POST(request: NextRequest) {
             "NOT_FOUND",
             "One or more selected employees could not be found.",
             404,
+          );
+        }
+
+        // Only an administrator can deactivate an administrator account.
+        if (
+          !isAdmin(currentUser.roles) &&
+          employees.some((employee) => isAdmin(employee.user.roles))
+        ) {
+          throw new ApiError(
+            "FORBIDDEN",
+            "Only an administrator can deactivate an administrator account.",
+            403,
           );
         }
 
@@ -133,6 +155,17 @@ export async function POST(request: NextRequest) {
             },
           },
         });
+
+        // Audit: one row per deactivated account (same transaction).
+        for (const employee of activeEmployees) {
+          await writeAudit(tx, {
+            actorId: currentUser.id,
+            action: "EMPLOYEE_DEACTIVATED",
+            entityType: "User",
+            entityId: employee.userId,
+            metadata: { employeeId: employee.id, sessionsRevoked: true },
+          });
+        }
 
         return {
           count: activeEmployees.length,

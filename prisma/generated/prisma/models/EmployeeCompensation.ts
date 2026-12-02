@@ -40,6 +40,7 @@ export type EmployeeCompensationMinAggregateOutputType = {
   monthlySalary: runtime.Decimal | null
   effectiveFrom: Date | null
   effectiveTo: Date | null
+  branchId: string | null
 }
 
 export type EmployeeCompensationMaxAggregateOutputType = {
@@ -48,6 +49,7 @@ export type EmployeeCompensationMaxAggregateOutputType = {
   monthlySalary: runtime.Decimal | null
   effectiveFrom: Date | null
   effectiveTo: Date | null
+  branchId: string | null
 }
 
 export type EmployeeCompensationCountAggregateOutputType = {
@@ -56,6 +58,7 @@ export type EmployeeCompensationCountAggregateOutputType = {
   monthlySalary: number
   effectiveFrom: number
   effectiveTo: number
+  branchId: number
   _all: number
 }
 
@@ -74,6 +77,7 @@ export type EmployeeCompensationMinAggregateInputType = {
   monthlySalary?: true
   effectiveFrom?: true
   effectiveTo?: true
+  branchId?: true
 }
 
 export type EmployeeCompensationMaxAggregateInputType = {
@@ -82,6 +86,7 @@ export type EmployeeCompensationMaxAggregateInputType = {
   monthlySalary?: true
   effectiveFrom?: true
   effectiveTo?: true
+  branchId?: true
 }
 
 export type EmployeeCompensationCountAggregateInputType = {
@@ -90,6 +95,7 @@ export type EmployeeCompensationCountAggregateInputType = {
   monthlySalary?: true
   effectiveFrom?: true
   effectiveTo?: true
+  branchId?: true
   _all?: true
 }
 
@@ -185,6 +191,7 @@ export type EmployeeCompensationGroupByOutputType = {
   monthlySalary: runtime.Decimal
   effectiveFrom: Date
   effectiveTo: Date | null
+  branchId: string
   _count: EmployeeCompensationCountAggregateOutputType | null
   _avg: EmployeeCompensationAvgAggregateOutputType | null
   _sum: EmployeeCompensationSumAggregateOutputType | null
@@ -216,7 +223,9 @@ export type EmployeeCompensationWhereInput = {
   monthlySalary?: Prisma.DecimalFilter<"EmployeeCompensation"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   effectiveFrom?: Prisma.DateTimeFilter<"EmployeeCompensation"> | Date | string
   effectiveTo?: Prisma.DateTimeNullableFilter<"EmployeeCompensation"> | Date | string | null
+  branchId?: Prisma.StringFilter<"EmployeeCompensation"> | string
   employee?: Prisma.XOR<Prisma.EmployeeScalarRelationFilter, Prisma.EmployeeWhereInput>
+  branch?: Prisma.XOR<Prisma.BranchScalarRelationFilter, Prisma.BranchWhereInput>
 }
 
 export type EmployeeCompensationOrderByWithRelationInput = {
@@ -225,7 +234,9 @@ export type EmployeeCompensationOrderByWithRelationInput = {
   monthlySalary?: Prisma.SortOrder
   effectiveFrom?: Prisma.SortOrder
   effectiveTo?: Prisma.SortOrderInput | Prisma.SortOrder
+  branchId?: Prisma.SortOrder
   employee?: Prisma.EmployeeOrderByWithRelationInput
+  branch?: Prisma.BranchOrderByWithRelationInput
 }
 
 export type EmployeeCompensationWhereUniqueInput = Prisma.AtLeast<{
@@ -237,7 +248,9 @@ export type EmployeeCompensationWhereUniqueInput = Prisma.AtLeast<{
   monthlySalary?: Prisma.DecimalFilter<"EmployeeCompensation"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   effectiveFrom?: Prisma.DateTimeFilter<"EmployeeCompensation"> | Date | string
   effectiveTo?: Prisma.DateTimeNullableFilter<"EmployeeCompensation"> | Date | string | null
+  branchId?: Prisma.StringFilter<"EmployeeCompensation"> | string
   employee?: Prisma.XOR<Prisma.EmployeeScalarRelationFilter, Prisma.EmployeeWhereInput>
+  branch?: Prisma.XOR<Prisma.BranchScalarRelationFilter, Prisma.BranchWhereInput>
 }, "id">
 
 export type EmployeeCompensationOrderByWithAggregationInput = {
@@ -246,6 +259,7 @@ export type EmployeeCompensationOrderByWithAggregationInput = {
   monthlySalary?: Prisma.SortOrder
   effectiveFrom?: Prisma.SortOrder
   effectiveTo?: Prisma.SortOrderInput | Prisma.SortOrder
+  branchId?: Prisma.SortOrder
   _count?: Prisma.EmployeeCompensationCountOrderByAggregateInput
   _avg?: Prisma.EmployeeCompensationAvgOrderByAggregateInput
   _max?: Prisma.EmployeeCompensationMaxOrderByAggregateInput
@@ -262,6 +276,7 @@ export type EmployeeCompensationScalarWhereWithAggregatesInput = {
   monthlySalary?: Prisma.DecimalWithAggregatesFilter<"EmployeeCompensation"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   effectiveFrom?: Prisma.DateTimeWithAggregatesFilter<"EmployeeCompensation"> | Date | string
   effectiveTo?: Prisma.DateTimeNullableWithAggregatesFilter<"EmployeeCompensation"> | Date | string | null
+  branchId?: Prisma.StringWithAggregatesFilter<"EmployeeCompensation"> | string
 }
 
 export type EmployeeCompensationCreateInput = {
@@ -270,6 +285,7 @@ export type EmployeeCompensationCreateInput = {
   effectiveFrom: Date | string
   effectiveTo?: Date | string | null
   employee: Prisma.EmployeeCreateNestedOneWithoutCompensationInput
+  branch: Prisma.BranchCreateNestedOneWithoutEmployeeCompensationsInput
 }
 
 export type EmployeeCompensationUncheckedCreateInput = {
@@ -278,6 +294,7 @@ export type EmployeeCompensationUncheckedCreateInput = {
   monthlySalary: runtime.Decimal | runtime.DecimalJsLike | number | string
   effectiveFrom: Date | string
   effectiveTo?: Date | string | null
+  branchId: string
 }
 
 export type EmployeeCompensationUpdateInput = {
@@ -286,6 +303,7 @@ export type EmployeeCompensationUpdateInput = {
   effectiveFrom?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   effectiveTo?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   employee?: Prisma.EmployeeUpdateOneRequiredWithoutCompensationNestedInput
+  branch?: Prisma.BranchUpdateOneRequiredWithoutEmployeeCompensationsNestedInput
 }
 
 export type EmployeeCompensationUncheckedUpdateInput = {
@@ -294,6 +312,7 @@ export type EmployeeCompensationUncheckedUpdateInput = {
   monthlySalary?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   effectiveFrom?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   effectiveTo?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  branchId?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
 export type EmployeeCompensationCreateManyInput = {
@@ -302,6 +321,7 @@ export type EmployeeCompensationCreateManyInput = {
   monthlySalary: runtime.Decimal | runtime.DecimalJsLike | number | string
   effectiveFrom: Date | string
   effectiveTo?: Date | string | null
+  branchId: string
 }
 
 export type EmployeeCompensationUpdateManyMutationInput = {
@@ -317,6 +337,7 @@ export type EmployeeCompensationUncheckedUpdateManyInput = {
   monthlySalary?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   effectiveFrom?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   effectiveTo?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  branchId?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
 export type EmployeeCompensationListRelationFilter = {
@@ -335,6 +356,7 @@ export type EmployeeCompensationCountOrderByAggregateInput = {
   monthlySalary?: Prisma.SortOrder
   effectiveFrom?: Prisma.SortOrder
   effectiveTo?: Prisma.SortOrder
+  branchId?: Prisma.SortOrder
 }
 
 export type EmployeeCompensationAvgOrderByAggregateInput = {
@@ -347,6 +369,7 @@ export type EmployeeCompensationMaxOrderByAggregateInput = {
   monthlySalary?: Prisma.SortOrder
   effectiveFrom?: Prisma.SortOrder
   effectiveTo?: Prisma.SortOrder
+  branchId?: Prisma.SortOrder
 }
 
 export type EmployeeCompensationMinOrderByAggregateInput = {
@@ -355,10 +378,53 @@ export type EmployeeCompensationMinOrderByAggregateInput = {
   monthlySalary?: Prisma.SortOrder
   effectiveFrom?: Prisma.SortOrder
   effectiveTo?: Prisma.SortOrder
+  branchId?: Prisma.SortOrder
 }
 
 export type EmployeeCompensationSumOrderByAggregateInput = {
   monthlySalary?: Prisma.SortOrder
+}
+
+export type EmployeeCompensationCreateNestedManyWithoutBranchInput = {
+  create?: Prisma.XOR<Prisma.EmployeeCompensationCreateWithoutBranchInput, Prisma.EmployeeCompensationUncheckedCreateWithoutBranchInput> | Prisma.EmployeeCompensationCreateWithoutBranchInput[] | Prisma.EmployeeCompensationUncheckedCreateWithoutBranchInput[]
+  connectOrCreate?: Prisma.EmployeeCompensationCreateOrConnectWithoutBranchInput | Prisma.EmployeeCompensationCreateOrConnectWithoutBranchInput[]
+  createMany?: Prisma.EmployeeCompensationCreateManyBranchInputEnvelope
+  connect?: Prisma.EmployeeCompensationWhereUniqueInput | Prisma.EmployeeCompensationWhereUniqueInput[]
+}
+
+export type EmployeeCompensationUncheckedCreateNestedManyWithoutBranchInput = {
+  create?: Prisma.XOR<Prisma.EmployeeCompensationCreateWithoutBranchInput, Prisma.EmployeeCompensationUncheckedCreateWithoutBranchInput> | Prisma.EmployeeCompensationCreateWithoutBranchInput[] | Prisma.EmployeeCompensationUncheckedCreateWithoutBranchInput[]
+  connectOrCreate?: Prisma.EmployeeCompensationCreateOrConnectWithoutBranchInput | Prisma.EmployeeCompensationCreateOrConnectWithoutBranchInput[]
+  createMany?: Prisma.EmployeeCompensationCreateManyBranchInputEnvelope
+  connect?: Prisma.EmployeeCompensationWhereUniqueInput | Prisma.EmployeeCompensationWhereUniqueInput[]
+}
+
+export type EmployeeCompensationUpdateManyWithoutBranchNestedInput = {
+  create?: Prisma.XOR<Prisma.EmployeeCompensationCreateWithoutBranchInput, Prisma.EmployeeCompensationUncheckedCreateWithoutBranchInput> | Prisma.EmployeeCompensationCreateWithoutBranchInput[] | Prisma.EmployeeCompensationUncheckedCreateWithoutBranchInput[]
+  connectOrCreate?: Prisma.EmployeeCompensationCreateOrConnectWithoutBranchInput | Prisma.EmployeeCompensationCreateOrConnectWithoutBranchInput[]
+  upsert?: Prisma.EmployeeCompensationUpsertWithWhereUniqueWithoutBranchInput | Prisma.EmployeeCompensationUpsertWithWhereUniqueWithoutBranchInput[]
+  createMany?: Prisma.EmployeeCompensationCreateManyBranchInputEnvelope
+  set?: Prisma.EmployeeCompensationWhereUniqueInput | Prisma.EmployeeCompensationWhereUniqueInput[]
+  disconnect?: Prisma.EmployeeCompensationWhereUniqueInput | Prisma.EmployeeCompensationWhereUniqueInput[]
+  delete?: Prisma.EmployeeCompensationWhereUniqueInput | Prisma.EmployeeCompensationWhereUniqueInput[]
+  connect?: Prisma.EmployeeCompensationWhereUniqueInput | Prisma.EmployeeCompensationWhereUniqueInput[]
+  update?: Prisma.EmployeeCompensationUpdateWithWhereUniqueWithoutBranchInput | Prisma.EmployeeCompensationUpdateWithWhereUniqueWithoutBranchInput[]
+  updateMany?: Prisma.EmployeeCompensationUpdateManyWithWhereWithoutBranchInput | Prisma.EmployeeCompensationUpdateManyWithWhereWithoutBranchInput[]
+  deleteMany?: Prisma.EmployeeCompensationScalarWhereInput | Prisma.EmployeeCompensationScalarWhereInput[]
+}
+
+export type EmployeeCompensationUncheckedUpdateManyWithoutBranchNestedInput = {
+  create?: Prisma.XOR<Prisma.EmployeeCompensationCreateWithoutBranchInput, Prisma.EmployeeCompensationUncheckedCreateWithoutBranchInput> | Prisma.EmployeeCompensationCreateWithoutBranchInput[] | Prisma.EmployeeCompensationUncheckedCreateWithoutBranchInput[]
+  connectOrCreate?: Prisma.EmployeeCompensationCreateOrConnectWithoutBranchInput | Prisma.EmployeeCompensationCreateOrConnectWithoutBranchInput[]
+  upsert?: Prisma.EmployeeCompensationUpsertWithWhereUniqueWithoutBranchInput | Prisma.EmployeeCompensationUpsertWithWhereUniqueWithoutBranchInput[]
+  createMany?: Prisma.EmployeeCompensationCreateManyBranchInputEnvelope
+  set?: Prisma.EmployeeCompensationWhereUniqueInput | Prisma.EmployeeCompensationWhereUniqueInput[]
+  disconnect?: Prisma.EmployeeCompensationWhereUniqueInput | Prisma.EmployeeCompensationWhereUniqueInput[]
+  delete?: Prisma.EmployeeCompensationWhereUniqueInput | Prisma.EmployeeCompensationWhereUniqueInput[]
+  connect?: Prisma.EmployeeCompensationWhereUniqueInput | Prisma.EmployeeCompensationWhereUniqueInput[]
+  update?: Prisma.EmployeeCompensationUpdateWithWhereUniqueWithoutBranchInput | Prisma.EmployeeCompensationUpdateWithWhereUniqueWithoutBranchInput[]
+  updateMany?: Prisma.EmployeeCompensationUpdateManyWithWhereWithoutBranchInput | Prisma.EmployeeCompensationUpdateManyWithWhereWithoutBranchInput[]
+  deleteMany?: Prisma.EmployeeCompensationScalarWhereInput | Prisma.EmployeeCompensationScalarWhereInput[]
 }
 
 export type EmployeeCompensationCreateNestedManyWithoutEmployeeInput = {
@@ -411,11 +477,66 @@ export type DecimalFieldUpdateOperationsInput = {
   divide?: runtime.Decimal | runtime.DecimalJsLike | number | string
 }
 
+export type EmployeeCompensationCreateWithoutBranchInput = {
+  id?: string
+  monthlySalary: runtime.Decimal | runtime.DecimalJsLike | number | string
+  effectiveFrom: Date | string
+  effectiveTo?: Date | string | null
+  employee: Prisma.EmployeeCreateNestedOneWithoutCompensationInput
+}
+
+export type EmployeeCompensationUncheckedCreateWithoutBranchInput = {
+  id?: string
+  employeeId: string
+  monthlySalary: runtime.Decimal | runtime.DecimalJsLike | number | string
+  effectiveFrom: Date | string
+  effectiveTo?: Date | string | null
+}
+
+export type EmployeeCompensationCreateOrConnectWithoutBranchInput = {
+  where: Prisma.EmployeeCompensationWhereUniqueInput
+  create: Prisma.XOR<Prisma.EmployeeCompensationCreateWithoutBranchInput, Prisma.EmployeeCompensationUncheckedCreateWithoutBranchInput>
+}
+
+export type EmployeeCompensationCreateManyBranchInputEnvelope = {
+  data: Prisma.EmployeeCompensationCreateManyBranchInput | Prisma.EmployeeCompensationCreateManyBranchInput[]
+  skipDuplicates?: boolean
+}
+
+export type EmployeeCompensationUpsertWithWhereUniqueWithoutBranchInput = {
+  where: Prisma.EmployeeCompensationWhereUniqueInput
+  update: Prisma.XOR<Prisma.EmployeeCompensationUpdateWithoutBranchInput, Prisma.EmployeeCompensationUncheckedUpdateWithoutBranchInput>
+  create: Prisma.XOR<Prisma.EmployeeCompensationCreateWithoutBranchInput, Prisma.EmployeeCompensationUncheckedCreateWithoutBranchInput>
+}
+
+export type EmployeeCompensationUpdateWithWhereUniqueWithoutBranchInput = {
+  where: Prisma.EmployeeCompensationWhereUniqueInput
+  data: Prisma.XOR<Prisma.EmployeeCompensationUpdateWithoutBranchInput, Prisma.EmployeeCompensationUncheckedUpdateWithoutBranchInput>
+}
+
+export type EmployeeCompensationUpdateManyWithWhereWithoutBranchInput = {
+  where: Prisma.EmployeeCompensationScalarWhereInput
+  data: Prisma.XOR<Prisma.EmployeeCompensationUpdateManyMutationInput, Prisma.EmployeeCompensationUncheckedUpdateManyWithoutBranchInput>
+}
+
+export type EmployeeCompensationScalarWhereInput = {
+  AND?: Prisma.EmployeeCompensationScalarWhereInput | Prisma.EmployeeCompensationScalarWhereInput[]
+  OR?: Prisma.EmployeeCompensationScalarWhereInput[]
+  NOT?: Prisma.EmployeeCompensationScalarWhereInput | Prisma.EmployeeCompensationScalarWhereInput[]
+  id?: Prisma.StringFilter<"EmployeeCompensation"> | string
+  employeeId?: Prisma.StringFilter<"EmployeeCompensation"> | string
+  monthlySalary?: Prisma.DecimalFilter<"EmployeeCompensation"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  effectiveFrom?: Prisma.DateTimeFilter<"EmployeeCompensation"> | Date | string
+  effectiveTo?: Prisma.DateTimeNullableFilter<"EmployeeCompensation"> | Date | string | null
+  branchId?: Prisma.StringFilter<"EmployeeCompensation"> | string
+}
+
 export type EmployeeCompensationCreateWithoutEmployeeInput = {
   id?: string
   monthlySalary: runtime.Decimal | runtime.DecimalJsLike | number | string
   effectiveFrom: Date | string
   effectiveTo?: Date | string | null
+  branch: Prisma.BranchCreateNestedOneWithoutEmployeeCompensationsInput
 }
 
 export type EmployeeCompensationUncheckedCreateWithoutEmployeeInput = {
@@ -423,6 +544,7 @@ export type EmployeeCompensationUncheckedCreateWithoutEmployeeInput = {
   monthlySalary: runtime.Decimal | runtime.DecimalJsLike | number | string
   effectiveFrom: Date | string
   effectiveTo?: Date | string | null
+  branchId: string
 }
 
 export type EmployeeCompensationCreateOrConnectWithoutEmployeeInput = {
@@ -451,15 +573,36 @@ export type EmployeeCompensationUpdateManyWithWhereWithoutEmployeeInput = {
   data: Prisma.XOR<Prisma.EmployeeCompensationUpdateManyMutationInput, Prisma.EmployeeCompensationUncheckedUpdateManyWithoutEmployeeInput>
 }
 
-export type EmployeeCompensationScalarWhereInput = {
-  AND?: Prisma.EmployeeCompensationScalarWhereInput | Prisma.EmployeeCompensationScalarWhereInput[]
-  OR?: Prisma.EmployeeCompensationScalarWhereInput[]
-  NOT?: Prisma.EmployeeCompensationScalarWhereInput | Prisma.EmployeeCompensationScalarWhereInput[]
-  id?: Prisma.StringFilter<"EmployeeCompensation"> | string
-  employeeId?: Prisma.StringFilter<"EmployeeCompensation"> | string
-  monthlySalary?: Prisma.DecimalFilter<"EmployeeCompensation"> | runtime.Decimal | runtime.DecimalJsLike | number | string
-  effectiveFrom?: Prisma.DateTimeFilter<"EmployeeCompensation"> | Date | string
-  effectiveTo?: Prisma.DateTimeNullableFilter<"EmployeeCompensation"> | Date | string | null
+export type EmployeeCompensationCreateManyBranchInput = {
+  id?: string
+  employeeId: string
+  monthlySalary: runtime.Decimal | runtime.DecimalJsLike | number | string
+  effectiveFrom: Date | string
+  effectiveTo?: Date | string | null
+}
+
+export type EmployeeCompensationUpdateWithoutBranchInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  monthlySalary?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  effectiveFrom?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  effectiveTo?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  employee?: Prisma.EmployeeUpdateOneRequiredWithoutCompensationNestedInput
+}
+
+export type EmployeeCompensationUncheckedUpdateWithoutBranchInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  employeeId?: Prisma.StringFieldUpdateOperationsInput | string
+  monthlySalary?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  effectiveFrom?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  effectiveTo?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+}
+
+export type EmployeeCompensationUncheckedUpdateManyWithoutBranchInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  employeeId?: Prisma.StringFieldUpdateOperationsInput | string
+  monthlySalary?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  effectiveFrom?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  effectiveTo?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type EmployeeCompensationCreateManyEmployeeInput = {
@@ -467,6 +610,7 @@ export type EmployeeCompensationCreateManyEmployeeInput = {
   monthlySalary: runtime.Decimal | runtime.DecimalJsLike | number | string
   effectiveFrom: Date | string
   effectiveTo?: Date | string | null
+  branchId: string
 }
 
 export type EmployeeCompensationUpdateWithoutEmployeeInput = {
@@ -474,6 +618,7 @@ export type EmployeeCompensationUpdateWithoutEmployeeInput = {
   monthlySalary?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   effectiveFrom?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   effectiveTo?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  branch?: Prisma.BranchUpdateOneRequiredWithoutEmployeeCompensationsNestedInput
 }
 
 export type EmployeeCompensationUncheckedUpdateWithoutEmployeeInput = {
@@ -481,6 +626,7 @@ export type EmployeeCompensationUncheckedUpdateWithoutEmployeeInput = {
   monthlySalary?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   effectiveFrom?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   effectiveTo?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  branchId?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
 export type EmployeeCompensationUncheckedUpdateManyWithoutEmployeeInput = {
@@ -488,6 +634,7 @@ export type EmployeeCompensationUncheckedUpdateManyWithoutEmployeeInput = {
   monthlySalary?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   effectiveFrom?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   effectiveTo?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  branchId?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
 
@@ -498,7 +645,9 @@ export type EmployeeCompensationSelect<ExtArgs extends runtime.Types.Extensions.
   monthlySalary?: boolean
   effectiveFrom?: boolean
   effectiveTo?: boolean
+  branchId?: boolean
   employee?: boolean | Prisma.EmployeeDefaultArgs<ExtArgs>
+  branch?: boolean | Prisma.BranchDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["employeeCompensation"]>
 
 export type EmployeeCompensationSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -507,7 +656,9 @@ export type EmployeeCompensationSelectCreateManyAndReturn<ExtArgs extends runtim
   monthlySalary?: boolean
   effectiveFrom?: boolean
   effectiveTo?: boolean
+  branchId?: boolean
   employee?: boolean | Prisma.EmployeeDefaultArgs<ExtArgs>
+  branch?: boolean | Prisma.BranchDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["employeeCompensation"]>
 
 export type EmployeeCompensationSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -516,7 +667,9 @@ export type EmployeeCompensationSelectUpdateManyAndReturn<ExtArgs extends runtim
   monthlySalary?: boolean
   effectiveFrom?: boolean
   effectiveTo?: boolean
+  branchId?: boolean
   employee?: boolean | Prisma.EmployeeDefaultArgs<ExtArgs>
+  branch?: boolean | Prisma.BranchDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["employeeCompensation"]>
 
 export type EmployeeCompensationSelectScalar = {
@@ -525,23 +678,28 @@ export type EmployeeCompensationSelectScalar = {
   monthlySalary?: boolean
   effectiveFrom?: boolean
   effectiveTo?: boolean
+  branchId?: boolean
 }
 
-export type EmployeeCompensationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "employeeId" | "monthlySalary" | "effectiveFrom" | "effectiveTo", ExtArgs["result"]["employeeCompensation"]>
+export type EmployeeCompensationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "employeeId" | "monthlySalary" | "effectiveFrom" | "effectiveTo" | "branchId", ExtArgs["result"]["employeeCompensation"]>
 export type EmployeeCompensationInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   employee?: boolean | Prisma.EmployeeDefaultArgs<ExtArgs>
+  branch?: boolean | Prisma.BranchDefaultArgs<ExtArgs>
 }
 export type EmployeeCompensationIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   employee?: boolean | Prisma.EmployeeDefaultArgs<ExtArgs>
+  branch?: boolean | Prisma.BranchDefaultArgs<ExtArgs>
 }
 export type EmployeeCompensationIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   employee?: boolean | Prisma.EmployeeDefaultArgs<ExtArgs>
+  branch?: boolean | Prisma.BranchDefaultArgs<ExtArgs>
 }
 
 export type $EmployeeCompensationPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "EmployeeCompensation"
   objects: {
     employee: Prisma.$EmployeePayload<ExtArgs>
+    branch: Prisma.$BranchPayload<ExtArgs>
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -549,6 +707,7 @@ export type $EmployeeCompensationPayload<ExtArgs extends runtime.Types.Extension
     monthlySalary: runtime.Decimal
     effectiveFrom: Date
     effectiveTo: Date | null
+    branchId: string
   }, ExtArgs["result"]["employeeCompensation"]>
   composites: {}
 }
@@ -944,6 +1103,7 @@ readonly fields: EmployeeCompensationFieldRefs;
 export interface Prisma__EmployeeCompensationClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   employee<T extends Prisma.EmployeeDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.EmployeeDefaultArgs<ExtArgs>>): Prisma.Prisma__EmployeeClient<runtime.Types.Result.GetResult<Prisma.$EmployeePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  branch<T extends Prisma.BranchDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.BranchDefaultArgs<ExtArgs>>): Prisma.Prisma__BranchClient<runtime.Types.Result.GetResult<Prisma.$BranchPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -978,6 +1138,7 @@ export interface EmployeeCompensationFieldRefs {
   readonly monthlySalary: Prisma.FieldRef<"EmployeeCompensation", 'Decimal'>
   readonly effectiveFrom: Prisma.FieldRef<"EmployeeCompensation", 'DateTime'>
   readonly effectiveTo: Prisma.FieldRef<"EmployeeCompensation", 'DateTime'>
+  readonly branchId: Prisma.FieldRef<"EmployeeCompensation", 'String'>
 }
     
 

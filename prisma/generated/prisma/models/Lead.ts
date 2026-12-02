@@ -34,6 +34,7 @@ export type LeadMinAggregateOutputType = {
   clientId: string | null
   createdAt: Date | null
   updatedAt: Date | null
+  previousLeadId: string | null
 }
 
 export type LeadMaxAggregateOutputType = {
@@ -46,6 +47,7 @@ export type LeadMaxAggregateOutputType = {
   clientId: string | null
   createdAt: Date | null
   updatedAt: Date | null
+  previousLeadId: string | null
 }
 
 export type LeadCountAggregateOutputType = {
@@ -58,6 +60,7 @@ export type LeadCountAggregateOutputType = {
   clientId: number
   createdAt: number
   updatedAt: number
+  previousLeadId: number
   _all: number
 }
 
@@ -72,6 +75,7 @@ export type LeadMinAggregateInputType = {
   clientId?: true
   createdAt?: true
   updatedAt?: true
+  previousLeadId?: true
 }
 
 export type LeadMaxAggregateInputType = {
@@ -84,6 +88,7 @@ export type LeadMaxAggregateInputType = {
   clientId?: true
   createdAt?: true
   updatedAt?: true
+  previousLeadId?: true
 }
 
 export type LeadCountAggregateInputType = {
@@ -96,6 +101,7 @@ export type LeadCountAggregateInputType = {
   clientId?: true
   createdAt?: true
   updatedAt?: true
+  previousLeadId?: true
   _all?: true
 }
 
@@ -181,6 +187,7 @@ export type LeadGroupByOutputType = {
   clientId: string
   createdAt: Date
   updatedAt: Date
+  previousLeadId: string | null
   _count: LeadCountAggregateOutputType | null
   _min: LeadMinAggregateOutputType | null
   _max: LeadMaxAggregateOutputType | null
@@ -214,15 +221,21 @@ export type LeadWhereInput = {
   clientId?: Prisma.StringFilter<"Lead"> | string
   createdAt?: Prisma.DateTimeFilter<"Lead"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Lead"> | Date | string
+  previousLeadId?: Prisma.StringNullableFilter<"Lead"> | string | null
   branch?: Prisma.XOR<Prisma.BranchNullableScalarRelationFilter, Prisma.BranchWhereInput> | null
   client?: Prisma.XOR<Prisma.ClientScalarRelationFilter, Prisma.ClientWhereInput>
   assignments?: Prisma.LeadAssignmentListRelationFilter
   statusHistory?: Prisma.LeadStatusHistoryListRelationFilter
   registration?: Prisma.XOR<Prisma.RegistrationNullableScalarRelationFilter, Prisma.RegistrationWhereInput> | null
-  whatsappConversations?: Prisma.WhatsAppConversationListRelationFilter
+  conversations?: Prisma.ConversationListRelationFilter
   leadCallAttempts?: Prisma.LeadCallAttemptListRelationFilter
   leadVisits?: Prisma.LeadVisitListRelationFilter
+  sourceRef?: Prisma.XOR<Prisma.LeadSourceRefNullableScalarRelationFilter, Prisma.LeadSourceRefWhereInput> | null
+  inboundEvents?: Prisma.InboundEventListRelationFilter
   originatedApplication?: Prisma.XOR<Prisma.ApplicationNullableScalarRelationFilter, Prisma.ApplicationWhereInput> | null
+  previousLead?: Prisma.XOR<Prisma.LeadNullableScalarRelationFilter, Prisma.LeadWhereInput> | null
+  nextLead?: Prisma.XOR<Prisma.LeadNullableScalarRelationFilter, Prisma.LeadWhereInput> | null
+  notes?: Prisma.ClientNoteListRelationFilter
 }
 
 export type LeadOrderByWithRelationInput = {
@@ -235,20 +248,27 @@ export type LeadOrderByWithRelationInput = {
   clientId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  previousLeadId?: Prisma.SortOrderInput | Prisma.SortOrder
   branch?: Prisma.BranchOrderByWithRelationInput
   client?: Prisma.ClientOrderByWithRelationInput
   assignments?: Prisma.LeadAssignmentOrderByRelationAggregateInput
   statusHistory?: Prisma.LeadStatusHistoryOrderByRelationAggregateInput
   registration?: Prisma.RegistrationOrderByWithRelationInput
-  whatsappConversations?: Prisma.WhatsAppConversationOrderByRelationAggregateInput
+  conversations?: Prisma.ConversationOrderByRelationAggregateInput
   leadCallAttempts?: Prisma.LeadCallAttemptOrderByRelationAggregateInput
   leadVisits?: Prisma.LeadVisitOrderByRelationAggregateInput
+  sourceRef?: Prisma.LeadSourceRefOrderByWithRelationInput
+  inboundEvents?: Prisma.InboundEventOrderByRelationAggregateInput
   originatedApplication?: Prisma.ApplicationOrderByWithRelationInput
+  previousLead?: Prisma.LeadOrderByWithRelationInput
+  nextLead?: Prisma.LeadOrderByWithRelationInput
+  notes?: Prisma.ClientNoteOrderByRelationAggregateInput
 }
 
 export type LeadWhereUniqueInput = Prisma.AtLeast<{
   id?: string
   leadCode?: string
+  previousLeadId?: string
   AND?: Prisma.LeadWhereInput | Prisma.LeadWhereInput[]
   OR?: Prisma.LeadWhereInput[]
   NOT?: Prisma.LeadWhereInput | Prisma.LeadWhereInput[]
@@ -264,11 +284,16 @@ export type LeadWhereUniqueInput = Prisma.AtLeast<{
   assignments?: Prisma.LeadAssignmentListRelationFilter
   statusHistory?: Prisma.LeadStatusHistoryListRelationFilter
   registration?: Prisma.XOR<Prisma.RegistrationNullableScalarRelationFilter, Prisma.RegistrationWhereInput> | null
-  whatsappConversations?: Prisma.WhatsAppConversationListRelationFilter
+  conversations?: Prisma.ConversationListRelationFilter
   leadCallAttempts?: Prisma.LeadCallAttemptListRelationFilter
   leadVisits?: Prisma.LeadVisitListRelationFilter
+  sourceRef?: Prisma.XOR<Prisma.LeadSourceRefNullableScalarRelationFilter, Prisma.LeadSourceRefWhereInput> | null
+  inboundEvents?: Prisma.InboundEventListRelationFilter
   originatedApplication?: Prisma.XOR<Prisma.ApplicationNullableScalarRelationFilter, Prisma.ApplicationWhereInput> | null
-}, "id" | "leadCode">
+  previousLead?: Prisma.XOR<Prisma.LeadNullableScalarRelationFilter, Prisma.LeadWhereInput> | null
+  nextLead?: Prisma.XOR<Prisma.LeadNullableScalarRelationFilter, Prisma.LeadWhereInput> | null
+  notes?: Prisma.ClientNoteListRelationFilter
+}, "id" | "leadCode" | "previousLeadId">
 
 export type LeadOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
@@ -280,6 +305,7 @@ export type LeadOrderByWithAggregationInput = {
   clientId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  previousLeadId?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.LeadCountOrderByAggregateInput
   _max?: Prisma.LeadMaxOrderByAggregateInput
   _min?: Prisma.LeadMinOrderByAggregateInput
@@ -298,6 +324,7 @@ export type LeadScalarWhereWithAggregatesInput = {
   clientId?: Prisma.StringWithAggregatesFilter<"Lead"> | string
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Lead"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Lead"> | Date | string
+  previousLeadId?: Prisma.StringNullableWithAggregatesFilter<"Lead"> | string | null
 }
 
 export type LeadCreateInput = {
@@ -313,10 +340,15 @@ export type LeadCreateInput = {
   assignments?: Prisma.LeadAssignmentCreateNestedManyWithoutLeadInput
   statusHistory?: Prisma.LeadStatusHistoryCreateNestedManyWithoutLeadInput
   registration?: Prisma.RegistrationCreateNestedOneWithoutLeadInput
-  whatsappConversations?: Prisma.WhatsAppConversationCreateNestedManyWithoutLeadInput
+  conversations?: Prisma.ConversationCreateNestedManyWithoutLeadInput
   leadCallAttempts?: Prisma.LeadCallAttemptCreateNestedManyWithoutLeadInput
   leadVisits?: Prisma.LeadVisitCreateNestedManyWithoutLeadInput
+  sourceRef?: Prisma.LeadSourceRefCreateNestedOneWithoutLeadInput
+  inboundEvents?: Prisma.InboundEventCreateNestedManyWithoutLeadInput
   originatedApplication?: Prisma.ApplicationCreateNestedOneWithoutOriginatingLeadInput
+  previousLead?: Prisma.LeadCreateNestedOneWithoutNextLeadInput
+  nextLead?: Prisma.LeadCreateNestedOneWithoutPreviousLeadInput
+  notes?: Prisma.ClientNoteCreateNestedManyWithoutLeadInput
 }
 
 export type LeadUncheckedCreateInput = {
@@ -329,13 +361,18 @@ export type LeadUncheckedCreateInput = {
   clientId: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  previousLeadId?: string | null
   assignments?: Prisma.LeadAssignmentUncheckedCreateNestedManyWithoutLeadInput
   statusHistory?: Prisma.LeadStatusHistoryUncheckedCreateNestedManyWithoutLeadInput
   registration?: Prisma.RegistrationUncheckedCreateNestedOneWithoutLeadInput
-  whatsappConversations?: Prisma.WhatsAppConversationUncheckedCreateNestedManyWithoutLeadInput
+  conversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutLeadInput
   leadCallAttempts?: Prisma.LeadCallAttemptUncheckedCreateNestedManyWithoutLeadInput
   leadVisits?: Prisma.LeadVisitUncheckedCreateNestedManyWithoutLeadInput
+  sourceRef?: Prisma.LeadSourceRefUncheckedCreateNestedOneWithoutLeadInput
+  inboundEvents?: Prisma.InboundEventUncheckedCreateNestedManyWithoutLeadInput
   originatedApplication?: Prisma.ApplicationUncheckedCreateNestedOneWithoutOriginatingLeadInput
+  nextLead?: Prisma.LeadUncheckedCreateNestedOneWithoutPreviousLeadInput
+  notes?: Prisma.ClientNoteUncheckedCreateNestedManyWithoutLeadInput
 }
 
 export type LeadUpdateInput = {
@@ -351,10 +388,15 @@ export type LeadUpdateInput = {
   assignments?: Prisma.LeadAssignmentUpdateManyWithoutLeadNestedInput
   statusHistory?: Prisma.LeadStatusHistoryUpdateManyWithoutLeadNestedInput
   registration?: Prisma.RegistrationUpdateOneWithoutLeadNestedInput
-  whatsappConversations?: Prisma.WhatsAppConversationUpdateManyWithoutLeadNestedInput
+  conversations?: Prisma.ConversationUpdateManyWithoutLeadNestedInput
   leadCallAttempts?: Prisma.LeadCallAttemptUpdateManyWithoutLeadNestedInput
   leadVisits?: Prisma.LeadVisitUpdateManyWithoutLeadNestedInput
+  sourceRef?: Prisma.LeadSourceRefUpdateOneWithoutLeadNestedInput
+  inboundEvents?: Prisma.InboundEventUpdateManyWithoutLeadNestedInput
   originatedApplication?: Prisma.ApplicationUpdateOneWithoutOriginatingLeadNestedInput
+  previousLead?: Prisma.LeadUpdateOneWithoutNextLeadNestedInput
+  nextLead?: Prisma.LeadUpdateOneWithoutPreviousLeadNestedInput
+  notes?: Prisma.ClientNoteUpdateManyWithoutLeadNestedInput
 }
 
 export type LeadUncheckedUpdateInput = {
@@ -367,13 +409,18 @@ export type LeadUncheckedUpdateInput = {
   clientId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  previousLeadId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   assignments?: Prisma.LeadAssignmentUncheckedUpdateManyWithoutLeadNestedInput
   statusHistory?: Prisma.LeadStatusHistoryUncheckedUpdateManyWithoutLeadNestedInput
   registration?: Prisma.RegistrationUncheckedUpdateOneWithoutLeadNestedInput
-  whatsappConversations?: Prisma.WhatsAppConversationUncheckedUpdateManyWithoutLeadNestedInput
+  conversations?: Prisma.ConversationUncheckedUpdateManyWithoutLeadNestedInput
   leadCallAttempts?: Prisma.LeadCallAttemptUncheckedUpdateManyWithoutLeadNestedInput
   leadVisits?: Prisma.LeadVisitUncheckedUpdateManyWithoutLeadNestedInput
+  sourceRef?: Prisma.LeadSourceRefUncheckedUpdateOneWithoutLeadNestedInput
+  inboundEvents?: Prisma.InboundEventUncheckedUpdateManyWithoutLeadNestedInput
   originatedApplication?: Prisma.ApplicationUncheckedUpdateOneWithoutOriginatingLeadNestedInput
+  nextLead?: Prisma.LeadUncheckedUpdateOneWithoutPreviousLeadNestedInput
+  notes?: Prisma.ClientNoteUncheckedUpdateManyWithoutLeadNestedInput
 }
 
 export type LeadCreateManyInput = {
@@ -386,6 +433,7 @@ export type LeadCreateManyInput = {
   clientId: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  previousLeadId?: string | null
 }
 
 export type LeadUpdateManyMutationInput = {
@@ -408,6 +456,7 @@ export type LeadUncheckedUpdateManyInput = {
   clientId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  previousLeadId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type LeadListRelationFilter = {
@@ -420,6 +469,11 @@ export type LeadOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
 }
 
+export type LeadNullableScalarRelationFilter = {
+  is?: Prisma.LeadWhereInput | null
+  isNot?: Prisma.LeadWhereInput | null
+}
+
 export type LeadCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   leadCode?: Prisma.SortOrder
@@ -430,6 +484,7 @@ export type LeadCountOrderByAggregateInput = {
   clientId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  previousLeadId?: Prisma.SortOrder
 }
 
 export type LeadMaxOrderByAggregateInput = {
@@ -442,6 +497,7 @@ export type LeadMaxOrderByAggregateInput = {
   clientId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  previousLeadId?: Prisma.SortOrder
 }
 
 export type LeadMinOrderByAggregateInput = {
@@ -454,16 +510,12 @@ export type LeadMinOrderByAggregateInput = {
   clientId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  previousLeadId?: Prisma.SortOrder
 }
 
 export type LeadScalarRelationFilter = {
   is?: Prisma.LeadWhereInput
   isNot?: Prisma.LeadWhereInput
-}
-
-export type LeadNullableScalarRelationFilter = {
-  is?: Prisma.LeadWhereInput | null
-  isNot?: Prisma.LeadWhereInput | null
 }
 
 export type LeadCreateNestedManyWithoutBranchInput = {
@@ -550,6 +602,24 @@ export type LeadUncheckedUpdateManyWithoutClientNestedInput = {
   deleteMany?: Prisma.LeadScalarWhereInput | Prisma.LeadScalarWhereInput[]
 }
 
+export type LeadCreateNestedOneWithoutNextLeadInput = {
+  create?: Prisma.XOR<Prisma.LeadCreateWithoutNextLeadInput, Prisma.LeadUncheckedCreateWithoutNextLeadInput>
+  connectOrCreate?: Prisma.LeadCreateOrConnectWithoutNextLeadInput
+  connect?: Prisma.LeadWhereUniqueInput
+}
+
+export type LeadCreateNestedOneWithoutPreviousLeadInput = {
+  create?: Prisma.XOR<Prisma.LeadCreateWithoutPreviousLeadInput, Prisma.LeadUncheckedCreateWithoutPreviousLeadInput>
+  connectOrCreate?: Prisma.LeadCreateOrConnectWithoutPreviousLeadInput
+  connect?: Prisma.LeadWhereUniqueInput
+}
+
+export type LeadUncheckedCreateNestedOneWithoutPreviousLeadInput = {
+  create?: Prisma.XOR<Prisma.LeadCreateWithoutPreviousLeadInput, Prisma.LeadUncheckedCreateWithoutPreviousLeadInput>
+  connectOrCreate?: Prisma.LeadCreateOrConnectWithoutPreviousLeadInput
+  connect?: Prisma.LeadWhereUniqueInput
+}
+
 export type EnumLeadSourceFieldUpdateOperationsInput = {
   set?: $Enums.LeadSource
 }
@@ -560,6 +630,36 @@ export type EnumLeadStatusFieldUpdateOperationsInput = {
 
 export type NullableEnumLeadRejectionReasonFieldUpdateOperationsInput = {
   set?: $Enums.LeadRejectionReason | null
+}
+
+export type LeadUpdateOneWithoutNextLeadNestedInput = {
+  create?: Prisma.XOR<Prisma.LeadCreateWithoutNextLeadInput, Prisma.LeadUncheckedCreateWithoutNextLeadInput>
+  connectOrCreate?: Prisma.LeadCreateOrConnectWithoutNextLeadInput
+  upsert?: Prisma.LeadUpsertWithoutNextLeadInput
+  disconnect?: Prisma.LeadWhereInput | boolean
+  delete?: Prisma.LeadWhereInput | boolean
+  connect?: Prisma.LeadWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.LeadUpdateToOneWithWhereWithoutNextLeadInput, Prisma.LeadUpdateWithoutNextLeadInput>, Prisma.LeadUncheckedUpdateWithoutNextLeadInput>
+}
+
+export type LeadUpdateOneWithoutPreviousLeadNestedInput = {
+  create?: Prisma.XOR<Prisma.LeadCreateWithoutPreviousLeadInput, Prisma.LeadUncheckedCreateWithoutPreviousLeadInput>
+  connectOrCreate?: Prisma.LeadCreateOrConnectWithoutPreviousLeadInput
+  upsert?: Prisma.LeadUpsertWithoutPreviousLeadInput
+  disconnect?: Prisma.LeadWhereInput | boolean
+  delete?: Prisma.LeadWhereInput | boolean
+  connect?: Prisma.LeadWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.LeadUpdateToOneWithWhereWithoutPreviousLeadInput, Prisma.LeadUpdateWithoutPreviousLeadInput>, Prisma.LeadUncheckedUpdateWithoutPreviousLeadInput>
+}
+
+export type LeadUncheckedUpdateOneWithoutPreviousLeadNestedInput = {
+  create?: Prisma.XOR<Prisma.LeadCreateWithoutPreviousLeadInput, Prisma.LeadUncheckedCreateWithoutPreviousLeadInput>
+  connectOrCreate?: Prisma.LeadCreateOrConnectWithoutPreviousLeadInput
+  upsert?: Prisma.LeadUpsertWithoutPreviousLeadInput
+  disconnect?: Prisma.LeadWhereInput | boolean
+  delete?: Prisma.LeadWhereInput | boolean
+  connect?: Prisma.LeadWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.LeadUpdateToOneWithWhereWithoutPreviousLeadInput, Prisma.LeadUpdateWithoutPreviousLeadInput>, Prisma.LeadUncheckedUpdateWithoutPreviousLeadInput>
 }
 
 export type LeadCreateNestedOneWithoutStatusHistoryInput = {
@@ -634,6 +734,22 @@ export type LeadUpdateOneWithoutOriginatedApplicationNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.LeadUpdateToOneWithWhereWithoutOriginatedApplicationInput, Prisma.LeadUpdateWithoutOriginatedApplicationInput>, Prisma.LeadUncheckedUpdateWithoutOriginatedApplicationInput>
 }
 
+export type LeadCreateNestedOneWithoutNotesInput = {
+  create?: Prisma.XOR<Prisma.LeadCreateWithoutNotesInput, Prisma.LeadUncheckedCreateWithoutNotesInput>
+  connectOrCreate?: Prisma.LeadCreateOrConnectWithoutNotesInput
+  connect?: Prisma.LeadWhereUniqueInput
+}
+
+export type LeadUpdateOneWithoutNotesNestedInput = {
+  create?: Prisma.XOR<Prisma.LeadCreateWithoutNotesInput, Prisma.LeadUncheckedCreateWithoutNotesInput>
+  connectOrCreate?: Prisma.LeadCreateOrConnectWithoutNotesInput
+  upsert?: Prisma.LeadUpsertWithoutNotesInput
+  disconnect?: Prisma.LeadWhereInput | boolean
+  delete?: Prisma.LeadWhereInput | boolean
+  connect?: Prisma.LeadWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.LeadUpdateToOneWithWhereWithoutNotesInput, Prisma.LeadUpdateWithoutNotesInput>, Prisma.LeadUncheckedUpdateWithoutNotesInput>
+}
+
 export type LeadCreateNestedOneWithoutRegistrationInput = {
   create?: Prisma.XOR<Prisma.LeadCreateWithoutRegistrationInput, Prisma.LeadUncheckedCreateWithoutRegistrationInput>
   connectOrCreate?: Prisma.LeadCreateOrConnectWithoutRegistrationInput
@@ -648,20 +764,50 @@ export type LeadUpdateOneRequiredWithoutRegistrationNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.LeadUpdateToOneWithWhereWithoutRegistrationInput, Prisma.LeadUpdateWithoutRegistrationInput>, Prisma.LeadUncheckedUpdateWithoutRegistrationInput>
 }
 
-export type LeadCreateNestedOneWithoutWhatsappConversationsInput = {
-  create?: Prisma.XOR<Prisma.LeadCreateWithoutWhatsappConversationsInput, Prisma.LeadUncheckedCreateWithoutWhatsappConversationsInput>
-  connectOrCreate?: Prisma.LeadCreateOrConnectWithoutWhatsappConversationsInput
+export type LeadCreateNestedOneWithoutConversationsInput = {
+  create?: Prisma.XOR<Prisma.LeadCreateWithoutConversationsInput, Prisma.LeadUncheckedCreateWithoutConversationsInput>
+  connectOrCreate?: Prisma.LeadCreateOrConnectWithoutConversationsInput
   connect?: Prisma.LeadWhereUniqueInput
 }
 
-export type LeadUpdateOneWithoutWhatsappConversationsNestedInput = {
-  create?: Prisma.XOR<Prisma.LeadCreateWithoutWhatsappConversationsInput, Prisma.LeadUncheckedCreateWithoutWhatsappConversationsInput>
-  connectOrCreate?: Prisma.LeadCreateOrConnectWithoutWhatsappConversationsInput
-  upsert?: Prisma.LeadUpsertWithoutWhatsappConversationsInput
+export type LeadUpdateOneWithoutConversationsNestedInput = {
+  create?: Prisma.XOR<Prisma.LeadCreateWithoutConversationsInput, Prisma.LeadUncheckedCreateWithoutConversationsInput>
+  connectOrCreate?: Prisma.LeadCreateOrConnectWithoutConversationsInput
+  upsert?: Prisma.LeadUpsertWithoutConversationsInput
   disconnect?: Prisma.LeadWhereInput | boolean
   delete?: Prisma.LeadWhereInput | boolean
   connect?: Prisma.LeadWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.LeadUpdateToOneWithWhereWithoutWhatsappConversationsInput, Prisma.LeadUpdateWithoutWhatsappConversationsInput>, Prisma.LeadUncheckedUpdateWithoutWhatsappConversationsInput>
+  update?: Prisma.XOR<Prisma.XOR<Prisma.LeadUpdateToOneWithWhereWithoutConversationsInput, Prisma.LeadUpdateWithoutConversationsInput>, Prisma.LeadUncheckedUpdateWithoutConversationsInput>
+}
+
+export type LeadCreateNestedOneWithoutInboundEventsInput = {
+  create?: Prisma.XOR<Prisma.LeadCreateWithoutInboundEventsInput, Prisma.LeadUncheckedCreateWithoutInboundEventsInput>
+  connectOrCreate?: Prisma.LeadCreateOrConnectWithoutInboundEventsInput
+  connect?: Prisma.LeadWhereUniqueInput
+}
+
+export type LeadUpdateOneWithoutInboundEventsNestedInput = {
+  create?: Prisma.XOR<Prisma.LeadCreateWithoutInboundEventsInput, Prisma.LeadUncheckedCreateWithoutInboundEventsInput>
+  connectOrCreate?: Prisma.LeadCreateOrConnectWithoutInboundEventsInput
+  upsert?: Prisma.LeadUpsertWithoutInboundEventsInput
+  disconnect?: Prisma.LeadWhereInput | boolean
+  delete?: Prisma.LeadWhereInput | boolean
+  connect?: Prisma.LeadWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.LeadUpdateToOneWithWhereWithoutInboundEventsInput, Prisma.LeadUpdateWithoutInboundEventsInput>, Prisma.LeadUncheckedUpdateWithoutInboundEventsInput>
+}
+
+export type LeadCreateNestedOneWithoutSourceRefInput = {
+  create?: Prisma.XOR<Prisma.LeadCreateWithoutSourceRefInput, Prisma.LeadUncheckedCreateWithoutSourceRefInput>
+  connectOrCreate?: Prisma.LeadCreateOrConnectWithoutSourceRefInput
+  connect?: Prisma.LeadWhereUniqueInput
+}
+
+export type LeadUpdateOneRequiredWithoutSourceRefNestedInput = {
+  create?: Prisma.XOR<Prisma.LeadCreateWithoutSourceRefInput, Prisma.LeadUncheckedCreateWithoutSourceRefInput>
+  connectOrCreate?: Prisma.LeadCreateOrConnectWithoutSourceRefInput
+  upsert?: Prisma.LeadUpsertWithoutSourceRefInput
+  connect?: Prisma.LeadWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.LeadUpdateToOneWithWhereWithoutSourceRefInput, Prisma.LeadUpdateWithoutSourceRefInput>, Prisma.LeadUncheckedUpdateWithoutSourceRefInput>
 }
 
 export type LeadCreateWithoutBranchInput = {
@@ -676,10 +822,15 @@ export type LeadCreateWithoutBranchInput = {
   assignments?: Prisma.LeadAssignmentCreateNestedManyWithoutLeadInput
   statusHistory?: Prisma.LeadStatusHistoryCreateNestedManyWithoutLeadInput
   registration?: Prisma.RegistrationCreateNestedOneWithoutLeadInput
-  whatsappConversations?: Prisma.WhatsAppConversationCreateNestedManyWithoutLeadInput
+  conversations?: Prisma.ConversationCreateNestedManyWithoutLeadInput
   leadCallAttempts?: Prisma.LeadCallAttemptCreateNestedManyWithoutLeadInput
   leadVisits?: Prisma.LeadVisitCreateNestedManyWithoutLeadInput
+  sourceRef?: Prisma.LeadSourceRefCreateNestedOneWithoutLeadInput
+  inboundEvents?: Prisma.InboundEventCreateNestedManyWithoutLeadInput
   originatedApplication?: Prisma.ApplicationCreateNestedOneWithoutOriginatingLeadInput
+  previousLead?: Prisma.LeadCreateNestedOneWithoutNextLeadInput
+  nextLead?: Prisma.LeadCreateNestedOneWithoutPreviousLeadInput
+  notes?: Prisma.ClientNoteCreateNestedManyWithoutLeadInput
 }
 
 export type LeadUncheckedCreateWithoutBranchInput = {
@@ -691,13 +842,18 @@ export type LeadUncheckedCreateWithoutBranchInput = {
   clientId: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  previousLeadId?: string | null
   assignments?: Prisma.LeadAssignmentUncheckedCreateNestedManyWithoutLeadInput
   statusHistory?: Prisma.LeadStatusHistoryUncheckedCreateNestedManyWithoutLeadInput
   registration?: Prisma.RegistrationUncheckedCreateNestedOneWithoutLeadInput
-  whatsappConversations?: Prisma.WhatsAppConversationUncheckedCreateNestedManyWithoutLeadInput
+  conversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutLeadInput
   leadCallAttempts?: Prisma.LeadCallAttemptUncheckedCreateNestedManyWithoutLeadInput
   leadVisits?: Prisma.LeadVisitUncheckedCreateNestedManyWithoutLeadInput
+  sourceRef?: Prisma.LeadSourceRefUncheckedCreateNestedOneWithoutLeadInput
+  inboundEvents?: Prisma.InboundEventUncheckedCreateNestedManyWithoutLeadInput
   originatedApplication?: Prisma.ApplicationUncheckedCreateNestedOneWithoutOriginatingLeadInput
+  nextLead?: Prisma.LeadUncheckedCreateNestedOneWithoutPreviousLeadInput
+  notes?: Prisma.ClientNoteUncheckedCreateNestedManyWithoutLeadInput
 }
 
 export type LeadCreateOrConnectWithoutBranchInput = {
@@ -739,6 +895,7 @@ export type LeadScalarWhereInput = {
   clientId?: Prisma.StringFilter<"Lead"> | string
   createdAt?: Prisma.DateTimeFilter<"Lead"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Lead"> | Date | string
+  previousLeadId?: Prisma.StringNullableFilter<"Lead"> | string | null
 }
 
 export type LeadCreateWithoutClientInput = {
@@ -753,10 +910,15 @@ export type LeadCreateWithoutClientInput = {
   assignments?: Prisma.LeadAssignmentCreateNestedManyWithoutLeadInput
   statusHistory?: Prisma.LeadStatusHistoryCreateNestedManyWithoutLeadInput
   registration?: Prisma.RegistrationCreateNestedOneWithoutLeadInput
-  whatsappConversations?: Prisma.WhatsAppConversationCreateNestedManyWithoutLeadInput
+  conversations?: Prisma.ConversationCreateNestedManyWithoutLeadInput
   leadCallAttempts?: Prisma.LeadCallAttemptCreateNestedManyWithoutLeadInput
   leadVisits?: Prisma.LeadVisitCreateNestedManyWithoutLeadInput
+  sourceRef?: Prisma.LeadSourceRefCreateNestedOneWithoutLeadInput
+  inboundEvents?: Prisma.InboundEventCreateNestedManyWithoutLeadInput
   originatedApplication?: Prisma.ApplicationCreateNestedOneWithoutOriginatingLeadInput
+  previousLead?: Prisma.LeadCreateNestedOneWithoutNextLeadInput
+  nextLead?: Prisma.LeadCreateNestedOneWithoutPreviousLeadInput
+  notes?: Prisma.ClientNoteCreateNestedManyWithoutLeadInput
 }
 
 export type LeadUncheckedCreateWithoutClientInput = {
@@ -768,13 +930,18 @@ export type LeadUncheckedCreateWithoutClientInput = {
   branchId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  previousLeadId?: string | null
   assignments?: Prisma.LeadAssignmentUncheckedCreateNestedManyWithoutLeadInput
   statusHistory?: Prisma.LeadStatusHistoryUncheckedCreateNestedManyWithoutLeadInput
   registration?: Prisma.RegistrationUncheckedCreateNestedOneWithoutLeadInput
-  whatsappConversations?: Prisma.WhatsAppConversationUncheckedCreateNestedManyWithoutLeadInput
+  conversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutLeadInput
   leadCallAttempts?: Prisma.LeadCallAttemptUncheckedCreateNestedManyWithoutLeadInput
   leadVisits?: Prisma.LeadVisitUncheckedCreateNestedManyWithoutLeadInput
+  sourceRef?: Prisma.LeadSourceRefUncheckedCreateNestedOneWithoutLeadInput
+  inboundEvents?: Prisma.InboundEventUncheckedCreateNestedManyWithoutLeadInput
   originatedApplication?: Prisma.ApplicationUncheckedCreateNestedOneWithoutOriginatingLeadInput
+  nextLead?: Prisma.LeadUncheckedCreateNestedOneWithoutPreviousLeadInput
+  notes?: Prisma.ClientNoteUncheckedCreateNestedManyWithoutLeadInput
 }
 
 export type LeadCreateOrConnectWithoutClientInput = {
@@ -803,6 +970,222 @@ export type LeadUpdateManyWithWhereWithoutClientInput = {
   data: Prisma.XOR<Prisma.LeadUpdateManyMutationInput, Prisma.LeadUncheckedUpdateManyWithoutClientInput>
 }
 
+export type LeadCreateWithoutNextLeadInput = {
+  id?: string
+  leadCode: string
+  source: $Enums.LeadSource
+  status?: $Enums.LeadStatus
+  rejectionReason?: $Enums.LeadRejectionReason | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  branch?: Prisma.BranchCreateNestedOneWithoutLeadsInput
+  client: Prisma.ClientCreateNestedOneWithoutLeadsInput
+  assignments?: Prisma.LeadAssignmentCreateNestedManyWithoutLeadInput
+  statusHistory?: Prisma.LeadStatusHistoryCreateNestedManyWithoutLeadInput
+  registration?: Prisma.RegistrationCreateNestedOneWithoutLeadInput
+  conversations?: Prisma.ConversationCreateNestedManyWithoutLeadInput
+  leadCallAttempts?: Prisma.LeadCallAttemptCreateNestedManyWithoutLeadInput
+  leadVisits?: Prisma.LeadVisitCreateNestedManyWithoutLeadInput
+  sourceRef?: Prisma.LeadSourceRefCreateNestedOneWithoutLeadInput
+  inboundEvents?: Prisma.InboundEventCreateNestedManyWithoutLeadInput
+  originatedApplication?: Prisma.ApplicationCreateNestedOneWithoutOriginatingLeadInput
+  previousLead?: Prisma.LeadCreateNestedOneWithoutNextLeadInput
+  notes?: Prisma.ClientNoteCreateNestedManyWithoutLeadInput
+}
+
+export type LeadUncheckedCreateWithoutNextLeadInput = {
+  id?: string
+  leadCode: string
+  source: $Enums.LeadSource
+  status?: $Enums.LeadStatus
+  rejectionReason?: $Enums.LeadRejectionReason | null
+  branchId?: string | null
+  clientId: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  previousLeadId?: string | null
+  assignments?: Prisma.LeadAssignmentUncheckedCreateNestedManyWithoutLeadInput
+  statusHistory?: Prisma.LeadStatusHistoryUncheckedCreateNestedManyWithoutLeadInput
+  registration?: Prisma.RegistrationUncheckedCreateNestedOneWithoutLeadInput
+  conversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutLeadInput
+  leadCallAttempts?: Prisma.LeadCallAttemptUncheckedCreateNestedManyWithoutLeadInput
+  leadVisits?: Prisma.LeadVisitUncheckedCreateNestedManyWithoutLeadInput
+  sourceRef?: Prisma.LeadSourceRefUncheckedCreateNestedOneWithoutLeadInput
+  inboundEvents?: Prisma.InboundEventUncheckedCreateNestedManyWithoutLeadInput
+  originatedApplication?: Prisma.ApplicationUncheckedCreateNestedOneWithoutOriginatingLeadInput
+  notes?: Prisma.ClientNoteUncheckedCreateNestedManyWithoutLeadInput
+}
+
+export type LeadCreateOrConnectWithoutNextLeadInput = {
+  where: Prisma.LeadWhereUniqueInput
+  create: Prisma.XOR<Prisma.LeadCreateWithoutNextLeadInput, Prisma.LeadUncheckedCreateWithoutNextLeadInput>
+}
+
+export type LeadCreateWithoutPreviousLeadInput = {
+  id?: string
+  leadCode: string
+  source: $Enums.LeadSource
+  status?: $Enums.LeadStatus
+  rejectionReason?: $Enums.LeadRejectionReason | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  branch?: Prisma.BranchCreateNestedOneWithoutLeadsInput
+  client: Prisma.ClientCreateNestedOneWithoutLeadsInput
+  assignments?: Prisma.LeadAssignmentCreateNestedManyWithoutLeadInput
+  statusHistory?: Prisma.LeadStatusHistoryCreateNestedManyWithoutLeadInput
+  registration?: Prisma.RegistrationCreateNestedOneWithoutLeadInput
+  conversations?: Prisma.ConversationCreateNestedManyWithoutLeadInput
+  leadCallAttempts?: Prisma.LeadCallAttemptCreateNestedManyWithoutLeadInput
+  leadVisits?: Prisma.LeadVisitCreateNestedManyWithoutLeadInput
+  sourceRef?: Prisma.LeadSourceRefCreateNestedOneWithoutLeadInput
+  inboundEvents?: Prisma.InboundEventCreateNestedManyWithoutLeadInput
+  originatedApplication?: Prisma.ApplicationCreateNestedOneWithoutOriginatingLeadInput
+  nextLead?: Prisma.LeadCreateNestedOneWithoutPreviousLeadInput
+  notes?: Prisma.ClientNoteCreateNestedManyWithoutLeadInput
+}
+
+export type LeadUncheckedCreateWithoutPreviousLeadInput = {
+  id?: string
+  leadCode: string
+  source: $Enums.LeadSource
+  status?: $Enums.LeadStatus
+  rejectionReason?: $Enums.LeadRejectionReason | null
+  branchId?: string | null
+  clientId: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  assignments?: Prisma.LeadAssignmentUncheckedCreateNestedManyWithoutLeadInput
+  statusHistory?: Prisma.LeadStatusHistoryUncheckedCreateNestedManyWithoutLeadInput
+  registration?: Prisma.RegistrationUncheckedCreateNestedOneWithoutLeadInput
+  conversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutLeadInput
+  leadCallAttempts?: Prisma.LeadCallAttemptUncheckedCreateNestedManyWithoutLeadInput
+  leadVisits?: Prisma.LeadVisitUncheckedCreateNestedManyWithoutLeadInput
+  sourceRef?: Prisma.LeadSourceRefUncheckedCreateNestedOneWithoutLeadInput
+  inboundEvents?: Prisma.InboundEventUncheckedCreateNestedManyWithoutLeadInput
+  originatedApplication?: Prisma.ApplicationUncheckedCreateNestedOneWithoutOriginatingLeadInput
+  nextLead?: Prisma.LeadUncheckedCreateNestedOneWithoutPreviousLeadInput
+  notes?: Prisma.ClientNoteUncheckedCreateNestedManyWithoutLeadInput
+}
+
+export type LeadCreateOrConnectWithoutPreviousLeadInput = {
+  where: Prisma.LeadWhereUniqueInput
+  create: Prisma.XOR<Prisma.LeadCreateWithoutPreviousLeadInput, Prisma.LeadUncheckedCreateWithoutPreviousLeadInput>
+}
+
+export type LeadUpsertWithoutNextLeadInput = {
+  update: Prisma.XOR<Prisma.LeadUpdateWithoutNextLeadInput, Prisma.LeadUncheckedUpdateWithoutNextLeadInput>
+  create: Prisma.XOR<Prisma.LeadCreateWithoutNextLeadInput, Prisma.LeadUncheckedCreateWithoutNextLeadInput>
+  where?: Prisma.LeadWhereInput
+}
+
+export type LeadUpdateToOneWithWhereWithoutNextLeadInput = {
+  where?: Prisma.LeadWhereInput
+  data: Prisma.XOR<Prisma.LeadUpdateWithoutNextLeadInput, Prisma.LeadUncheckedUpdateWithoutNextLeadInput>
+}
+
+export type LeadUpdateWithoutNextLeadInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  leadCode?: Prisma.StringFieldUpdateOperationsInput | string
+  source?: Prisma.EnumLeadSourceFieldUpdateOperationsInput | $Enums.LeadSource
+  status?: Prisma.EnumLeadStatusFieldUpdateOperationsInput | $Enums.LeadStatus
+  rejectionReason?: Prisma.NullableEnumLeadRejectionReasonFieldUpdateOperationsInput | $Enums.LeadRejectionReason | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  branch?: Prisma.BranchUpdateOneWithoutLeadsNestedInput
+  client?: Prisma.ClientUpdateOneRequiredWithoutLeadsNestedInput
+  assignments?: Prisma.LeadAssignmentUpdateManyWithoutLeadNestedInput
+  statusHistory?: Prisma.LeadStatusHistoryUpdateManyWithoutLeadNestedInput
+  registration?: Prisma.RegistrationUpdateOneWithoutLeadNestedInput
+  conversations?: Prisma.ConversationUpdateManyWithoutLeadNestedInput
+  leadCallAttempts?: Prisma.LeadCallAttemptUpdateManyWithoutLeadNestedInput
+  leadVisits?: Prisma.LeadVisitUpdateManyWithoutLeadNestedInput
+  sourceRef?: Prisma.LeadSourceRefUpdateOneWithoutLeadNestedInput
+  inboundEvents?: Prisma.InboundEventUpdateManyWithoutLeadNestedInput
+  originatedApplication?: Prisma.ApplicationUpdateOneWithoutOriginatingLeadNestedInput
+  previousLead?: Prisma.LeadUpdateOneWithoutNextLeadNestedInput
+  notes?: Prisma.ClientNoteUpdateManyWithoutLeadNestedInput
+}
+
+export type LeadUncheckedUpdateWithoutNextLeadInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  leadCode?: Prisma.StringFieldUpdateOperationsInput | string
+  source?: Prisma.EnumLeadSourceFieldUpdateOperationsInput | $Enums.LeadSource
+  status?: Prisma.EnumLeadStatusFieldUpdateOperationsInput | $Enums.LeadStatus
+  rejectionReason?: Prisma.NullableEnumLeadRejectionReasonFieldUpdateOperationsInput | $Enums.LeadRejectionReason | null
+  branchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clientId?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  previousLeadId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assignments?: Prisma.LeadAssignmentUncheckedUpdateManyWithoutLeadNestedInput
+  statusHistory?: Prisma.LeadStatusHistoryUncheckedUpdateManyWithoutLeadNestedInput
+  registration?: Prisma.RegistrationUncheckedUpdateOneWithoutLeadNestedInput
+  conversations?: Prisma.ConversationUncheckedUpdateManyWithoutLeadNestedInput
+  leadCallAttempts?: Prisma.LeadCallAttemptUncheckedUpdateManyWithoutLeadNestedInput
+  leadVisits?: Prisma.LeadVisitUncheckedUpdateManyWithoutLeadNestedInput
+  sourceRef?: Prisma.LeadSourceRefUncheckedUpdateOneWithoutLeadNestedInput
+  inboundEvents?: Prisma.InboundEventUncheckedUpdateManyWithoutLeadNestedInput
+  originatedApplication?: Prisma.ApplicationUncheckedUpdateOneWithoutOriginatingLeadNestedInput
+  notes?: Prisma.ClientNoteUncheckedUpdateManyWithoutLeadNestedInput
+}
+
+export type LeadUpsertWithoutPreviousLeadInput = {
+  update: Prisma.XOR<Prisma.LeadUpdateWithoutPreviousLeadInput, Prisma.LeadUncheckedUpdateWithoutPreviousLeadInput>
+  create: Prisma.XOR<Prisma.LeadCreateWithoutPreviousLeadInput, Prisma.LeadUncheckedCreateWithoutPreviousLeadInput>
+  where?: Prisma.LeadWhereInput
+}
+
+export type LeadUpdateToOneWithWhereWithoutPreviousLeadInput = {
+  where?: Prisma.LeadWhereInput
+  data: Prisma.XOR<Prisma.LeadUpdateWithoutPreviousLeadInput, Prisma.LeadUncheckedUpdateWithoutPreviousLeadInput>
+}
+
+export type LeadUpdateWithoutPreviousLeadInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  leadCode?: Prisma.StringFieldUpdateOperationsInput | string
+  source?: Prisma.EnumLeadSourceFieldUpdateOperationsInput | $Enums.LeadSource
+  status?: Prisma.EnumLeadStatusFieldUpdateOperationsInput | $Enums.LeadStatus
+  rejectionReason?: Prisma.NullableEnumLeadRejectionReasonFieldUpdateOperationsInput | $Enums.LeadRejectionReason | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  branch?: Prisma.BranchUpdateOneWithoutLeadsNestedInput
+  client?: Prisma.ClientUpdateOneRequiredWithoutLeadsNestedInput
+  assignments?: Prisma.LeadAssignmentUpdateManyWithoutLeadNestedInput
+  statusHistory?: Prisma.LeadStatusHistoryUpdateManyWithoutLeadNestedInput
+  registration?: Prisma.RegistrationUpdateOneWithoutLeadNestedInput
+  conversations?: Prisma.ConversationUpdateManyWithoutLeadNestedInput
+  leadCallAttempts?: Prisma.LeadCallAttemptUpdateManyWithoutLeadNestedInput
+  leadVisits?: Prisma.LeadVisitUpdateManyWithoutLeadNestedInput
+  sourceRef?: Prisma.LeadSourceRefUpdateOneWithoutLeadNestedInput
+  inboundEvents?: Prisma.InboundEventUpdateManyWithoutLeadNestedInput
+  originatedApplication?: Prisma.ApplicationUpdateOneWithoutOriginatingLeadNestedInput
+  nextLead?: Prisma.LeadUpdateOneWithoutPreviousLeadNestedInput
+  notes?: Prisma.ClientNoteUpdateManyWithoutLeadNestedInput
+}
+
+export type LeadUncheckedUpdateWithoutPreviousLeadInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  leadCode?: Prisma.StringFieldUpdateOperationsInput | string
+  source?: Prisma.EnumLeadSourceFieldUpdateOperationsInput | $Enums.LeadSource
+  status?: Prisma.EnumLeadStatusFieldUpdateOperationsInput | $Enums.LeadStatus
+  rejectionReason?: Prisma.NullableEnumLeadRejectionReasonFieldUpdateOperationsInput | $Enums.LeadRejectionReason | null
+  branchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clientId?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  assignments?: Prisma.LeadAssignmentUncheckedUpdateManyWithoutLeadNestedInput
+  statusHistory?: Prisma.LeadStatusHistoryUncheckedUpdateManyWithoutLeadNestedInput
+  registration?: Prisma.RegistrationUncheckedUpdateOneWithoutLeadNestedInput
+  conversations?: Prisma.ConversationUncheckedUpdateManyWithoutLeadNestedInput
+  leadCallAttempts?: Prisma.LeadCallAttemptUncheckedUpdateManyWithoutLeadNestedInput
+  leadVisits?: Prisma.LeadVisitUncheckedUpdateManyWithoutLeadNestedInput
+  sourceRef?: Prisma.LeadSourceRefUncheckedUpdateOneWithoutLeadNestedInput
+  inboundEvents?: Prisma.InboundEventUncheckedUpdateManyWithoutLeadNestedInput
+  originatedApplication?: Prisma.ApplicationUncheckedUpdateOneWithoutOriginatingLeadNestedInput
+  nextLead?: Prisma.LeadUncheckedUpdateOneWithoutPreviousLeadNestedInput
+  notes?: Prisma.ClientNoteUncheckedUpdateManyWithoutLeadNestedInput
+}
+
 export type LeadCreateWithoutStatusHistoryInput = {
   id?: string
   leadCode: string
@@ -815,10 +1198,15 @@ export type LeadCreateWithoutStatusHistoryInput = {
   client: Prisma.ClientCreateNestedOneWithoutLeadsInput
   assignments?: Prisma.LeadAssignmentCreateNestedManyWithoutLeadInput
   registration?: Prisma.RegistrationCreateNestedOneWithoutLeadInput
-  whatsappConversations?: Prisma.WhatsAppConversationCreateNestedManyWithoutLeadInput
+  conversations?: Prisma.ConversationCreateNestedManyWithoutLeadInput
   leadCallAttempts?: Prisma.LeadCallAttemptCreateNestedManyWithoutLeadInput
   leadVisits?: Prisma.LeadVisitCreateNestedManyWithoutLeadInput
+  sourceRef?: Prisma.LeadSourceRefCreateNestedOneWithoutLeadInput
+  inboundEvents?: Prisma.InboundEventCreateNestedManyWithoutLeadInput
   originatedApplication?: Prisma.ApplicationCreateNestedOneWithoutOriginatingLeadInput
+  previousLead?: Prisma.LeadCreateNestedOneWithoutNextLeadInput
+  nextLead?: Prisma.LeadCreateNestedOneWithoutPreviousLeadInput
+  notes?: Prisma.ClientNoteCreateNestedManyWithoutLeadInput
 }
 
 export type LeadUncheckedCreateWithoutStatusHistoryInput = {
@@ -831,12 +1219,17 @@ export type LeadUncheckedCreateWithoutStatusHistoryInput = {
   clientId: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  previousLeadId?: string | null
   assignments?: Prisma.LeadAssignmentUncheckedCreateNestedManyWithoutLeadInput
   registration?: Prisma.RegistrationUncheckedCreateNestedOneWithoutLeadInput
-  whatsappConversations?: Prisma.WhatsAppConversationUncheckedCreateNestedManyWithoutLeadInput
+  conversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutLeadInput
   leadCallAttempts?: Prisma.LeadCallAttemptUncheckedCreateNestedManyWithoutLeadInput
   leadVisits?: Prisma.LeadVisitUncheckedCreateNestedManyWithoutLeadInput
+  sourceRef?: Prisma.LeadSourceRefUncheckedCreateNestedOneWithoutLeadInput
+  inboundEvents?: Prisma.InboundEventUncheckedCreateNestedManyWithoutLeadInput
   originatedApplication?: Prisma.ApplicationUncheckedCreateNestedOneWithoutOriginatingLeadInput
+  nextLead?: Prisma.LeadUncheckedCreateNestedOneWithoutPreviousLeadInput
+  notes?: Prisma.ClientNoteUncheckedCreateNestedManyWithoutLeadInput
 }
 
 export type LeadCreateOrConnectWithoutStatusHistoryInput = {
@@ -867,10 +1260,15 @@ export type LeadUpdateWithoutStatusHistoryInput = {
   client?: Prisma.ClientUpdateOneRequiredWithoutLeadsNestedInput
   assignments?: Prisma.LeadAssignmentUpdateManyWithoutLeadNestedInput
   registration?: Prisma.RegistrationUpdateOneWithoutLeadNestedInput
-  whatsappConversations?: Prisma.WhatsAppConversationUpdateManyWithoutLeadNestedInput
+  conversations?: Prisma.ConversationUpdateManyWithoutLeadNestedInput
   leadCallAttempts?: Prisma.LeadCallAttemptUpdateManyWithoutLeadNestedInput
   leadVisits?: Prisma.LeadVisitUpdateManyWithoutLeadNestedInput
+  sourceRef?: Prisma.LeadSourceRefUpdateOneWithoutLeadNestedInput
+  inboundEvents?: Prisma.InboundEventUpdateManyWithoutLeadNestedInput
   originatedApplication?: Prisma.ApplicationUpdateOneWithoutOriginatingLeadNestedInput
+  previousLead?: Prisma.LeadUpdateOneWithoutNextLeadNestedInput
+  nextLead?: Prisma.LeadUpdateOneWithoutPreviousLeadNestedInput
+  notes?: Prisma.ClientNoteUpdateManyWithoutLeadNestedInput
 }
 
 export type LeadUncheckedUpdateWithoutStatusHistoryInput = {
@@ -883,12 +1281,17 @@ export type LeadUncheckedUpdateWithoutStatusHistoryInput = {
   clientId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  previousLeadId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   assignments?: Prisma.LeadAssignmentUncheckedUpdateManyWithoutLeadNestedInput
   registration?: Prisma.RegistrationUncheckedUpdateOneWithoutLeadNestedInput
-  whatsappConversations?: Prisma.WhatsAppConversationUncheckedUpdateManyWithoutLeadNestedInput
+  conversations?: Prisma.ConversationUncheckedUpdateManyWithoutLeadNestedInput
   leadCallAttempts?: Prisma.LeadCallAttemptUncheckedUpdateManyWithoutLeadNestedInput
   leadVisits?: Prisma.LeadVisitUncheckedUpdateManyWithoutLeadNestedInput
+  sourceRef?: Prisma.LeadSourceRefUncheckedUpdateOneWithoutLeadNestedInput
+  inboundEvents?: Prisma.InboundEventUncheckedUpdateManyWithoutLeadNestedInput
   originatedApplication?: Prisma.ApplicationUncheckedUpdateOneWithoutOriginatingLeadNestedInput
+  nextLead?: Prisma.LeadUncheckedUpdateOneWithoutPreviousLeadNestedInput
+  notes?: Prisma.ClientNoteUncheckedUpdateManyWithoutLeadNestedInput
 }
 
 export type LeadCreateWithoutAssignmentsInput = {
@@ -903,10 +1306,15 @@ export type LeadCreateWithoutAssignmentsInput = {
   client: Prisma.ClientCreateNestedOneWithoutLeadsInput
   statusHistory?: Prisma.LeadStatusHistoryCreateNestedManyWithoutLeadInput
   registration?: Prisma.RegistrationCreateNestedOneWithoutLeadInput
-  whatsappConversations?: Prisma.WhatsAppConversationCreateNestedManyWithoutLeadInput
+  conversations?: Prisma.ConversationCreateNestedManyWithoutLeadInput
   leadCallAttempts?: Prisma.LeadCallAttemptCreateNestedManyWithoutLeadInput
   leadVisits?: Prisma.LeadVisitCreateNestedManyWithoutLeadInput
+  sourceRef?: Prisma.LeadSourceRefCreateNestedOneWithoutLeadInput
+  inboundEvents?: Prisma.InboundEventCreateNestedManyWithoutLeadInput
   originatedApplication?: Prisma.ApplicationCreateNestedOneWithoutOriginatingLeadInput
+  previousLead?: Prisma.LeadCreateNestedOneWithoutNextLeadInput
+  nextLead?: Prisma.LeadCreateNestedOneWithoutPreviousLeadInput
+  notes?: Prisma.ClientNoteCreateNestedManyWithoutLeadInput
 }
 
 export type LeadUncheckedCreateWithoutAssignmentsInput = {
@@ -919,12 +1327,17 @@ export type LeadUncheckedCreateWithoutAssignmentsInput = {
   clientId: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  previousLeadId?: string | null
   statusHistory?: Prisma.LeadStatusHistoryUncheckedCreateNestedManyWithoutLeadInput
   registration?: Prisma.RegistrationUncheckedCreateNestedOneWithoutLeadInput
-  whatsappConversations?: Prisma.WhatsAppConversationUncheckedCreateNestedManyWithoutLeadInput
+  conversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutLeadInput
   leadCallAttempts?: Prisma.LeadCallAttemptUncheckedCreateNestedManyWithoutLeadInput
   leadVisits?: Prisma.LeadVisitUncheckedCreateNestedManyWithoutLeadInput
+  sourceRef?: Prisma.LeadSourceRefUncheckedCreateNestedOneWithoutLeadInput
+  inboundEvents?: Prisma.InboundEventUncheckedCreateNestedManyWithoutLeadInput
   originatedApplication?: Prisma.ApplicationUncheckedCreateNestedOneWithoutOriginatingLeadInput
+  nextLead?: Prisma.LeadUncheckedCreateNestedOneWithoutPreviousLeadInput
+  notes?: Prisma.ClientNoteUncheckedCreateNestedManyWithoutLeadInput
 }
 
 export type LeadCreateOrConnectWithoutAssignmentsInput = {
@@ -955,10 +1368,15 @@ export type LeadUpdateWithoutAssignmentsInput = {
   client?: Prisma.ClientUpdateOneRequiredWithoutLeadsNestedInput
   statusHistory?: Prisma.LeadStatusHistoryUpdateManyWithoutLeadNestedInput
   registration?: Prisma.RegistrationUpdateOneWithoutLeadNestedInput
-  whatsappConversations?: Prisma.WhatsAppConversationUpdateManyWithoutLeadNestedInput
+  conversations?: Prisma.ConversationUpdateManyWithoutLeadNestedInput
   leadCallAttempts?: Prisma.LeadCallAttemptUpdateManyWithoutLeadNestedInput
   leadVisits?: Prisma.LeadVisitUpdateManyWithoutLeadNestedInput
+  sourceRef?: Prisma.LeadSourceRefUpdateOneWithoutLeadNestedInput
+  inboundEvents?: Prisma.InboundEventUpdateManyWithoutLeadNestedInput
   originatedApplication?: Prisma.ApplicationUpdateOneWithoutOriginatingLeadNestedInput
+  previousLead?: Prisma.LeadUpdateOneWithoutNextLeadNestedInput
+  nextLead?: Prisma.LeadUpdateOneWithoutPreviousLeadNestedInput
+  notes?: Prisma.ClientNoteUpdateManyWithoutLeadNestedInput
 }
 
 export type LeadUncheckedUpdateWithoutAssignmentsInput = {
@@ -971,12 +1389,17 @@ export type LeadUncheckedUpdateWithoutAssignmentsInput = {
   clientId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  previousLeadId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   statusHistory?: Prisma.LeadStatusHistoryUncheckedUpdateManyWithoutLeadNestedInput
   registration?: Prisma.RegistrationUncheckedUpdateOneWithoutLeadNestedInput
-  whatsappConversations?: Prisma.WhatsAppConversationUncheckedUpdateManyWithoutLeadNestedInput
+  conversations?: Prisma.ConversationUncheckedUpdateManyWithoutLeadNestedInput
   leadCallAttempts?: Prisma.LeadCallAttemptUncheckedUpdateManyWithoutLeadNestedInput
   leadVisits?: Prisma.LeadVisitUncheckedUpdateManyWithoutLeadNestedInput
+  sourceRef?: Prisma.LeadSourceRefUncheckedUpdateOneWithoutLeadNestedInput
+  inboundEvents?: Prisma.InboundEventUncheckedUpdateManyWithoutLeadNestedInput
   originatedApplication?: Prisma.ApplicationUncheckedUpdateOneWithoutOriginatingLeadNestedInput
+  nextLead?: Prisma.LeadUncheckedUpdateOneWithoutPreviousLeadNestedInput
+  notes?: Prisma.ClientNoteUncheckedUpdateManyWithoutLeadNestedInput
 }
 
 export type LeadCreateWithoutLeadCallAttemptsInput = {
@@ -992,9 +1415,14 @@ export type LeadCreateWithoutLeadCallAttemptsInput = {
   assignments?: Prisma.LeadAssignmentCreateNestedManyWithoutLeadInput
   statusHistory?: Prisma.LeadStatusHistoryCreateNestedManyWithoutLeadInput
   registration?: Prisma.RegistrationCreateNestedOneWithoutLeadInput
-  whatsappConversations?: Prisma.WhatsAppConversationCreateNestedManyWithoutLeadInput
+  conversations?: Prisma.ConversationCreateNestedManyWithoutLeadInput
   leadVisits?: Prisma.LeadVisitCreateNestedManyWithoutLeadInput
+  sourceRef?: Prisma.LeadSourceRefCreateNestedOneWithoutLeadInput
+  inboundEvents?: Prisma.InboundEventCreateNestedManyWithoutLeadInput
   originatedApplication?: Prisma.ApplicationCreateNestedOneWithoutOriginatingLeadInput
+  previousLead?: Prisma.LeadCreateNestedOneWithoutNextLeadInput
+  nextLead?: Prisma.LeadCreateNestedOneWithoutPreviousLeadInput
+  notes?: Prisma.ClientNoteCreateNestedManyWithoutLeadInput
 }
 
 export type LeadUncheckedCreateWithoutLeadCallAttemptsInput = {
@@ -1007,12 +1435,17 @@ export type LeadUncheckedCreateWithoutLeadCallAttemptsInput = {
   clientId: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  previousLeadId?: string | null
   assignments?: Prisma.LeadAssignmentUncheckedCreateNestedManyWithoutLeadInput
   statusHistory?: Prisma.LeadStatusHistoryUncheckedCreateNestedManyWithoutLeadInput
   registration?: Prisma.RegistrationUncheckedCreateNestedOneWithoutLeadInput
-  whatsappConversations?: Prisma.WhatsAppConversationUncheckedCreateNestedManyWithoutLeadInput
+  conversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutLeadInput
   leadVisits?: Prisma.LeadVisitUncheckedCreateNestedManyWithoutLeadInput
+  sourceRef?: Prisma.LeadSourceRefUncheckedCreateNestedOneWithoutLeadInput
+  inboundEvents?: Prisma.InboundEventUncheckedCreateNestedManyWithoutLeadInput
   originatedApplication?: Prisma.ApplicationUncheckedCreateNestedOneWithoutOriginatingLeadInput
+  nextLead?: Prisma.LeadUncheckedCreateNestedOneWithoutPreviousLeadInput
+  notes?: Prisma.ClientNoteUncheckedCreateNestedManyWithoutLeadInput
 }
 
 export type LeadCreateOrConnectWithoutLeadCallAttemptsInput = {
@@ -1044,9 +1477,14 @@ export type LeadUpdateWithoutLeadCallAttemptsInput = {
   assignments?: Prisma.LeadAssignmentUpdateManyWithoutLeadNestedInput
   statusHistory?: Prisma.LeadStatusHistoryUpdateManyWithoutLeadNestedInput
   registration?: Prisma.RegistrationUpdateOneWithoutLeadNestedInput
-  whatsappConversations?: Prisma.WhatsAppConversationUpdateManyWithoutLeadNestedInput
+  conversations?: Prisma.ConversationUpdateManyWithoutLeadNestedInput
   leadVisits?: Prisma.LeadVisitUpdateManyWithoutLeadNestedInput
+  sourceRef?: Prisma.LeadSourceRefUpdateOneWithoutLeadNestedInput
+  inboundEvents?: Prisma.InboundEventUpdateManyWithoutLeadNestedInput
   originatedApplication?: Prisma.ApplicationUpdateOneWithoutOriginatingLeadNestedInput
+  previousLead?: Prisma.LeadUpdateOneWithoutNextLeadNestedInput
+  nextLead?: Prisma.LeadUpdateOneWithoutPreviousLeadNestedInput
+  notes?: Prisma.ClientNoteUpdateManyWithoutLeadNestedInput
 }
 
 export type LeadUncheckedUpdateWithoutLeadCallAttemptsInput = {
@@ -1059,12 +1497,17 @@ export type LeadUncheckedUpdateWithoutLeadCallAttemptsInput = {
   clientId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  previousLeadId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   assignments?: Prisma.LeadAssignmentUncheckedUpdateManyWithoutLeadNestedInput
   statusHistory?: Prisma.LeadStatusHistoryUncheckedUpdateManyWithoutLeadNestedInput
   registration?: Prisma.RegistrationUncheckedUpdateOneWithoutLeadNestedInput
-  whatsappConversations?: Prisma.WhatsAppConversationUncheckedUpdateManyWithoutLeadNestedInput
+  conversations?: Prisma.ConversationUncheckedUpdateManyWithoutLeadNestedInput
   leadVisits?: Prisma.LeadVisitUncheckedUpdateManyWithoutLeadNestedInput
+  sourceRef?: Prisma.LeadSourceRefUncheckedUpdateOneWithoutLeadNestedInput
+  inboundEvents?: Prisma.InboundEventUncheckedUpdateManyWithoutLeadNestedInput
   originatedApplication?: Prisma.ApplicationUncheckedUpdateOneWithoutOriginatingLeadNestedInput
+  nextLead?: Prisma.LeadUncheckedUpdateOneWithoutPreviousLeadNestedInput
+  notes?: Prisma.ClientNoteUncheckedUpdateManyWithoutLeadNestedInput
 }
 
 export type LeadCreateWithoutLeadVisitsInput = {
@@ -1080,9 +1523,14 @@ export type LeadCreateWithoutLeadVisitsInput = {
   assignments?: Prisma.LeadAssignmentCreateNestedManyWithoutLeadInput
   statusHistory?: Prisma.LeadStatusHistoryCreateNestedManyWithoutLeadInput
   registration?: Prisma.RegistrationCreateNestedOneWithoutLeadInput
-  whatsappConversations?: Prisma.WhatsAppConversationCreateNestedManyWithoutLeadInput
+  conversations?: Prisma.ConversationCreateNestedManyWithoutLeadInput
   leadCallAttempts?: Prisma.LeadCallAttemptCreateNestedManyWithoutLeadInput
+  sourceRef?: Prisma.LeadSourceRefCreateNestedOneWithoutLeadInput
+  inboundEvents?: Prisma.InboundEventCreateNestedManyWithoutLeadInput
   originatedApplication?: Prisma.ApplicationCreateNestedOneWithoutOriginatingLeadInput
+  previousLead?: Prisma.LeadCreateNestedOneWithoutNextLeadInput
+  nextLead?: Prisma.LeadCreateNestedOneWithoutPreviousLeadInput
+  notes?: Prisma.ClientNoteCreateNestedManyWithoutLeadInput
 }
 
 export type LeadUncheckedCreateWithoutLeadVisitsInput = {
@@ -1095,12 +1543,17 @@ export type LeadUncheckedCreateWithoutLeadVisitsInput = {
   clientId: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  previousLeadId?: string | null
   assignments?: Prisma.LeadAssignmentUncheckedCreateNestedManyWithoutLeadInput
   statusHistory?: Prisma.LeadStatusHistoryUncheckedCreateNestedManyWithoutLeadInput
   registration?: Prisma.RegistrationUncheckedCreateNestedOneWithoutLeadInput
-  whatsappConversations?: Prisma.WhatsAppConversationUncheckedCreateNestedManyWithoutLeadInput
+  conversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutLeadInput
   leadCallAttempts?: Prisma.LeadCallAttemptUncheckedCreateNestedManyWithoutLeadInput
+  sourceRef?: Prisma.LeadSourceRefUncheckedCreateNestedOneWithoutLeadInput
+  inboundEvents?: Prisma.InboundEventUncheckedCreateNestedManyWithoutLeadInput
   originatedApplication?: Prisma.ApplicationUncheckedCreateNestedOneWithoutOriginatingLeadInput
+  nextLead?: Prisma.LeadUncheckedCreateNestedOneWithoutPreviousLeadInput
+  notes?: Prisma.ClientNoteUncheckedCreateNestedManyWithoutLeadInput
 }
 
 export type LeadCreateOrConnectWithoutLeadVisitsInput = {
@@ -1132,9 +1585,14 @@ export type LeadUpdateWithoutLeadVisitsInput = {
   assignments?: Prisma.LeadAssignmentUpdateManyWithoutLeadNestedInput
   statusHistory?: Prisma.LeadStatusHistoryUpdateManyWithoutLeadNestedInput
   registration?: Prisma.RegistrationUpdateOneWithoutLeadNestedInput
-  whatsappConversations?: Prisma.WhatsAppConversationUpdateManyWithoutLeadNestedInput
+  conversations?: Prisma.ConversationUpdateManyWithoutLeadNestedInput
   leadCallAttempts?: Prisma.LeadCallAttemptUpdateManyWithoutLeadNestedInput
+  sourceRef?: Prisma.LeadSourceRefUpdateOneWithoutLeadNestedInput
+  inboundEvents?: Prisma.InboundEventUpdateManyWithoutLeadNestedInput
   originatedApplication?: Prisma.ApplicationUpdateOneWithoutOriginatingLeadNestedInput
+  previousLead?: Prisma.LeadUpdateOneWithoutNextLeadNestedInput
+  nextLead?: Prisma.LeadUpdateOneWithoutPreviousLeadNestedInput
+  notes?: Prisma.ClientNoteUpdateManyWithoutLeadNestedInput
 }
 
 export type LeadUncheckedUpdateWithoutLeadVisitsInput = {
@@ -1147,12 +1605,17 @@ export type LeadUncheckedUpdateWithoutLeadVisitsInput = {
   clientId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  previousLeadId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   assignments?: Prisma.LeadAssignmentUncheckedUpdateManyWithoutLeadNestedInput
   statusHistory?: Prisma.LeadStatusHistoryUncheckedUpdateManyWithoutLeadNestedInput
   registration?: Prisma.RegistrationUncheckedUpdateOneWithoutLeadNestedInput
-  whatsappConversations?: Prisma.WhatsAppConversationUncheckedUpdateManyWithoutLeadNestedInput
+  conversations?: Prisma.ConversationUncheckedUpdateManyWithoutLeadNestedInput
   leadCallAttempts?: Prisma.LeadCallAttemptUncheckedUpdateManyWithoutLeadNestedInput
+  sourceRef?: Prisma.LeadSourceRefUncheckedUpdateOneWithoutLeadNestedInput
+  inboundEvents?: Prisma.InboundEventUncheckedUpdateManyWithoutLeadNestedInput
   originatedApplication?: Prisma.ApplicationUncheckedUpdateOneWithoutOriginatingLeadNestedInput
+  nextLead?: Prisma.LeadUncheckedUpdateOneWithoutPreviousLeadNestedInput
+  notes?: Prisma.ClientNoteUncheckedUpdateManyWithoutLeadNestedInput
 }
 
 export type LeadCreateWithoutOriginatedApplicationInput = {
@@ -1168,9 +1631,14 @@ export type LeadCreateWithoutOriginatedApplicationInput = {
   assignments?: Prisma.LeadAssignmentCreateNestedManyWithoutLeadInput
   statusHistory?: Prisma.LeadStatusHistoryCreateNestedManyWithoutLeadInput
   registration?: Prisma.RegistrationCreateNestedOneWithoutLeadInput
-  whatsappConversations?: Prisma.WhatsAppConversationCreateNestedManyWithoutLeadInput
+  conversations?: Prisma.ConversationCreateNestedManyWithoutLeadInput
   leadCallAttempts?: Prisma.LeadCallAttemptCreateNestedManyWithoutLeadInput
   leadVisits?: Prisma.LeadVisitCreateNestedManyWithoutLeadInput
+  sourceRef?: Prisma.LeadSourceRefCreateNestedOneWithoutLeadInput
+  inboundEvents?: Prisma.InboundEventCreateNestedManyWithoutLeadInput
+  previousLead?: Prisma.LeadCreateNestedOneWithoutNextLeadInput
+  nextLead?: Prisma.LeadCreateNestedOneWithoutPreviousLeadInput
+  notes?: Prisma.ClientNoteCreateNestedManyWithoutLeadInput
 }
 
 export type LeadUncheckedCreateWithoutOriginatedApplicationInput = {
@@ -1183,12 +1651,17 @@ export type LeadUncheckedCreateWithoutOriginatedApplicationInput = {
   clientId: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  previousLeadId?: string | null
   assignments?: Prisma.LeadAssignmentUncheckedCreateNestedManyWithoutLeadInput
   statusHistory?: Prisma.LeadStatusHistoryUncheckedCreateNestedManyWithoutLeadInput
   registration?: Prisma.RegistrationUncheckedCreateNestedOneWithoutLeadInput
-  whatsappConversations?: Prisma.WhatsAppConversationUncheckedCreateNestedManyWithoutLeadInput
+  conversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutLeadInput
   leadCallAttempts?: Prisma.LeadCallAttemptUncheckedCreateNestedManyWithoutLeadInput
   leadVisits?: Prisma.LeadVisitUncheckedCreateNestedManyWithoutLeadInput
+  sourceRef?: Prisma.LeadSourceRefUncheckedCreateNestedOneWithoutLeadInput
+  inboundEvents?: Prisma.InboundEventUncheckedCreateNestedManyWithoutLeadInput
+  nextLead?: Prisma.LeadUncheckedCreateNestedOneWithoutPreviousLeadInput
+  notes?: Prisma.ClientNoteUncheckedCreateNestedManyWithoutLeadInput
 }
 
 export type LeadCreateOrConnectWithoutOriginatedApplicationInput = {
@@ -1220,9 +1693,14 @@ export type LeadUpdateWithoutOriginatedApplicationInput = {
   assignments?: Prisma.LeadAssignmentUpdateManyWithoutLeadNestedInput
   statusHistory?: Prisma.LeadStatusHistoryUpdateManyWithoutLeadNestedInput
   registration?: Prisma.RegistrationUpdateOneWithoutLeadNestedInput
-  whatsappConversations?: Prisma.WhatsAppConversationUpdateManyWithoutLeadNestedInput
+  conversations?: Prisma.ConversationUpdateManyWithoutLeadNestedInput
   leadCallAttempts?: Prisma.LeadCallAttemptUpdateManyWithoutLeadNestedInput
   leadVisits?: Prisma.LeadVisitUpdateManyWithoutLeadNestedInput
+  sourceRef?: Prisma.LeadSourceRefUpdateOneWithoutLeadNestedInput
+  inboundEvents?: Prisma.InboundEventUpdateManyWithoutLeadNestedInput
+  previousLead?: Prisma.LeadUpdateOneWithoutNextLeadNestedInput
+  nextLead?: Prisma.LeadUpdateOneWithoutPreviousLeadNestedInput
+  notes?: Prisma.ClientNoteUpdateManyWithoutLeadNestedInput
 }
 
 export type LeadUncheckedUpdateWithoutOriginatedApplicationInput = {
@@ -1235,12 +1713,125 @@ export type LeadUncheckedUpdateWithoutOriginatedApplicationInput = {
   clientId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  previousLeadId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   assignments?: Prisma.LeadAssignmentUncheckedUpdateManyWithoutLeadNestedInput
   statusHistory?: Prisma.LeadStatusHistoryUncheckedUpdateManyWithoutLeadNestedInput
   registration?: Prisma.RegistrationUncheckedUpdateOneWithoutLeadNestedInput
-  whatsappConversations?: Prisma.WhatsAppConversationUncheckedUpdateManyWithoutLeadNestedInput
+  conversations?: Prisma.ConversationUncheckedUpdateManyWithoutLeadNestedInput
   leadCallAttempts?: Prisma.LeadCallAttemptUncheckedUpdateManyWithoutLeadNestedInput
   leadVisits?: Prisma.LeadVisitUncheckedUpdateManyWithoutLeadNestedInput
+  sourceRef?: Prisma.LeadSourceRefUncheckedUpdateOneWithoutLeadNestedInput
+  inboundEvents?: Prisma.InboundEventUncheckedUpdateManyWithoutLeadNestedInput
+  nextLead?: Prisma.LeadUncheckedUpdateOneWithoutPreviousLeadNestedInput
+  notes?: Prisma.ClientNoteUncheckedUpdateManyWithoutLeadNestedInput
+}
+
+export type LeadCreateWithoutNotesInput = {
+  id?: string
+  leadCode: string
+  source: $Enums.LeadSource
+  status?: $Enums.LeadStatus
+  rejectionReason?: $Enums.LeadRejectionReason | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  branch?: Prisma.BranchCreateNestedOneWithoutLeadsInput
+  client: Prisma.ClientCreateNestedOneWithoutLeadsInput
+  assignments?: Prisma.LeadAssignmentCreateNestedManyWithoutLeadInput
+  statusHistory?: Prisma.LeadStatusHistoryCreateNestedManyWithoutLeadInput
+  registration?: Prisma.RegistrationCreateNestedOneWithoutLeadInput
+  conversations?: Prisma.ConversationCreateNestedManyWithoutLeadInput
+  leadCallAttempts?: Prisma.LeadCallAttemptCreateNestedManyWithoutLeadInput
+  leadVisits?: Prisma.LeadVisitCreateNestedManyWithoutLeadInput
+  sourceRef?: Prisma.LeadSourceRefCreateNestedOneWithoutLeadInput
+  inboundEvents?: Prisma.InboundEventCreateNestedManyWithoutLeadInput
+  originatedApplication?: Prisma.ApplicationCreateNestedOneWithoutOriginatingLeadInput
+  previousLead?: Prisma.LeadCreateNestedOneWithoutNextLeadInput
+  nextLead?: Prisma.LeadCreateNestedOneWithoutPreviousLeadInput
+}
+
+export type LeadUncheckedCreateWithoutNotesInput = {
+  id?: string
+  leadCode: string
+  source: $Enums.LeadSource
+  status?: $Enums.LeadStatus
+  rejectionReason?: $Enums.LeadRejectionReason | null
+  branchId?: string | null
+  clientId: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  previousLeadId?: string | null
+  assignments?: Prisma.LeadAssignmentUncheckedCreateNestedManyWithoutLeadInput
+  statusHistory?: Prisma.LeadStatusHistoryUncheckedCreateNestedManyWithoutLeadInput
+  registration?: Prisma.RegistrationUncheckedCreateNestedOneWithoutLeadInput
+  conversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutLeadInput
+  leadCallAttempts?: Prisma.LeadCallAttemptUncheckedCreateNestedManyWithoutLeadInput
+  leadVisits?: Prisma.LeadVisitUncheckedCreateNestedManyWithoutLeadInput
+  sourceRef?: Prisma.LeadSourceRefUncheckedCreateNestedOneWithoutLeadInput
+  inboundEvents?: Prisma.InboundEventUncheckedCreateNestedManyWithoutLeadInput
+  originatedApplication?: Prisma.ApplicationUncheckedCreateNestedOneWithoutOriginatingLeadInput
+  nextLead?: Prisma.LeadUncheckedCreateNestedOneWithoutPreviousLeadInput
+}
+
+export type LeadCreateOrConnectWithoutNotesInput = {
+  where: Prisma.LeadWhereUniqueInput
+  create: Prisma.XOR<Prisma.LeadCreateWithoutNotesInput, Prisma.LeadUncheckedCreateWithoutNotesInput>
+}
+
+export type LeadUpsertWithoutNotesInput = {
+  update: Prisma.XOR<Prisma.LeadUpdateWithoutNotesInput, Prisma.LeadUncheckedUpdateWithoutNotesInput>
+  create: Prisma.XOR<Prisma.LeadCreateWithoutNotesInput, Prisma.LeadUncheckedCreateWithoutNotesInput>
+  where?: Prisma.LeadWhereInput
+}
+
+export type LeadUpdateToOneWithWhereWithoutNotesInput = {
+  where?: Prisma.LeadWhereInput
+  data: Prisma.XOR<Prisma.LeadUpdateWithoutNotesInput, Prisma.LeadUncheckedUpdateWithoutNotesInput>
+}
+
+export type LeadUpdateWithoutNotesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  leadCode?: Prisma.StringFieldUpdateOperationsInput | string
+  source?: Prisma.EnumLeadSourceFieldUpdateOperationsInput | $Enums.LeadSource
+  status?: Prisma.EnumLeadStatusFieldUpdateOperationsInput | $Enums.LeadStatus
+  rejectionReason?: Prisma.NullableEnumLeadRejectionReasonFieldUpdateOperationsInput | $Enums.LeadRejectionReason | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  branch?: Prisma.BranchUpdateOneWithoutLeadsNestedInput
+  client?: Prisma.ClientUpdateOneRequiredWithoutLeadsNestedInput
+  assignments?: Prisma.LeadAssignmentUpdateManyWithoutLeadNestedInput
+  statusHistory?: Prisma.LeadStatusHistoryUpdateManyWithoutLeadNestedInput
+  registration?: Prisma.RegistrationUpdateOneWithoutLeadNestedInput
+  conversations?: Prisma.ConversationUpdateManyWithoutLeadNestedInput
+  leadCallAttempts?: Prisma.LeadCallAttemptUpdateManyWithoutLeadNestedInput
+  leadVisits?: Prisma.LeadVisitUpdateManyWithoutLeadNestedInput
+  sourceRef?: Prisma.LeadSourceRefUpdateOneWithoutLeadNestedInput
+  inboundEvents?: Prisma.InboundEventUpdateManyWithoutLeadNestedInput
+  originatedApplication?: Prisma.ApplicationUpdateOneWithoutOriginatingLeadNestedInput
+  previousLead?: Prisma.LeadUpdateOneWithoutNextLeadNestedInput
+  nextLead?: Prisma.LeadUpdateOneWithoutPreviousLeadNestedInput
+}
+
+export type LeadUncheckedUpdateWithoutNotesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  leadCode?: Prisma.StringFieldUpdateOperationsInput | string
+  source?: Prisma.EnumLeadSourceFieldUpdateOperationsInput | $Enums.LeadSource
+  status?: Prisma.EnumLeadStatusFieldUpdateOperationsInput | $Enums.LeadStatus
+  rejectionReason?: Prisma.NullableEnumLeadRejectionReasonFieldUpdateOperationsInput | $Enums.LeadRejectionReason | null
+  branchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clientId?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  previousLeadId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assignments?: Prisma.LeadAssignmentUncheckedUpdateManyWithoutLeadNestedInput
+  statusHistory?: Prisma.LeadStatusHistoryUncheckedUpdateManyWithoutLeadNestedInput
+  registration?: Prisma.RegistrationUncheckedUpdateOneWithoutLeadNestedInput
+  conversations?: Prisma.ConversationUncheckedUpdateManyWithoutLeadNestedInput
+  leadCallAttempts?: Prisma.LeadCallAttemptUncheckedUpdateManyWithoutLeadNestedInput
+  leadVisits?: Prisma.LeadVisitUncheckedUpdateManyWithoutLeadNestedInput
+  sourceRef?: Prisma.LeadSourceRefUncheckedUpdateOneWithoutLeadNestedInput
+  inboundEvents?: Prisma.InboundEventUncheckedUpdateManyWithoutLeadNestedInput
+  originatedApplication?: Prisma.ApplicationUncheckedUpdateOneWithoutOriginatingLeadNestedInput
+  nextLead?: Prisma.LeadUncheckedUpdateOneWithoutPreviousLeadNestedInput
 }
 
 export type LeadCreateWithoutRegistrationInput = {
@@ -1255,10 +1846,15 @@ export type LeadCreateWithoutRegistrationInput = {
   client: Prisma.ClientCreateNestedOneWithoutLeadsInput
   assignments?: Prisma.LeadAssignmentCreateNestedManyWithoutLeadInput
   statusHistory?: Prisma.LeadStatusHistoryCreateNestedManyWithoutLeadInput
-  whatsappConversations?: Prisma.WhatsAppConversationCreateNestedManyWithoutLeadInput
+  conversations?: Prisma.ConversationCreateNestedManyWithoutLeadInput
   leadCallAttempts?: Prisma.LeadCallAttemptCreateNestedManyWithoutLeadInput
   leadVisits?: Prisma.LeadVisitCreateNestedManyWithoutLeadInput
+  sourceRef?: Prisma.LeadSourceRefCreateNestedOneWithoutLeadInput
+  inboundEvents?: Prisma.InboundEventCreateNestedManyWithoutLeadInput
   originatedApplication?: Prisma.ApplicationCreateNestedOneWithoutOriginatingLeadInput
+  previousLead?: Prisma.LeadCreateNestedOneWithoutNextLeadInput
+  nextLead?: Prisma.LeadCreateNestedOneWithoutPreviousLeadInput
+  notes?: Prisma.ClientNoteCreateNestedManyWithoutLeadInput
 }
 
 export type LeadUncheckedCreateWithoutRegistrationInput = {
@@ -1271,12 +1867,17 @@ export type LeadUncheckedCreateWithoutRegistrationInput = {
   clientId: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  previousLeadId?: string | null
   assignments?: Prisma.LeadAssignmentUncheckedCreateNestedManyWithoutLeadInput
   statusHistory?: Prisma.LeadStatusHistoryUncheckedCreateNestedManyWithoutLeadInput
-  whatsappConversations?: Prisma.WhatsAppConversationUncheckedCreateNestedManyWithoutLeadInput
+  conversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutLeadInput
   leadCallAttempts?: Prisma.LeadCallAttemptUncheckedCreateNestedManyWithoutLeadInput
   leadVisits?: Prisma.LeadVisitUncheckedCreateNestedManyWithoutLeadInput
+  sourceRef?: Prisma.LeadSourceRefUncheckedCreateNestedOneWithoutLeadInput
+  inboundEvents?: Prisma.InboundEventUncheckedCreateNestedManyWithoutLeadInput
   originatedApplication?: Prisma.ApplicationUncheckedCreateNestedOneWithoutOriginatingLeadInput
+  nextLead?: Prisma.LeadUncheckedCreateNestedOneWithoutPreviousLeadInput
+  notes?: Prisma.ClientNoteUncheckedCreateNestedManyWithoutLeadInput
 }
 
 export type LeadCreateOrConnectWithoutRegistrationInput = {
@@ -1307,10 +1908,15 @@ export type LeadUpdateWithoutRegistrationInput = {
   client?: Prisma.ClientUpdateOneRequiredWithoutLeadsNestedInput
   assignments?: Prisma.LeadAssignmentUpdateManyWithoutLeadNestedInput
   statusHistory?: Prisma.LeadStatusHistoryUpdateManyWithoutLeadNestedInput
-  whatsappConversations?: Prisma.WhatsAppConversationUpdateManyWithoutLeadNestedInput
+  conversations?: Prisma.ConversationUpdateManyWithoutLeadNestedInput
   leadCallAttempts?: Prisma.LeadCallAttemptUpdateManyWithoutLeadNestedInput
   leadVisits?: Prisma.LeadVisitUpdateManyWithoutLeadNestedInput
+  sourceRef?: Prisma.LeadSourceRefUpdateOneWithoutLeadNestedInput
+  inboundEvents?: Prisma.InboundEventUpdateManyWithoutLeadNestedInput
   originatedApplication?: Prisma.ApplicationUpdateOneWithoutOriginatingLeadNestedInput
+  previousLead?: Prisma.LeadUpdateOneWithoutNextLeadNestedInput
+  nextLead?: Prisma.LeadUpdateOneWithoutPreviousLeadNestedInput
+  notes?: Prisma.ClientNoteUpdateManyWithoutLeadNestedInput
 }
 
 export type LeadUncheckedUpdateWithoutRegistrationInput = {
@@ -1323,15 +1929,20 @@ export type LeadUncheckedUpdateWithoutRegistrationInput = {
   clientId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  previousLeadId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   assignments?: Prisma.LeadAssignmentUncheckedUpdateManyWithoutLeadNestedInput
   statusHistory?: Prisma.LeadStatusHistoryUncheckedUpdateManyWithoutLeadNestedInput
-  whatsappConversations?: Prisma.WhatsAppConversationUncheckedUpdateManyWithoutLeadNestedInput
+  conversations?: Prisma.ConversationUncheckedUpdateManyWithoutLeadNestedInput
   leadCallAttempts?: Prisma.LeadCallAttemptUncheckedUpdateManyWithoutLeadNestedInput
   leadVisits?: Prisma.LeadVisitUncheckedUpdateManyWithoutLeadNestedInput
+  sourceRef?: Prisma.LeadSourceRefUncheckedUpdateOneWithoutLeadNestedInput
+  inboundEvents?: Prisma.InboundEventUncheckedUpdateManyWithoutLeadNestedInput
   originatedApplication?: Prisma.ApplicationUncheckedUpdateOneWithoutOriginatingLeadNestedInput
+  nextLead?: Prisma.LeadUncheckedUpdateOneWithoutPreviousLeadNestedInput
+  notes?: Prisma.ClientNoteUncheckedUpdateManyWithoutLeadNestedInput
 }
 
-export type LeadCreateWithoutWhatsappConversationsInput = {
+export type LeadCreateWithoutConversationsInput = {
   id?: string
   leadCode: string
   source: $Enums.LeadSource
@@ -1346,10 +1957,15 @@ export type LeadCreateWithoutWhatsappConversationsInput = {
   registration?: Prisma.RegistrationCreateNestedOneWithoutLeadInput
   leadCallAttempts?: Prisma.LeadCallAttemptCreateNestedManyWithoutLeadInput
   leadVisits?: Prisma.LeadVisitCreateNestedManyWithoutLeadInput
+  sourceRef?: Prisma.LeadSourceRefCreateNestedOneWithoutLeadInput
+  inboundEvents?: Prisma.InboundEventCreateNestedManyWithoutLeadInput
   originatedApplication?: Prisma.ApplicationCreateNestedOneWithoutOriginatingLeadInput
+  previousLead?: Prisma.LeadCreateNestedOneWithoutNextLeadInput
+  nextLead?: Prisma.LeadCreateNestedOneWithoutPreviousLeadInput
+  notes?: Prisma.ClientNoteCreateNestedManyWithoutLeadInput
 }
 
-export type LeadUncheckedCreateWithoutWhatsappConversationsInput = {
+export type LeadUncheckedCreateWithoutConversationsInput = {
   id?: string
   leadCode: string
   source: $Enums.LeadSource
@@ -1359,31 +1975,36 @@ export type LeadUncheckedCreateWithoutWhatsappConversationsInput = {
   clientId: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  previousLeadId?: string | null
   assignments?: Prisma.LeadAssignmentUncheckedCreateNestedManyWithoutLeadInput
   statusHistory?: Prisma.LeadStatusHistoryUncheckedCreateNestedManyWithoutLeadInput
   registration?: Prisma.RegistrationUncheckedCreateNestedOneWithoutLeadInput
   leadCallAttempts?: Prisma.LeadCallAttemptUncheckedCreateNestedManyWithoutLeadInput
   leadVisits?: Prisma.LeadVisitUncheckedCreateNestedManyWithoutLeadInput
+  sourceRef?: Prisma.LeadSourceRefUncheckedCreateNestedOneWithoutLeadInput
+  inboundEvents?: Prisma.InboundEventUncheckedCreateNestedManyWithoutLeadInput
   originatedApplication?: Prisma.ApplicationUncheckedCreateNestedOneWithoutOriginatingLeadInput
+  nextLead?: Prisma.LeadUncheckedCreateNestedOneWithoutPreviousLeadInput
+  notes?: Prisma.ClientNoteUncheckedCreateNestedManyWithoutLeadInput
 }
 
-export type LeadCreateOrConnectWithoutWhatsappConversationsInput = {
+export type LeadCreateOrConnectWithoutConversationsInput = {
   where: Prisma.LeadWhereUniqueInput
-  create: Prisma.XOR<Prisma.LeadCreateWithoutWhatsappConversationsInput, Prisma.LeadUncheckedCreateWithoutWhatsappConversationsInput>
+  create: Prisma.XOR<Prisma.LeadCreateWithoutConversationsInput, Prisma.LeadUncheckedCreateWithoutConversationsInput>
 }
 
-export type LeadUpsertWithoutWhatsappConversationsInput = {
-  update: Prisma.XOR<Prisma.LeadUpdateWithoutWhatsappConversationsInput, Prisma.LeadUncheckedUpdateWithoutWhatsappConversationsInput>
-  create: Prisma.XOR<Prisma.LeadCreateWithoutWhatsappConversationsInput, Prisma.LeadUncheckedCreateWithoutWhatsappConversationsInput>
+export type LeadUpsertWithoutConversationsInput = {
+  update: Prisma.XOR<Prisma.LeadUpdateWithoutConversationsInput, Prisma.LeadUncheckedUpdateWithoutConversationsInput>
+  create: Prisma.XOR<Prisma.LeadCreateWithoutConversationsInput, Prisma.LeadUncheckedCreateWithoutConversationsInput>
   where?: Prisma.LeadWhereInput
 }
 
-export type LeadUpdateToOneWithWhereWithoutWhatsappConversationsInput = {
+export type LeadUpdateToOneWithWhereWithoutConversationsInput = {
   where?: Prisma.LeadWhereInput
-  data: Prisma.XOR<Prisma.LeadUpdateWithoutWhatsappConversationsInput, Prisma.LeadUncheckedUpdateWithoutWhatsappConversationsInput>
+  data: Prisma.XOR<Prisma.LeadUpdateWithoutConversationsInput, Prisma.LeadUncheckedUpdateWithoutConversationsInput>
 }
 
-export type LeadUpdateWithoutWhatsappConversationsInput = {
+export type LeadUpdateWithoutConversationsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   leadCode?: Prisma.StringFieldUpdateOperationsInput | string
   source?: Prisma.EnumLeadSourceFieldUpdateOperationsInput | $Enums.LeadSource
@@ -1398,10 +2019,15 @@ export type LeadUpdateWithoutWhatsappConversationsInput = {
   registration?: Prisma.RegistrationUpdateOneWithoutLeadNestedInput
   leadCallAttempts?: Prisma.LeadCallAttemptUpdateManyWithoutLeadNestedInput
   leadVisits?: Prisma.LeadVisitUpdateManyWithoutLeadNestedInput
+  sourceRef?: Prisma.LeadSourceRefUpdateOneWithoutLeadNestedInput
+  inboundEvents?: Prisma.InboundEventUpdateManyWithoutLeadNestedInput
   originatedApplication?: Prisma.ApplicationUpdateOneWithoutOriginatingLeadNestedInput
+  previousLead?: Prisma.LeadUpdateOneWithoutNextLeadNestedInput
+  nextLead?: Prisma.LeadUpdateOneWithoutPreviousLeadNestedInput
+  notes?: Prisma.ClientNoteUpdateManyWithoutLeadNestedInput
 }
 
-export type LeadUncheckedUpdateWithoutWhatsappConversationsInput = {
+export type LeadUncheckedUpdateWithoutConversationsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   leadCode?: Prisma.StringFieldUpdateOperationsInput | string
   source?: Prisma.EnumLeadSourceFieldUpdateOperationsInput | $Enums.LeadSource
@@ -1411,12 +2037,233 @@ export type LeadUncheckedUpdateWithoutWhatsappConversationsInput = {
   clientId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  previousLeadId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   assignments?: Prisma.LeadAssignmentUncheckedUpdateManyWithoutLeadNestedInput
   statusHistory?: Prisma.LeadStatusHistoryUncheckedUpdateManyWithoutLeadNestedInput
   registration?: Prisma.RegistrationUncheckedUpdateOneWithoutLeadNestedInput
   leadCallAttempts?: Prisma.LeadCallAttemptUncheckedUpdateManyWithoutLeadNestedInput
   leadVisits?: Prisma.LeadVisitUncheckedUpdateManyWithoutLeadNestedInput
+  sourceRef?: Prisma.LeadSourceRefUncheckedUpdateOneWithoutLeadNestedInput
+  inboundEvents?: Prisma.InboundEventUncheckedUpdateManyWithoutLeadNestedInput
   originatedApplication?: Prisma.ApplicationUncheckedUpdateOneWithoutOriginatingLeadNestedInput
+  nextLead?: Prisma.LeadUncheckedUpdateOneWithoutPreviousLeadNestedInput
+  notes?: Prisma.ClientNoteUncheckedUpdateManyWithoutLeadNestedInput
+}
+
+export type LeadCreateWithoutInboundEventsInput = {
+  id?: string
+  leadCode: string
+  source: $Enums.LeadSource
+  status?: $Enums.LeadStatus
+  rejectionReason?: $Enums.LeadRejectionReason | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  branch?: Prisma.BranchCreateNestedOneWithoutLeadsInput
+  client: Prisma.ClientCreateNestedOneWithoutLeadsInput
+  assignments?: Prisma.LeadAssignmentCreateNestedManyWithoutLeadInput
+  statusHistory?: Prisma.LeadStatusHistoryCreateNestedManyWithoutLeadInput
+  registration?: Prisma.RegistrationCreateNestedOneWithoutLeadInput
+  conversations?: Prisma.ConversationCreateNestedManyWithoutLeadInput
+  leadCallAttempts?: Prisma.LeadCallAttemptCreateNestedManyWithoutLeadInput
+  leadVisits?: Prisma.LeadVisitCreateNestedManyWithoutLeadInput
+  sourceRef?: Prisma.LeadSourceRefCreateNestedOneWithoutLeadInput
+  originatedApplication?: Prisma.ApplicationCreateNestedOneWithoutOriginatingLeadInput
+  previousLead?: Prisma.LeadCreateNestedOneWithoutNextLeadInput
+  nextLead?: Prisma.LeadCreateNestedOneWithoutPreviousLeadInput
+  notes?: Prisma.ClientNoteCreateNestedManyWithoutLeadInput
+}
+
+export type LeadUncheckedCreateWithoutInboundEventsInput = {
+  id?: string
+  leadCode: string
+  source: $Enums.LeadSource
+  status?: $Enums.LeadStatus
+  rejectionReason?: $Enums.LeadRejectionReason | null
+  branchId?: string | null
+  clientId: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  previousLeadId?: string | null
+  assignments?: Prisma.LeadAssignmentUncheckedCreateNestedManyWithoutLeadInput
+  statusHistory?: Prisma.LeadStatusHistoryUncheckedCreateNestedManyWithoutLeadInput
+  registration?: Prisma.RegistrationUncheckedCreateNestedOneWithoutLeadInput
+  conversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutLeadInput
+  leadCallAttempts?: Prisma.LeadCallAttemptUncheckedCreateNestedManyWithoutLeadInput
+  leadVisits?: Prisma.LeadVisitUncheckedCreateNestedManyWithoutLeadInput
+  sourceRef?: Prisma.LeadSourceRefUncheckedCreateNestedOneWithoutLeadInput
+  originatedApplication?: Prisma.ApplicationUncheckedCreateNestedOneWithoutOriginatingLeadInput
+  nextLead?: Prisma.LeadUncheckedCreateNestedOneWithoutPreviousLeadInput
+  notes?: Prisma.ClientNoteUncheckedCreateNestedManyWithoutLeadInput
+}
+
+export type LeadCreateOrConnectWithoutInboundEventsInput = {
+  where: Prisma.LeadWhereUniqueInput
+  create: Prisma.XOR<Prisma.LeadCreateWithoutInboundEventsInput, Prisma.LeadUncheckedCreateWithoutInboundEventsInput>
+}
+
+export type LeadUpsertWithoutInboundEventsInput = {
+  update: Prisma.XOR<Prisma.LeadUpdateWithoutInboundEventsInput, Prisma.LeadUncheckedUpdateWithoutInboundEventsInput>
+  create: Prisma.XOR<Prisma.LeadCreateWithoutInboundEventsInput, Prisma.LeadUncheckedCreateWithoutInboundEventsInput>
+  where?: Prisma.LeadWhereInput
+}
+
+export type LeadUpdateToOneWithWhereWithoutInboundEventsInput = {
+  where?: Prisma.LeadWhereInput
+  data: Prisma.XOR<Prisma.LeadUpdateWithoutInboundEventsInput, Prisma.LeadUncheckedUpdateWithoutInboundEventsInput>
+}
+
+export type LeadUpdateWithoutInboundEventsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  leadCode?: Prisma.StringFieldUpdateOperationsInput | string
+  source?: Prisma.EnumLeadSourceFieldUpdateOperationsInput | $Enums.LeadSource
+  status?: Prisma.EnumLeadStatusFieldUpdateOperationsInput | $Enums.LeadStatus
+  rejectionReason?: Prisma.NullableEnumLeadRejectionReasonFieldUpdateOperationsInput | $Enums.LeadRejectionReason | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  branch?: Prisma.BranchUpdateOneWithoutLeadsNestedInput
+  client?: Prisma.ClientUpdateOneRequiredWithoutLeadsNestedInput
+  assignments?: Prisma.LeadAssignmentUpdateManyWithoutLeadNestedInput
+  statusHistory?: Prisma.LeadStatusHistoryUpdateManyWithoutLeadNestedInput
+  registration?: Prisma.RegistrationUpdateOneWithoutLeadNestedInput
+  conversations?: Prisma.ConversationUpdateManyWithoutLeadNestedInput
+  leadCallAttempts?: Prisma.LeadCallAttemptUpdateManyWithoutLeadNestedInput
+  leadVisits?: Prisma.LeadVisitUpdateManyWithoutLeadNestedInput
+  sourceRef?: Prisma.LeadSourceRefUpdateOneWithoutLeadNestedInput
+  originatedApplication?: Prisma.ApplicationUpdateOneWithoutOriginatingLeadNestedInput
+  previousLead?: Prisma.LeadUpdateOneWithoutNextLeadNestedInput
+  nextLead?: Prisma.LeadUpdateOneWithoutPreviousLeadNestedInput
+  notes?: Prisma.ClientNoteUpdateManyWithoutLeadNestedInput
+}
+
+export type LeadUncheckedUpdateWithoutInboundEventsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  leadCode?: Prisma.StringFieldUpdateOperationsInput | string
+  source?: Prisma.EnumLeadSourceFieldUpdateOperationsInput | $Enums.LeadSource
+  status?: Prisma.EnumLeadStatusFieldUpdateOperationsInput | $Enums.LeadStatus
+  rejectionReason?: Prisma.NullableEnumLeadRejectionReasonFieldUpdateOperationsInput | $Enums.LeadRejectionReason | null
+  branchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clientId?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  previousLeadId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assignments?: Prisma.LeadAssignmentUncheckedUpdateManyWithoutLeadNestedInput
+  statusHistory?: Prisma.LeadStatusHistoryUncheckedUpdateManyWithoutLeadNestedInput
+  registration?: Prisma.RegistrationUncheckedUpdateOneWithoutLeadNestedInput
+  conversations?: Prisma.ConversationUncheckedUpdateManyWithoutLeadNestedInput
+  leadCallAttempts?: Prisma.LeadCallAttemptUncheckedUpdateManyWithoutLeadNestedInput
+  leadVisits?: Prisma.LeadVisitUncheckedUpdateManyWithoutLeadNestedInput
+  sourceRef?: Prisma.LeadSourceRefUncheckedUpdateOneWithoutLeadNestedInput
+  originatedApplication?: Prisma.ApplicationUncheckedUpdateOneWithoutOriginatingLeadNestedInput
+  nextLead?: Prisma.LeadUncheckedUpdateOneWithoutPreviousLeadNestedInput
+  notes?: Prisma.ClientNoteUncheckedUpdateManyWithoutLeadNestedInput
+}
+
+export type LeadCreateWithoutSourceRefInput = {
+  id?: string
+  leadCode: string
+  source: $Enums.LeadSource
+  status?: $Enums.LeadStatus
+  rejectionReason?: $Enums.LeadRejectionReason | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  branch?: Prisma.BranchCreateNestedOneWithoutLeadsInput
+  client: Prisma.ClientCreateNestedOneWithoutLeadsInput
+  assignments?: Prisma.LeadAssignmentCreateNestedManyWithoutLeadInput
+  statusHistory?: Prisma.LeadStatusHistoryCreateNestedManyWithoutLeadInput
+  registration?: Prisma.RegistrationCreateNestedOneWithoutLeadInput
+  conversations?: Prisma.ConversationCreateNestedManyWithoutLeadInput
+  leadCallAttempts?: Prisma.LeadCallAttemptCreateNestedManyWithoutLeadInput
+  leadVisits?: Prisma.LeadVisitCreateNestedManyWithoutLeadInput
+  inboundEvents?: Prisma.InboundEventCreateNestedManyWithoutLeadInput
+  originatedApplication?: Prisma.ApplicationCreateNestedOneWithoutOriginatingLeadInput
+  previousLead?: Prisma.LeadCreateNestedOneWithoutNextLeadInput
+  nextLead?: Prisma.LeadCreateNestedOneWithoutPreviousLeadInput
+  notes?: Prisma.ClientNoteCreateNestedManyWithoutLeadInput
+}
+
+export type LeadUncheckedCreateWithoutSourceRefInput = {
+  id?: string
+  leadCode: string
+  source: $Enums.LeadSource
+  status?: $Enums.LeadStatus
+  rejectionReason?: $Enums.LeadRejectionReason | null
+  branchId?: string | null
+  clientId: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  previousLeadId?: string | null
+  assignments?: Prisma.LeadAssignmentUncheckedCreateNestedManyWithoutLeadInput
+  statusHistory?: Prisma.LeadStatusHistoryUncheckedCreateNestedManyWithoutLeadInput
+  registration?: Prisma.RegistrationUncheckedCreateNestedOneWithoutLeadInput
+  conversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutLeadInput
+  leadCallAttempts?: Prisma.LeadCallAttemptUncheckedCreateNestedManyWithoutLeadInput
+  leadVisits?: Prisma.LeadVisitUncheckedCreateNestedManyWithoutLeadInput
+  inboundEvents?: Prisma.InboundEventUncheckedCreateNestedManyWithoutLeadInput
+  originatedApplication?: Prisma.ApplicationUncheckedCreateNestedOneWithoutOriginatingLeadInput
+  nextLead?: Prisma.LeadUncheckedCreateNestedOneWithoutPreviousLeadInput
+  notes?: Prisma.ClientNoteUncheckedCreateNestedManyWithoutLeadInput
+}
+
+export type LeadCreateOrConnectWithoutSourceRefInput = {
+  where: Prisma.LeadWhereUniqueInput
+  create: Prisma.XOR<Prisma.LeadCreateWithoutSourceRefInput, Prisma.LeadUncheckedCreateWithoutSourceRefInput>
+}
+
+export type LeadUpsertWithoutSourceRefInput = {
+  update: Prisma.XOR<Prisma.LeadUpdateWithoutSourceRefInput, Prisma.LeadUncheckedUpdateWithoutSourceRefInput>
+  create: Prisma.XOR<Prisma.LeadCreateWithoutSourceRefInput, Prisma.LeadUncheckedCreateWithoutSourceRefInput>
+  where?: Prisma.LeadWhereInput
+}
+
+export type LeadUpdateToOneWithWhereWithoutSourceRefInput = {
+  where?: Prisma.LeadWhereInput
+  data: Prisma.XOR<Prisma.LeadUpdateWithoutSourceRefInput, Prisma.LeadUncheckedUpdateWithoutSourceRefInput>
+}
+
+export type LeadUpdateWithoutSourceRefInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  leadCode?: Prisma.StringFieldUpdateOperationsInput | string
+  source?: Prisma.EnumLeadSourceFieldUpdateOperationsInput | $Enums.LeadSource
+  status?: Prisma.EnumLeadStatusFieldUpdateOperationsInput | $Enums.LeadStatus
+  rejectionReason?: Prisma.NullableEnumLeadRejectionReasonFieldUpdateOperationsInput | $Enums.LeadRejectionReason | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  branch?: Prisma.BranchUpdateOneWithoutLeadsNestedInput
+  client?: Prisma.ClientUpdateOneRequiredWithoutLeadsNestedInput
+  assignments?: Prisma.LeadAssignmentUpdateManyWithoutLeadNestedInput
+  statusHistory?: Prisma.LeadStatusHistoryUpdateManyWithoutLeadNestedInput
+  registration?: Prisma.RegistrationUpdateOneWithoutLeadNestedInput
+  conversations?: Prisma.ConversationUpdateManyWithoutLeadNestedInput
+  leadCallAttempts?: Prisma.LeadCallAttemptUpdateManyWithoutLeadNestedInput
+  leadVisits?: Prisma.LeadVisitUpdateManyWithoutLeadNestedInput
+  inboundEvents?: Prisma.InboundEventUpdateManyWithoutLeadNestedInput
+  originatedApplication?: Prisma.ApplicationUpdateOneWithoutOriginatingLeadNestedInput
+  previousLead?: Prisma.LeadUpdateOneWithoutNextLeadNestedInput
+  nextLead?: Prisma.LeadUpdateOneWithoutPreviousLeadNestedInput
+  notes?: Prisma.ClientNoteUpdateManyWithoutLeadNestedInput
+}
+
+export type LeadUncheckedUpdateWithoutSourceRefInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  leadCode?: Prisma.StringFieldUpdateOperationsInput | string
+  source?: Prisma.EnumLeadSourceFieldUpdateOperationsInput | $Enums.LeadSource
+  status?: Prisma.EnumLeadStatusFieldUpdateOperationsInput | $Enums.LeadStatus
+  rejectionReason?: Prisma.NullableEnumLeadRejectionReasonFieldUpdateOperationsInput | $Enums.LeadRejectionReason | null
+  branchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clientId?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  previousLeadId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assignments?: Prisma.LeadAssignmentUncheckedUpdateManyWithoutLeadNestedInput
+  statusHistory?: Prisma.LeadStatusHistoryUncheckedUpdateManyWithoutLeadNestedInput
+  registration?: Prisma.RegistrationUncheckedUpdateOneWithoutLeadNestedInput
+  conversations?: Prisma.ConversationUncheckedUpdateManyWithoutLeadNestedInput
+  leadCallAttempts?: Prisma.LeadCallAttemptUncheckedUpdateManyWithoutLeadNestedInput
+  leadVisits?: Prisma.LeadVisitUncheckedUpdateManyWithoutLeadNestedInput
+  inboundEvents?: Prisma.InboundEventUncheckedUpdateManyWithoutLeadNestedInput
+  originatedApplication?: Prisma.ApplicationUncheckedUpdateOneWithoutOriginatingLeadNestedInput
+  nextLead?: Prisma.LeadUncheckedUpdateOneWithoutPreviousLeadNestedInput
+  notes?: Prisma.ClientNoteUncheckedUpdateManyWithoutLeadNestedInput
 }
 
 export type LeadCreateManyBranchInput = {
@@ -1428,6 +2275,7 @@ export type LeadCreateManyBranchInput = {
   clientId: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  previousLeadId?: string | null
 }
 
 export type LeadUpdateWithoutBranchInput = {
@@ -1442,10 +2290,15 @@ export type LeadUpdateWithoutBranchInput = {
   assignments?: Prisma.LeadAssignmentUpdateManyWithoutLeadNestedInput
   statusHistory?: Prisma.LeadStatusHistoryUpdateManyWithoutLeadNestedInput
   registration?: Prisma.RegistrationUpdateOneWithoutLeadNestedInput
-  whatsappConversations?: Prisma.WhatsAppConversationUpdateManyWithoutLeadNestedInput
+  conversations?: Prisma.ConversationUpdateManyWithoutLeadNestedInput
   leadCallAttempts?: Prisma.LeadCallAttemptUpdateManyWithoutLeadNestedInput
   leadVisits?: Prisma.LeadVisitUpdateManyWithoutLeadNestedInput
+  sourceRef?: Prisma.LeadSourceRefUpdateOneWithoutLeadNestedInput
+  inboundEvents?: Prisma.InboundEventUpdateManyWithoutLeadNestedInput
   originatedApplication?: Prisma.ApplicationUpdateOneWithoutOriginatingLeadNestedInput
+  previousLead?: Prisma.LeadUpdateOneWithoutNextLeadNestedInput
+  nextLead?: Prisma.LeadUpdateOneWithoutPreviousLeadNestedInput
+  notes?: Prisma.ClientNoteUpdateManyWithoutLeadNestedInput
 }
 
 export type LeadUncheckedUpdateWithoutBranchInput = {
@@ -1457,13 +2310,18 @@ export type LeadUncheckedUpdateWithoutBranchInput = {
   clientId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  previousLeadId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   assignments?: Prisma.LeadAssignmentUncheckedUpdateManyWithoutLeadNestedInput
   statusHistory?: Prisma.LeadStatusHistoryUncheckedUpdateManyWithoutLeadNestedInput
   registration?: Prisma.RegistrationUncheckedUpdateOneWithoutLeadNestedInput
-  whatsappConversations?: Prisma.WhatsAppConversationUncheckedUpdateManyWithoutLeadNestedInput
+  conversations?: Prisma.ConversationUncheckedUpdateManyWithoutLeadNestedInput
   leadCallAttempts?: Prisma.LeadCallAttemptUncheckedUpdateManyWithoutLeadNestedInput
   leadVisits?: Prisma.LeadVisitUncheckedUpdateManyWithoutLeadNestedInput
+  sourceRef?: Prisma.LeadSourceRefUncheckedUpdateOneWithoutLeadNestedInput
+  inboundEvents?: Prisma.InboundEventUncheckedUpdateManyWithoutLeadNestedInput
   originatedApplication?: Prisma.ApplicationUncheckedUpdateOneWithoutOriginatingLeadNestedInput
+  nextLead?: Prisma.LeadUncheckedUpdateOneWithoutPreviousLeadNestedInput
+  notes?: Prisma.ClientNoteUncheckedUpdateManyWithoutLeadNestedInput
 }
 
 export type LeadUncheckedUpdateManyWithoutBranchInput = {
@@ -1475,6 +2333,7 @@ export type LeadUncheckedUpdateManyWithoutBranchInput = {
   clientId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  previousLeadId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type LeadCreateManyClientInput = {
@@ -1486,6 +2345,7 @@ export type LeadCreateManyClientInput = {
   branchId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  previousLeadId?: string | null
 }
 
 export type LeadUpdateWithoutClientInput = {
@@ -1500,10 +2360,15 @@ export type LeadUpdateWithoutClientInput = {
   assignments?: Prisma.LeadAssignmentUpdateManyWithoutLeadNestedInput
   statusHistory?: Prisma.LeadStatusHistoryUpdateManyWithoutLeadNestedInput
   registration?: Prisma.RegistrationUpdateOneWithoutLeadNestedInput
-  whatsappConversations?: Prisma.WhatsAppConversationUpdateManyWithoutLeadNestedInput
+  conversations?: Prisma.ConversationUpdateManyWithoutLeadNestedInput
   leadCallAttempts?: Prisma.LeadCallAttemptUpdateManyWithoutLeadNestedInput
   leadVisits?: Prisma.LeadVisitUpdateManyWithoutLeadNestedInput
+  sourceRef?: Prisma.LeadSourceRefUpdateOneWithoutLeadNestedInput
+  inboundEvents?: Prisma.InboundEventUpdateManyWithoutLeadNestedInput
   originatedApplication?: Prisma.ApplicationUpdateOneWithoutOriginatingLeadNestedInput
+  previousLead?: Prisma.LeadUpdateOneWithoutNextLeadNestedInput
+  nextLead?: Prisma.LeadUpdateOneWithoutPreviousLeadNestedInput
+  notes?: Prisma.ClientNoteUpdateManyWithoutLeadNestedInput
 }
 
 export type LeadUncheckedUpdateWithoutClientInput = {
@@ -1515,13 +2380,18 @@ export type LeadUncheckedUpdateWithoutClientInput = {
   branchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  previousLeadId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   assignments?: Prisma.LeadAssignmentUncheckedUpdateManyWithoutLeadNestedInput
   statusHistory?: Prisma.LeadStatusHistoryUncheckedUpdateManyWithoutLeadNestedInput
   registration?: Prisma.RegistrationUncheckedUpdateOneWithoutLeadNestedInput
-  whatsappConversations?: Prisma.WhatsAppConversationUncheckedUpdateManyWithoutLeadNestedInput
+  conversations?: Prisma.ConversationUncheckedUpdateManyWithoutLeadNestedInput
   leadCallAttempts?: Prisma.LeadCallAttemptUncheckedUpdateManyWithoutLeadNestedInput
   leadVisits?: Prisma.LeadVisitUncheckedUpdateManyWithoutLeadNestedInput
+  sourceRef?: Prisma.LeadSourceRefUncheckedUpdateOneWithoutLeadNestedInput
+  inboundEvents?: Prisma.InboundEventUncheckedUpdateManyWithoutLeadNestedInput
   originatedApplication?: Prisma.ApplicationUncheckedUpdateOneWithoutOriginatingLeadNestedInput
+  nextLead?: Prisma.LeadUncheckedUpdateOneWithoutPreviousLeadNestedInput
+  notes?: Prisma.ClientNoteUncheckedUpdateManyWithoutLeadNestedInput
 }
 
 export type LeadUncheckedUpdateManyWithoutClientInput = {
@@ -1533,6 +2403,7 @@ export type LeadUncheckedUpdateManyWithoutClientInput = {
   branchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  previousLeadId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 
@@ -1543,17 +2414,21 @@ export type LeadUncheckedUpdateManyWithoutClientInput = {
 export type LeadCountOutputType = {
   assignments: number
   statusHistory: number
-  whatsappConversations: number
+  conversations: number
   leadCallAttempts: number
   leadVisits: number
+  inboundEvents: number
+  notes: number
 }
 
 export type LeadCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   assignments?: boolean | LeadCountOutputTypeCountAssignmentsArgs
   statusHistory?: boolean | LeadCountOutputTypeCountStatusHistoryArgs
-  whatsappConversations?: boolean | LeadCountOutputTypeCountWhatsappConversationsArgs
+  conversations?: boolean | LeadCountOutputTypeCountConversationsArgs
   leadCallAttempts?: boolean | LeadCountOutputTypeCountLeadCallAttemptsArgs
   leadVisits?: boolean | LeadCountOutputTypeCountLeadVisitsArgs
+  inboundEvents?: boolean | LeadCountOutputTypeCountInboundEventsArgs
+  notes?: boolean | LeadCountOutputTypeCountNotesArgs
 }
 
 /**
@@ -1583,8 +2458,8 @@ export type LeadCountOutputTypeCountStatusHistoryArgs<ExtArgs extends runtime.Ty
 /**
  * LeadCountOutputType without action
  */
-export type LeadCountOutputTypeCountWhatsappConversationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.WhatsAppConversationWhereInput
+export type LeadCountOutputTypeCountConversationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ConversationWhereInput
 }
 
 /**
@@ -1601,6 +2476,20 @@ export type LeadCountOutputTypeCountLeadVisitsArgs<ExtArgs extends runtime.Types
   where?: Prisma.LeadVisitWhereInput
 }
 
+/**
+ * LeadCountOutputType without action
+ */
+export type LeadCountOutputTypeCountInboundEventsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.InboundEventWhereInput
+}
+
+/**
+ * LeadCountOutputType without action
+ */
+export type LeadCountOutputTypeCountNotesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ClientNoteWhereInput
+}
+
 
 export type LeadSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1612,15 +2501,21 @@ export type LeadSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   clientId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  previousLeadId?: boolean
   branch?: boolean | Prisma.Lead$branchArgs<ExtArgs>
   client?: boolean | Prisma.ClientDefaultArgs<ExtArgs>
   assignments?: boolean | Prisma.Lead$assignmentsArgs<ExtArgs>
   statusHistory?: boolean | Prisma.Lead$statusHistoryArgs<ExtArgs>
   registration?: boolean | Prisma.Lead$registrationArgs<ExtArgs>
-  whatsappConversations?: boolean | Prisma.Lead$whatsappConversationsArgs<ExtArgs>
+  conversations?: boolean | Prisma.Lead$conversationsArgs<ExtArgs>
   leadCallAttempts?: boolean | Prisma.Lead$leadCallAttemptsArgs<ExtArgs>
   leadVisits?: boolean | Prisma.Lead$leadVisitsArgs<ExtArgs>
+  sourceRef?: boolean | Prisma.Lead$sourceRefArgs<ExtArgs>
+  inboundEvents?: boolean | Prisma.Lead$inboundEventsArgs<ExtArgs>
   originatedApplication?: boolean | Prisma.Lead$originatedApplicationArgs<ExtArgs>
+  previousLead?: boolean | Prisma.Lead$previousLeadArgs<ExtArgs>
+  nextLead?: boolean | Prisma.Lead$nextLeadArgs<ExtArgs>
+  notes?: boolean | Prisma.Lead$notesArgs<ExtArgs>
   _count?: boolean | Prisma.LeadCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["lead"]>
 
@@ -1634,8 +2529,10 @@ export type LeadSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   clientId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  previousLeadId?: boolean
   branch?: boolean | Prisma.Lead$branchArgs<ExtArgs>
   client?: boolean | Prisma.ClientDefaultArgs<ExtArgs>
+  previousLead?: boolean | Prisma.Lead$previousLeadArgs<ExtArgs>
 }, ExtArgs["result"]["lead"]>
 
 export type LeadSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -1648,8 +2545,10 @@ export type LeadSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   clientId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  previousLeadId?: boolean
   branch?: boolean | Prisma.Lead$branchArgs<ExtArgs>
   client?: boolean | Prisma.ClientDefaultArgs<ExtArgs>
+  previousLead?: boolean | Prisma.Lead$previousLeadArgs<ExtArgs>
 }, ExtArgs["result"]["lead"]>
 
 export type LeadSelectScalar = {
@@ -1662,28 +2561,36 @@ export type LeadSelectScalar = {
   clientId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  previousLeadId?: boolean
 }
 
-export type LeadOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "leadCode" | "source" | "status" | "rejectionReason" | "branchId" | "clientId" | "createdAt" | "updatedAt", ExtArgs["result"]["lead"]>
+export type LeadOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "leadCode" | "source" | "status" | "rejectionReason" | "branchId" | "clientId" | "createdAt" | "updatedAt" | "previousLeadId", ExtArgs["result"]["lead"]>
 export type LeadInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   branch?: boolean | Prisma.Lead$branchArgs<ExtArgs>
   client?: boolean | Prisma.ClientDefaultArgs<ExtArgs>
   assignments?: boolean | Prisma.Lead$assignmentsArgs<ExtArgs>
   statusHistory?: boolean | Prisma.Lead$statusHistoryArgs<ExtArgs>
   registration?: boolean | Prisma.Lead$registrationArgs<ExtArgs>
-  whatsappConversations?: boolean | Prisma.Lead$whatsappConversationsArgs<ExtArgs>
+  conversations?: boolean | Prisma.Lead$conversationsArgs<ExtArgs>
   leadCallAttempts?: boolean | Prisma.Lead$leadCallAttemptsArgs<ExtArgs>
   leadVisits?: boolean | Prisma.Lead$leadVisitsArgs<ExtArgs>
+  sourceRef?: boolean | Prisma.Lead$sourceRefArgs<ExtArgs>
+  inboundEvents?: boolean | Prisma.Lead$inboundEventsArgs<ExtArgs>
   originatedApplication?: boolean | Prisma.Lead$originatedApplicationArgs<ExtArgs>
+  previousLead?: boolean | Prisma.Lead$previousLeadArgs<ExtArgs>
+  nextLead?: boolean | Prisma.Lead$nextLeadArgs<ExtArgs>
+  notes?: boolean | Prisma.Lead$notesArgs<ExtArgs>
   _count?: boolean | Prisma.LeadCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type LeadIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   branch?: boolean | Prisma.Lead$branchArgs<ExtArgs>
   client?: boolean | Prisma.ClientDefaultArgs<ExtArgs>
+  previousLead?: boolean | Prisma.Lead$previousLeadArgs<ExtArgs>
 }
 export type LeadIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   branch?: boolean | Prisma.Lead$branchArgs<ExtArgs>
   client?: boolean | Prisma.ClientDefaultArgs<ExtArgs>
+  previousLead?: boolean | Prisma.Lead$previousLeadArgs<ExtArgs>
 }
 
 export type $LeadPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1694,10 +2601,15 @@ export type $LeadPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     assignments: Prisma.$LeadAssignmentPayload<ExtArgs>[]
     statusHistory: Prisma.$LeadStatusHistoryPayload<ExtArgs>[]
     registration: Prisma.$RegistrationPayload<ExtArgs> | null
-    whatsappConversations: Prisma.$WhatsAppConversationPayload<ExtArgs>[]
+    conversations: Prisma.$ConversationPayload<ExtArgs>[]
     leadCallAttempts: Prisma.$LeadCallAttemptPayload<ExtArgs>[]
     leadVisits: Prisma.$LeadVisitPayload<ExtArgs>[]
+    sourceRef: Prisma.$LeadSourceRefPayload<ExtArgs> | null
+    inboundEvents: Prisma.$InboundEventPayload<ExtArgs>[]
     originatedApplication: Prisma.$ApplicationPayload<ExtArgs> | null
+    previousLead: Prisma.$LeadPayload<ExtArgs> | null
+    nextLead: Prisma.$LeadPayload<ExtArgs> | null
+    notes: Prisma.$ClientNotePayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1709,6 +2621,7 @@ export type $LeadPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     clientId: string
     createdAt: Date
     updatedAt: Date
+    previousLeadId: string | null
   }, ExtArgs["result"]["lead"]>
   composites: {}
 }
@@ -2108,10 +3021,15 @@ export interface Prisma__LeadClient<T, Null = never, ExtArgs extends runtime.Typ
   assignments<T extends Prisma.Lead$assignmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Lead$assignmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LeadAssignmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   statusHistory<T extends Prisma.Lead$statusHistoryArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Lead$statusHistoryArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LeadStatusHistoryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   registration<T extends Prisma.Lead$registrationArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Lead$registrationArgs<ExtArgs>>): Prisma.Prisma__RegistrationClient<runtime.Types.Result.GetResult<Prisma.$RegistrationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
-  whatsappConversations<T extends Prisma.Lead$whatsappConversationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Lead$whatsappConversationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$WhatsAppConversationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  conversations<T extends Prisma.Lead$conversationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Lead$conversationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ConversationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   leadCallAttempts<T extends Prisma.Lead$leadCallAttemptsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Lead$leadCallAttemptsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LeadCallAttemptPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   leadVisits<T extends Prisma.Lead$leadVisitsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Lead$leadVisitsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LeadVisitPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  sourceRef<T extends Prisma.Lead$sourceRefArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Lead$sourceRefArgs<ExtArgs>>): Prisma.Prisma__LeadSourceRefClient<runtime.Types.Result.GetResult<Prisma.$LeadSourceRefPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  inboundEvents<T extends Prisma.Lead$inboundEventsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Lead$inboundEventsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InboundEventPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   originatedApplication<T extends Prisma.Lead$originatedApplicationArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Lead$originatedApplicationArgs<ExtArgs>>): Prisma.Prisma__ApplicationClient<runtime.Types.Result.GetResult<Prisma.$ApplicationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  previousLead<T extends Prisma.Lead$previousLeadArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Lead$previousLeadArgs<ExtArgs>>): Prisma.Prisma__LeadClient<runtime.Types.Result.GetResult<Prisma.$LeadPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  nextLead<T extends Prisma.Lead$nextLeadArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Lead$nextLeadArgs<ExtArgs>>): Prisma.Prisma__LeadClient<runtime.Types.Result.GetResult<Prisma.$LeadPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  notes<T extends Prisma.Lead$notesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Lead$notesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ClientNotePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2150,6 +3068,7 @@ export interface LeadFieldRefs {
   readonly clientId: Prisma.FieldRef<"Lead", 'String'>
   readonly createdAt: Prisma.FieldRef<"Lead", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Lead", 'DateTime'>
+  readonly previousLeadId: Prisma.FieldRef<"Lead", 'String'>
 }
     
 
@@ -2637,27 +3556,27 @@ export type Lead$registrationArgs<ExtArgs extends runtime.Types.Extensions.Inter
 }
 
 /**
- * Lead.whatsappConversations
+ * Lead.conversations
  */
-export type Lead$whatsappConversationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type Lead$conversationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Select specific fields to fetch from the WhatsAppConversation
+   * Select specific fields to fetch from the Conversation
    */
-  select?: Prisma.WhatsAppConversationSelect<ExtArgs> | null
+  select?: Prisma.ConversationSelect<ExtArgs> | null
   /**
-   * Omit specific fields from the WhatsAppConversation
+   * Omit specific fields from the Conversation
    */
-  omit?: Prisma.WhatsAppConversationOmit<ExtArgs> | null
+  omit?: Prisma.ConversationOmit<ExtArgs> | null
   /**
    * Choose, which related nodes to fetch as well
    */
-  include?: Prisma.WhatsAppConversationInclude<ExtArgs> | null
-  where?: Prisma.WhatsAppConversationWhereInput
-  orderBy?: Prisma.WhatsAppConversationOrderByWithRelationInput | Prisma.WhatsAppConversationOrderByWithRelationInput[]
-  cursor?: Prisma.WhatsAppConversationWhereUniqueInput
+  include?: Prisma.ConversationInclude<ExtArgs> | null
+  where?: Prisma.ConversationWhereInput
+  orderBy?: Prisma.ConversationOrderByWithRelationInput | Prisma.ConversationOrderByWithRelationInput[]
+  cursor?: Prisma.ConversationWhereUniqueInput
   take?: number
   skip?: number
-  distinct?: Prisma.WhatsAppConversationScalarFieldEnum | Prisma.WhatsAppConversationScalarFieldEnum[]
+  distinct?: Prisma.ConversationScalarFieldEnum | Prisma.ConversationScalarFieldEnum[]
 }
 
 /**
@@ -2709,6 +3628,49 @@ export type Lead$leadVisitsArgs<ExtArgs extends runtime.Types.Extensions.Interna
 }
 
 /**
+ * Lead.sourceRef
+ */
+export type Lead$sourceRefArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the LeadSourceRef
+   */
+  select?: Prisma.LeadSourceRefSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the LeadSourceRef
+   */
+  omit?: Prisma.LeadSourceRefOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.LeadSourceRefInclude<ExtArgs> | null
+  where?: Prisma.LeadSourceRefWhereInput
+}
+
+/**
+ * Lead.inboundEvents
+ */
+export type Lead$inboundEventsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the InboundEvent
+   */
+  select?: Prisma.InboundEventSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the InboundEvent
+   */
+  omit?: Prisma.InboundEventOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.InboundEventInclude<ExtArgs> | null
+  where?: Prisma.InboundEventWhereInput
+  orderBy?: Prisma.InboundEventOrderByWithRelationInput | Prisma.InboundEventOrderByWithRelationInput[]
+  cursor?: Prisma.InboundEventWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.InboundEventScalarFieldEnum | Prisma.InboundEventScalarFieldEnum[]
+}
+
+/**
  * Lead.originatedApplication
  */
 export type Lead$originatedApplicationArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2725,6 +3687,68 @@ export type Lead$originatedApplicationArgs<ExtArgs extends runtime.Types.Extensi
    */
   include?: Prisma.ApplicationInclude<ExtArgs> | null
   where?: Prisma.ApplicationWhereInput
+}
+
+/**
+ * Lead.previousLead
+ */
+export type Lead$previousLeadArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Lead
+   */
+  select?: Prisma.LeadSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Lead
+   */
+  omit?: Prisma.LeadOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.LeadInclude<ExtArgs> | null
+  where?: Prisma.LeadWhereInput
+}
+
+/**
+ * Lead.nextLead
+ */
+export type Lead$nextLeadArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Lead
+   */
+  select?: Prisma.LeadSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Lead
+   */
+  omit?: Prisma.LeadOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.LeadInclude<ExtArgs> | null
+  where?: Prisma.LeadWhereInput
+}
+
+/**
+ * Lead.notes
+ */
+export type Lead$notesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ClientNote
+   */
+  select?: Prisma.ClientNoteSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ClientNote
+   */
+  omit?: Prisma.ClientNoteOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ClientNoteInclude<ExtArgs> | null
+  where?: Prisma.ClientNoteWhereInput
+  orderBy?: Prisma.ClientNoteOrderByWithRelationInput | Prisma.ClientNoteOrderByWithRelationInput[]
+  cursor?: Prisma.ClientNoteWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ClientNoteScalarFieldEnum | Prisma.ClientNoteScalarFieldEnum[]
 }
 
 /**

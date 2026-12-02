@@ -15,14 +15,12 @@ export async function GET() {
       );
     }
 
+    // Inactive branches are included (shown read-only); active ones first.
     const accessibleIds = getAccessibleBranchIds(actor);
     const branches = await prisma.branch.findMany({
-      where: {
-        isActive: true,
-        ...(accessibleIds === null ? {} : { id: { in: accessibleIds } }),
-      },
-      select: { id: true, branchCode: true, name: true, city: true, state: true },
-      orderBy: [{ name: "asc" }, { id: "asc" }],
+      where: accessibleIds === null ? {} : { id: { in: accessibleIds } },
+      select: { id: true, branchCode: true, name: true, city: true, state: true, isActive: true },
+      orderBy: [{ isActive: "desc" }, { name: "asc" }, { id: "asc" }],
     });
 
     return successResponse({

@@ -15,7 +15,7 @@ export function useLeadSummary({ from, to }: UseLeadSummaryParams) {
 
   return useQuery({
     queryKey: leadKeys.summary(selectedBranchId ?? "__unselected__", { from, to }),
-    queryFn: () => getLeadSummary({ from, to }),
+    queryFn: () => getLeadSummary({ from, to }, selectedBranchId as string),
     enabled: isReady && selectedBranchId !== null,
     staleTime: 0,
     refetchOnMount: "always",

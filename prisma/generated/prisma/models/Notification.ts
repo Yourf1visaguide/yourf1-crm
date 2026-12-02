@@ -29,12 +29,19 @@ export type NotificationMinAggregateOutputType = {
   userId: string | null
   priority: $Enums.NotificationPriority | null
   type: string | null
+  category: $Enums.NotificationCategory | null
+  section: string | null
   title: string | null
   message: string | null
+  link: string | null
+  dueAt: Date | null
+  branchId: string | null
   entityType: string | null
   entityId: string | null
+  dedupeKey: string | null
   taskId: string | null
   readAt: Date | null
+  archivedAt: Date | null
   acknowledgedAt: Date | null
   resolvedAt: Date | null
   resolvedById: string | null
@@ -46,12 +53,19 @@ export type NotificationMaxAggregateOutputType = {
   userId: string | null
   priority: $Enums.NotificationPriority | null
   type: string | null
+  category: $Enums.NotificationCategory | null
+  section: string | null
   title: string | null
   message: string | null
+  link: string | null
+  dueAt: Date | null
+  branchId: string | null
   entityType: string | null
   entityId: string | null
+  dedupeKey: string | null
   taskId: string | null
   readAt: Date | null
+  archivedAt: Date | null
   acknowledgedAt: Date | null
   resolvedAt: Date | null
   resolvedById: string | null
@@ -64,12 +78,20 @@ export type NotificationCountAggregateOutputType = {
   priority: number
   surfaces: number
   type: number
+  category: number
+  section: number
   title: number
   message: number
+  context: number
+  link: number
+  dueAt: number
+  branchId: number
   entityType: number
   entityId: number
+  dedupeKey: number
   taskId: number
   readAt: number
+  archivedAt: number
   acknowledgedAt: number
   resolvedAt: number
   resolvedById: number
@@ -83,12 +105,19 @@ export type NotificationMinAggregateInputType = {
   userId?: true
   priority?: true
   type?: true
+  category?: true
+  section?: true
   title?: true
   message?: true
+  link?: true
+  dueAt?: true
+  branchId?: true
   entityType?: true
   entityId?: true
+  dedupeKey?: true
   taskId?: true
   readAt?: true
+  archivedAt?: true
   acknowledgedAt?: true
   resolvedAt?: true
   resolvedById?: true
@@ -100,12 +129,19 @@ export type NotificationMaxAggregateInputType = {
   userId?: true
   priority?: true
   type?: true
+  category?: true
+  section?: true
   title?: true
   message?: true
+  link?: true
+  dueAt?: true
+  branchId?: true
   entityType?: true
   entityId?: true
+  dedupeKey?: true
   taskId?: true
   readAt?: true
+  archivedAt?: true
   acknowledgedAt?: true
   resolvedAt?: true
   resolvedById?: true
@@ -118,12 +154,20 @@ export type NotificationCountAggregateInputType = {
   priority?: true
   surfaces?: true
   type?: true
+  category?: true
+  section?: true
   title?: true
   message?: true
+  context?: true
+  link?: true
+  dueAt?: true
+  branchId?: true
   entityType?: true
   entityId?: true
+  dedupeKey?: true
   taskId?: true
   readAt?: true
+  archivedAt?: true
   acknowledgedAt?: true
   resolvedAt?: true
   resolvedById?: true
@@ -209,12 +253,20 @@ export type NotificationGroupByOutputType = {
   priority: $Enums.NotificationPriority
   surfaces: $Enums.NotificationSurface[]
   type: string
+  category: $Enums.NotificationCategory
+  section: string | null
   title: string
   message: string
+  context: runtime.JsonValue | null
+  link: string | null
+  dueAt: Date | null
+  branchId: string | null
   entityType: string | null
   entityId: string | null
+  dedupeKey: string | null
   taskId: string | null
   readAt: Date | null
+  archivedAt: Date | null
   acknowledgedAt: Date | null
   resolvedAt: Date | null
   resolvedById: string | null
@@ -248,16 +300,25 @@ export type NotificationWhereInput = {
   priority?: Prisma.EnumNotificationPriorityFilter<"Notification"> | $Enums.NotificationPriority
   surfaces?: Prisma.EnumNotificationSurfaceNullableListFilter<"Notification">
   type?: Prisma.StringFilter<"Notification"> | string
+  category?: Prisma.EnumNotificationCategoryFilter<"Notification"> | $Enums.NotificationCategory
+  section?: Prisma.StringNullableFilter<"Notification"> | string | null
   title?: Prisma.StringFilter<"Notification"> | string
   message?: Prisma.StringFilter<"Notification"> | string
+  context?: Prisma.JsonNullableFilter<"Notification">
+  link?: Prisma.StringNullableFilter<"Notification"> | string | null
+  dueAt?: Prisma.DateTimeNullableFilter<"Notification"> | Date | string | null
+  branchId?: Prisma.StringNullableFilter<"Notification"> | string | null
   entityType?: Prisma.StringNullableFilter<"Notification"> | string | null
   entityId?: Prisma.StringNullableFilter<"Notification"> | string | null
+  dedupeKey?: Prisma.StringNullableFilter<"Notification"> | string | null
   taskId?: Prisma.StringNullableFilter<"Notification"> | string | null
   readAt?: Prisma.DateTimeNullableFilter<"Notification"> | Date | string | null
+  archivedAt?: Prisma.DateTimeNullableFilter<"Notification"> | Date | string | null
   acknowledgedAt?: Prisma.DateTimeNullableFilter<"Notification"> | Date | string | null
   resolvedAt?: Prisma.DateTimeNullableFilter<"Notification"> | Date | string | null
   resolvedById?: Prisma.StringNullableFilter<"Notification"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Notification"> | Date | string
+  branch?: Prisma.XOR<Prisma.BranchNullableScalarRelationFilter, Prisma.BranchWhereInput> | null
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   task?: Prisma.XOR<Prisma.TaskNullableScalarRelationFilter, Prisma.TaskWhereInput> | null
   resolvedBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
@@ -269,16 +330,25 @@ export type NotificationOrderByWithRelationInput = {
   priority?: Prisma.SortOrder
   surfaces?: Prisma.SortOrder
   type?: Prisma.SortOrder
+  category?: Prisma.SortOrder
+  section?: Prisma.SortOrderInput | Prisma.SortOrder
   title?: Prisma.SortOrder
   message?: Prisma.SortOrder
+  context?: Prisma.SortOrderInput | Prisma.SortOrder
+  link?: Prisma.SortOrderInput | Prisma.SortOrder
+  dueAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  branchId?: Prisma.SortOrderInput | Prisma.SortOrder
   entityType?: Prisma.SortOrderInput | Prisma.SortOrder
   entityId?: Prisma.SortOrderInput | Prisma.SortOrder
+  dedupeKey?: Prisma.SortOrderInput | Prisma.SortOrder
   taskId?: Prisma.SortOrderInput | Prisma.SortOrder
   readAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  archivedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   acknowledgedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   resolvedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   resolvedById?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  branch?: Prisma.BranchOrderByWithRelationInput
   user?: Prisma.UserOrderByWithRelationInput
   task?: Prisma.TaskOrderByWithRelationInput
   resolvedBy?: Prisma.UserOrderByWithRelationInput
@@ -286,6 +356,7 @@ export type NotificationOrderByWithRelationInput = {
 
 export type NotificationWhereUniqueInput = Prisma.AtLeast<{
   id?: string
+  userId_dedupeKey?: Prisma.NotificationUserIdDedupeKeyCompoundUniqueInput
   AND?: Prisma.NotificationWhereInput | Prisma.NotificationWhereInput[]
   OR?: Prisma.NotificationWhereInput[]
   NOT?: Prisma.NotificationWhereInput | Prisma.NotificationWhereInput[]
@@ -293,20 +364,29 @@ export type NotificationWhereUniqueInput = Prisma.AtLeast<{
   priority?: Prisma.EnumNotificationPriorityFilter<"Notification"> | $Enums.NotificationPriority
   surfaces?: Prisma.EnumNotificationSurfaceNullableListFilter<"Notification">
   type?: Prisma.StringFilter<"Notification"> | string
+  category?: Prisma.EnumNotificationCategoryFilter<"Notification"> | $Enums.NotificationCategory
+  section?: Prisma.StringNullableFilter<"Notification"> | string | null
   title?: Prisma.StringFilter<"Notification"> | string
   message?: Prisma.StringFilter<"Notification"> | string
+  context?: Prisma.JsonNullableFilter<"Notification">
+  link?: Prisma.StringNullableFilter<"Notification"> | string | null
+  dueAt?: Prisma.DateTimeNullableFilter<"Notification"> | Date | string | null
+  branchId?: Prisma.StringNullableFilter<"Notification"> | string | null
   entityType?: Prisma.StringNullableFilter<"Notification"> | string | null
   entityId?: Prisma.StringNullableFilter<"Notification"> | string | null
+  dedupeKey?: Prisma.StringNullableFilter<"Notification"> | string | null
   taskId?: Prisma.StringNullableFilter<"Notification"> | string | null
   readAt?: Prisma.DateTimeNullableFilter<"Notification"> | Date | string | null
+  archivedAt?: Prisma.DateTimeNullableFilter<"Notification"> | Date | string | null
   acknowledgedAt?: Prisma.DateTimeNullableFilter<"Notification"> | Date | string | null
   resolvedAt?: Prisma.DateTimeNullableFilter<"Notification"> | Date | string | null
   resolvedById?: Prisma.StringNullableFilter<"Notification"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Notification"> | Date | string
+  branch?: Prisma.XOR<Prisma.BranchNullableScalarRelationFilter, Prisma.BranchWhereInput> | null
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   task?: Prisma.XOR<Prisma.TaskNullableScalarRelationFilter, Prisma.TaskWhereInput> | null
   resolvedBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
-}, "id">
+}, "id" | "userId_dedupeKey">
 
 export type NotificationOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
@@ -314,12 +394,20 @@ export type NotificationOrderByWithAggregationInput = {
   priority?: Prisma.SortOrder
   surfaces?: Prisma.SortOrder
   type?: Prisma.SortOrder
+  category?: Prisma.SortOrder
+  section?: Prisma.SortOrderInput | Prisma.SortOrder
   title?: Prisma.SortOrder
   message?: Prisma.SortOrder
+  context?: Prisma.SortOrderInput | Prisma.SortOrder
+  link?: Prisma.SortOrderInput | Prisma.SortOrder
+  dueAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  branchId?: Prisma.SortOrderInput | Prisma.SortOrder
   entityType?: Prisma.SortOrderInput | Prisma.SortOrder
   entityId?: Prisma.SortOrderInput | Prisma.SortOrder
+  dedupeKey?: Prisma.SortOrderInput | Prisma.SortOrder
   taskId?: Prisma.SortOrderInput | Prisma.SortOrder
   readAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  archivedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   acknowledgedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   resolvedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   resolvedById?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -338,12 +426,20 @@ export type NotificationScalarWhereWithAggregatesInput = {
   priority?: Prisma.EnumNotificationPriorityWithAggregatesFilter<"Notification"> | $Enums.NotificationPriority
   surfaces?: Prisma.EnumNotificationSurfaceNullableListFilter<"Notification">
   type?: Prisma.StringWithAggregatesFilter<"Notification"> | string
+  category?: Prisma.EnumNotificationCategoryWithAggregatesFilter<"Notification"> | $Enums.NotificationCategory
+  section?: Prisma.StringNullableWithAggregatesFilter<"Notification"> | string | null
   title?: Prisma.StringWithAggregatesFilter<"Notification"> | string
   message?: Prisma.StringWithAggregatesFilter<"Notification"> | string
+  context?: Prisma.JsonNullableWithAggregatesFilter<"Notification">
+  link?: Prisma.StringNullableWithAggregatesFilter<"Notification"> | string | null
+  dueAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Notification"> | Date | string | null
+  branchId?: Prisma.StringNullableWithAggregatesFilter<"Notification"> | string | null
   entityType?: Prisma.StringNullableWithAggregatesFilter<"Notification"> | string | null
   entityId?: Prisma.StringNullableWithAggregatesFilter<"Notification"> | string | null
+  dedupeKey?: Prisma.StringNullableWithAggregatesFilter<"Notification"> | string | null
   taskId?: Prisma.StringNullableWithAggregatesFilter<"Notification"> | string | null
   readAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Notification"> | Date | string | null
+  archivedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Notification"> | Date | string | null
   acknowledgedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Notification"> | Date | string | null
   resolvedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Notification"> | Date | string | null
   resolvedById?: Prisma.StringNullableWithAggregatesFilter<"Notification"> | string | null
@@ -355,14 +451,22 @@ export type NotificationCreateInput = {
   priority?: $Enums.NotificationPriority
   surfaces?: Prisma.NotificationCreatesurfacesInput | $Enums.NotificationSurface[]
   type: string
+  category?: $Enums.NotificationCategory
+  section?: string | null
   title: string
   message: string
+  context?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  link?: string | null
+  dueAt?: Date | string | null
   entityType?: string | null
   entityId?: string | null
+  dedupeKey?: string | null
   readAt?: Date | string | null
+  archivedAt?: Date | string | null
   acknowledgedAt?: Date | string | null
   resolvedAt?: Date | string | null
   createdAt?: Date | string
+  branch?: Prisma.BranchCreateNestedOneWithoutNotificationsInput
   user: Prisma.UserCreateNestedOneWithoutNotificationsInput
   task?: Prisma.TaskCreateNestedOneWithoutNotificationsInput
   resolvedBy?: Prisma.UserCreateNestedOneWithoutNotificationsResolvedInput
@@ -374,12 +478,20 @@ export type NotificationUncheckedCreateInput = {
   priority?: $Enums.NotificationPriority
   surfaces?: Prisma.NotificationCreatesurfacesInput | $Enums.NotificationSurface[]
   type: string
+  category?: $Enums.NotificationCategory
+  section?: string | null
   title: string
   message: string
+  context?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  link?: string | null
+  dueAt?: Date | string | null
+  branchId?: string | null
   entityType?: string | null
   entityId?: string | null
+  dedupeKey?: string | null
   taskId?: string | null
   readAt?: Date | string | null
+  archivedAt?: Date | string | null
   acknowledgedAt?: Date | string | null
   resolvedAt?: Date | string | null
   resolvedById?: string | null
@@ -391,14 +503,22 @@ export type NotificationUpdateInput = {
   priority?: Prisma.EnumNotificationPriorityFieldUpdateOperationsInput | $Enums.NotificationPriority
   surfaces?: Prisma.NotificationUpdatesurfacesInput | $Enums.NotificationSurface[]
   type?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.EnumNotificationCategoryFieldUpdateOperationsInput | $Enums.NotificationCategory
+  section?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   title?: Prisma.StringFieldUpdateOperationsInput | string
   message?: Prisma.StringFieldUpdateOperationsInput | string
+  context?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  link?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   entityType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   entityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dedupeKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   readAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   acknowledgedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   resolvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  branch?: Prisma.BranchUpdateOneWithoutNotificationsNestedInput
   user?: Prisma.UserUpdateOneRequiredWithoutNotificationsNestedInput
   task?: Prisma.TaskUpdateOneWithoutNotificationsNestedInput
   resolvedBy?: Prisma.UserUpdateOneWithoutNotificationsResolvedNestedInput
@@ -410,12 +530,20 @@ export type NotificationUncheckedUpdateInput = {
   priority?: Prisma.EnumNotificationPriorityFieldUpdateOperationsInput | $Enums.NotificationPriority
   surfaces?: Prisma.NotificationUpdatesurfacesInput | $Enums.NotificationSurface[]
   type?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.EnumNotificationCategoryFieldUpdateOperationsInput | $Enums.NotificationCategory
+  section?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   title?: Prisma.StringFieldUpdateOperationsInput | string
   message?: Prisma.StringFieldUpdateOperationsInput | string
+  context?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  link?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  branchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   entityType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   entityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dedupeKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   taskId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   readAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   acknowledgedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   resolvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   resolvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -428,12 +556,20 @@ export type NotificationCreateManyInput = {
   priority?: $Enums.NotificationPriority
   surfaces?: Prisma.NotificationCreatesurfacesInput | $Enums.NotificationSurface[]
   type: string
+  category?: $Enums.NotificationCategory
+  section?: string | null
   title: string
   message: string
+  context?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  link?: string | null
+  dueAt?: Date | string | null
+  branchId?: string | null
   entityType?: string | null
   entityId?: string | null
+  dedupeKey?: string | null
   taskId?: string | null
   readAt?: Date | string | null
+  archivedAt?: Date | string | null
   acknowledgedAt?: Date | string | null
   resolvedAt?: Date | string | null
   resolvedById?: string | null
@@ -445,11 +581,18 @@ export type NotificationUpdateManyMutationInput = {
   priority?: Prisma.EnumNotificationPriorityFieldUpdateOperationsInput | $Enums.NotificationPriority
   surfaces?: Prisma.NotificationUpdatesurfacesInput | $Enums.NotificationSurface[]
   type?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.EnumNotificationCategoryFieldUpdateOperationsInput | $Enums.NotificationCategory
+  section?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   title?: Prisma.StringFieldUpdateOperationsInput | string
   message?: Prisma.StringFieldUpdateOperationsInput | string
+  context?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  link?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   entityType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   entityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dedupeKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   readAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   acknowledgedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   resolvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -461,12 +604,20 @@ export type NotificationUncheckedUpdateManyInput = {
   priority?: Prisma.EnumNotificationPriorityFieldUpdateOperationsInput | $Enums.NotificationPriority
   surfaces?: Prisma.NotificationUpdatesurfacesInput | $Enums.NotificationSurface[]
   type?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.EnumNotificationCategoryFieldUpdateOperationsInput | $Enums.NotificationCategory
+  section?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   title?: Prisma.StringFieldUpdateOperationsInput | string
   message?: Prisma.StringFieldUpdateOperationsInput | string
+  context?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  link?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  branchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   entityType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   entityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dedupeKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   taskId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   readAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   acknowledgedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   resolvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   resolvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -491,18 +642,31 @@ export type EnumNotificationSurfaceNullableListFilter<$PrismaModel = never> = {
   isEmpty?: boolean
 }
 
+export type NotificationUserIdDedupeKeyCompoundUniqueInput = {
+  userId: string
+  dedupeKey: string
+}
+
 export type NotificationCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   priority?: Prisma.SortOrder
   surfaces?: Prisma.SortOrder
   type?: Prisma.SortOrder
+  category?: Prisma.SortOrder
+  section?: Prisma.SortOrder
   title?: Prisma.SortOrder
   message?: Prisma.SortOrder
+  context?: Prisma.SortOrder
+  link?: Prisma.SortOrder
+  dueAt?: Prisma.SortOrder
+  branchId?: Prisma.SortOrder
   entityType?: Prisma.SortOrder
   entityId?: Prisma.SortOrder
+  dedupeKey?: Prisma.SortOrder
   taskId?: Prisma.SortOrder
   readAt?: Prisma.SortOrder
+  archivedAt?: Prisma.SortOrder
   acknowledgedAt?: Prisma.SortOrder
   resolvedAt?: Prisma.SortOrder
   resolvedById?: Prisma.SortOrder
@@ -514,12 +678,19 @@ export type NotificationMaxOrderByAggregateInput = {
   userId?: Prisma.SortOrder
   priority?: Prisma.SortOrder
   type?: Prisma.SortOrder
+  category?: Prisma.SortOrder
+  section?: Prisma.SortOrder
   title?: Prisma.SortOrder
   message?: Prisma.SortOrder
+  link?: Prisma.SortOrder
+  dueAt?: Prisma.SortOrder
+  branchId?: Prisma.SortOrder
   entityType?: Prisma.SortOrder
   entityId?: Prisma.SortOrder
+  dedupeKey?: Prisma.SortOrder
   taskId?: Prisma.SortOrder
   readAt?: Prisma.SortOrder
+  archivedAt?: Prisma.SortOrder
   acknowledgedAt?: Prisma.SortOrder
   resolvedAt?: Prisma.SortOrder
   resolvedById?: Prisma.SortOrder
@@ -531,16 +702,65 @@ export type NotificationMinOrderByAggregateInput = {
   userId?: Prisma.SortOrder
   priority?: Prisma.SortOrder
   type?: Prisma.SortOrder
+  category?: Prisma.SortOrder
+  section?: Prisma.SortOrder
   title?: Prisma.SortOrder
   message?: Prisma.SortOrder
+  link?: Prisma.SortOrder
+  dueAt?: Prisma.SortOrder
+  branchId?: Prisma.SortOrder
   entityType?: Prisma.SortOrder
   entityId?: Prisma.SortOrder
+  dedupeKey?: Prisma.SortOrder
   taskId?: Prisma.SortOrder
   readAt?: Prisma.SortOrder
+  archivedAt?: Prisma.SortOrder
   acknowledgedAt?: Prisma.SortOrder
   resolvedAt?: Prisma.SortOrder
   resolvedById?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+}
+
+export type NotificationCreateNestedManyWithoutBranchInput = {
+  create?: Prisma.XOR<Prisma.NotificationCreateWithoutBranchInput, Prisma.NotificationUncheckedCreateWithoutBranchInput> | Prisma.NotificationCreateWithoutBranchInput[] | Prisma.NotificationUncheckedCreateWithoutBranchInput[]
+  connectOrCreate?: Prisma.NotificationCreateOrConnectWithoutBranchInput | Prisma.NotificationCreateOrConnectWithoutBranchInput[]
+  createMany?: Prisma.NotificationCreateManyBranchInputEnvelope
+  connect?: Prisma.NotificationWhereUniqueInput | Prisma.NotificationWhereUniqueInput[]
+}
+
+export type NotificationUncheckedCreateNestedManyWithoutBranchInput = {
+  create?: Prisma.XOR<Prisma.NotificationCreateWithoutBranchInput, Prisma.NotificationUncheckedCreateWithoutBranchInput> | Prisma.NotificationCreateWithoutBranchInput[] | Prisma.NotificationUncheckedCreateWithoutBranchInput[]
+  connectOrCreate?: Prisma.NotificationCreateOrConnectWithoutBranchInput | Prisma.NotificationCreateOrConnectWithoutBranchInput[]
+  createMany?: Prisma.NotificationCreateManyBranchInputEnvelope
+  connect?: Prisma.NotificationWhereUniqueInput | Prisma.NotificationWhereUniqueInput[]
+}
+
+export type NotificationUpdateManyWithoutBranchNestedInput = {
+  create?: Prisma.XOR<Prisma.NotificationCreateWithoutBranchInput, Prisma.NotificationUncheckedCreateWithoutBranchInput> | Prisma.NotificationCreateWithoutBranchInput[] | Prisma.NotificationUncheckedCreateWithoutBranchInput[]
+  connectOrCreate?: Prisma.NotificationCreateOrConnectWithoutBranchInput | Prisma.NotificationCreateOrConnectWithoutBranchInput[]
+  upsert?: Prisma.NotificationUpsertWithWhereUniqueWithoutBranchInput | Prisma.NotificationUpsertWithWhereUniqueWithoutBranchInput[]
+  createMany?: Prisma.NotificationCreateManyBranchInputEnvelope
+  set?: Prisma.NotificationWhereUniqueInput | Prisma.NotificationWhereUniqueInput[]
+  disconnect?: Prisma.NotificationWhereUniqueInput | Prisma.NotificationWhereUniqueInput[]
+  delete?: Prisma.NotificationWhereUniqueInput | Prisma.NotificationWhereUniqueInput[]
+  connect?: Prisma.NotificationWhereUniqueInput | Prisma.NotificationWhereUniqueInput[]
+  update?: Prisma.NotificationUpdateWithWhereUniqueWithoutBranchInput | Prisma.NotificationUpdateWithWhereUniqueWithoutBranchInput[]
+  updateMany?: Prisma.NotificationUpdateManyWithWhereWithoutBranchInput | Prisma.NotificationUpdateManyWithWhereWithoutBranchInput[]
+  deleteMany?: Prisma.NotificationScalarWhereInput | Prisma.NotificationScalarWhereInput[]
+}
+
+export type NotificationUncheckedUpdateManyWithoutBranchNestedInput = {
+  create?: Prisma.XOR<Prisma.NotificationCreateWithoutBranchInput, Prisma.NotificationUncheckedCreateWithoutBranchInput> | Prisma.NotificationCreateWithoutBranchInput[] | Prisma.NotificationUncheckedCreateWithoutBranchInput[]
+  connectOrCreate?: Prisma.NotificationCreateOrConnectWithoutBranchInput | Prisma.NotificationCreateOrConnectWithoutBranchInput[]
+  upsert?: Prisma.NotificationUpsertWithWhereUniqueWithoutBranchInput | Prisma.NotificationUpsertWithWhereUniqueWithoutBranchInput[]
+  createMany?: Prisma.NotificationCreateManyBranchInputEnvelope
+  set?: Prisma.NotificationWhereUniqueInput | Prisma.NotificationWhereUniqueInput[]
+  disconnect?: Prisma.NotificationWhereUniqueInput | Prisma.NotificationWhereUniqueInput[]
+  delete?: Prisma.NotificationWhereUniqueInput | Prisma.NotificationWhereUniqueInput[]
+  connect?: Prisma.NotificationWhereUniqueInput | Prisma.NotificationWhereUniqueInput[]
+  update?: Prisma.NotificationUpdateWithWhereUniqueWithoutBranchInput | Prisma.NotificationUpdateWithWhereUniqueWithoutBranchInput[]
+  updateMany?: Prisma.NotificationUpdateManyWithWhereWithoutBranchInput | Prisma.NotificationUpdateManyWithWhereWithoutBranchInput[]
+  deleteMany?: Prisma.NotificationScalarWhereInput | Prisma.NotificationScalarWhereInput[]
 }
 
 export type NotificationCreateNestedManyWithoutUserInput = {
@@ -682,19 +902,136 @@ export type NotificationUpdatesurfacesInput = {
   push?: $Enums.NotificationSurface | $Enums.NotificationSurface[]
 }
 
+export type EnumNotificationCategoryFieldUpdateOperationsInput = {
+  set?: $Enums.NotificationCategory
+}
+
+export type NotificationCreateWithoutBranchInput = {
+  id?: string
+  priority?: $Enums.NotificationPriority
+  surfaces?: Prisma.NotificationCreatesurfacesInput | $Enums.NotificationSurface[]
+  type: string
+  category?: $Enums.NotificationCategory
+  section?: string | null
+  title: string
+  message: string
+  context?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  link?: string | null
+  dueAt?: Date | string | null
+  entityType?: string | null
+  entityId?: string | null
+  dedupeKey?: string | null
+  readAt?: Date | string | null
+  archivedAt?: Date | string | null
+  acknowledgedAt?: Date | string | null
+  resolvedAt?: Date | string | null
+  createdAt?: Date | string
+  user: Prisma.UserCreateNestedOneWithoutNotificationsInput
+  task?: Prisma.TaskCreateNestedOneWithoutNotificationsInput
+  resolvedBy?: Prisma.UserCreateNestedOneWithoutNotificationsResolvedInput
+}
+
+export type NotificationUncheckedCreateWithoutBranchInput = {
+  id?: string
+  userId: string
+  priority?: $Enums.NotificationPriority
+  surfaces?: Prisma.NotificationCreatesurfacesInput | $Enums.NotificationSurface[]
+  type: string
+  category?: $Enums.NotificationCategory
+  section?: string | null
+  title: string
+  message: string
+  context?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  link?: string | null
+  dueAt?: Date | string | null
+  entityType?: string | null
+  entityId?: string | null
+  dedupeKey?: string | null
+  taskId?: string | null
+  readAt?: Date | string | null
+  archivedAt?: Date | string | null
+  acknowledgedAt?: Date | string | null
+  resolvedAt?: Date | string | null
+  resolvedById?: string | null
+  createdAt?: Date | string
+}
+
+export type NotificationCreateOrConnectWithoutBranchInput = {
+  where: Prisma.NotificationWhereUniqueInput
+  create: Prisma.XOR<Prisma.NotificationCreateWithoutBranchInput, Prisma.NotificationUncheckedCreateWithoutBranchInput>
+}
+
+export type NotificationCreateManyBranchInputEnvelope = {
+  data: Prisma.NotificationCreateManyBranchInput | Prisma.NotificationCreateManyBranchInput[]
+  skipDuplicates?: boolean
+}
+
+export type NotificationUpsertWithWhereUniqueWithoutBranchInput = {
+  where: Prisma.NotificationWhereUniqueInput
+  update: Prisma.XOR<Prisma.NotificationUpdateWithoutBranchInput, Prisma.NotificationUncheckedUpdateWithoutBranchInput>
+  create: Prisma.XOR<Prisma.NotificationCreateWithoutBranchInput, Prisma.NotificationUncheckedCreateWithoutBranchInput>
+}
+
+export type NotificationUpdateWithWhereUniqueWithoutBranchInput = {
+  where: Prisma.NotificationWhereUniqueInput
+  data: Prisma.XOR<Prisma.NotificationUpdateWithoutBranchInput, Prisma.NotificationUncheckedUpdateWithoutBranchInput>
+}
+
+export type NotificationUpdateManyWithWhereWithoutBranchInput = {
+  where: Prisma.NotificationScalarWhereInput
+  data: Prisma.XOR<Prisma.NotificationUpdateManyMutationInput, Prisma.NotificationUncheckedUpdateManyWithoutBranchInput>
+}
+
+export type NotificationScalarWhereInput = {
+  AND?: Prisma.NotificationScalarWhereInput | Prisma.NotificationScalarWhereInput[]
+  OR?: Prisma.NotificationScalarWhereInput[]
+  NOT?: Prisma.NotificationScalarWhereInput | Prisma.NotificationScalarWhereInput[]
+  id?: Prisma.StringFilter<"Notification"> | string
+  userId?: Prisma.StringFilter<"Notification"> | string
+  priority?: Prisma.EnumNotificationPriorityFilter<"Notification"> | $Enums.NotificationPriority
+  surfaces?: Prisma.EnumNotificationSurfaceNullableListFilter<"Notification">
+  type?: Prisma.StringFilter<"Notification"> | string
+  category?: Prisma.EnumNotificationCategoryFilter<"Notification"> | $Enums.NotificationCategory
+  section?: Prisma.StringNullableFilter<"Notification"> | string | null
+  title?: Prisma.StringFilter<"Notification"> | string
+  message?: Prisma.StringFilter<"Notification"> | string
+  context?: Prisma.JsonNullableFilter<"Notification">
+  link?: Prisma.StringNullableFilter<"Notification"> | string | null
+  dueAt?: Prisma.DateTimeNullableFilter<"Notification"> | Date | string | null
+  branchId?: Prisma.StringNullableFilter<"Notification"> | string | null
+  entityType?: Prisma.StringNullableFilter<"Notification"> | string | null
+  entityId?: Prisma.StringNullableFilter<"Notification"> | string | null
+  dedupeKey?: Prisma.StringNullableFilter<"Notification"> | string | null
+  taskId?: Prisma.StringNullableFilter<"Notification"> | string | null
+  readAt?: Prisma.DateTimeNullableFilter<"Notification"> | Date | string | null
+  archivedAt?: Prisma.DateTimeNullableFilter<"Notification"> | Date | string | null
+  acknowledgedAt?: Prisma.DateTimeNullableFilter<"Notification"> | Date | string | null
+  resolvedAt?: Prisma.DateTimeNullableFilter<"Notification"> | Date | string | null
+  resolvedById?: Prisma.StringNullableFilter<"Notification"> | string | null
+  createdAt?: Prisma.DateTimeFilter<"Notification"> | Date | string
+}
+
 export type NotificationCreateWithoutUserInput = {
   id?: string
   priority?: $Enums.NotificationPriority
   surfaces?: Prisma.NotificationCreatesurfacesInput | $Enums.NotificationSurface[]
   type: string
+  category?: $Enums.NotificationCategory
+  section?: string | null
   title: string
   message: string
+  context?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  link?: string | null
+  dueAt?: Date | string | null
   entityType?: string | null
   entityId?: string | null
+  dedupeKey?: string | null
   readAt?: Date | string | null
+  archivedAt?: Date | string | null
   acknowledgedAt?: Date | string | null
   resolvedAt?: Date | string | null
   createdAt?: Date | string
+  branch?: Prisma.BranchCreateNestedOneWithoutNotificationsInput
   task?: Prisma.TaskCreateNestedOneWithoutNotificationsInput
   resolvedBy?: Prisma.UserCreateNestedOneWithoutNotificationsResolvedInput
 }
@@ -704,12 +1041,20 @@ export type NotificationUncheckedCreateWithoutUserInput = {
   priority?: $Enums.NotificationPriority
   surfaces?: Prisma.NotificationCreatesurfacesInput | $Enums.NotificationSurface[]
   type: string
+  category?: $Enums.NotificationCategory
+  section?: string | null
   title: string
   message: string
+  context?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  link?: string | null
+  dueAt?: Date | string | null
+  branchId?: string | null
   entityType?: string | null
   entityId?: string | null
+  dedupeKey?: string | null
   taskId?: string | null
   readAt?: Date | string | null
+  archivedAt?: Date | string | null
   acknowledgedAt?: Date | string | null
   resolvedAt?: Date | string | null
   resolvedById?: string | null
@@ -731,14 +1076,22 @@ export type NotificationCreateWithoutResolvedByInput = {
   priority?: $Enums.NotificationPriority
   surfaces?: Prisma.NotificationCreatesurfacesInput | $Enums.NotificationSurface[]
   type: string
+  category?: $Enums.NotificationCategory
+  section?: string | null
   title: string
   message: string
+  context?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  link?: string | null
+  dueAt?: Date | string | null
   entityType?: string | null
   entityId?: string | null
+  dedupeKey?: string | null
   readAt?: Date | string | null
+  archivedAt?: Date | string | null
   acknowledgedAt?: Date | string | null
   resolvedAt?: Date | string | null
   createdAt?: Date | string
+  branch?: Prisma.BranchCreateNestedOneWithoutNotificationsInput
   user: Prisma.UserCreateNestedOneWithoutNotificationsInput
   task?: Prisma.TaskCreateNestedOneWithoutNotificationsInput
 }
@@ -749,12 +1102,20 @@ export type NotificationUncheckedCreateWithoutResolvedByInput = {
   priority?: $Enums.NotificationPriority
   surfaces?: Prisma.NotificationCreatesurfacesInput | $Enums.NotificationSurface[]
   type: string
+  category?: $Enums.NotificationCategory
+  section?: string | null
   title: string
   message: string
+  context?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  link?: string | null
+  dueAt?: Date | string | null
+  branchId?: string | null
   entityType?: string | null
   entityId?: string | null
+  dedupeKey?: string | null
   taskId?: string | null
   readAt?: Date | string | null
+  archivedAt?: Date | string | null
   acknowledgedAt?: Date | string | null
   resolvedAt?: Date | string | null
   createdAt?: Date | string
@@ -786,27 +1147,6 @@ export type NotificationUpdateManyWithWhereWithoutUserInput = {
   data: Prisma.XOR<Prisma.NotificationUpdateManyMutationInput, Prisma.NotificationUncheckedUpdateManyWithoutUserInput>
 }
 
-export type NotificationScalarWhereInput = {
-  AND?: Prisma.NotificationScalarWhereInput | Prisma.NotificationScalarWhereInput[]
-  OR?: Prisma.NotificationScalarWhereInput[]
-  NOT?: Prisma.NotificationScalarWhereInput | Prisma.NotificationScalarWhereInput[]
-  id?: Prisma.StringFilter<"Notification"> | string
-  userId?: Prisma.StringFilter<"Notification"> | string
-  priority?: Prisma.EnumNotificationPriorityFilter<"Notification"> | $Enums.NotificationPriority
-  surfaces?: Prisma.EnumNotificationSurfaceNullableListFilter<"Notification">
-  type?: Prisma.StringFilter<"Notification"> | string
-  title?: Prisma.StringFilter<"Notification"> | string
-  message?: Prisma.StringFilter<"Notification"> | string
-  entityType?: Prisma.StringNullableFilter<"Notification"> | string | null
-  entityId?: Prisma.StringNullableFilter<"Notification"> | string | null
-  taskId?: Prisma.StringNullableFilter<"Notification"> | string | null
-  readAt?: Prisma.DateTimeNullableFilter<"Notification"> | Date | string | null
-  acknowledgedAt?: Prisma.DateTimeNullableFilter<"Notification"> | Date | string | null
-  resolvedAt?: Prisma.DateTimeNullableFilter<"Notification"> | Date | string | null
-  resolvedById?: Prisma.StringNullableFilter<"Notification"> | string | null
-  createdAt?: Prisma.DateTimeFilter<"Notification"> | Date | string
-}
-
 export type NotificationUpsertWithWhereUniqueWithoutResolvedByInput = {
   where: Prisma.NotificationWhereUniqueInput
   update: Prisma.XOR<Prisma.NotificationUpdateWithoutResolvedByInput, Prisma.NotificationUncheckedUpdateWithoutResolvedByInput>
@@ -828,14 +1168,22 @@ export type NotificationCreateWithoutTaskInput = {
   priority?: $Enums.NotificationPriority
   surfaces?: Prisma.NotificationCreatesurfacesInput | $Enums.NotificationSurface[]
   type: string
+  category?: $Enums.NotificationCategory
+  section?: string | null
   title: string
   message: string
+  context?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  link?: string | null
+  dueAt?: Date | string | null
   entityType?: string | null
   entityId?: string | null
+  dedupeKey?: string | null
   readAt?: Date | string | null
+  archivedAt?: Date | string | null
   acknowledgedAt?: Date | string | null
   resolvedAt?: Date | string | null
   createdAt?: Date | string
+  branch?: Prisma.BranchCreateNestedOneWithoutNotificationsInput
   user: Prisma.UserCreateNestedOneWithoutNotificationsInput
   resolvedBy?: Prisma.UserCreateNestedOneWithoutNotificationsResolvedInput
 }
@@ -846,11 +1194,19 @@ export type NotificationUncheckedCreateWithoutTaskInput = {
   priority?: $Enums.NotificationPriority
   surfaces?: Prisma.NotificationCreatesurfacesInput | $Enums.NotificationSurface[]
   type: string
+  category?: $Enums.NotificationCategory
+  section?: string | null
   title: string
   message: string
+  context?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  link?: string | null
+  dueAt?: Date | string | null
+  branchId?: string | null
   entityType?: string | null
   entityId?: string | null
+  dedupeKey?: string | null
   readAt?: Date | string | null
+  archivedAt?: Date | string | null
   acknowledgedAt?: Date | string | null
   resolvedAt?: Date | string | null
   resolvedById?: string | null
@@ -883,17 +1239,125 @@ export type NotificationUpdateManyWithWhereWithoutTaskInput = {
   data: Prisma.XOR<Prisma.NotificationUpdateManyMutationInput, Prisma.NotificationUncheckedUpdateManyWithoutTaskInput>
 }
 
+export type NotificationCreateManyBranchInput = {
+  id?: string
+  userId: string
+  priority?: $Enums.NotificationPriority
+  surfaces?: Prisma.NotificationCreatesurfacesInput | $Enums.NotificationSurface[]
+  type: string
+  category?: $Enums.NotificationCategory
+  section?: string | null
+  title: string
+  message: string
+  context?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  link?: string | null
+  dueAt?: Date | string | null
+  entityType?: string | null
+  entityId?: string | null
+  dedupeKey?: string | null
+  taskId?: string | null
+  readAt?: Date | string | null
+  archivedAt?: Date | string | null
+  acknowledgedAt?: Date | string | null
+  resolvedAt?: Date | string | null
+  resolvedById?: string | null
+  createdAt?: Date | string
+}
+
+export type NotificationUpdateWithoutBranchInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  priority?: Prisma.EnumNotificationPriorityFieldUpdateOperationsInput | $Enums.NotificationPriority
+  surfaces?: Prisma.NotificationUpdatesurfacesInput | $Enums.NotificationSurface[]
+  type?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.EnumNotificationCategoryFieldUpdateOperationsInput | $Enums.NotificationCategory
+  section?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  message?: Prisma.StringFieldUpdateOperationsInput | string
+  context?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  link?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  entityType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  entityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dedupeKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  readAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  acknowledgedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  resolvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  user?: Prisma.UserUpdateOneRequiredWithoutNotificationsNestedInput
+  task?: Prisma.TaskUpdateOneWithoutNotificationsNestedInput
+  resolvedBy?: Prisma.UserUpdateOneWithoutNotificationsResolvedNestedInput
+}
+
+export type NotificationUncheckedUpdateWithoutBranchInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  priority?: Prisma.EnumNotificationPriorityFieldUpdateOperationsInput | $Enums.NotificationPriority
+  surfaces?: Prisma.NotificationUpdatesurfacesInput | $Enums.NotificationSurface[]
+  type?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.EnumNotificationCategoryFieldUpdateOperationsInput | $Enums.NotificationCategory
+  section?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  message?: Prisma.StringFieldUpdateOperationsInput | string
+  context?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  link?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  entityType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  entityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dedupeKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  taskId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  readAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  acknowledgedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  resolvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  resolvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type NotificationUncheckedUpdateManyWithoutBranchInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  priority?: Prisma.EnumNotificationPriorityFieldUpdateOperationsInput | $Enums.NotificationPriority
+  surfaces?: Prisma.NotificationUpdatesurfacesInput | $Enums.NotificationSurface[]
+  type?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.EnumNotificationCategoryFieldUpdateOperationsInput | $Enums.NotificationCategory
+  section?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  message?: Prisma.StringFieldUpdateOperationsInput | string
+  context?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  link?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  entityType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  entityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dedupeKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  taskId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  readAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  acknowledgedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  resolvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  resolvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
 export type NotificationCreateManyUserInput = {
   id?: string
   priority?: $Enums.NotificationPriority
   surfaces?: Prisma.NotificationCreatesurfacesInput | $Enums.NotificationSurface[]
   type: string
+  category?: $Enums.NotificationCategory
+  section?: string | null
   title: string
   message: string
+  context?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  link?: string | null
+  dueAt?: Date | string | null
+  branchId?: string | null
   entityType?: string | null
   entityId?: string | null
+  dedupeKey?: string | null
   taskId?: string | null
   readAt?: Date | string | null
+  archivedAt?: Date | string | null
   acknowledgedAt?: Date | string | null
   resolvedAt?: Date | string | null
   resolvedById?: string | null
@@ -906,12 +1370,20 @@ export type NotificationCreateManyResolvedByInput = {
   priority?: $Enums.NotificationPriority
   surfaces?: Prisma.NotificationCreatesurfacesInput | $Enums.NotificationSurface[]
   type: string
+  category?: $Enums.NotificationCategory
+  section?: string | null
   title: string
   message: string
+  context?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  link?: string | null
+  dueAt?: Date | string | null
+  branchId?: string | null
   entityType?: string | null
   entityId?: string | null
+  dedupeKey?: string | null
   taskId?: string | null
   readAt?: Date | string | null
+  archivedAt?: Date | string | null
   acknowledgedAt?: Date | string | null
   resolvedAt?: Date | string | null
   createdAt?: Date | string
@@ -922,14 +1394,22 @@ export type NotificationUpdateWithoutUserInput = {
   priority?: Prisma.EnumNotificationPriorityFieldUpdateOperationsInput | $Enums.NotificationPriority
   surfaces?: Prisma.NotificationUpdatesurfacesInput | $Enums.NotificationSurface[]
   type?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.EnumNotificationCategoryFieldUpdateOperationsInput | $Enums.NotificationCategory
+  section?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   title?: Prisma.StringFieldUpdateOperationsInput | string
   message?: Prisma.StringFieldUpdateOperationsInput | string
+  context?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  link?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   entityType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   entityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dedupeKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   readAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   acknowledgedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   resolvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  branch?: Prisma.BranchUpdateOneWithoutNotificationsNestedInput
   task?: Prisma.TaskUpdateOneWithoutNotificationsNestedInput
   resolvedBy?: Prisma.UserUpdateOneWithoutNotificationsResolvedNestedInput
 }
@@ -939,12 +1419,20 @@ export type NotificationUncheckedUpdateWithoutUserInput = {
   priority?: Prisma.EnumNotificationPriorityFieldUpdateOperationsInput | $Enums.NotificationPriority
   surfaces?: Prisma.NotificationUpdatesurfacesInput | $Enums.NotificationSurface[]
   type?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.EnumNotificationCategoryFieldUpdateOperationsInput | $Enums.NotificationCategory
+  section?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   title?: Prisma.StringFieldUpdateOperationsInput | string
   message?: Prisma.StringFieldUpdateOperationsInput | string
+  context?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  link?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  branchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   entityType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   entityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dedupeKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   taskId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   readAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   acknowledgedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   resolvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   resolvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -956,12 +1444,20 @@ export type NotificationUncheckedUpdateManyWithoutUserInput = {
   priority?: Prisma.EnumNotificationPriorityFieldUpdateOperationsInput | $Enums.NotificationPriority
   surfaces?: Prisma.NotificationUpdatesurfacesInput | $Enums.NotificationSurface[]
   type?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.EnumNotificationCategoryFieldUpdateOperationsInput | $Enums.NotificationCategory
+  section?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   title?: Prisma.StringFieldUpdateOperationsInput | string
   message?: Prisma.StringFieldUpdateOperationsInput | string
+  context?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  link?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  branchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   entityType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   entityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dedupeKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   taskId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   readAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   acknowledgedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   resolvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   resolvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -973,14 +1469,22 @@ export type NotificationUpdateWithoutResolvedByInput = {
   priority?: Prisma.EnumNotificationPriorityFieldUpdateOperationsInput | $Enums.NotificationPriority
   surfaces?: Prisma.NotificationUpdatesurfacesInput | $Enums.NotificationSurface[]
   type?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.EnumNotificationCategoryFieldUpdateOperationsInput | $Enums.NotificationCategory
+  section?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   title?: Prisma.StringFieldUpdateOperationsInput | string
   message?: Prisma.StringFieldUpdateOperationsInput | string
+  context?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  link?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   entityType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   entityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dedupeKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   readAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   acknowledgedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   resolvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  branch?: Prisma.BranchUpdateOneWithoutNotificationsNestedInput
   user?: Prisma.UserUpdateOneRequiredWithoutNotificationsNestedInput
   task?: Prisma.TaskUpdateOneWithoutNotificationsNestedInput
 }
@@ -991,12 +1495,20 @@ export type NotificationUncheckedUpdateWithoutResolvedByInput = {
   priority?: Prisma.EnumNotificationPriorityFieldUpdateOperationsInput | $Enums.NotificationPriority
   surfaces?: Prisma.NotificationUpdatesurfacesInput | $Enums.NotificationSurface[]
   type?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.EnumNotificationCategoryFieldUpdateOperationsInput | $Enums.NotificationCategory
+  section?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   title?: Prisma.StringFieldUpdateOperationsInput | string
   message?: Prisma.StringFieldUpdateOperationsInput | string
+  context?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  link?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  branchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   entityType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   entityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dedupeKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   taskId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   readAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   acknowledgedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   resolvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1008,12 +1520,20 @@ export type NotificationUncheckedUpdateManyWithoutResolvedByInput = {
   priority?: Prisma.EnumNotificationPriorityFieldUpdateOperationsInput | $Enums.NotificationPriority
   surfaces?: Prisma.NotificationUpdatesurfacesInput | $Enums.NotificationSurface[]
   type?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.EnumNotificationCategoryFieldUpdateOperationsInput | $Enums.NotificationCategory
+  section?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   title?: Prisma.StringFieldUpdateOperationsInput | string
   message?: Prisma.StringFieldUpdateOperationsInput | string
+  context?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  link?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  branchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   entityType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   entityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dedupeKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   taskId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   readAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   acknowledgedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   resolvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1025,11 +1545,19 @@ export type NotificationCreateManyTaskInput = {
   priority?: $Enums.NotificationPriority
   surfaces?: Prisma.NotificationCreatesurfacesInput | $Enums.NotificationSurface[]
   type: string
+  category?: $Enums.NotificationCategory
+  section?: string | null
   title: string
   message: string
+  context?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  link?: string | null
+  dueAt?: Date | string | null
+  branchId?: string | null
   entityType?: string | null
   entityId?: string | null
+  dedupeKey?: string | null
   readAt?: Date | string | null
+  archivedAt?: Date | string | null
   acknowledgedAt?: Date | string | null
   resolvedAt?: Date | string | null
   resolvedById?: string | null
@@ -1041,14 +1569,22 @@ export type NotificationUpdateWithoutTaskInput = {
   priority?: Prisma.EnumNotificationPriorityFieldUpdateOperationsInput | $Enums.NotificationPriority
   surfaces?: Prisma.NotificationUpdatesurfacesInput | $Enums.NotificationSurface[]
   type?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.EnumNotificationCategoryFieldUpdateOperationsInput | $Enums.NotificationCategory
+  section?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   title?: Prisma.StringFieldUpdateOperationsInput | string
   message?: Prisma.StringFieldUpdateOperationsInput | string
+  context?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  link?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   entityType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   entityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dedupeKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   readAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   acknowledgedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   resolvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  branch?: Prisma.BranchUpdateOneWithoutNotificationsNestedInput
   user?: Prisma.UserUpdateOneRequiredWithoutNotificationsNestedInput
   resolvedBy?: Prisma.UserUpdateOneWithoutNotificationsResolvedNestedInput
 }
@@ -1059,11 +1595,19 @@ export type NotificationUncheckedUpdateWithoutTaskInput = {
   priority?: Prisma.EnumNotificationPriorityFieldUpdateOperationsInput | $Enums.NotificationPriority
   surfaces?: Prisma.NotificationUpdatesurfacesInput | $Enums.NotificationSurface[]
   type?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.EnumNotificationCategoryFieldUpdateOperationsInput | $Enums.NotificationCategory
+  section?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   title?: Prisma.StringFieldUpdateOperationsInput | string
   message?: Prisma.StringFieldUpdateOperationsInput | string
+  context?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  link?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  branchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   entityType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   entityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dedupeKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   readAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   acknowledgedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   resolvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   resolvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1076,11 +1620,19 @@ export type NotificationUncheckedUpdateManyWithoutTaskInput = {
   priority?: Prisma.EnumNotificationPriorityFieldUpdateOperationsInput | $Enums.NotificationPriority
   surfaces?: Prisma.NotificationUpdatesurfacesInput | $Enums.NotificationSurface[]
   type?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.EnumNotificationCategoryFieldUpdateOperationsInput | $Enums.NotificationCategory
+  section?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   title?: Prisma.StringFieldUpdateOperationsInput | string
   message?: Prisma.StringFieldUpdateOperationsInput | string
+  context?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  link?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  branchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   entityType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   entityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dedupeKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   readAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   acknowledgedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   resolvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   resolvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1095,16 +1647,25 @@ export type NotificationSelect<ExtArgs extends runtime.Types.Extensions.Internal
   priority?: boolean
   surfaces?: boolean
   type?: boolean
+  category?: boolean
+  section?: boolean
   title?: boolean
   message?: boolean
+  context?: boolean
+  link?: boolean
+  dueAt?: boolean
+  branchId?: boolean
   entityType?: boolean
   entityId?: boolean
+  dedupeKey?: boolean
   taskId?: boolean
   readAt?: boolean
+  archivedAt?: boolean
   acknowledgedAt?: boolean
   resolvedAt?: boolean
   resolvedById?: boolean
   createdAt?: boolean
+  branch?: boolean | Prisma.Notification$branchArgs<ExtArgs>
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   task?: boolean | Prisma.Notification$taskArgs<ExtArgs>
   resolvedBy?: boolean | Prisma.Notification$resolvedByArgs<ExtArgs>
@@ -1116,16 +1677,25 @@ export type NotificationSelectCreateManyAndReturn<ExtArgs extends runtime.Types.
   priority?: boolean
   surfaces?: boolean
   type?: boolean
+  category?: boolean
+  section?: boolean
   title?: boolean
   message?: boolean
+  context?: boolean
+  link?: boolean
+  dueAt?: boolean
+  branchId?: boolean
   entityType?: boolean
   entityId?: boolean
+  dedupeKey?: boolean
   taskId?: boolean
   readAt?: boolean
+  archivedAt?: boolean
   acknowledgedAt?: boolean
   resolvedAt?: boolean
   resolvedById?: boolean
   createdAt?: boolean
+  branch?: boolean | Prisma.Notification$branchArgs<ExtArgs>
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   task?: boolean | Prisma.Notification$taskArgs<ExtArgs>
   resolvedBy?: boolean | Prisma.Notification$resolvedByArgs<ExtArgs>
@@ -1137,16 +1707,25 @@ export type NotificationSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.
   priority?: boolean
   surfaces?: boolean
   type?: boolean
+  category?: boolean
+  section?: boolean
   title?: boolean
   message?: boolean
+  context?: boolean
+  link?: boolean
+  dueAt?: boolean
+  branchId?: boolean
   entityType?: boolean
   entityId?: boolean
+  dedupeKey?: boolean
   taskId?: boolean
   readAt?: boolean
+  archivedAt?: boolean
   acknowledgedAt?: boolean
   resolvedAt?: boolean
   resolvedById?: boolean
   createdAt?: boolean
+  branch?: boolean | Prisma.Notification$branchArgs<ExtArgs>
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   task?: boolean | Prisma.Notification$taskArgs<ExtArgs>
   resolvedBy?: boolean | Prisma.Notification$resolvedByArgs<ExtArgs>
@@ -1158,30 +1737,41 @@ export type NotificationSelectScalar = {
   priority?: boolean
   surfaces?: boolean
   type?: boolean
+  category?: boolean
+  section?: boolean
   title?: boolean
   message?: boolean
+  context?: boolean
+  link?: boolean
+  dueAt?: boolean
+  branchId?: boolean
   entityType?: boolean
   entityId?: boolean
+  dedupeKey?: boolean
   taskId?: boolean
   readAt?: boolean
+  archivedAt?: boolean
   acknowledgedAt?: boolean
   resolvedAt?: boolean
   resolvedById?: boolean
   createdAt?: boolean
 }
 
-export type NotificationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "priority" | "surfaces" | "type" | "title" | "message" | "entityType" | "entityId" | "taskId" | "readAt" | "acknowledgedAt" | "resolvedAt" | "resolvedById" | "createdAt", ExtArgs["result"]["notification"]>
+export type NotificationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "priority" | "surfaces" | "type" | "category" | "section" | "title" | "message" | "context" | "link" | "dueAt" | "branchId" | "entityType" | "entityId" | "dedupeKey" | "taskId" | "readAt" | "archivedAt" | "acknowledgedAt" | "resolvedAt" | "resolvedById" | "createdAt", ExtArgs["result"]["notification"]>
 export type NotificationInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  branch?: boolean | Prisma.Notification$branchArgs<ExtArgs>
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   task?: boolean | Prisma.Notification$taskArgs<ExtArgs>
   resolvedBy?: boolean | Prisma.Notification$resolvedByArgs<ExtArgs>
 }
 export type NotificationIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  branch?: boolean | Prisma.Notification$branchArgs<ExtArgs>
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   task?: boolean | Prisma.Notification$taskArgs<ExtArgs>
   resolvedBy?: boolean | Prisma.Notification$resolvedByArgs<ExtArgs>
 }
 export type NotificationIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  branch?: boolean | Prisma.Notification$branchArgs<ExtArgs>
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   task?: boolean | Prisma.Notification$taskArgs<ExtArgs>
   resolvedBy?: boolean | Prisma.Notification$resolvedByArgs<ExtArgs>
@@ -1190,6 +1780,7 @@ export type NotificationIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types
 export type $NotificationPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Notification"
   objects: {
+    branch: Prisma.$BranchPayload<ExtArgs> | null
     user: Prisma.$UserPayload<ExtArgs>
     task: Prisma.$TaskPayload<ExtArgs> | null
     resolvedBy: Prisma.$UserPayload<ExtArgs> | null
@@ -1200,12 +1791,20 @@ export type $NotificationPayload<ExtArgs extends runtime.Types.Extensions.Intern
     priority: $Enums.NotificationPriority
     surfaces: $Enums.NotificationSurface[]
     type: string
+    category: $Enums.NotificationCategory
+    section: string | null
     title: string
     message: string
+    context: runtime.JsonValue | null
+    link: string | null
+    dueAt: Date | null
+    branchId: string | null
     entityType: string | null
     entityId: string | null
+    dedupeKey: string | null
     taskId: string | null
     readAt: Date | null
+    archivedAt: Date | null
     acknowledgedAt: Date | null
     resolvedAt: Date | null
     resolvedById: string | null
@@ -1604,6 +2203,7 @@ readonly fields: NotificationFieldRefs;
  */
 export interface Prisma__NotificationClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  branch<T extends Prisma.Notification$branchArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Notification$branchArgs<ExtArgs>>): Prisma.Prisma__BranchClient<runtime.Types.Result.GetResult<Prisma.$BranchPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   user<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   task<T extends Prisma.Notification$taskArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Notification$taskArgs<ExtArgs>>): Prisma.Prisma__TaskClient<runtime.Types.Result.GetResult<Prisma.$TaskPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   resolvedBy<T extends Prisma.Notification$resolvedByArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Notification$resolvedByArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
@@ -1641,12 +2241,20 @@ export interface NotificationFieldRefs {
   readonly priority: Prisma.FieldRef<"Notification", 'NotificationPriority'>
   readonly surfaces: Prisma.FieldRef<"Notification", 'NotificationSurface[]'>
   readonly type: Prisma.FieldRef<"Notification", 'String'>
+  readonly category: Prisma.FieldRef<"Notification", 'NotificationCategory'>
+  readonly section: Prisma.FieldRef<"Notification", 'String'>
   readonly title: Prisma.FieldRef<"Notification", 'String'>
   readonly message: Prisma.FieldRef<"Notification", 'String'>
+  readonly context: Prisma.FieldRef<"Notification", 'Json'>
+  readonly link: Prisma.FieldRef<"Notification", 'String'>
+  readonly dueAt: Prisma.FieldRef<"Notification", 'DateTime'>
+  readonly branchId: Prisma.FieldRef<"Notification", 'String'>
   readonly entityType: Prisma.FieldRef<"Notification", 'String'>
   readonly entityId: Prisma.FieldRef<"Notification", 'String'>
+  readonly dedupeKey: Prisma.FieldRef<"Notification", 'String'>
   readonly taskId: Prisma.FieldRef<"Notification", 'String'>
   readonly readAt: Prisma.FieldRef<"Notification", 'DateTime'>
+  readonly archivedAt: Prisma.FieldRef<"Notification", 'DateTime'>
   readonly acknowledgedAt: Prisma.FieldRef<"Notification", 'DateTime'>
   readonly resolvedAt: Prisma.FieldRef<"Notification", 'DateTime'>
   readonly resolvedById: Prisma.FieldRef<"Notification", 'String'>
@@ -2049,6 +2657,25 @@ export type NotificationDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.
    * Limit how many Notifications to delete.
    */
   limit?: number
+}
+
+/**
+ * Notification.branch
+ */
+export type Notification$branchArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Branch
+   */
+  select?: Prisma.BranchSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Branch
+   */
+  omit?: Prisma.BranchOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.BranchInclude<ExtArgs> | null
+  where?: Prisma.BranchWhereInput
 }
 
 /**

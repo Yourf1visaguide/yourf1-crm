@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 
 import { requirePermission } from "@/lib/auth/require-permission";
+import { assertEmployeesInActorBranches } from "@/features/users/services/employee-access";
 
 import {
   getEmployeeProfile,
@@ -19,9 +20,16 @@ type EmployeeProfilePageProps = {
 export default async function EmployeeProfilePage({
   params,
 }: EmployeeProfilePageProps) {
-  await requirePermission("EMPLOYEE_READ");
+  const actor = await requirePermission("EMPLOYEE_READ");
 
   const { employeeId } = await params;
+
+  // Employees outside the viewer's branches show as "not found".
+  try {
+    await assertEmployeesInActorBranches(actor, [employeeId], "read");
+  } catch {
+    notFound();
+  }
 
   const employee = await getEmployeeProfile(employeeId);
 

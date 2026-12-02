@@ -18,6 +18,7 @@ import type {
 } from "../types";
 
 import IntegrationActions from "./integration-actions";
+import { providerLabel } from "../provider-config";
 
 const columnHelper =
   createColumnHelper<
@@ -31,19 +32,6 @@ type ColumnHandlers = {
   onDelete: (integration: BranchIntegrationListItem) => void;
   onToggle: (integration: BranchIntegrationListItem) => void;
 };
-
-function providerLabel(provider: string) {
-  switch (provider) {
-    case "SUKAM_IVR":
-      return "Sukam IVR";
-
-    case "META_WHATSAPP":
-      return "Meta WhatsApp";
-
-    default:
-      return provider;
-  }
-}
 
 export function createIntegrationColumns(
   handlers: ColumnHandlers,
@@ -94,7 +82,8 @@ export function createIntegrationColumns(
       enableSorting: false,
       cell: ({ row }) => (
         <span className="whitespace-nowrap">
-          {row.original.phoneNumber}
+          {/* Lead Ads have no phone number. */}
+          {row.original.phoneNumber ?? "—"}
         </span>
       ),
     }),

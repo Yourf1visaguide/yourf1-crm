@@ -13,6 +13,7 @@ import {
   updateEmployee,
 } from "@/features/users/services/employee-service";
 import { requirePermission } from "@/lib/auth/require-permission";
+import { assertEmployeesInActorBranches } from "@/features/users/services/employee-access";
 type RouteContext = {
   params: Promise<{
     employeeId: string;
@@ -29,6 +30,8 @@ export async function PATCH(
     );
 
     const { employeeId } = await params;
+
+    await assertEmployeesInActorBranches(actor, [employeeId], "write");
 
     const body = await request.json();
 

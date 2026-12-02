@@ -16,8 +16,11 @@ import { AlertCircle, RefreshCw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { DataTableSkeleton } from "./data-table-skelton";
 import { useUserSheet } from "../store/use-user-sheet";
+import { useBranchContext } from "@/providers/branch-provider";
+import { useBranchWriteGuard } from "@/hooks/use-branch-write-guard";
+import { usePermission } from "@/hooks/use-permission";
 
-export function UsersTable() {
+export function UsersTable({ from, to }: { from: string; to: string }) {
   const [rowSelection, setRowSelection] = React.useState<RowSelectionState>({});
 
   const { openConfirm } = useConfirmDialog();
@@ -36,7 +39,29 @@ export function UsersTable() {
 
   const sortOrder = sort?.desc ? "desc" : "asc";
 
+  const { selectedBranchId, isReady: branchReady } = useBranchContext();
+  const { guard, isBranchReadOnly } = useBranchWriteGuard();
+
+  // Buttons only for people whose role allows the action (the API checks again).
+  const canCreate = usePermission("EMPLOYEE_CREATE");
+  const canDeactivate = usePermission("EMPLOYEE_DEACTIVE");
+  const visibleColumns = React.useMemo(
+    () => (canDeactivate ? columns : columns.filter((column) => column.id !== "select")),
+    [canDeactivate],
+  );
+
+  // A new branch or date range is a new result set: drop selection, return to page 1.
+  const filterKey = `${selectedBranchId}|${from}|${to}`;
+  const [previousFilterKey, setPreviousFilterKey] = React.useState(filterKey);
+  if (previousFilterKey !== filterKey) {
+    setPreviousFilterKey(filterKey);
+    setRowSelection({});
+    setPagination((previous) => ({ ...previous, pageIndex: 0 }));
+  }
+
   const { data, isPending, isFetching, isError, refetch } = useEmployees({
+    from,
+    to,
     pageIndex: pagination.pageIndex,
     pageSize: pagination.pageSize,
     search,
@@ -52,7 +77,14 @@ export function UsersTable() {
       return;
     }
 
-    openConfirm({
+    // In "All branches" a selected row may belong to an inactive branch.
+    const readOnlyRow = data?.employees.find(
+      (employee) =>
+        employeeIds.includes(employee.id) &&
+        isBranchReadOnly(employee.user.branchId),
+    );
+
+    guard(() => openConfirm({
       title: `Deactivate ${employeeIds.length} employee${
         employeeIds.length === 1 ? "" : "s"
       }?`,
@@ -70,9 +102,17 @@ export function UsersTable() {
 
         setRowSelection({});
       },
-    });
+    }), readOnlyRow?.user.branchId);
   }
   const onOpen = useUserSheet((state) => state.onOpen);
+
+  if (branchReady && selectedBranchId === null) {
+    return (
+      <div className="flex min-h-[320px] items-center justify-center rounded-xl border bg-card px-6 text-center text-sm text-muted-foreground">
+        No branch is assigned to your account. Ask an administrator for branch access.
+      </div>
+    );
+  }
 
   if (isPending) {
     return <DataTableSkeleton />;
@@ -119,12 +159,14 @@ export function UsersTable() {
           <p className="text-sm text-muted-foreground">"Manage employees, roles, schedules and access."</p>
         </div>
 
-        <Button size="default" onClick={() => onOpen("new")} className="w-full sm:w-auto">
-          Add Employee
-        </Button>
+        {canCreate && (
+          <Button size="default" onClick={() => guard(() => onOpen("new"))} className="w-full sm:w-auto">
+            Add Employee
+          </Button>
+        )}
       </div>
       <DataTable
-        columns={columns}
+        columns={visibleColumns}
         data={data?.employees ?? []}
 
         rowSelection={rowSelection}
@@ -132,7 +174,9 @@ export function UsersTable() {
 
         getRowId={(row) => row.id}
 
-        onDeleteSelected={handleDeactivateSelected}
+        // Checkboxes + "Deactivate" only for people allowed to deactivate (Admin, HR).
+        showDeleteAction={canDeactivate}
+        onDeleteSelected={canDeactivate ? handleDeactivateSelected : undefined}
         deleteLabel="Deactivate"
 
         manualPagination

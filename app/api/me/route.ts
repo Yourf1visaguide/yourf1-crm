@@ -33,6 +33,7 @@ export async function GET() {
         isActive: true,
         roles: true,
         branchId: true,
+        branch: { select: { isActive: true } },
         branchAccesses: { select: { branchId: true } },
 
         employee: {
@@ -62,7 +63,18 @@ export async function GET() {
       );
     }
 
-    return successResponse(user, {
+    const { branch, ...currentUser } = user;
+
+    // Same lockout as requirePermission: non-admins with an inactive primary branch.
+    if (branch && !branch.isActive && !user.roles.includes("ADMIN")) {
+      throw new ApiError(
+        "BRANCH_INACTIVE",
+        "Your branch has been deactivated. Please contact an administrator.",
+        403,
+      );
+    }
+
+    return successResponse(currentUser, {
       message: "User fetched successfully",
     });
   } catch (error) {

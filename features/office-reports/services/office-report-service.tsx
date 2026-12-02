@@ -4,6 +4,8 @@ import { Prisma } from "@/prisma/generated/prisma/client";
 
 import { prisma } from "@/lib/prisma";
 import { ApiError } from "@/lib/api-error";
+import { notify } from "@/lib/notifications/notify";
+import { writeAudit } from "@/lib/audit/audit";
 
 import type {
   CreateOfficeReportInput,
@@ -26,9 +28,11 @@ const CHECKLIST_BY_KEY = new Map(
   ]),
 );
 
+// branchId is always the creator's primary branch (set by the route, never the client).
 export async function createOfficeReport(
   data: CreateOfficeReportInput,
   createdById: string,
+  branchId: string,
 ) {
   // const reportDate = dateOnly(data.reportDate);
   const officeDate = todayOfficeDate();
@@ -43,7 +47,7 @@ export async function createOfficeReport(
   const existingReport =
     await prisma.officeDailyReport.findUnique({
       where: {
-        reportDate,
+        branchId_reportDate: { branchId, reportDate },
       },
 
       select: {
@@ -54,7 +58,7 @@ export async function createOfficeReport(
   if (existingReport) {
     throw new ApiError(
       "CONFLICT",
-      "An office report already exists for this date.",
+      "Your office already has a report for this date.",
       409,
     );
   }
@@ -74,6 +78,8 @@ export async function createOfficeReport(
                 id: createdById,
               },
             },
+
+            branch: { connect: { id: branchId } },
 
             checks: {
               create: data.checks.map((check) => {
@@ -143,6 +149,27 @@ export async function createOfficeReport(
           },
         });
 
+      await writeAudit(tx, {
+        actorId: createdById,
+        action: "OFFICE_REPORT_SUBMITTED",
+        entityType: "OfficeDailyReport",
+        entityId: report.id,
+        metadata: { branchId, reportDate: officeDate, issues: report.checks.filter((check) => check.status !== "OK").length },
+      });
+
+      // Same transaction: no notification if the report is not saved.
+      const branch = await tx.branch.findUnique({ where: { id: branchId }, select: { name: true } });
+      await notify(tx, {
+        event: "OFFICE_REPORT_SUBMITTED",
+        title: "Office report submitted",
+        message: `${report.createdBy.name} submitted the daily office report.`,
+        branchId,
+        actorId: createdById,
+        context: { branchName: branch?.name ?? null, detail: officeDate },
+        link: "/office-reports",
+        entity: { type: "OfficeDailyReport", id: report.id },
+      });
+
       return report;
     });
   } catch (error) {
@@ -150,7 +177,7 @@ export async function createOfficeReport(
      * Preflight checks cannot protect against two requests
      * arriving at the same time.
      *
-     * @@unique([reportDate]) is the final protection.
+     * @@unique([branchId, reportDate]) is the final protection.
      */
     if (
       error instanceof
@@ -159,7 +186,7 @@ export async function createOfficeReport(
       if (error.code === "P2002") {
         throw new ApiError(
           "CONFLICT",
-          "An office report already exists for this date.",
+          "Your office already has a report for this date.",
           409,
         );
       }
@@ -187,13 +214,16 @@ export async function createOfficeReport(
 }
 
 
+// accessibleBranchIds null = unrestricted (admin).
 export async function getOfficeReportById(
   reportId: string,
+  accessibleBranchIds: string[] | null,
 ) {
   const report =
-    await prisma.officeDailyReport.findUnique({
+    await prisma.officeDailyReport.findFirst({
       where: {
         id: reportId,
+        ...(accessibleBranchIds ? { branchId: { in: accessibleBranchIds } } : {}),
       },
 
       select: {

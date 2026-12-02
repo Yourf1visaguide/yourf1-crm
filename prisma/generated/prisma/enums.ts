@@ -241,6 +241,14 @@ export const LeadAssignmentType = {
 export type LeadAssignmentType = (typeof LeadAssignmentType)[keyof typeof LeadAssignmentType]
 
 
+export const LeadAssignmentSource = {
+  USER: 'USER',
+  SYSTEM: 'SYSTEM'
+} as const
+
+export type LeadAssignmentSource = (typeof LeadAssignmentSource)[keyof typeof LeadAssignmentSource]
+
+
 export const LeadCallOutcome = {
   NOT_PICKED: 'NOT_PICKED',
   ANSWERED: 'ANSWERED',
@@ -442,6 +450,17 @@ export const NotificationSurface = {
 export type NotificationSurface = (typeof NotificationSurface)[keyof typeof NotificationSurface]
 
 
+export const NotificationCategory = {
+  LEADS: 'LEADS',
+  APPLICATIONS: 'APPLICATIONS',
+  FINANCE: 'FINANCE',
+  TASKS: 'TASKS',
+  SYSTEM: 'SYSTEM'
+} as const
+
+export type NotificationCategory = (typeof NotificationCategory)[keyof typeof NotificationCategory]
+
+
 export const ApplicationDocumentStatus = {
   PENDING: 'PENDING',
   MISSING: 'MISSING',
@@ -581,24 +600,33 @@ export const WhatsAppChannelProvider = {
 export type WhatsAppChannelProvider = (typeof WhatsAppChannelProvider)[keyof typeof WhatsAppChannelProvider]
 
 
-export const WhatsAppConversationStatus = {
+export const ConversationStatus = {
   OPEN: 'OPEN',
   PENDING: 'PENDING',
   CLOSED: 'CLOSED'
 } as const
 
-export type WhatsAppConversationStatus = (typeof WhatsAppConversationStatus)[keyof typeof WhatsAppConversationStatus]
+export type ConversationStatus = (typeof ConversationStatus)[keyof typeof ConversationStatus]
 
 
-export const WhatsAppMessageDirection = {
+export const ConversationChannel = {
+  WHATSAPP: 'WHATSAPP',
+  FACEBOOK_LEAD: 'FACEBOOK_LEAD',
+  INSTAGRAM_LEAD: 'INSTAGRAM_LEAD'
+} as const
+
+export type ConversationChannel = (typeof ConversationChannel)[keyof typeof ConversationChannel]
+
+
+export const MessageDirection = {
   INBOUND: 'INBOUND',
   OUTBOUND: 'OUTBOUND'
 } as const
 
-export type WhatsAppMessageDirection = (typeof WhatsAppMessageDirection)[keyof typeof WhatsAppMessageDirection]
+export type MessageDirection = (typeof MessageDirection)[keyof typeof MessageDirection]
 
 
-export const WhatsAppMessageType = {
+export const MessageType = {
   TEXT: 'TEXT',
   IMAGE: 'IMAGE',
   DOCUMENT: 'DOCUMENT',
@@ -607,13 +635,14 @@ export const WhatsAppMessageType = {
   LOCATION: 'LOCATION',
   INTERACTIVE: 'INTERACTIVE',
   TEMPLATE: 'TEMPLATE',
+  FORM_SUBMISSION: 'FORM_SUBMISSION',
   OTHER: 'OTHER'
 } as const
 
-export type WhatsAppMessageType = (typeof WhatsAppMessageType)[keyof typeof WhatsAppMessageType]
+export type MessageType = (typeof MessageType)[keyof typeof MessageType]
 
 
-export const WhatsAppMessageStatus = {
+export const MessageStatus = {
   RECEIVED: 'RECEIVED',
   PENDING: 'PENDING',
   SENT: 'SENT',
@@ -622,7 +651,7 @@ export const WhatsAppMessageStatus = {
   FAILED: 'FAILED'
 } as const
 
-export type WhatsAppMessageStatus = (typeof WhatsAppMessageStatus)[keyof typeof WhatsAppMessageStatus]
+export type MessageStatus = (typeof MessageStatus)[keyof typeof MessageStatus]
 
 
 export const LanguageCourseType = {
@@ -678,7 +707,30 @@ export type TouristPrepStatus = (typeof TouristPrepStatus)[keyof typeof TouristP
 
 export const IntegrationProvider = {
   SUKAM_IVR: 'SUKAM_IVR',
-  META_WHATSAPP: 'META_WHATSAPP'
+  META_WHATSAPP: 'META_WHATSAPP',
+  META_LEAD_ADS: 'META_LEAD_ADS'
 } as const
 
 export type IntegrationProvider = (typeof IntegrationProvider)[keyof typeof IntegrationProvider]
+
+
+export const InboundEventSource = {
+  META: 'META',
+  SUKAM: 'SUKAM',
+  DEV_TEST: 'DEV_TEST'
+} as const
+
+export type InboundEventSource = (typeof InboundEventSource)[keyof typeof InboundEventSource]
+
+
+export const InboundEventStatus = {
+  RECEIVED: 'RECEIVED',
+  PROCESSED: 'PROCESSED',
+  KNOWN_CONTACT: 'KNOWN_CONTACT',
+  IGNORED: 'IGNORED',
+  UNROUTED: 'UNROUTED',
+  BRANCH_INACTIVE: 'BRANCH_INACTIVE',
+  FAILED: 'FAILED'
+} as const
+
+export type InboundEventStatus = (typeof InboundEventStatus)[keyof typeof InboundEventStatus]

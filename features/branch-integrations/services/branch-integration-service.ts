@@ -1,15 +1,19 @@
 import "server-only";
 
 import { prisma } from "@/lib/prisma";
+import { writeAudit } from "@/lib/audit/audit";
 import { ApiError } from "@/lib/api-error";
+import type { Prisma } from "@/prisma/generated/prisma/client";
 import {
   encryptIntegrationCredentials,
   decryptIntegrationCredentials,
 } from "@/lib/security/integration-encryption";
-import type {
-  CreateBranchIntegrationInput,
-  UpdateBranchIntegrationInput,
+import {
+  credentialKeysIssue,
+  type CreateBranchIntegrationInput,
+  type UpdateBranchIntegrationInput,
 } from "../schemas/branch-integration-schema";
+import { PROVIDER_CONFIG } from "../provider-config";
 
 function isPrismaUniqueError(error: unknown): boolean {
   return (
@@ -41,7 +45,8 @@ function toSafeEndpoint(endpoint: {
   branchId: string;
   provider: string;
   displayName: string;
-  phoneNumber: string;
+  // NULL for Lead Ads endpoints (identified by Form ID).
+  phoneNumber: string | null;
   providerEndpointId: string;
   providerAccountId: string | null;
   credentialsEncrypted: string;
@@ -77,25 +82,52 @@ export async function listBranchIntegrations(branchId: string) {
   return endpoints.map(toSafeEndpoint);
 }
 
+// Audit entries never contain credential values, only whether they changed.
+function integrationAudit(
+  tx: Prisma.TransactionClient,
+  actorId: string,
+  action: "INTEGRATION_CREATED" | "INTEGRATION_UPDATED" | "INTEGRATION_DELETED",
+  endpoint: { id: string; branchId: string; provider: string; displayName: string },
+  extra: Prisma.InputJsonObject = {},
+) {
+  return writeAudit(tx, {
+    actorId,
+    action,
+    entityType: "BranchIntegrationEndpoint",
+    entityId: endpoint.id,
+    branchId: endpoint.branchId,
+    metadata: { provider: endpoint.provider, displayName: endpoint.displayName, ...extra },
+  });
+}
+
 export async function createBranchIntegration(
   input: CreateBranchIntegrationInput,
+  actorId: string,
 ) {
   try {
     const credentialsEncrypted =
       encryptIntegrationCredentials(input.credentials);
 
-    const endpoint =
-      await prisma.branchIntegrationEndpoint.create({
+    const endpoint = await prisma.$transaction(async (tx) => {
+      const created = await tx.branchIntegrationEndpoint.create({
         data: {
           branchId: input.branchId,
           provider: input.provider,
           displayName: input.displayName,
-          phoneNumber: input.phoneNumber,
+          // Lead Ads have no business phone (identified by Form ID).
+          phoneNumber: PROVIDER_CONFIG[input.provider].phone ? input.phoneNumber ?? null : null,
           providerEndpointId: input.providerEndpointId,
           providerAccountId: input.providerAccountId ?? null,
           credentialsEncrypted,
         },
       });
+
+      await integrationAudit(tx, actorId, "INTEGRATION_CREATED", created, {
+        providerEndpointId: created.providerEndpointId,
+      });
+
+      return created;
+    });
 
     return toSafeEndpoint(endpoint);
   } catch (error) {
@@ -106,6 +138,7 @@ export async function createBranchIntegration(
 export async function updateBranchIntegration(
   id: string,
   input: UpdateBranchIntegrationInput,
+  actorId: string,
 ) {
   try {
     const existing =
@@ -121,8 +154,31 @@ export async function updateBranchIntegration(
       );
     }
 
-    const endpoint =
-      await prisma.branchIntegrationEndpoint.update({
+    // Provider-specific rules, checked against the stored (unchangeable) provider.
+    const config = PROVIDER_CONFIG[existing.provider];
+    const nextPhone = input.phoneNumber !== undefined ? input.phoneNumber : existing.phoneNumber;
+    const nextAccountId = input.providerAccountId !== undefined ? input.providerAccountId : existing.providerAccountId;
+
+    if (config.phone && !nextPhone) {
+      throw new ApiError("BAD_REQUEST", `Enter the ${config.phone.label}.`, 400);
+    }
+    if (!config.phone && input.phoneNumber) {
+      throw new ApiError("BAD_REQUEST", "This provider does not use a phone number.", 400);
+    }
+    if (config.accountId.required && !nextAccountId) {
+      throw new ApiError("BAD_REQUEST", `Enter the ${config.accountId.label}.`, 400);
+    }
+    const credentialIssue = input.credentials ? credentialKeysIssue(existing.provider, input.credentials) : null;
+    if (credentialIssue) {
+      throw new ApiError("BAD_REQUEST", credentialIssue, 400);
+    }
+
+    const changedFields = (Object.keys(input) as (keyof UpdateBranchIntegrationInput)[]).filter(
+      (key) => key !== "credentials" && input[key] !== undefined && input[key] !== existing[key],
+    );
+
+    const endpoint = await prisma.$transaction(async (tx) => {
+      const updated = await tx.branchIntegrationEndpoint.update({
         where: { id },
         data: {
           ...(input.displayName !== undefined && {
@@ -152,17 +208,25 @@ export async function updateBranchIntegration(
         },
       });
 
+      await integrationAudit(tx, actorId, "INTEGRATION_UPDATED", updated, {
+        changedFields,
+        credentialsRotated: Boolean(input.credentials),
+      });
+
+      return updated;
+    });
+
     return toSafeEndpoint(endpoint);
   } catch (error) {
     handleDatabaseError(error);
   }
 }
 
-export async function deleteBranchIntegration(id: string) {
+export async function deleteBranchIntegration(id: string, actorId: string) {
   const existing =
     await prisma.branchIntegrationEndpoint.findUnique({
       where: { id },
-      select: { id: true },
+      select: { id: true, branchId: true, provider: true, displayName: true, providerEndpointId: true },
     });
 
   if (!existing) {
@@ -173,8 +237,14 @@ export async function deleteBranchIntegration(id: string) {
     );
   }
 
-  await prisma.branchIntegrationEndpoint.delete({
-    where: { id },
+  await prisma.$transaction(async (tx) => {
+    await tx.branchIntegrationEndpoint.delete({
+      where: { id },
+    });
+
+    await integrationAudit(tx, actorId, "INTEGRATION_DELETED", existing, {
+      providerEndpointId: existing.providerEndpointId,
+    });
   });
 
   return { id };

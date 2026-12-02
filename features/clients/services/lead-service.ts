@@ -16,8 +16,12 @@ import {
 
 import { ApiError } from "@/lib/api-error";
 import { prisma } from "@/lib/prisma";
+import { writeAudit } from "@/lib/audit/audit";
 import { dateOnlyUTC } from "@/lib/utils";
 import { getAccessibleBranchIds } from "@/lib/auth/branch-access";
+// Shared with WhatsApp/Facebook/IVR intake so the same person is always the same client.
+import { normalizePhone } from "@/lib/phone/normalize-phone";
+import { notify } from "@/lib/notifications/notify";
 
 import type { CreateLeadInput } from "../schemas/leads-schema";
 
@@ -39,15 +43,6 @@ function code(prefix: string) {
 function clean(value?: string | null): string | null {
   const v = value?.trim();
   return v ? v : null;
-}
-
-/**
- * This canonicalizes punctuation and whitespace only; it intentionally does
- * not infer a country code. Existing records should be normalized by the
- * same rule before relying on the unique database constraint.
- */
-function normalizePhone(value: string): string {
-  return value.replace(/\D/g, "");
 }
 
 function decimal(value?: string | null): Prisma.Decimal | null {
@@ -115,7 +110,7 @@ export async function createLead(data: CreateLeadInput, actor: Actor) {
   const [branch, assignee] = await prisma.$transaction([
     prisma.branch.findUnique({
       where: { id: data.branchId },
-      select: { id: true, isActive: true },
+      select: { id: true, isActive: true, name: true },
     }),
     prisma.user.findUnique({
       where: { id: data.assignedToId },
@@ -136,8 +131,12 @@ export async function createLead(data: CreateLeadInput, actor: Actor) {
     }),
   ]);
 
-  if (!branch?.isActive) {
+  if (!branch) {
     throw new ApiError("NOT_FOUND", "The selected branch is not available.", 404);
+  }
+
+  if (!branch.isActive) {
+    throw new ApiError("BRANCH_READ_ONLY", "This branch is inactive. Its data is read-only.", 403);
   }
 
   const assignmentType = data.assignmentType;
@@ -185,9 +184,14 @@ export async function createLead(data: CreateLeadInput, actor: Actor) {
     );
   }
 
+  // E.164 (+91...). Foreign numbers need their "+country code".
   const normalizedPhone = normalizePhone(data.phone);
-  if (normalizedPhone.length < 7) {
-    throw new ApiError("BAD_REQUEST", "Enter a valid phone number.", 400);
+  if (!normalizedPhone) {
+    throw new ApiError(
+      "BAD_REQUEST",
+      "Enter a valid phone number. For numbers outside India, include the country code (e.g. +1...).",
+      400,
+    );
   }
 
   const currentAddress = address(
@@ -355,20 +359,44 @@ export async function createLead(data: CreateLeadInput, actor: Actor) {
         },
       });
 
-      await tx.auditLog.create({
-        data: {
-          actorId: actor.id,
-          action: "LEAD_CREATED",
-          entityType: "Lead",
-          entityId: lead.id,
-          metadata: {
-            leadCode: lead.leadCode,
-            clientId: client.id,
-            applicationId: application.id,
-            assignedToId: data.assignedToId,
-            assignmentType,
-          },
+      await writeAudit(tx, {
+        actorId: actor.id,
+        action: "LEAD_CREATED",
+        entityType: "Lead",
+        entityId: lead.id,
+        branchId: branch.id,
+        metadata: {
+          leadCode: lead.leadCode,
+          clientId: client.id,
+          applicationId: application.id,
+          assignedToId: data.assignedToId,
+          assignmentType,
         },
+      });
+
+      // Notifications (same transaction: no notification if the lead is not saved).
+      const studentName = [data.givenName, data.surname].map((part) => part?.trim()).filter(Boolean).join(" ") || null;
+      const context = { studentName, leadCode: lead.leadCode, branchName: branch.name };
+      await notify(tx, {
+        event: "LEAD_NEW",
+        title: "New lead",
+        message: `${studentName ?? "A new client"} was added by reception.`,
+        branchId: data.branchId,
+        actorId: actor.id,
+        context,
+        link: "/clients",
+        entity: { type: "Lead", id: lead.id },
+      });
+      await notify(tx, {
+        event: assignmentType === LeadAssignmentType.TELECALLING ? "LEAD_ASSIGNED_TELECALLING" : "LEAD_ASSIGNED_COUNSELLING",
+        title: "New lead assigned",
+        message: `${studentName ?? "A lead"} has been assigned to you.`,
+        branchId: data.branchId,
+        assigneeIds: [data.assignedToId],
+        actorId: actor.id,
+        context,
+        link: assignmentType === LeadAssignmentType.TELECALLING ? "/telecalling" : "/counselling",
+        entity: { type: "Lead", id: lead.id },
       });
 
       return {

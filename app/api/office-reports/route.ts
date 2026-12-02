@@ -7,6 +7,8 @@ import {
 
 import { ApiError } from "@/lib/api-error";
 import { requirePermission } from "@/lib/auth/require-permission";
+import { resolveRequestBranchContext } from "@/lib/auth/resolve-branch-context";
+import { assertBranchWritable } from "@/lib/auth/branch-access";
 
 import { officeReportListQuerySchema } from "@/features/office-reports/schemas/office-report-list-query-schema";
 import { createOfficeReportSchema, } from "@/features/office-reports/schemas/office-reports-schema";
@@ -34,12 +36,25 @@ export async function POST(
       );
     }
 
+    // A report always belongs to the creator's own office (primary branch).
+    if (!currentUser.branchId) {
+      throw new ApiError(
+        "FORBIDDEN",
+        "Your account has no primary branch, so you cannot create an office report.",
+        403,
+      );
+    }
+
+    // Admins are never locked out, but an inactive office is still read-only.
+    await assertBranchWritable(currentUser.branchId);
+
     const data =
       createOfficeReportSchema.parse(body);
     const report =
       await createOfficeReport(
         data,
         currentUser.id,
+        currentUser.branchId,
       );
 
     return successResponse(report, {
@@ -55,9 +70,11 @@ export async function POST(
 
 export async function GET(request: NextRequest) {
   try {
-    await requirePermission(
+    const actor = await requirePermission(
       "OFFICE_REPORT_READ",
     );
+
+    const branchContext = await resolveRequestBranchContext(request, actor);
 
     const searchParams =
       request.nextUrl.searchParams;
@@ -85,7 +102,7 @@ export async function GET(request: NextRequest) {
       });
 
     const result =
-      await getOfficeReports(query);
+      await getOfficeReports(query, branchContext.branchId);
 
     return successResponse(result, {
       message:

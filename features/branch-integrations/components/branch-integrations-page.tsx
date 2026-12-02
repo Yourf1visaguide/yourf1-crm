@@ -1,6 +1,8 @@
 "use client";
 
 import * as React from "react";
+import Link from "next/link";
+import { Activity } from "lucide-react";
 
 import  Container  from "@/components/resuable-components/container";
 
@@ -18,6 +20,7 @@ import {
 import { DataTableSkeleton } from "@/features/users/components/data-table-skelton";
 
 import { useBranchContext } from "@/providers/branch-provider";
+import { useBranchWriteGuard } from "@/hooks/use-branch-write-guard";
 
 import {
   useCreateBranchIntegration,
@@ -27,6 +30,7 @@ import {
 
 import IntegrationsTable from "./integrations-table";
 import IntegrationFormSheet from "./integration-form-sheet";
+import { INTEGRATION_PROVIDERS, providerLabel } from "../provider-config";
 
 import type {
   BranchIntegrationListItem,
@@ -37,12 +41,16 @@ import type {
 type SheetMode = "create" | "edit" | "view";
 
 export default function BranchIntegrationsPage() {
+  // The form only offers active branches; inactive ones are read-only.
   const {
     branches,
+    activeBranches,
     selectedBranchId,
     isReady,
     isLoading: isBranchLoading,
   } = useBranchContext();
+
+  const { guard } = useBranchWriteGuard();
 
   const createMutation = useCreateBranchIntegration();
   const updateMutation = useUpdateBranchIntegration();
@@ -58,21 +66,35 @@ export default function BranchIntegrationsPage() {
   const [deleteTarget, setDeleteTarget] =
     React.useState<BranchIntegrationListItem | null>(null);
 
+  // New key per opening: the form remounts and starts from fresh values (no reset effect).
+  const [formSession, setFormSession] = React.useState(0);
+
   function openCreate() {
-    setSelectedIntegration(null);
-    setSheetMode("create");
-    setSheetOpen(true);
+    guard(() => {
+      setSelectedIntegration(null);
+      setSheetMode("create");
+      setFormSession((value) => value + 1);
+      setSheetOpen(true);
+    });
   }
 
   function openEdit(integration: BranchIntegrationListItem) {
-    setSelectedIntegration(integration);
-    setSheetMode("edit");
-    setSheetOpen(true);
+    guard(() => {
+      setSelectedIntegration(integration);
+      setSheetMode("edit");
+      setFormSession((value) => value + 1);
+      setSheetOpen(true);
+    }, integration.branchId);
+  }
+
+  function openDelete(integration: BranchIntegrationListItem) {
+    guard(() => setDeleteTarget(integration), integration.branchId);
   }
 
   function openView(integration: BranchIntegrationListItem) {
     setSelectedIntegration(integration);
     setSheetMode("view");
+    setFormSession((value) => value + 1);
     setSheetOpen(true);
   }
 
@@ -101,12 +123,12 @@ export default function BranchIntegrationsPage() {
   function handleToggle(
     integration: BranchIntegrationListItem,
   ) {
-    updateMutation.mutate({
+    guard(() => updateMutation.mutate({
       id: integration.id,
       data: {
         isActive: !integration.isActive,
       },
-    });
+    }), integration.branchId);
   }
 
   async function handleDelete() {
@@ -152,9 +174,20 @@ export default function BranchIntegrationsPage() {
     <>
       <Container>
         <div className="mb-7">
-          <h1 className="text-2xl font-semibold tracking-tight">
-            Integrations
-          </h1>
+          <div className="flex items-center justify-between gap-3">
+            <h1 className="text-2xl font-semibold tracking-tight">
+              Integrations
+            </h1>
+
+            {/* Admin log of everything providers sent (page itself is admin-only). */}
+            <Link
+              href="/settings/integrations/events"
+              className="inline-flex items-center gap-1.5 rounded-md border px-3 py-1.5 text-sm hover:bg-muted/50"
+            >
+              <Activity className="size-4" />
+              Inbound events
+            </Link>
+          </div>
 
           <p className="mt-2 max-w-2xl text-sm leading-6 text-muted-foreground">
             Manage external provider connections for your branches.
@@ -170,11 +203,11 @@ export default function BranchIntegrationsPage() {
             </p>
 
             <p className="mt-1 text-2xl font-semibold">
-              2
+              {INTEGRATION_PROVIDERS.length}
             </p>
 
             <p className="mt-1 text-xs text-muted-foreground">
-              Sukam IVR and Meta WhatsApp
+              {INTEGRATION_PROVIDERS.map(providerLabel).join(", ")}
             </p>
           </div>
 
@@ -203,16 +236,17 @@ export default function BranchIntegrationsPage() {
           onAdd={openCreate}
           onView={openView}
           onEdit={openEdit}
-          onDelete={setDeleteTarget}
+          onDelete={openDelete}
           onToggle={handleToggle}
         />
       </Container>
 
       <IntegrationFormSheet
+        key={formSession}
         open={sheetOpen}
         mode={sheetMode}
         integration={selectedIntegration}
-        branches={branches}
+        branches={activeBranches}
         defaultBranchId={selectedBranchId}
         isSubmitting={isSubmitting}
         onOpenChange={setSheetOpen}

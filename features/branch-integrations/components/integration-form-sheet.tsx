@@ -35,6 +35,8 @@ import type {
   IntegrationProvider,
 } from "@/prisma/generated/prisma/enums";
 
+import { INTEGRATION_PROVIDERS, PROVIDER_CONFIG, providerLabel } from "../provider-config";
+
 import type {
   BranchIntegrationListItem,
   CreateBranchIntegrationPayload,
@@ -63,10 +65,8 @@ type Props = {
   ) => Promise<void>;
 };
 
-function providerName(provider: IntegrationProvider) {
-  return provider === "SUKAM_IVR"
-    ? "Sukam IVR"
-    : "Meta WhatsApp";
+function isIntegrationProvider(value: unknown): value is IntegrationProvider {
+  return INTEGRATION_PROVIDERS.some((provider) => provider === value);
 }
 
 export default function IntegrationFormSheet({
@@ -82,88 +82,31 @@ export default function IntegrationFormSheet({
   const isView = mode === "view";
   const isEdit = mode === "edit";
 
-  const [provider, setProvider] =
-    React.useState<IntegrationProvider>("SUKAM_IVR");
+  // The page remounts this sheet (new `key`) every time it opens, so initial values come
+  // straight from props; no reset effect is needed.
+  const [provider, setProvider] = React.useState<IntegrationProvider>(
+    integration?.provider ?? "META_WHATSAPP",
+  );
 
-  const [branchId, setBranchId] =
-    React.useState("");
+  const [branchId, setBranchId] = React.useState(
+    integration?.branchId ??
+      (defaultBranchId && defaultBranchId !== "all" ? defaultBranchId : branches[0]?.id ?? ""),
+  );
 
-  const [displayName, setDisplayName] =
-    React.useState("");
+  const [displayName, setDisplayName] = React.useState(integration?.displayName ?? "");
+  const [phoneNumber, setPhoneNumber] = React.useState(integration?.phoneNumber ?? "");
+  const [providerEndpointId, setProviderEndpointId] = React.useState(integration?.providerEndpointId ?? "");
+  const [providerAccountId, setProviderAccountId] = React.useState(integration?.providerAccountId ?? "");
+  const [credential, setCredential] = React.useState("");
+  const [showCredential, setShowCredential] = React.useState(false);
+  const [formError, setFormError] = React.useState<string | null>(null);
 
-  const [phoneNumber, setPhoneNumber] =
-    React.useState("");
-
-  const [providerEndpointId, setProviderEndpointId] =
-    React.useState("");
-
-  const [providerAccountId, setProviderAccountId] =
-    React.useState("");
-
-  const [credential, setCredential] =
-    React.useState("");
-
-  const [showCredential, setShowCredential] =
-    React.useState(false);
-
-  const [formError, setFormError] =
-    React.useState<string | null>(null);
-
-  React.useEffect(() => {
-    if (!open) return;
-
-    setFormError(null);
-    setCredential("");
-    setShowCredential(false);
-
-    if (integration) {
-      setProvider(integration.provider);
-      setBranchId(integration.branchId);
-      setDisplayName(integration.displayName);
-      setPhoneNumber(integration.phoneNumber);
-      setProviderEndpointId(
-        integration.providerEndpointId,
-      );
-      setProviderAccountId(
-        integration.providerAccountId ?? "",
-      );
-    } else {
-      setProvider("SUKAM_IVR");
-      setBranchId(
-        defaultBranchId &&
-          defaultBranchId !== "all"
-          ? defaultBranchId
-          : branches[0]?.id ?? "",
-      );
-      setDisplayName("");
-      setPhoneNumber("");
-      setProviderEndpointId("");
-      setProviderAccountId("");
-    }
-  }, [
-    open,
-    integration,
-    defaultBranchId,
-    branches,
-  ]);
-
-  const isSukam = provider === "SUKAM_IVR";
-
-  const endpointLabel = isSukam
-    ? "Sukam App GUID"
-    : "Meta Phone Number ID";
-
-  const accountLabel = isSukam
-    ? "Provider account ID (optional)"
-    : "WhatsApp Business Account ID";
-
-  const credentialLabel = isSukam
-    ? "Sukam API key"
-    : "Meta permanent access token";
-
-  const credentialPlaceholder = isSukam
-    ? "Enter your Sukam API key"
-    : "Enter your Meta access token";
+  // Labels and required fields for the chosen provider (same rules the server enforces).
+  const config = PROVIDER_CONFIG[provider];
+  const endpointLabel = config.endpointId.label;
+  const accountLabel = config.accountId.label;
+  const credentialLabel = config.credential.label;
+  const credentialPlaceholder = config.credential.placeholder;
 
   const submitLabel = isEdit
     ? "Save changes"
@@ -180,8 +123,8 @@ export default function IntegrationFormSheet({
       return;
     }
 
-    if (!phoneNumber.trim()) {
-      setFormError("Enter the provider phone number.");
+    if (config.phone && !phoneNumber.trim()) {
+      setFormError(`Enter the ${config.phone.label}.`);
       return;
     }
 
@@ -200,30 +143,25 @@ export default function IntegrationFormSheet({
       return;
     }
 
-    if (
-      provider === "META_WHATSAPP" &&
-      !providerAccountId.trim()
-    ) {
-      setFormError("Enter the WhatsApp Business Account ID.");
+    if (config.accountId.required && !providerAccountId.trim()) {
+      setFormError(`Enter the ${accountLabel}.`);
       return;
     }
+
+    // Lead Ads have no business phone number.
+    const phoneValue = config.phone ? phoneNumber.trim() : null;
 
     try {
       if (isEdit) {
         const values: UpdateBranchIntegrationPayload = {
           displayName: displayName.trim(),
-          phoneNumber: phoneNumber.trim(),
+          phoneNumber: phoneValue,
           providerEndpointId: providerEndpointId.trim(),
           providerAccountId: providerAccountId.trim() || null,
 
           // Empty means preserve the existing encrypted credential.
           ...(credential.trim()
-            ? {
-                credentials: {
-                  [isSukam ? "apiKey" : "accessToken"]:
-                    credential.trim(),
-                },
-              }
+            ? { credentials: { [config.credential.key]: credential.trim() } }
             : {}),
         };
 
@@ -233,13 +171,10 @@ export default function IntegrationFormSheet({
           branchId,
           provider,
           displayName: displayName.trim(),
-          phoneNumber: phoneNumber.trim(),
+          phoneNumber: phoneValue,
           providerEndpointId: providerEndpointId.trim(),
           providerAccountId: providerAccountId.trim() || null,
-          credentials: {
-            [isSukam ? "apiKey" : "accessToken"]:
-              credential.trim(),
-          },
+          credentials: { [config.credential.key]: credential.trim() },
         };
 
         await onSubmit(values);
@@ -286,7 +221,7 @@ export default function IntegrationFormSheet({
                 </p>
 
                 <p className="mt-1 text-sm text-muted-foreground">
-                  {providerName(integration.provider)}
+                  {providerLabel(integration.provider)}
                 </p>
               </div>
 
@@ -309,19 +244,21 @@ export default function IntegrationFormSheet({
                 value={integration.branch.name}
               />
 
-              <Detail
-                label="Phone number"
-                value={integration.phoneNumber}
-              />
+              {PROVIDER_CONFIG[integration.provider].phone && (
+                <Detail
+                  label={PROVIDER_CONFIG[integration.provider].phone?.label ?? "Phone number"}
+                  value={integration.phoneNumber ?? "—"}
+                />
+              )}
 
               <Detail
-                label="Provider endpoint ID"
+                label={PROVIDER_CONFIG[integration.provider].endpointId.label}
                 value={integration.providerEndpointId}
                 mono
               />
 
               <Detail
-                label="Provider account ID"
+                label={PROVIDER_CONFIG[integration.provider].accountId.label}
                 value={integration.providerAccountId ?? "—"}
                 mono
               />
@@ -374,11 +311,9 @@ export default function IntegrationFormSheet({
                     <Select
                       value={provider}
                       onValueChange={(value) => {
-                        if (
-                          value === "SUKAM_IVR" ||
-                          value === "META_WHATSAPP"
-                        ) {
+                        if (isIntegrationProvider(value)) {
                           setProvider(value);
+                          setPhoneNumber("");
                           setProviderEndpointId("");
                           setProviderAccountId("");
                           setCredential("");
@@ -386,17 +321,17 @@ export default function IntegrationFormSheet({
                       }}
                     >
                       <SelectTrigger className="w-full">
-                        <SelectValue placeholder="Select provider" />
+                        <SelectValue placeholder="Select provider">
+                          {(value: string) => (isIntegrationProvider(value) ? providerLabel(value) : value)}
+                        </SelectValue>
                       </SelectTrigger>
 
                       <SelectContent>
-                        <SelectItem value="SUKAM_IVR">
-                          Sukam IVR
-                        </SelectItem>
-
-                        <SelectItem value="META_WHATSAPP">
-                          Meta WhatsApp Cloud API
-                        </SelectItem>
+                        {INTEGRATION_PROVIDERS.map((item) => (
+                          <SelectItem key={item} value={item}>
+                            {providerLabel(item)}
+                          </SelectItem>
+                        ))}
                       </SelectContent>
                     </Select>
                   </Field>
@@ -430,7 +365,7 @@ export default function IntegrationFormSheet({
               {isEdit && integration && (
                 <div className="rounded-lg border bg-muted/30 p-3">
                   <p className="text-sm font-medium">
-                    {providerName(integration.provider)}
+                    {providerLabel(integration.provider)}
                   </p>
 
                   <p className="mt-1 text-xs text-muted-foreground">
@@ -446,33 +381,26 @@ export default function IntegrationFormSheet({
                   onChange={(event) =>
                     setDisplayName(event.target.value)
                   }
-                  placeholder={
-                    isSukam
-                      ? "Main office IVR"
-                      : "Main office WhatsApp"
-                  }
+                  placeholder={config.namePlaceholder}
                   disabled={isView || isSubmitting}
                 />
               </Field>
 
-              <Field
-                label={
-                  isSukam
-                    ? "IVR phone number"
-                    : "WhatsApp business number"
-                }
-              >
-                <Input
-                  value={phoneNumber}
-                  onChange={(event) =>
-                    setPhoneNumber(event.target.value)
-                  }
-                  placeholder="+91 98765 43210"
-                  disabled={isView || isSubmitting}
-                />
-              </Field>
+              {/* Lead Ads have no business phone; they are identified by the Form ID. */}
+              {config.phone && (
+                <Field label={config.phone.label}>
+                  <Input
+                    value={phoneNumber}
+                    onChange={(event) =>
+                      setPhoneNumber(event.target.value)
+                    }
+                    placeholder="+91 98765 43210"
+                    disabled={isView || isSubmitting}
+                  />
+                </Field>
+              )}
 
-              <Field label={endpointLabel}>
+              <Field label={endpointLabel} description={config.endpointId.help}>
                 <Input
                   value={providerEndpointId}
                   onChange={(event) =>
@@ -480,11 +408,7 @@ export default function IntegrationFormSheet({
                       event.target.value,
                     )
                   }
-                  placeholder={
-                    isSukam
-                      ? "Enter the Sukam App GUID"
-                      : "Enter the Meta Phone Number ID"
-                  }
+                  placeholder={config.endpointId.placeholder}
                   disabled={isView || isSubmitting}
                 />
               </Field>
@@ -497,11 +421,7 @@ export default function IntegrationFormSheet({
                       event.target.value,
                     )
                   }
-                  placeholder={
-                    isSukam
-                      ? "Optional"
-                      : "Enter the WABA ID"
-                  }
+                  placeholder={config.accountId.placeholder}
                   disabled={isView || isSubmitting}
                 />
               </Field>

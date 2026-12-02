@@ -1,4 +1,5 @@
 import { apiFetch } from "@/lib/api-fetch";
+import { branchHeaders } from "@/lib/branch/branch-headers";
 
 import type { LeadSummary } from "../schemas/lead-summary-schema";
 
@@ -10,7 +11,7 @@ export type GetLeadSummaryParams = {
 export async function getLeadSummary({
   from,
   to,
-}: GetLeadSummaryParams): Promise<LeadSummary> {
+}: GetLeadSummaryParams, branchId: string): Promise<LeadSummary> {
   const params = new URLSearchParams({
     from,
     to,
@@ -18,6 +19,7 @@ export async function getLeadSummary({
 
   const response = await apiFetch<LeadSummary>(
     `/api/leads/summary?${params.toString()}`,
+    { headers: branchHeaders(branchId) },
   );
 
   return response.data;

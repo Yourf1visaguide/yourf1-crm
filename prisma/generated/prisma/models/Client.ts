@@ -35,6 +35,9 @@ export type ClientMinAggregateOutputType = {
   phone: string | null
   normalizedPhone: string | null
   alternatePhone: string | null
+  whatsappPhone: string | null
+  whatsappUserId: string | null
+  whatsappUsername: string | null
   dateOfBirth: Date | null
   gender: $Enums.ClientGender | null
   maritalStatus: $Enums.MaritalStatus | null
@@ -58,6 +61,9 @@ export type ClientMaxAggregateOutputType = {
   phone: string | null
   normalizedPhone: string | null
   alternatePhone: string | null
+  whatsappPhone: string | null
+  whatsappUserId: string | null
+  whatsappUsername: string | null
   dateOfBirth: Date | null
   gender: $Enums.ClientGender | null
   maritalStatus: $Enums.MaritalStatus | null
@@ -81,6 +87,9 @@ export type ClientCountAggregateOutputType = {
   phone: number
   normalizedPhone: number
   alternatePhone: number
+  whatsappPhone: number
+  whatsappUserId: number
+  whatsappUsername: number
   dateOfBirth: number
   gender: number
   maritalStatus: number
@@ -106,6 +115,9 @@ export type ClientMinAggregateInputType = {
   phone?: true
   normalizedPhone?: true
   alternatePhone?: true
+  whatsappPhone?: true
+  whatsappUserId?: true
+  whatsappUsername?: true
   dateOfBirth?: true
   gender?: true
   maritalStatus?: true
@@ -129,6 +141,9 @@ export type ClientMaxAggregateInputType = {
   phone?: true
   normalizedPhone?: true
   alternatePhone?: true
+  whatsappPhone?: true
+  whatsappUserId?: true
+  whatsappUsername?: true
   dateOfBirth?: true
   gender?: true
   maritalStatus?: true
@@ -152,6 +167,9 @@ export type ClientCountAggregateInputType = {
   phone?: true
   normalizedPhone?: true
   alternatePhone?: true
+  whatsappPhone?: true
+  whatsappUserId?: true
+  whatsappUsername?: true
   dateOfBirth?: true
   gender?: true
   maritalStatus?: true
@@ -245,9 +263,12 @@ export type ClientGroupByOutputType = {
   surname: string | null
   email: string | null
   communicationEmail: string | null
-  phone: string
-  normalizedPhone: string
+  phone: string | null
+  normalizedPhone: string | null
   alternatePhone: string | null
+  whatsappPhone: string | null
+  whatsappUserId: string | null
+  whatsappUsername: string | null
   dateOfBirth: Date | null
   gender: $Enums.ClientGender | null
   maritalStatus: $Enums.MaritalStatus | null
@@ -289,9 +310,12 @@ export type ClientWhereInput = {
   surname?: Prisma.StringNullableFilter<"Client"> | string | null
   email?: Prisma.StringNullableFilter<"Client"> | string | null
   communicationEmail?: Prisma.StringNullableFilter<"Client"> | string | null
-  phone?: Prisma.StringFilter<"Client"> | string
-  normalizedPhone?: Prisma.StringFilter<"Client"> | string
+  phone?: Prisma.StringNullableFilter<"Client"> | string | null
+  normalizedPhone?: Prisma.StringNullableFilter<"Client"> | string | null
   alternatePhone?: Prisma.StringNullableFilter<"Client"> | string | null
+  whatsappPhone?: Prisma.StringNullableFilter<"Client"> | string | null
+  whatsappUserId?: Prisma.StringNullableFilter<"Client"> | string | null
+  whatsappUsername?: Prisma.StringNullableFilter<"Client"> | string | null
   dateOfBirth?: Prisma.DateTimeNullableFilter<"Client"> | Date | string | null
   gender?: Prisma.EnumClientGenderNullableFilter<"Client"> | $Enums.ClientGender | null
   maritalStatus?: Prisma.EnumMaritalStatusNullableFilter<"Client"> | $Enums.MaritalStatus | null
@@ -314,7 +338,8 @@ export type ClientWhereInput = {
   invoices?: Prisma.InvoiceListRelationFilter
   registrations?: Prisma.RegistrationListRelationFilter
   financialEntries?: Prisma.FinancialEntryListRelationFilter
-  whatsappConversations?: Prisma.WhatsAppConversationListRelationFilter
+  conversation?: Prisma.XOR<Prisma.ConversationNullableScalarRelationFilter, Prisma.ConversationWhereInput> | null
+  notes?: Prisma.ClientNoteListRelationFilter
 }
 
 export type ClientOrderByWithRelationInput = {
@@ -325,9 +350,12 @@ export type ClientOrderByWithRelationInput = {
   surname?: Prisma.SortOrderInput | Prisma.SortOrder
   email?: Prisma.SortOrderInput | Prisma.SortOrder
   communicationEmail?: Prisma.SortOrderInput | Prisma.SortOrder
-  phone?: Prisma.SortOrder
-  normalizedPhone?: Prisma.SortOrder
+  phone?: Prisma.SortOrderInput | Prisma.SortOrder
+  normalizedPhone?: Prisma.SortOrderInput | Prisma.SortOrder
   alternatePhone?: Prisma.SortOrderInput | Prisma.SortOrder
+  whatsappPhone?: Prisma.SortOrderInput | Prisma.SortOrder
+  whatsappUserId?: Prisma.SortOrderInput | Prisma.SortOrder
+  whatsappUsername?: Prisma.SortOrderInput | Prisma.SortOrder
   dateOfBirth?: Prisma.SortOrderInput | Prisma.SortOrder
   gender?: Prisma.SortOrderInput | Prisma.SortOrder
   maritalStatus?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -350,13 +378,16 @@ export type ClientOrderByWithRelationInput = {
   invoices?: Prisma.InvoiceOrderByRelationAggregateInput
   registrations?: Prisma.RegistrationOrderByRelationAggregateInput
   financialEntries?: Prisma.FinancialEntryOrderByRelationAggregateInput
-  whatsappConversations?: Prisma.WhatsAppConversationOrderByRelationAggregateInput
+  conversation?: Prisma.ConversationOrderByWithRelationInput
+  notes?: Prisma.ClientNoteOrderByRelationAggregateInput
 }
 
 export type ClientWhereUniqueInput = Prisma.AtLeast<{
   id?: string
   clientCode?: string
   branchId_normalizedPhone?: Prisma.ClientBranchIdNormalizedPhoneCompoundUniqueInput
+  branchId_whatsappPhone?: Prisma.ClientBranchIdWhatsappPhoneCompoundUniqueInput
+  branchId_whatsappUserId?: Prisma.ClientBranchIdWhatsappUserIdCompoundUniqueInput
   AND?: Prisma.ClientWhereInput | Prisma.ClientWhereInput[]
   OR?: Prisma.ClientWhereInput[]
   NOT?: Prisma.ClientWhereInput | Prisma.ClientWhereInput[]
@@ -365,9 +396,12 @@ export type ClientWhereUniqueInput = Prisma.AtLeast<{
   surname?: Prisma.StringNullableFilter<"Client"> | string | null
   email?: Prisma.StringNullableFilter<"Client"> | string | null
   communicationEmail?: Prisma.StringNullableFilter<"Client"> | string | null
-  phone?: Prisma.StringFilter<"Client"> | string
-  normalizedPhone?: Prisma.StringFilter<"Client"> | string
+  phone?: Prisma.StringNullableFilter<"Client"> | string | null
+  normalizedPhone?: Prisma.StringNullableFilter<"Client"> | string | null
   alternatePhone?: Prisma.StringNullableFilter<"Client"> | string | null
+  whatsappPhone?: Prisma.StringNullableFilter<"Client"> | string | null
+  whatsappUserId?: Prisma.StringNullableFilter<"Client"> | string | null
+  whatsappUsername?: Prisma.StringNullableFilter<"Client"> | string | null
   dateOfBirth?: Prisma.DateTimeNullableFilter<"Client"> | Date | string | null
   gender?: Prisma.EnumClientGenderNullableFilter<"Client"> | $Enums.ClientGender | null
   maritalStatus?: Prisma.EnumMaritalStatusNullableFilter<"Client"> | $Enums.MaritalStatus | null
@@ -390,8 +424,9 @@ export type ClientWhereUniqueInput = Prisma.AtLeast<{
   invoices?: Prisma.InvoiceListRelationFilter
   registrations?: Prisma.RegistrationListRelationFilter
   financialEntries?: Prisma.FinancialEntryListRelationFilter
-  whatsappConversations?: Prisma.WhatsAppConversationListRelationFilter
-}, "id" | "clientCode" | "branchId_normalizedPhone">
+  conversation?: Prisma.XOR<Prisma.ConversationNullableScalarRelationFilter, Prisma.ConversationWhereInput> | null
+  notes?: Prisma.ClientNoteListRelationFilter
+}, "id" | "clientCode" | "branchId_normalizedPhone" | "branchId_whatsappPhone" | "branchId_whatsappUserId">
 
 export type ClientOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
@@ -401,9 +436,12 @@ export type ClientOrderByWithAggregationInput = {
   surname?: Prisma.SortOrderInput | Prisma.SortOrder
   email?: Prisma.SortOrderInput | Prisma.SortOrder
   communicationEmail?: Prisma.SortOrderInput | Prisma.SortOrder
-  phone?: Prisma.SortOrder
-  normalizedPhone?: Prisma.SortOrder
+  phone?: Prisma.SortOrderInput | Prisma.SortOrder
+  normalizedPhone?: Prisma.SortOrderInput | Prisma.SortOrder
   alternatePhone?: Prisma.SortOrderInput | Prisma.SortOrder
+  whatsappPhone?: Prisma.SortOrderInput | Prisma.SortOrder
+  whatsappUserId?: Prisma.SortOrderInput | Prisma.SortOrder
+  whatsappUsername?: Prisma.SortOrderInput | Prisma.SortOrder
   dateOfBirth?: Prisma.SortOrderInput | Prisma.SortOrder
   gender?: Prisma.SortOrderInput | Prisma.SortOrder
   maritalStatus?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -430,9 +468,12 @@ export type ClientScalarWhereWithAggregatesInput = {
   surname?: Prisma.StringNullableWithAggregatesFilter<"Client"> | string | null
   email?: Prisma.StringNullableWithAggregatesFilter<"Client"> | string | null
   communicationEmail?: Prisma.StringNullableWithAggregatesFilter<"Client"> | string | null
-  phone?: Prisma.StringWithAggregatesFilter<"Client"> | string
-  normalizedPhone?: Prisma.StringWithAggregatesFilter<"Client"> | string
+  phone?: Prisma.StringNullableWithAggregatesFilter<"Client"> | string | null
+  normalizedPhone?: Prisma.StringNullableWithAggregatesFilter<"Client"> | string | null
   alternatePhone?: Prisma.StringNullableWithAggregatesFilter<"Client"> | string | null
+  whatsappPhone?: Prisma.StringNullableWithAggregatesFilter<"Client"> | string | null
+  whatsappUserId?: Prisma.StringNullableWithAggregatesFilter<"Client"> | string | null
+  whatsappUsername?: Prisma.StringNullableWithAggregatesFilter<"Client"> | string | null
   dateOfBirth?: Prisma.DateTimeNullableWithAggregatesFilter<"Client"> | Date | string | null
   gender?: Prisma.EnumClientGenderNullableWithAggregatesFilter<"Client"> | $Enums.ClientGender | null
   maritalStatus?: Prisma.EnumMaritalStatusNullableWithAggregatesFilter<"Client"> | $Enums.MaritalStatus | null
@@ -453,9 +494,12 @@ export type ClientCreateInput = {
   surname?: string | null
   email?: string | null
   communicationEmail?: string | null
-  phone: string
-  normalizedPhone: string
+  phone?: string | null
+  normalizedPhone?: string | null
   alternatePhone?: string | null
+  whatsappPhone?: string | null
+  whatsappUserId?: string | null
+  whatsappUsername?: string | null
   dateOfBirth?: Date | string | null
   gender?: $Enums.ClientGender | null
   maritalStatus?: $Enums.MaritalStatus | null
@@ -477,7 +521,8 @@ export type ClientCreateInput = {
   invoices?: Prisma.InvoiceCreateNestedManyWithoutClientInput
   registrations?: Prisma.RegistrationCreateNestedManyWithoutClientInput
   financialEntries?: Prisma.FinancialEntryCreateNestedManyWithoutClientInput
-  whatsappConversations?: Prisma.WhatsAppConversationCreateNestedManyWithoutClientInput
+  conversation?: Prisma.ConversationCreateNestedOneWithoutClientInput
+  notes?: Prisma.ClientNoteCreateNestedManyWithoutClientInput
 }
 
 export type ClientUncheckedCreateInput = {
@@ -488,9 +533,12 @@ export type ClientUncheckedCreateInput = {
   surname?: string | null
   email?: string | null
   communicationEmail?: string | null
-  phone: string
-  normalizedPhone: string
+  phone?: string | null
+  normalizedPhone?: string | null
   alternatePhone?: string | null
+  whatsappPhone?: string | null
+  whatsappUserId?: string | null
+  whatsappUsername?: string | null
   dateOfBirth?: Date | string | null
   gender?: $Enums.ClientGender | null
   maritalStatus?: $Enums.MaritalStatus | null
@@ -512,7 +560,8 @@ export type ClientUncheckedCreateInput = {
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutClientInput
   registrations?: Prisma.RegistrationUncheckedCreateNestedManyWithoutClientInput
   financialEntries?: Prisma.FinancialEntryUncheckedCreateNestedManyWithoutClientInput
-  whatsappConversations?: Prisma.WhatsAppConversationUncheckedCreateNestedManyWithoutClientInput
+  conversation?: Prisma.ConversationUncheckedCreateNestedOneWithoutClientInput
+  notes?: Prisma.ClientNoteUncheckedCreateNestedManyWithoutClientInput
 }
 
 export type ClientUpdateInput = {
@@ -523,9 +572,12 @@ export type ClientUpdateInput = {
   surname?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   communicationEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  phone?: Prisma.StringFieldUpdateOperationsInput | string
-  normalizedPhone?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  normalizedPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   alternatePhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  whatsappPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  whatsappUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  whatsappUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   gender?: Prisma.NullableEnumClientGenderFieldUpdateOperationsInput | $Enums.ClientGender | null
   maritalStatus?: Prisma.NullableEnumMaritalStatusFieldUpdateOperationsInput | $Enums.MaritalStatus | null
@@ -547,7 +599,8 @@ export type ClientUpdateInput = {
   invoices?: Prisma.InvoiceUpdateManyWithoutClientNestedInput
   registrations?: Prisma.RegistrationUpdateManyWithoutClientNestedInput
   financialEntries?: Prisma.FinancialEntryUpdateManyWithoutClientNestedInput
-  whatsappConversations?: Prisma.WhatsAppConversationUpdateManyWithoutClientNestedInput
+  conversation?: Prisma.ConversationUpdateOneWithoutClientNestedInput
+  notes?: Prisma.ClientNoteUpdateManyWithoutClientNestedInput
 }
 
 export type ClientUncheckedUpdateInput = {
@@ -558,9 +611,12 @@ export type ClientUncheckedUpdateInput = {
   surname?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   communicationEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  phone?: Prisma.StringFieldUpdateOperationsInput | string
-  normalizedPhone?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  normalizedPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   alternatePhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  whatsappPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  whatsappUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  whatsappUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   gender?: Prisma.NullableEnumClientGenderFieldUpdateOperationsInput | $Enums.ClientGender | null
   maritalStatus?: Prisma.NullableEnumMaritalStatusFieldUpdateOperationsInput | $Enums.MaritalStatus | null
@@ -582,7 +638,8 @@ export type ClientUncheckedUpdateInput = {
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutClientNestedInput
   registrations?: Prisma.RegistrationUncheckedUpdateManyWithoutClientNestedInput
   financialEntries?: Prisma.FinancialEntryUncheckedUpdateManyWithoutClientNestedInput
-  whatsappConversations?: Prisma.WhatsAppConversationUncheckedUpdateManyWithoutClientNestedInput
+  conversation?: Prisma.ConversationUncheckedUpdateOneWithoutClientNestedInput
+  notes?: Prisma.ClientNoteUncheckedUpdateManyWithoutClientNestedInput
 }
 
 export type ClientCreateManyInput = {
@@ -593,9 +650,12 @@ export type ClientCreateManyInput = {
   surname?: string | null
   email?: string | null
   communicationEmail?: string | null
-  phone: string
-  normalizedPhone: string
+  phone?: string | null
+  normalizedPhone?: string | null
   alternatePhone?: string | null
+  whatsappPhone?: string | null
+  whatsappUserId?: string | null
+  whatsappUsername?: string | null
   dateOfBirth?: Date | string | null
   gender?: $Enums.ClientGender | null
   maritalStatus?: $Enums.MaritalStatus | null
@@ -616,9 +676,12 @@ export type ClientUpdateManyMutationInput = {
   surname?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   communicationEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  phone?: Prisma.StringFieldUpdateOperationsInput | string
-  normalizedPhone?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  normalizedPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   alternatePhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  whatsappPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  whatsappUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  whatsappUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   gender?: Prisma.NullableEnumClientGenderFieldUpdateOperationsInput | $Enums.ClientGender | null
   maritalStatus?: Prisma.NullableEnumMaritalStatusFieldUpdateOperationsInput | $Enums.MaritalStatus | null
@@ -638,9 +701,12 @@ export type ClientUncheckedUpdateManyInput = {
   surname?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   communicationEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  phone?: Prisma.StringFieldUpdateOperationsInput | string
-  normalizedPhone?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  normalizedPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   alternatePhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  whatsappPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  whatsappUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  whatsappUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   gender?: Prisma.NullableEnumClientGenderFieldUpdateOperationsInput | $Enums.ClientGender | null
   maritalStatus?: Prisma.NullableEnumMaritalStatusFieldUpdateOperationsInput | $Enums.MaritalStatus | null
@@ -668,6 +734,16 @@ export type ClientBranchIdNormalizedPhoneCompoundUniqueInput = {
   normalizedPhone: string
 }
 
+export type ClientBranchIdWhatsappPhoneCompoundUniqueInput = {
+  branchId: string
+  whatsappPhone: string
+}
+
+export type ClientBranchIdWhatsappUserIdCompoundUniqueInput = {
+  branchId: string
+  whatsappUserId: string
+}
+
 export type ClientCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   clientCode?: Prisma.SortOrder
@@ -679,6 +755,9 @@ export type ClientCountOrderByAggregateInput = {
   phone?: Prisma.SortOrder
   normalizedPhone?: Prisma.SortOrder
   alternatePhone?: Prisma.SortOrder
+  whatsappPhone?: Prisma.SortOrder
+  whatsappUserId?: Prisma.SortOrder
+  whatsappUsername?: Prisma.SortOrder
   dateOfBirth?: Prisma.SortOrder
   gender?: Prisma.SortOrder
   maritalStatus?: Prisma.SortOrder
@@ -702,6 +781,9 @@ export type ClientMaxOrderByAggregateInput = {
   phone?: Prisma.SortOrder
   normalizedPhone?: Prisma.SortOrder
   alternatePhone?: Prisma.SortOrder
+  whatsappPhone?: Prisma.SortOrder
+  whatsappUserId?: Prisma.SortOrder
+  whatsappUsername?: Prisma.SortOrder
   dateOfBirth?: Prisma.SortOrder
   gender?: Prisma.SortOrder
   maritalStatus?: Prisma.SortOrder
@@ -725,6 +807,9 @@ export type ClientMinOrderByAggregateInput = {
   phone?: Prisma.SortOrder
   normalizedPhone?: Prisma.SortOrder
   alternatePhone?: Prisma.SortOrder
+  whatsappPhone?: Prisma.SortOrder
+  whatsappUserId?: Prisma.SortOrder
+  whatsappUsername?: Prisma.SortOrder
   dateOfBirth?: Prisma.SortOrder
   gender?: Prisma.SortOrder
   maritalStatus?: Prisma.SortOrder
@@ -913,6 +998,20 @@ export type ClientUpdateOneRequiredWithoutApplicationsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.ClientUpdateToOneWithWhereWithoutApplicationsInput, Prisma.ClientUpdateWithoutApplicationsInput>, Prisma.ClientUncheckedUpdateWithoutApplicationsInput>
 }
 
+export type ClientCreateNestedOneWithoutNotesInput = {
+  create?: Prisma.XOR<Prisma.ClientCreateWithoutNotesInput, Prisma.ClientUncheckedCreateWithoutNotesInput>
+  connectOrCreate?: Prisma.ClientCreateOrConnectWithoutNotesInput
+  connect?: Prisma.ClientWhereUniqueInput
+}
+
+export type ClientUpdateOneRequiredWithoutNotesNestedInput = {
+  create?: Prisma.XOR<Prisma.ClientCreateWithoutNotesInput, Prisma.ClientUncheckedCreateWithoutNotesInput>
+  connectOrCreate?: Prisma.ClientCreateOrConnectWithoutNotesInput
+  upsert?: Prisma.ClientUpsertWithoutNotesInput
+  connect?: Prisma.ClientWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ClientUpdateToOneWithWhereWithoutNotesInput, Prisma.ClientUpdateWithoutNotesInput>, Prisma.ClientUncheckedUpdateWithoutNotesInput>
+}
+
 export type ClientCreateNestedOneWithoutRegistrationsInput = {
   create?: Prisma.XOR<Prisma.ClientCreateWithoutRegistrationsInput, Prisma.ClientUncheckedCreateWithoutRegistrationsInput>
   connectOrCreate?: Prisma.ClientCreateOrConnectWithoutRegistrationsInput
@@ -957,20 +1056,18 @@ export type ClientUpdateOneWithoutFinancialEntriesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.ClientUpdateToOneWithWhereWithoutFinancialEntriesInput, Prisma.ClientUpdateWithoutFinancialEntriesInput>, Prisma.ClientUncheckedUpdateWithoutFinancialEntriesInput>
 }
 
-export type ClientCreateNestedOneWithoutWhatsappConversationsInput = {
-  create?: Prisma.XOR<Prisma.ClientCreateWithoutWhatsappConversationsInput, Prisma.ClientUncheckedCreateWithoutWhatsappConversationsInput>
-  connectOrCreate?: Prisma.ClientCreateOrConnectWithoutWhatsappConversationsInput
+export type ClientCreateNestedOneWithoutConversationInput = {
+  create?: Prisma.XOR<Prisma.ClientCreateWithoutConversationInput, Prisma.ClientUncheckedCreateWithoutConversationInput>
+  connectOrCreate?: Prisma.ClientCreateOrConnectWithoutConversationInput
   connect?: Prisma.ClientWhereUniqueInput
 }
 
-export type ClientUpdateOneWithoutWhatsappConversationsNestedInput = {
-  create?: Prisma.XOR<Prisma.ClientCreateWithoutWhatsappConversationsInput, Prisma.ClientUncheckedCreateWithoutWhatsappConversationsInput>
-  connectOrCreate?: Prisma.ClientCreateOrConnectWithoutWhatsappConversationsInput
-  upsert?: Prisma.ClientUpsertWithoutWhatsappConversationsInput
-  disconnect?: Prisma.ClientWhereInput | boolean
-  delete?: Prisma.ClientWhereInput | boolean
+export type ClientUpdateOneRequiredWithoutConversationNestedInput = {
+  create?: Prisma.XOR<Prisma.ClientCreateWithoutConversationInput, Prisma.ClientUncheckedCreateWithoutConversationInput>
+  connectOrCreate?: Prisma.ClientCreateOrConnectWithoutConversationInput
+  upsert?: Prisma.ClientUpsertWithoutConversationInput
   connect?: Prisma.ClientWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.ClientUpdateToOneWithWhereWithoutWhatsappConversationsInput, Prisma.ClientUpdateWithoutWhatsappConversationsInput>, Prisma.ClientUncheckedUpdateWithoutWhatsappConversationsInput>
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ClientUpdateToOneWithWhereWithoutConversationInput, Prisma.ClientUpdateWithoutConversationInput>, Prisma.ClientUncheckedUpdateWithoutConversationInput>
 }
 
 export type ClientCreateWithoutBranchInput = {
@@ -981,9 +1078,12 @@ export type ClientCreateWithoutBranchInput = {
   surname?: string | null
   email?: string | null
   communicationEmail?: string | null
-  phone: string
-  normalizedPhone: string
+  phone?: string | null
+  normalizedPhone?: string | null
   alternatePhone?: string | null
+  whatsappPhone?: string | null
+  whatsappUserId?: string | null
+  whatsappUsername?: string | null
   dateOfBirth?: Date | string | null
   gender?: $Enums.ClientGender | null
   maritalStatus?: $Enums.MaritalStatus | null
@@ -1004,7 +1104,8 @@ export type ClientCreateWithoutBranchInput = {
   invoices?: Prisma.InvoiceCreateNestedManyWithoutClientInput
   registrations?: Prisma.RegistrationCreateNestedManyWithoutClientInput
   financialEntries?: Prisma.FinancialEntryCreateNestedManyWithoutClientInput
-  whatsappConversations?: Prisma.WhatsAppConversationCreateNestedManyWithoutClientInput
+  conversation?: Prisma.ConversationCreateNestedOneWithoutClientInput
+  notes?: Prisma.ClientNoteCreateNestedManyWithoutClientInput
 }
 
 export type ClientUncheckedCreateWithoutBranchInput = {
@@ -1015,9 +1116,12 @@ export type ClientUncheckedCreateWithoutBranchInput = {
   surname?: string | null
   email?: string | null
   communicationEmail?: string | null
-  phone: string
-  normalizedPhone: string
+  phone?: string | null
+  normalizedPhone?: string | null
   alternatePhone?: string | null
+  whatsappPhone?: string | null
+  whatsappUserId?: string | null
+  whatsappUsername?: string | null
   dateOfBirth?: Date | string | null
   gender?: $Enums.ClientGender | null
   maritalStatus?: $Enums.MaritalStatus | null
@@ -1038,7 +1142,8 @@ export type ClientUncheckedCreateWithoutBranchInput = {
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutClientInput
   registrations?: Prisma.RegistrationUncheckedCreateNestedManyWithoutClientInput
   financialEntries?: Prisma.FinancialEntryUncheckedCreateNestedManyWithoutClientInput
-  whatsappConversations?: Prisma.WhatsAppConversationUncheckedCreateNestedManyWithoutClientInput
+  conversation?: Prisma.ConversationUncheckedCreateNestedOneWithoutClientInput
+  notes?: Prisma.ClientNoteUncheckedCreateNestedManyWithoutClientInput
 }
 
 export type ClientCreateOrConnectWithoutBranchInput = {
@@ -1078,9 +1183,12 @@ export type ClientScalarWhereInput = {
   surname?: Prisma.StringNullableFilter<"Client"> | string | null
   email?: Prisma.StringNullableFilter<"Client"> | string | null
   communicationEmail?: Prisma.StringNullableFilter<"Client"> | string | null
-  phone?: Prisma.StringFilter<"Client"> | string
-  normalizedPhone?: Prisma.StringFilter<"Client"> | string
+  phone?: Prisma.StringNullableFilter<"Client"> | string | null
+  normalizedPhone?: Prisma.StringNullableFilter<"Client"> | string | null
   alternatePhone?: Prisma.StringNullableFilter<"Client"> | string | null
+  whatsappPhone?: Prisma.StringNullableFilter<"Client"> | string | null
+  whatsappUserId?: Prisma.StringNullableFilter<"Client"> | string | null
+  whatsappUsername?: Prisma.StringNullableFilter<"Client"> | string | null
   dateOfBirth?: Prisma.DateTimeNullableFilter<"Client"> | Date | string | null
   gender?: Prisma.EnumClientGenderNullableFilter<"Client"> | $Enums.ClientGender | null
   maritalStatus?: Prisma.EnumMaritalStatusNullableFilter<"Client"> | $Enums.MaritalStatus | null
@@ -1101,9 +1209,12 @@ export type ClientCreateWithoutLeadsInput = {
   surname?: string | null
   email?: string | null
   communicationEmail?: string | null
-  phone: string
-  normalizedPhone: string
+  phone?: string | null
+  normalizedPhone?: string | null
   alternatePhone?: string | null
+  whatsappPhone?: string | null
+  whatsappUserId?: string | null
+  whatsappUsername?: string | null
   dateOfBirth?: Date | string | null
   gender?: $Enums.ClientGender | null
   maritalStatus?: $Enums.MaritalStatus | null
@@ -1124,7 +1235,8 @@ export type ClientCreateWithoutLeadsInput = {
   invoices?: Prisma.InvoiceCreateNestedManyWithoutClientInput
   registrations?: Prisma.RegistrationCreateNestedManyWithoutClientInput
   financialEntries?: Prisma.FinancialEntryCreateNestedManyWithoutClientInput
-  whatsappConversations?: Prisma.WhatsAppConversationCreateNestedManyWithoutClientInput
+  conversation?: Prisma.ConversationCreateNestedOneWithoutClientInput
+  notes?: Prisma.ClientNoteCreateNestedManyWithoutClientInput
 }
 
 export type ClientUncheckedCreateWithoutLeadsInput = {
@@ -1135,9 +1247,12 @@ export type ClientUncheckedCreateWithoutLeadsInput = {
   surname?: string | null
   email?: string | null
   communicationEmail?: string | null
-  phone: string
-  normalizedPhone: string
+  phone?: string | null
+  normalizedPhone?: string | null
   alternatePhone?: string | null
+  whatsappPhone?: string | null
+  whatsappUserId?: string | null
+  whatsappUsername?: string | null
   dateOfBirth?: Date | string | null
   gender?: $Enums.ClientGender | null
   maritalStatus?: $Enums.MaritalStatus | null
@@ -1158,7 +1273,8 @@ export type ClientUncheckedCreateWithoutLeadsInput = {
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutClientInput
   registrations?: Prisma.RegistrationUncheckedCreateNestedManyWithoutClientInput
   financialEntries?: Prisma.FinancialEntryUncheckedCreateNestedManyWithoutClientInput
-  whatsappConversations?: Prisma.WhatsAppConversationUncheckedCreateNestedManyWithoutClientInput
+  conversation?: Prisma.ConversationUncheckedCreateNestedOneWithoutClientInput
+  notes?: Prisma.ClientNoteUncheckedCreateNestedManyWithoutClientInput
 }
 
 export type ClientCreateOrConnectWithoutLeadsInput = {
@@ -1185,9 +1301,12 @@ export type ClientUpdateWithoutLeadsInput = {
   surname?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   communicationEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  phone?: Prisma.StringFieldUpdateOperationsInput | string
-  normalizedPhone?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  normalizedPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   alternatePhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  whatsappPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  whatsappUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  whatsappUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   gender?: Prisma.NullableEnumClientGenderFieldUpdateOperationsInput | $Enums.ClientGender | null
   maritalStatus?: Prisma.NullableEnumMaritalStatusFieldUpdateOperationsInput | $Enums.MaritalStatus | null
@@ -1208,7 +1327,8 @@ export type ClientUpdateWithoutLeadsInput = {
   invoices?: Prisma.InvoiceUpdateManyWithoutClientNestedInput
   registrations?: Prisma.RegistrationUpdateManyWithoutClientNestedInput
   financialEntries?: Prisma.FinancialEntryUpdateManyWithoutClientNestedInput
-  whatsappConversations?: Prisma.WhatsAppConversationUpdateManyWithoutClientNestedInput
+  conversation?: Prisma.ConversationUpdateOneWithoutClientNestedInput
+  notes?: Prisma.ClientNoteUpdateManyWithoutClientNestedInput
 }
 
 export type ClientUncheckedUpdateWithoutLeadsInput = {
@@ -1219,9 +1339,12 @@ export type ClientUncheckedUpdateWithoutLeadsInput = {
   surname?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   communicationEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  phone?: Prisma.StringFieldUpdateOperationsInput | string
-  normalizedPhone?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  normalizedPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   alternatePhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  whatsappPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  whatsappUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  whatsappUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   gender?: Prisma.NullableEnumClientGenderFieldUpdateOperationsInput | $Enums.ClientGender | null
   maritalStatus?: Prisma.NullableEnumMaritalStatusFieldUpdateOperationsInput | $Enums.MaritalStatus | null
@@ -1242,7 +1365,8 @@ export type ClientUncheckedUpdateWithoutLeadsInput = {
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutClientNestedInput
   registrations?: Prisma.RegistrationUncheckedUpdateManyWithoutClientNestedInput
   financialEntries?: Prisma.FinancialEntryUncheckedUpdateManyWithoutClientNestedInput
-  whatsappConversations?: Prisma.WhatsAppConversationUncheckedUpdateManyWithoutClientNestedInput
+  conversation?: Prisma.ConversationUncheckedUpdateOneWithoutClientNestedInput
+  notes?: Prisma.ClientNoteUncheckedUpdateManyWithoutClientNestedInput
 }
 
 export type ClientCreateWithoutAddressesInput = {
@@ -1253,9 +1377,12 @@ export type ClientCreateWithoutAddressesInput = {
   surname?: string | null
   email?: string | null
   communicationEmail?: string | null
-  phone: string
-  normalizedPhone: string
+  phone?: string | null
+  normalizedPhone?: string | null
   alternatePhone?: string | null
+  whatsappPhone?: string | null
+  whatsappUserId?: string | null
+  whatsappUsername?: string | null
   dateOfBirth?: Date | string | null
   gender?: $Enums.ClientGender | null
   maritalStatus?: $Enums.MaritalStatus | null
@@ -1276,7 +1403,8 @@ export type ClientCreateWithoutAddressesInput = {
   invoices?: Prisma.InvoiceCreateNestedManyWithoutClientInput
   registrations?: Prisma.RegistrationCreateNestedManyWithoutClientInput
   financialEntries?: Prisma.FinancialEntryCreateNestedManyWithoutClientInput
-  whatsappConversations?: Prisma.WhatsAppConversationCreateNestedManyWithoutClientInput
+  conversation?: Prisma.ConversationCreateNestedOneWithoutClientInput
+  notes?: Prisma.ClientNoteCreateNestedManyWithoutClientInput
 }
 
 export type ClientUncheckedCreateWithoutAddressesInput = {
@@ -1287,9 +1415,12 @@ export type ClientUncheckedCreateWithoutAddressesInput = {
   surname?: string | null
   email?: string | null
   communicationEmail?: string | null
-  phone: string
-  normalizedPhone: string
+  phone?: string | null
+  normalizedPhone?: string | null
   alternatePhone?: string | null
+  whatsappPhone?: string | null
+  whatsappUserId?: string | null
+  whatsappUsername?: string | null
   dateOfBirth?: Date | string | null
   gender?: $Enums.ClientGender | null
   maritalStatus?: $Enums.MaritalStatus | null
@@ -1310,7 +1441,8 @@ export type ClientUncheckedCreateWithoutAddressesInput = {
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutClientInput
   registrations?: Prisma.RegistrationUncheckedCreateNestedManyWithoutClientInput
   financialEntries?: Prisma.FinancialEntryUncheckedCreateNestedManyWithoutClientInput
-  whatsappConversations?: Prisma.WhatsAppConversationUncheckedCreateNestedManyWithoutClientInput
+  conversation?: Prisma.ConversationUncheckedCreateNestedOneWithoutClientInput
+  notes?: Prisma.ClientNoteUncheckedCreateNestedManyWithoutClientInput
 }
 
 export type ClientCreateOrConnectWithoutAddressesInput = {
@@ -1337,9 +1469,12 @@ export type ClientUpdateWithoutAddressesInput = {
   surname?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   communicationEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  phone?: Prisma.StringFieldUpdateOperationsInput | string
-  normalizedPhone?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  normalizedPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   alternatePhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  whatsappPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  whatsappUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  whatsappUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   gender?: Prisma.NullableEnumClientGenderFieldUpdateOperationsInput | $Enums.ClientGender | null
   maritalStatus?: Prisma.NullableEnumMaritalStatusFieldUpdateOperationsInput | $Enums.MaritalStatus | null
@@ -1360,7 +1495,8 @@ export type ClientUpdateWithoutAddressesInput = {
   invoices?: Prisma.InvoiceUpdateManyWithoutClientNestedInput
   registrations?: Prisma.RegistrationUpdateManyWithoutClientNestedInput
   financialEntries?: Prisma.FinancialEntryUpdateManyWithoutClientNestedInput
-  whatsappConversations?: Prisma.WhatsAppConversationUpdateManyWithoutClientNestedInput
+  conversation?: Prisma.ConversationUpdateOneWithoutClientNestedInput
+  notes?: Prisma.ClientNoteUpdateManyWithoutClientNestedInput
 }
 
 export type ClientUncheckedUpdateWithoutAddressesInput = {
@@ -1371,9 +1507,12 @@ export type ClientUncheckedUpdateWithoutAddressesInput = {
   surname?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   communicationEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  phone?: Prisma.StringFieldUpdateOperationsInput | string
-  normalizedPhone?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  normalizedPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   alternatePhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  whatsappPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  whatsappUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  whatsappUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   gender?: Prisma.NullableEnumClientGenderFieldUpdateOperationsInput | $Enums.ClientGender | null
   maritalStatus?: Prisma.NullableEnumMaritalStatusFieldUpdateOperationsInput | $Enums.MaritalStatus | null
@@ -1394,7 +1533,8 @@ export type ClientUncheckedUpdateWithoutAddressesInput = {
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutClientNestedInput
   registrations?: Prisma.RegistrationUncheckedUpdateManyWithoutClientNestedInput
   financialEntries?: Prisma.FinancialEntryUncheckedUpdateManyWithoutClientNestedInput
-  whatsappConversations?: Prisma.WhatsAppConversationUncheckedUpdateManyWithoutClientNestedInput
+  conversation?: Prisma.ConversationUncheckedUpdateOneWithoutClientNestedInput
+  notes?: Prisma.ClientNoteUncheckedUpdateManyWithoutClientNestedInput
 }
 
 export type ClientCreateWithoutFamilyMembersInput = {
@@ -1405,9 +1545,12 @@ export type ClientCreateWithoutFamilyMembersInput = {
   surname?: string | null
   email?: string | null
   communicationEmail?: string | null
-  phone: string
-  normalizedPhone: string
+  phone?: string | null
+  normalizedPhone?: string | null
   alternatePhone?: string | null
+  whatsappPhone?: string | null
+  whatsappUserId?: string | null
+  whatsappUsername?: string | null
   dateOfBirth?: Date | string | null
   gender?: $Enums.ClientGender | null
   maritalStatus?: $Enums.MaritalStatus | null
@@ -1428,7 +1571,8 @@ export type ClientCreateWithoutFamilyMembersInput = {
   invoices?: Prisma.InvoiceCreateNestedManyWithoutClientInput
   registrations?: Prisma.RegistrationCreateNestedManyWithoutClientInput
   financialEntries?: Prisma.FinancialEntryCreateNestedManyWithoutClientInput
-  whatsappConversations?: Prisma.WhatsAppConversationCreateNestedManyWithoutClientInput
+  conversation?: Prisma.ConversationCreateNestedOneWithoutClientInput
+  notes?: Prisma.ClientNoteCreateNestedManyWithoutClientInput
 }
 
 export type ClientUncheckedCreateWithoutFamilyMembersInput = {
@@ -1439,9 +1583,12 @@ export type ClientUncheckedCreateWithoutFamilyMembersInput = {
   surname?: string | null
   email?: string | null
   communicationEmail?: string | null
-  phone: string
-  normalizedPhone: string
+  phone?: string | null
+  normalizedPhone?: string | null
   alternatePhone?: string | null
+  whatsappPhone?: string | null
+  whatsappUserId?: string | null
+  whatsappUsername?: string | null
   dateOfBirth?: Date | string | null
   gender?: $Enums.ClientGender | null
   maritalStatus?: $Enums.MaritalStatus | null
@@ -1462,7 +1609,8 @@ export type ClientUncheckedCreateWithoutFamilyMembersInput = {
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutClientInput
   registrations?: Prisma.RegistrationUncheckedCreateNestedManyWithoutClientInput
   financialEntries?: Prisma.FinancialEntryUncheckedCreateNestedManyWithoutClientInput
-  whatsappConversations?: Prisma.WhatsAppConversationUncheckedCreateNestedManyWithoutClientInput
+  conversation?: Prisma.ConversationUncheckedCreateNestedOneWithoutClientInput
+  notes?: Prisma.ClientNoteUncheckedCreateNestedManyWithoutClientInput
 }
 
 export type ClientCreateOrConnectWithoutFamilyMembersInput = {
@@ -1489,9 +1637,12 @@ export type ClientUpdateWithoutFamilyMembersInput = {
   surname?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   communicationEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  phone?: Prisma.StringFieldUpdateOperationsInput | string
-  normalizedPhone?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  normalizedPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   alternatePhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  whatsappPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  whatsappUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  whatsappUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   gender?: Prisma.NullableEnumClientGenderFieldUpdateOperationsInput | $Enums.ClientGender | null
   maritalStatus?: Prisma.NullableEnumMaritalStatusFieldUpdateOperationsInput | $Enums.MaritalStatus | null
@@ -1512,7 +1663,8 @@ export type ClientUpdateWithoutFamilyMembersInput = {
   invoices?: Prisma.InvoiceUpdateManyWithoutClientNestedInput
   registrations?: Prisma.RegistrationUpdateManyWithoutClientNestedInput
   financialEntries?: Prisma.FinancialEntryUpdateManyWithoutClientNestedInput
-  whatsappConversations?: Prisma.WhatsAppConversationUpdateManyWithoutClientNestedInput
+  conversation?: Prisma.ConversationUpdateOneWithoutClientNestedInput
+  notes?: Prisma.ClientNoteUpdateManyWithoutClientNestedInput
 }
 
 export type ClientUncheckedUpdateWithoutFamilyMembersInput = {
@@ -1523,9 +1675,12 @@ export type ClientUncheckedUpdateWithoutFamilyMembersInput = {
   surname?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   communicationEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  phone?: Prisma.StringFieldUpdateOperationsInput | string
-  normalizedPhone?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  normalizedPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   alternatePhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  whatsappPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  whatsappUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  whatsappUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   gender?: Prisma.NullableEnumClientGenderFieldUpdateOperationsInput | $Enums.ClientGender | null
   maritalStatus?: Prisma.NullableEnumMaritalStatusFieldUpdateOperationsInput | $Enums.MaritalStatus | null
@@ -1546,7 +1701,8 @@ export type ClientUncheckedUpdateWithoutFamilyMembersInput = {
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutClientNestedInput
   registrations?: Prisma.RegistrationUncheckedUpdateManyWithoutClientNestedInput
   financialEntries?: Prisma.FinancialEntryUncheckedUpdateManyWithoutClientNestedInput
-  whatsappConversations?: Prisma.WhatsAppConversationUncheckedUpdateManyWithoutClientNestedInput
+  conversation?: Prisma.ConversationUncheckedUpdateOneWithoutClientNestedInput
+  notes?: Prisma.ClientNoteUncheckedUpdateManyWithoutClientNestedInput
 }
 
 export type ClientCreateWithoutEducationRecordsInput = {
@@ -1557,9 +1713,12 @@ export type ClientCreateWithoutEducationRecordsInput = {
   surname?: string | null
   email?: string | null
   communicationEmail?: string | null
-  phone: string
-  normalizedPhone: string
+  phone?: string | null
+  normalizedPhone?: string | null
   alternatePhone?: string | null
+  whatsappPhone?: string | null
+  whatsappUserId?: string | null
+  whatsappUsername?: string | null
   dateOfBirth?: Date | string | null
   gender?: $Enums.ClientGender | null
   maritalStatus?: $Enums.MaritalStatus | null
@@ -1580,7 +1739,8 @@ export type ClientCreateWithoutEducationRecordsInput = {
   invoices?: Prisma.InvoiceCreateNestedManyWithoutClientInput
   registrations?: Prisma.RegistrationCreateNestedManyWithoutClientInput
   financialEntries?: Prisma.FinancialEntryCreateNestedManyWithoutClientInput
-  whatsappConversations?: Prisma.WhatsAppConversationCreateNestedManyWithoutClientInput
+  conversation?: Prisma.ConversationCreateNestedOneWithoutClientInput
+  notes?: Prisma.ClientNoteCreateNestedManyWithoutClientInput
 }
 
 export type ClientUncheckedCreateWithoutEducationRecordsInput = {
@@ -1591,9 +1751,12 @@ export type ClientUncheckedCreateWithoutEducationRecordsInput = {
   surname?: string | null
   email?: string | null
   communicationEmail?: string | null
-  phone: string
-  normalizedPhone: string
+  phone?: string | null
+  normalizedPhone?: string | null
   alternatePhone?: string | null
+  whatsappPhone?: string | null
+  whatsappUserId?: string | null
+  whatsappUsername?: string | null
   dateOfBirth?: Date | string | null
   gender?: $Enums.ClientGender | null
   maritalStatus?: $Enums.MaritalStatus | null
@@ -1614,7 +1777,8 @@ export type ClientUncheckedCreateWithoutEducationRecordsInput = {
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutClientInput
   registrations?: Prisma.RegistrationUncheckedCreateNestedManyWithoutClientInput
   financialEntries?: Prisma.FinancialEntryUncheckedCreateNestedManyWithoutClientInput
-  whatsappConversations?: Prisma.WhatsAppConversationUncheckedCreateNestedManyWithoutClientInput
+  conversation?: Prisma.ConversationUncheckedCreateNestedOneWithoutClientInput
+  notes?: Prisma.ClientNoteUncheckedCreateNestedManyWithoutClientInput
 }
 
 export type ClientCreateOrConnectWithoutEducationRecordsInput = {
@@ -1641,9 +1805,12 @@ export type ClientUpdateWithoutEducationRecordsInput = {
   surname?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   communicationEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  phone?: Prisma.StringFieldUpdateOperationsInput | string
-  normalizedPhone?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  normalizedPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   alternatePhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  whatsappPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  whatsappUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  whatsappUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   gender?: Prisma.NullableEnumClientGenderFieldUpdateOperationsInput | $Enums.ClientGender | null
   maritalStatus?: Prisma.NullableEnumMaritalStatusFieldUpdateOperationsInput | $Enums.MaritalStatus | null
@@ -1664,7 +1831,8 @@ export type ClientUpdateWithoutEducationRecordsInput = {
   invoices?: Prisma.InvoiceUpdateManyWithoutClientNestedInput
   registrations?: Prisma.RegistrationUpdateManyWithoutClientNestedInput
   financialEntries?: Prisma.FinancialEntryUpdateManyWithoutClientNestedInput
-  whatsappConversations?: Prisma.WhatsAppConversationUpdateManyWithoutClientNestedInput
+  conversation?: Prisma.ConversationUpdateOneWithoutClientNestedInput
+  notes?: Prisma.ClientNoteUpdateManyWithoutClientNestedInput
 }
 
 export type ClientUncheckedUpdateWithoutEducationRecordsInput = {
@@ -1675,9 +1843,12 @@ export type ClientUncheckedUpdateWithoutEducationRecordsInput = {
   surname?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   communicationEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  phone?: Prisma.StringFieldUpdateOperationsInput | string
-  normalizedPhone?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  normalizedPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   alternatePhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  whatsappPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  whatsappUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  whatsappUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   gender?: Prisma.NullableEnumClientGenderFieldUpdateOperationsInput | $Enums.ClientGender | null
   maritalStatus?: Prisma.NullableEnumMaritalStatusFieldUpdateOperationsInput | $Enums.MaritalStatus | null
@@ -1698,7 +1869,8 @@ export type ClientUncheckedUpdateWithoutEducationRecordsInput = {
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutClientNestedInput
   registrations?: Prisma.RegistrationUncheckedUpdateManyWithoutClientNestedInput
   financialEntries?: Prisma.FinancialEntryUncheckedUpdateManyWithoutClientNestedInput
-  whatsappConversations?: Prisma.WhatsAppConversationUncheckedUpdateManyWithoutClientNestedInput
+  conversation?: Prisma.ConversationUncheckedUpdateOneWithoutClientNestedInput
+  notes?: Prisma.ClientNoteUncheckedUpdateManyWithoutClientNestedInput
 }
 
 export type ClientCreateWithoutTestsInput = {
@@ -1709,9 +1881,12 @@ export type ClientCreateWithoutTestsInput = {
   surname?: string | null
   email?: string | null
   communicationEmail?: string | null
-  phone: string
-  normalizedPhone: string
+  phone?: string | null
+  normalizedPhone?: string | null
   alternatePhone?: string | null
+  whatsappPhone?: string | null
+  whatsappUserId?: string | null
+  whatsappUsername?: string | null
   dateOfBirth?: Date | string | null
   gender?: $Enums.ClientGender | null
   maritalStatus?: $Enums.MaritalStatus | null
@@ -1732,7 +1907,8 @@ export type ClientCreateWithoutTestsInput = {
   invoices?: Prisma.InvoiceCreateNestedManyWithoutClientInput
   registrations?: Prisma.RegistrationCreateNestedManyWithoutClientInput
   financialEntries?: Prisma.FinancialEntryCreateNestedManyWithoutClientInput
-  whatsappConversations?: Prisma.WhatsAppConversationCreateNestedManyWithoutClientInput
+  conversation?: Prisma.ConversationCreateNestedOneWithoutClientInput
+  notes?: Prisma.ClientNoteCreateNestedManyWithoutClientInput
 }
 
 export type ClientUncheckedCreateWithoutTestsInput = {
@@ -1743,9 +1919,12 @@ export type ClientUncheckedCreateWithoutTestsInput = {
   surname?: string | null
   email?: string | null
   communicationEmail?: string | null
-  phone: string
-  normalizedPhone: string
+  phone?: string | null
+  normalizedPhone?: string | null
   alternatePhone?: string | null
+  whatsappPhone?: string | null
+  whatsappUserId?: string | null
+  whatsappUsername?: string | null
   dateOfBirth?: Date | string | null
   gender?: $Enums.ClientGender | null
   maritalStatus?: $Enums.MaritalStatus | null
@@ -1766,7 +1945,8 @@ export type ClientUncheckedCreateWithoutTestsInput = {
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutClientInput
   registrations?: Prisma.RegistrationUncheckedCreateNestedManyWithoutClientInput
   financialEntries?: Prisma.FinancialEntryUncheckedCreateNestedManyWithoutClientInput
-  whatsappConversations?: Prisma.WhatsAppConversationUncheckedCreateNestedManyWithoutClientInput
+  conversation?: Prisma.ConversationUncheckedCreateNestedOneWithoutClientInput
+  notes?: Prisma.ClientNoteUncheckedCreateNestedManyWithoutClientInput
 }
 
 export type ClientCreateOrConnectWithoutTestsInput = {
@@ -1793,9 +1973,12 @@ export type ClientUpdateWithoutTestsInput = {
   surname?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   communicationEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  phone?: Prisma.StringFieldUpdateOperationsInput | string
-  normalizedPhone?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  normalizedPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   alternatePhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  whatsappPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  whatsappUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  whatsappUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   gender?: Prisma.NullableEnumClientGenderFieldUpdateOperationsInput | $Enums.ClientGender | null
   maritalStatus?: Prisma.NullableEnumMaritalStatusFieldUpdateOperationsInput | $Enums.MaritalStatus | null
@@ -1816,7 +1999,8 @@ export type ClientUpdateWithoutTestsInput = {
   invoices?: Prisma.InvoiceUpdateManyWithoutClientNestedInput
   registrations?: Prisma.RegistrationUpdateManyWithoutClientNestedInput
   financialEntries?: Prisma.FinancialEntryUpdateManyWithoutClientNestedInput
-  whatsappConversations?: Prisma.WhatsAppConversationUpdateManyWithoutClientNestedInput
+  conversation?: Prisma.ConversationUpdateOneWithoutClientNestedInput
+  notes?: Prisma.ClientNoteUpdateManyWithoutClientNestedInput
 }
 
 export type ClientUncheckedUpdateWithoutTestsInput = {
@@ -1827,9 +2011,12 @@ export type ClientUncheckedUpdateWithoutTestsInput = {
   surname?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   communicationEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  phone?: Prisma.StringFieldUpdateOperationsInput | string
-  normalizedPhone?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  normalizedPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   alternatePhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  whatsappPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  whatsappUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  whatsappUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   gender?: Prisma.NullableEnumClientGenderFieldUpdateOperationsInput | $Enums.ClientGender | null
   maritalStatus?: Prisma.NullableEnumMaritalStatusFieldUpdateOperationsInput | $Enums.MaritalStatus | null
@@ -1850,7 +2037,8 @@ export type ClientUncheckedUpdateWithoutTestsInput = {
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutClientNestedInput
   registrations?: Prisma.RegistrationUncheckedUpdateManyWithoutClientNestedInput
   financialEntries?: Prisma.FinancialEntryUncheckedUpdateManyWithoutClientNestedInput
-  whatsappConversations?: Prisma.WhatsAppConversationUncheckedUpdateManyWithoutClientNestedInput
+  conversation?: Prisma.ConversationUncheckedUpdateOneWithoutClientNestedInput
+  notes?: Prisma.ClientNoteUncheckedUpdateManyWithoutClientNestedInput
 }
 
 export type ClientCreateWithoutWorkExperiencesInput = {
@@ -1861,9 +2049,12 @@ export type ClientCreateWithoutWorkExperiencesInput = {
   surname?: string | null
   email?: string | null
   communicationEmail?: string | null
-  phone: string
-  normalizedPhone: string
+  phone?: string | null
+  normalizedPhone?: string | null
   alternatePhone?: string | null
+  whatsappPhone?: string | null
+  whatsappUserId?: string | null
+  whatsappUsername?: string | null
   dateOfBirth?: Date | string | null
   gender?: $Enums.ClientGender | null
   maritalStatus?: $Enums.MaritalStatus | null
@@ -1884,7 +2075,8 @@ export type ClientCreateWithoutWorkExperiencesInput = {
   invoices?: Prisma.InvoiceCreateNestedManyWithoutClientInput
   registrations?: Prisma.RegistrationCreateNestedManyWithoutClientInput
   financialEntries?: Prisma.FinancialEntryCreateNestedManyWithoutClientInput
-  whatsappConversations?: Prisma.WhatsAppConversationCreateNestedManyWithoutClientInput
+  conversation?: Prisma.ConversationCreateNestedOneWithoutClientInput
+  notes?: Prisma.ClientNoteCreateNestedManyWithoutClientInput
 }
 
 export type ClientUncheckedCreateWithoutWorkExperiencesInput = {
@@ -1895,9 +2087,12 @@ export type ClientUncheckedCreateWithoutWorkExperiencesInput = {
   surname?: string | null
   email?: string | null
   communicationEmail?: string | null
-  phone: string
-  normalizedPhone: string
+  phone?: string | null
+  normalizedPhone?: string | null
   alternatePhone?: string | null
+  whatsappPhone?: string | null
+  whatsappUserId?: string | null
+  whatsappUsername?: string | null
   dateOfBirth?: Date | string | null
   gender?: $Enums.ClientGender | null
   maritalStatus?: $Enums.MaritalStatus | null
@@ -1918,7 +2113,8 @@ export type ClientUncheckedCreateWithoutWorkExperiencesInput = {
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutClientInput
   registrations?: Prisma.RegistrationUncheckedCreateNestedManyWithoutClientInput
   financialEntries?: Prisma.FinancialEntryUncheckedCreateNestedManyWithoutClientInput
-  whatsappConversations?: Prisma.WhatsAppConversationUncheckedCreateNestedManyWithoutClientInput
+  conversation?: Prisma.ConversationUncheckedCreateNestedOneWithoutClientInput
+  notes?: Prisma.ClientNoteUncheckedCreateNestedManyWithoutClientInput
 }
 
 export type ClientCreateOrConnectWithoutWorkExperiencesInput = {
@@ -1945,9 +2141,12 @@ export type ClientUpdateWithoutWorkExperiencesInput = {
   surname?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   communicationEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  phone?: Prisma.StringFieldUpdateOperationsInput | string
-  normalizedPhone?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  normalizedPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   alternatePhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  whatsappPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  whatsappUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  whatsappUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   gender?: Prisma.NullableEnumClientGenderFieldUpdateOperationsInput | $Enums.ClientGender | null
   maritalStatus?: Prisma.NullableEnumMaritalStatusFieldUpdateOperationsInput | $Enums.MaritalStatus | null
@@ -1968,7 +2167,8 @@ export type ClientUpdateWithoutWorkExperiencesInput = {
   invoices?: Prisma.InvoiceUpdateManyWithoutClientNestedInput
   registrations?: Prisma.RegistrationUpdateManyWithoutClientNestedInput
   financialEntries?: Prisma.FinancialEntryUpdateManyWithoutClientNestedInput
-  whatsappConversations?: Prisma.WhatsAppConversationUpdateManyWithoutClientNestedInput
+  conversation?: Prisma.ConversationUpdateOneWithoutClientNestedInput
+  notes?: Prisma.ClientNoteUpdateManyWithoutClientNestedInput
 }
 
 export type ClientUncheckedUpdateWithoutWorkExperiencesInput = {
@@ -1979,9 +2179,12 @@ export type ClientUncheckedUpdateWithoutWorkExperiencesInput = {
   surname?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   communicationEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  phone?: Prisma.StringFieldUpdateOperationsInput | string
-  normalizedPhone?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  normalizedPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   alternatePhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  whatsappPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  whatsappUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  whatsappUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   gender?: Prisma.NullableEnumClientGenderFieldUpdateOperationsInput | $Enums.ClientGender | null
   maritalStatus?: Prisma.NullableEnumMaritalStatusFieldUpdateOperationsInput | $Enums.MaritalStatus | null
@@ -2002,7 +2205,8 @@ export type ClientUncheckedUpdateWithoutWorkExperiencesInput = {
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutClientNestedInput
   registrations?: Prisma.RegistrationUncheckedUpdateManyWithoutClientNestedInput
   financialEntries?: Prisma.FinancialEntryUncheckedUpdateManyWithoutClientNestedInput
-  whatsappConversations?: Prisma.WhatsAppConversationUncheckedUpdateManyWithoutClientNestedInput
+  conversation?: Prisma.ConversationUncheckedUpdateOneWithoutClientNestedInput
+  notes?: Prisma.ClientNoteUncheckedUpdateManyWithoutClientNestedInput
 }
 
 export type ClientCreateWithoutPassportInput = {
@@ -2013,9 +2217,12 @@ export type ClientCreateWithoutPassportInput = {
   surname?: string | null
   email?: string | null
   communicationEmail?: string | null
-  phone: string
-  normalizedPhone: string
+  phone?: string | null
+  normalizedPhone?: string | null
   alternatePhone?: string | null
+  whatsappPhone?: string | null
+  whatsappUserId?: string | null
+  whatsappUsername?: string | null
   dateOfBirth?: Date | string | null
   gender?: $Enums.ClientGender | null
   maritalStatus?: $Enums.MaritalStatus | null
@@ -2036,7 +2243,8 @@ export type ClientCreateWithoutPassportInput = {
   invoices?: Prisma.InvoiceCreateNestedManyWithoutClientInput
   registrations?: Prisma.RegistrationCreateNestedManyWithoutClientInput
   financialEntries?: Prisma.FinancialEntryCreateNestedManyWithoutClientInput
-  whatsappConversations?: Prisma.WhatsAppConversationCreateNestedManyWithoutClientInput
+  conversation?: Prisma.ConversationCreateNestedOneWithoutClientInput
+  notes?: Prisma.ClientNoteCreateNestedManyWithoutClientInput
 }
 
 export type ClientUncheckedCreateWithoutPassportInput = {
@@ -2047,9 +2255,12 @@ export type ClientUncheckedCreateWithoutPassportInput = {
   surname?: string | null
   email?: string | null
   communicationEmail?: string | null
-  phone: string
-  normalizedPhone: string
+  phone?: string | null
+  normalizedPhone?: string | null
   alternatePhone?: string | null
+  whatsappPhone?: string | null
+  whatsappUserId?: string | null
+  whatsappUsername?: string | null
   dateOfBirth?: Date | string | null
   gender?: $Enums.ClientGender | null
   maritalStatus?: $Enums.MaritalStatus | null
@@ -2070,7 +2281,8 @@ export type ClientUncheckedCreateWithoutPassportInput = {
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutClientInput
   registrations?: Prisma.RegistrationUncheckedCreateNestedManyWithoutClientInput
   financialEntries?: Prisma.FinancialEntryUncheckedCreateNestedManyWithoutClientInput
-  whatsappConversations?: Prisma.WhatsAppConversationUncheckedCreateNestedManyWithoutClientInput
+  conversation?: Prisma.ConversationUncheckedCreateNestedOneWithoutClientInput
+  notes?: Prisma.ClientNoteUncheckedCreateNestedManyWithoutClientInput
 }
 
 export type ClientCreateOrConnectWithoutPassportInput = {
@@ -2097,9 +2309,12 @@ export type ClientUpdateWithoutPassportInput = {
   surname?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   communicationEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  phone?: Prisma.StringFieldUpdateOperationsInput | string
-  normalizedPhone?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  normalizedPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   alternatePhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  whatsappPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  whatsappUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  whatsappUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   gender?: Prisma.NullableEnumClientGenderFieldUpdateOperationsInput | $Enums.ClientGender | null
   maritalStatus?: Prisma.NullableEnumMaritalStatusFieldUpdateOperationsInput | $Enums.MaritalStatus | null
@@ -2120,7 +2335,8 @@ export type ClientUpdateWithoutPassportInput = {
   invoices?: Prisma.InvoiceUpdateManyWithoutClientNestedInput
   registrations?: Prisma.RegistrationUpdateManyWithoutClientNestedInput
   financialEntries?: Prisma.FinancialEntryUpdateManyWithoutClientNestedInput
-  whatsappConversations?: Prisma.WhatsAppConversationUpdateManyWithoutClientNestedInput
+  conversation?: Prisma.ConversationUpdateOneWithoutClientNestedInput
+  notes?: Prisma.ClientNoteUpdateManyWithoutClientNestedInput
 }
 
 export type ClientUncheckedUpdateWithoutPassportInput = {
@@ -2131,9 +2347,12 @@ export type ClientUncheckedUpdateWithoutPassportInput = {
   surname?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   communicationEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  phone?: Prisma.StringFieldUpdateOperationsInput | string
-  normalizedPhone?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  normalizedPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   alternatePhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  whatsappPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  whatsappUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  whatsappUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   gender?: Prisma.NullableEnumClientGenderFieldUpdateOperationsInput | $Enums.ClientGender | null
   maritalStatus?: Prisma.NullableEnumMaritalStatusFieldUpdateOperationsInput | $Enums.MaritalStatus | null
@@ -2154,7 +2373,8 @@ export type ClientUncheckedUpdateWithoutPassportInput = {
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutClientNestedInput
   registrations?: Prisma.RegistrationUncheckedUpdateManyWithoutClientNestedInput
   financialEntries?: Prisma.FinancialEntryUncheckedUpdateManyWithoutClientNestedInput
-  whatsappConversations?: Prisma.WhatsAppConversationUncheckedUpdateManyWithoutClientNestedInput
+  conversation?: Prisma.ConversationUncheckedUpdateOneWithoutClientNestedInput
+  notes?: Prisma.ClientNoteUncheckedUpdateManyWithoutClientNestedInput
 }
 
 export type ClientCreateWithoutApplicationsInput = {
@@ -2165,9 +2385,12 @@ export type ClientCreateWithoutApplicationsInput = {
   surname?: string | null
   email?: string | null
   communicationEmail?: string | null
-  phone: string
-  normalizedPhone: string
+  phone?: string | null
+  normalizedPhone?: string | null
   alternatePhone?: string | null
+  whatsappPhone?: string | null
+  whatsappUserId?: string | null
+  whatsappUsername?: string | null
   dateOfBirth?: Date | string | null
   gender?: $Enums.ClientGender | null
   maritalStatus?: $Enums.MaritalStatus | null
@@ -2188,7 +2411,8 @@ export type ClientCreateWithoutApplicationsInput = {
   invoices?: Prisma.InvoiceCreateNestedManyWithoutClientInput
   registrations?: Prisma.RegistrationCreateNestedManyWithoutClientInput
   financialEntries?: Prisma.FinancialEntryCreateNestedManyWithoutClientInput
-  whatsappConversations?: Prisma.WhatsAppConversationCreateNestedManyWithoutClientInput
+  conversation?: Prisma.ConversationCreateNestedOneWithoutClientInput
+  notes?: Prisma.ClientNoteCreateNestedManyWithoutClientInput
 }
 
 export type ClientUncheckedCreateWithoutApplicationsInput = {
@@ -2199,9 +2423,12 @@ export type ClientUncheckedCreateWithoutApplicationsInput = {
   surname?: string | null
   email?: string | null
   communicationEmail?: string | null
-  phone: string
-  normalizedPhone: string
+  phone?: string | null
+  normalizedPhone?: string | null
   alternatePhone?: string | null
+  whatsappPhone?: string | null
+  whatsappUserId?: string | null
+  whatsappUsername?: string | null
   dateOfBirth?: Date | string | null
   gender?: $Enums.ClientGender | null
   maritalStatus?: $Enums.MaritalStatus | null
@@ -2222,7 +2449,8 @@ export type ClientUncheckedCreateWithoutApplicationsInput = {
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutClientInput
   registrations?: Prisma.RegistrationUncheckedCreateNestedManyWithoutClientInput
   financialEntries?: Prisma.FinancialEntryUncheckedCreateNestedManyWithoutClientInput
-  whatsappConversations?: Prisma.WhatsAppConversationUncheckedCreateNestedManyWithoutClientInput
+  conversation?: Prisma.ConversationUncheckedCreateNestedOneWithoutClientInput
+  notes?: Prisma.ClientNoteUncheckedCreateNestedManyWithoutClientInput
 }
 
 export type ClientCreateOrConnectWithoutApplicationsInput = {
@@ -2249,9 +2477,12 @@ export type ClientUpdateWithoutApplicationsInput = {
   surname?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   communicationEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  phone?: Prisma.StringFieldUpdateOperationsInput | string
-  normalizedPhone?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  normalizedPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   alternatePhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  whatsappPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  whatsappUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  whatsappUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   gender?: Prisma.NullableEnumClientGenderFieldUpdateOperationsInput | $Enums.ClientGender | null
   maritalStatus?: Prisma.NullableEnumMaritalStatusFieldUpdateOperationsInput | $Enums.MaritalStatus | null
@@ -2272,7 +2503,8 @@ export type ClientUpdateWithoutApplicationsInput = {
   invoices?: Prisma.InvoiceUpdateManyWithoutClientNestedInput
   registrations?: Prisma.RegistrationUpdateManyWithoutClientNestedInput
   financialEntries?: Prisma.FinancialEntryUpdateManyWithoutClientNestedInput
-  whatsappConversations?: Prisma.WhatsAppConversationUpdateManyWithoutClientNestedInput
+  conversation?: Prisma.ConversationUpdateOneWithoutClientNestedInput
+  notes?: Prisma.ClientNoteUpdateManyWithoutClientNestedInput
 }
 
 export type ClientUncheckedUpdateWithoutApplicationsInput = {
@@ -2283,9 +2515,12 @@ export type ClientUncheckedUpdateWithoutApplicationsInput = {
   surname?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   communicationEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  phone?: Prisma.StringFieldUpdateOperationsInput | string
-  normalizedPhone?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  normalizedPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   alternatePhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  whatsappPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  whatsappUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  whatsappUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   gender?: Prisma.NullableEnumClientGenderFieldUpdateOperationsInput | $Enums.ClientGender | null
   maritalStatus?: Prisma.NullableEnumMaritalStatusFieldUpdateOperationsInput | $Enums.MaritalStatus | null
@@ -2306,7 +2541,176 @@ export type ClientUncheckedUpdateWithoutApplicationsInput = {
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutClientNestedInput
   registrations?: Prisma.RegistrationUncheckedUpdateManyWithoutClientNestedInput
   financialEntries?: Prisma.FinancialEntryUncheckedUpdateManyWithoutClientNestedInput
-  whatsappConversations?: Prisma.WhatsAppConversationUncheckedUpdateManyWithoutClientNestedInput
+  conversation?: Prisma.ConversationUncheckedUpdateOneWithoutClientNestedInput
+  notes?: Prisma.ClientNoteUncheckedUpdateManyWithoutClientNestedInput
+}
+
+export type ClientCreateWithoutNotesInput = {
+  id?: string
+  clientCode: string
+  givenName?: string | null
+  middleName?: string | null
+  surname?: string | null
+  email?: string | null
+  communicationEmail?: string | null
+  phone?: string | null
+  normalizedPhone?: string | null
+  alternatePhone?: string | null
+  whatsappPhone?: string | null
+  whatsappUserId?: string | null
+  whatsappUsername?: string | null
+  dateOfBirth?: Date | string | null
+  gender?: $Enums.ClientGender | null
+  maritalStatus?: $Enums.MaritalStatus | null
+  nationality?: $Enums.Country | null
+  nationalId?: string | null
+  isPreviousVisaRefusal?: boolean
+  previousVisaRefusalDetails?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  branch?: Prisma.BranchCreateNestedOneWithoutClientsInput
+  addresses?: Prisma.ClientAddressCreateNestedManyWithoutClientInput
+  familyMembers?: Prisma.ClientFamilyMemberCreateNestedManyWithoutClientInput
+  educationRecords?: Prisma.ClientEducationCreateNestedManyWithoutClientInput
+  tests?: Prisma.ClientTestCreateNestedManyWithoutClientInput
+  workExperiences?: Prisma.ClientWorkExperienceCreateNestedManyWithoutClientInput
+  passport?: Prisma.ClientPassportCreateNestedOneWithoutClientInput
+  leads?: Prisma.LeadCreateNestedManyWithoutClientInput
+  applications?: Prisma.ApplicationCreateNestedManyWithoutClientInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutClientInput
+  registrations?: Prisma.RegistrationCreateNestedManyWithoutClientInput
+  financialEntries?: Prisma.FinancialEntryCreateNestedManyWithoutClientInput
+  conversation?: Prisma.ConversationCreateNestedOneWithoutClientInput
+}
+
+export type ClientUncheckedCreateWithoutNotesInput = {
+  id?: string
+  clientCode: string
+  givenName?: string | null
+  middleName?: string | null
+  surname?: string | null
+  email?: string | null
+  communicationEmail?: string | null
+  phone?: string | null
+  normalizedPhone?: string | null
+  alternatePhone?: string | null
+  whatsappPhone?: string | null
+  whatsappUserId?: string | null
+  whatsappUsername?: string | null
+  dateOfBirth?: Date | string | null
+  gender?: $Enums.ClientGender | null
+  maritalStatus?: $Enums.MaritalStatus | null
+  nationality?: $Enums.Country | null
+  nationalId?: string | null
+  isPreviousVisaRefusal?: boolean
+  previousVisaRefusalDetails?: string | null
+  branchId?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  addresses?: Prisma.ClientAddressUncheckedCreateNestedManyWithoutClientInput
+  familyMembers?: Prisma.ClientFamilyMemberUncheckedCreateNestedManyWithoutClientInput
+  educationRecords?: Prisma.ClientEducationUncheckedCreateNestedManyWithoutClientInput
+  tests?: Prisma.ClientTestUncheckedCreateNestedManyWithoutClientInput
+  workExperiences?: Prisma.ClientWorkExperienceUncheckedCreateNestedManyWithoutClientInput
+  passport?: Prisma.ClientPassportUncheckedCreateNestedOneWithoutClientInput
+  leads?: Prisma.LeadUncheckedCreateNestedManyWithoutClientInput
+  applications?: Prisma.ApplicationUncheckedCreateNestedManyWithoutClientInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutClientInput
+  registrations?: Prisma.RegistrationUncheckedCreateNestedManyWithoutClientInput
+  financialEntries?: Prisma.FinancialEntryUncheckedCreateNestedManyWithoutClientInput
+  conversation?: Prisma.ConversationUncheckedCreateNestedOneWithoutClientInput
+}
+
+export type ClientCreateOrConnectWithoutNotesInput = {
+  where: Prisma.ClientWhereUniqueInput
+  create: Prisma.XOR<Prisma.ClientCreateWithoutNotesInput, Prisma.ClientUncheckedCreateWithoutNotesInput>
+}
+
+export type ClientUpsertWithoutNotesInput = {
+  update: Prisma.XOR<Prisma.ClientUpdateWithoutNotesInput, Prisma.ClientUncheckedUpdateWithoutNotesInput>
+  create: Prisma.XOR<Prisma.ClientCreateWithoutNotesInput, Prisma.ClientUncheckedCreateWithoutNotesInput>
+  where?: Prisma.ClientWhereInput
+}
+
+export type ClientUpdateToOneWithWhereWithoutNotesInput = {
+  where?: Prisma.ClientWhereInput
+  data: Prisma.XOR<Prisma.ClientUpdateWithoutNotesInput, Prisma.ClientUncheckedUpdateWithoutNotesInput>
+}
+
+export type ClientUpdateWithoutNotesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  clientCode?: Prisma.StringFieldUpdateOperationsInput | string
+  givenName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  middleName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  surname?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  communicationEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  normalizedPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  alternatePhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  whatsappPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  whatsappUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  whatsappUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  gender?: Prisma.NullableEnumClientGenderFieldUpdateOperationsInput | $Enums.ClientGender | null
+  maritalStatus?: Prisma.NullableEnumMaritalStatusFieldUpdateOperationsInput | $Enums.MaritalStatus | null
+  nationality?: Prisma.NullableEnumCountryFieldUpdateOperationsInput | $Enums.Country | null
+  nationalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isPreviousVisaRefusal?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  previousVisaRefusalDetails?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  branch?: Prisma.BranchUpdateOneWithoutClientsNestedInput
+  addresses?: Prisma.ClientAddressUpdateManyWithoutClientNestedInput
+  familyMembers?: Prisma.ClientFamilyMemberUpdateManyWithoutClientNestedInput
+  educationRecords?: Prisma.ClientEducationUpdateManyWithoutClientNestedInput
+  tests?: Prisma.ClientTestUpdateManyWithoutClientNestedInput
+  workExperiences?: Prisma.ClientWorkExperienceUpdateManyWithoutClientNestedInput
+  passport?: Prisma.ClientPassportUpdateOneWithoutClientNestedInput
+  leads?: Prisma.LeadUpdateManyWithoutClientNestedInput
+  applications?: Prisma.ApplicationUpdateManyWithoutClientNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutClientNestedInput
+  registrations?: Prisma.RegistrationUpdateManyWithoutClientNestedInput
+  financialEntries?: Prisma.FinancialEntryUpdateManyWithoutClientNestedInput
+  conversation?: Prisma.ConversationUpdateOneWithoutClientNestedInput
+}
+
+export type ClientUncheckedUpdateWithoutNotesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  clientCode?: Prisma.StringFieldUpdateOperationsInput | string
+  givenName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  middleName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  surname?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  communicationEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  normalizedPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  alternatePhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  whatsappPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  whatsappUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  whatsappUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  gender?: Prisma.NullableEnumClientGenderFieldUpdateOperationsInput | $Enums.ClientGender | null
+  maritalStatus?: Prisma.NullableEnumMaritalStatusFieldUpdateOperationsInput | $Enums.MaritalStatus | null
+  nationality?: Prisma.NullableEnumCountryFieldUpdateOperationsInput | $Enums.Country | null
+  nationalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isPreviousVisaRefusal?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  previousVisaRefusalDetails?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  branchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  addresses?: Prisma.ClientAddressUncheckedUpdateManyWithoutClientNestedInput
+  familyMembers?: Prisma.ClientFamilyMemberUncheckedUpdateManyWithoutClientNestedInput
+  educationRecords?: Prisma.ClientEducationUncheckedUpdateManyWithoutClientNestedInput
+  tests?: Prisma.ClientTestUncheckedUpdateManyWithoutClientNestedInput
+  workExperiences?: Prisma.ClientWorkExperienceUncheckedUpdateManyWithoutClientNestedInput
+  passport?: Prisma.ClientPassportUncheckedUpdateOneWithoutClientNestedInput
+  leads?: Prisma.LeadUncheckedUpdateManyWithoutClientNestedInput
+  applications?: Prisma.ApplicationUncheckedUpdateManyWithoutClientNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutClientNestedInput
+  registrations?: Prisma.RegistrationUncheckedUpdateManyWithoutClientNestedInput
+  financialEntries?: Prisma.FinancialEntryUncheckedUpdateManyWithoutClientNestedInput
+  conversation?: Prisma.ConversationUncheckedUpdateOneWithoutClientNestedInput
 }
 
 export type ClientCreateWithoutRegistrationsInput = {
@@ -2317,9 +2721,12 @@ export type ClientCreateWithoutRegistrationsInput = {
   surname?: string | null
   email?: string | null
   communicationEmail?: string | null
-  phone: string
-  normalizedPhone: string
+  phone?: string | null
+  normalizedPhone?: string | null
   alternatePhone?: string | null
+  whatsappPhone?: string | null
+  whatsappUserId?: string | null
+  whatsappUsername?: string | null
   dateOfBirth?: Date | string | null
   gender?: $Enums.ClientGender | null
   maritalStatus?: $Enums.MaritalStatus | null
@@ -2340,7 +2747,8 @@ export type ClientCreateWithoutRegistrationsInput = {
   applications?: Prisma.ApplicationCreateNestedManyWithoutClientInput
   invoices?: Prisma.InvoiceCreateNestedManyWithoutClientInput
   financialEntries?: Prisma.FinancialEntryCreateNestedManyWithoutClientInput
-  whatsappConversations?: Prisma.WhatsAppConversationCreateNestedManyWithoutClientInput
+  conversation?: Prisma.ConversationCreateNestedOneWithoutClientInput
+  notes?: Prisma.ClientNoteCreateNestedManyWithoutClientInput
 }
 
 export type ClientUncheckedCreateWithoutRegistrationsInput = {
@@ -2351,9 +2759,12 @@ export type ClientUncheckedCreateWithoutRegistrationsInput = {
   surname?: string | null
   email?: string | null
   communicationEmail?: string | null
-  phone: string
-  normalizedPhone: string
+  phone?: string | null
+  normalizedPhone?: string | null
   alternatePhone?: string | null
+  whatsappPhone?: string | null
+  whatsappUserId?: string | null
+  whatsappUsername?: string | null
   dateOfBirth?: Date | string | null
   gender?: $Enums.ClientGender | null
   maritalStatus?: $Enums.MaritalStatus | null
@@ -2374,7 +2785,8 @@ export type ClientUncheckedCreateWithoutRegistrationsInput = {
   applications?: Prisma.ApplicationUncheckedCreateNestedManyWithoutClientInput
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutClientInput
   financialEntries?: Prisma.FinancialEntryUncheckedCreateNestedManyWithoutClientInput
-  whatsappConversations?: Prisma.WhatsAppConversationUncheckedCreateNestedManyWithoutClientInput
+  conversation?: Prisma.ConversationUncheckedCreateNestedOneWithoutClientInput
+  notes?: Prisma.ClientNoteUncheckedCreateNestedManyWithoutClientInput
 }
 
 export type ClientCreateOrConnectWithoutRegistrationsInput = {
@@ -2401,9 +2813,12 @@ export type ClientUpdateWithoutRegistrationsInput = {
   surname?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   communicationEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  phone?: Prisma.StringFieldUpdateOperationsInput | string
-  normalizedPhone?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  normalizedPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   alternatePhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  whatsappPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  whatsappUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  whatsappUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   gender?: Prisma.NullableEnumClientGenderFieldUpdateOperationsInput | $Enums.ClientGender | null
   maritalStatus?: Prisma.NullableEnumMaritalStatusFieldUpdateOperationsInput | $Enums.MaritalStatus | null
@@ -2424,7 +2839,8 @@ export type ClientUpdateWithoutRegistrationsInput = {
   applications?: Prisma.ApplicationUpdateManyWithoutClientNestedInput
   invoices?: Prisma.InvoiceUpdateManyWithoutClientNestedInput
   financialEntries?: Prisma.FinancialEntryUpdateManyWithoutClientNestedInput
-  whatsappConversations?: Prisma.WhatsAppConversationUpdateManyWithoutClientNestedInput
+  conversation?: Prisma.ConversationUpdateOneWithoutClientNestedInput
+  notes?: Prisma.ClientNoteUpdateManyWithoutClientNestedInput
 }
 
 export type ClientUncheckedUpdateWithoutRegistrationsInput = {
@@ -2435,9 +2851,12 @@ export type ClientUncheckedUpdateWithoutRegistrationsInput = {
   surname?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   communicationEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  phone?: Prisma.StringFieldUpdateOperationsInput | string
-  normalizedPhone?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  normalizedPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   alternatePhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  whatsappPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  whatsappUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  whatsappUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   gender?: Prisma.NullableEnumClientGenderFieldUpdateOperationsInput | $Enums.ClientGender | null
   maritalStatus?: Prisma.NullableEnumMaritalStatusFieldUpdateOperationsInput | $Enums.MaritalStatus | null
@@ -2458,7 +2877,8 @@ export type ClientUncheckedUpdateWithoutRegistrationsInput = {
   applications?: Prisma.ApplicationUncheckedUpdateManyWithoutClientNestedInput
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutClientNestedInput
   financialEntries?: Prisma.FinancialEntryUncheckedUpdateManyWithoutClientNestedInput
-  whatsappConversations?: Prisma.WhatsAppConversationUncheckedUpdateManyWithoutClientNestedInput
+  conversation?: Prisma.ConversationUncheckedUpdateOneWithoutClientNestedInput
+  notes?: Prisma.ClientNoteUncheckedUpdateManyWithoutClientNestedInput
 }
 
 export type ClientCreateWithoutInvoicesInput = {
@@ -2469,9 +2889,12 @@ export type ClientCreateWithoutInvoicesInput = {
   surname?: string | null
   email?: string | null
   communicationEmail?: string | null
-  phone: string
-  normalizedPhone: string
+  phone?: string | null
+  normalizedPhone?: string | null
   alternatePhone?: string | null
+  whatsappPhone?: string | null
+  whatsappUserId?: string | null
+  whatsappUsername?: string | null
   dateOfBirth?: Date | string | null
   gender?: $Enums.ClientGender | null
   maritalStatus?: $Enums.MaritalStatus | null
@@ -2492,7 +2915,8 @@ export type ClientCreateWithoutInvoicesInput = {
   applications?: Prisma.ApplicationCreateNestedManyWithoutClientInput
   registrations?: Prisma.RegistrationCreateNestedManyWithoutClientInput
   financialEntries?: Prisma.FinancialEntryCreateNestedManyWithoutClientInput
-  whatsappConversations?: Prisma.WhatsAppConversationCreateNestedManyWithoutClientInput
+  conversation?: Prisma.ConversationCreateNestedOneWithoutClientInput
+  notes?: Prisma.ClientNoteCreateNestedManyWithoutClientInput
 }
 
 export type ClientUncheckedCreateWithoutInvoicesInput = {
@@ -2503,9 +2927,12 @@ export type ClientUncheckedCreateWithoutInvoicesInput = {
   surname?: string | null
   email?: string | null
   communicationEmail?: string | null
-  phone: string
-  normalizedPhone: string
+  phone?: string | null
+  normalizedPhone?: string | null
   alternatePhone?: string | null
+  whatsappPhone?: string | null
+  whatsappUserId?: string | null
+  whatsappUsername?: string | null
   dateOfBirth?: Date | string | null
   gender?: $Enums.ClientGender | null
   maritalStatus?: $Enums.MaritalStatus | null
@@ -2526,7 +2953,8 @@ export type ClientUncheckedCreateWithoutInvoicesInput = {
   applications?: Prisma.ApplicationUncheckedCreateNestedManyWithoutClientInput
   registrations?: Prisma.RegistrationUncheckedCreateNestedManyWithoutClientInput
   financialEntries?: Prisma.FinancialEntryUncheckedCreateNestedManyWithoutClientInput
-  whatsappConversations?: Prisma.WhatsAppConversationUncheckedCreateNestedManyWithoutClientInput
+  conversation?: Prisma.ConversationUncheckedCreateNestedOneWithoutClientInput
+  notes?: Prisma.ClientNoteUncheckedCreateNestedManyWithoutClientInput
 }
 
 export type ClientCreateOrConnectWithoutInvoicesInput = {
@@ -2553,9 +2981,12 @@ export type ClientUpdateWithoutInvoicesInput = {
   surname?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   communicationEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  phone?: Prisma.StringFieldUpdateOperationsInput | string
-  normalizedPhone?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  normalizedPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   alternatePhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  whatsappPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  whatsappUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  whatsappUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   gender?: Prisma.NullableEnumClientGenderFieldUpdateOperationsInput | $Enums.ClientGender | null
   maritalStatus?: Prisma.NullableEnumMaritalStatusFieldUpdateOperationsInput | $Enums.MaritalStatus | null
@@ -2576,7 +3007,8 @@ export type ClientUpdateWithoutInvoicesInput = {
   applications?: Prisma.ApplicationUpdateManyWithoutClientNestedInput
   registrations?: Prisma.RegistrationUpdateManyWithoutClientNestedInput
   financialEntries?: Prisma.FinancialEntryUpdateManyWithoutClientNestedInput
-  whatsappConversations?: Prisma.WhatsAppConversationUpdateManyWithoutClientNestedInput
+  conversation?: Prisma.ConversationUpdateOneWithoutClientNestedInput
+  notes?: Prisma.ClientNoteUpdateManyWithoutClientNestedInput
 }
 
 export type ClientUncheckedUpdateWithoutInvoicesInput = {
@@ -2587,9 +3019,12 @@ export type ClientUncheckedUpdateWithoutInvoicesInput = {
   surname?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   communicationEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  phone?: Prisma.StringFieldUpdateOperationsInput | string
-  normalizedPhone?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  normalizedPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   alternatePhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  whatsappPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  whatsappUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  whatsappUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   gender?: Prisma.NullableEnumClientGenderFieldUpdateOperationsInput | $Enums.ClientGender | null
   maritalStatus?: Prisma.NullableEnumMaritalStatusFieldUpdateOperationsInput | $Enums.MaritalStatus | null
@@ -2610,7 +3045,8 @@ export type ClientUncheckedUpdateWithoutInvoicesInput = {
   applications?: Prisma.ApplicationUncheckedUpdateManyWithoutClientNestedInput
   registrations?: Prisma.RegistrationUncheckedUpdateManyWithoutClientNestedInput
   financialEntries?: Prisma.FinancialEntryUncheckedUpdateManyWithoutClientNestedInput
-  whatsappConversations?: Prisma.WhatsAppConversationUncheckedUpdateManyWithoutClientNestedInput
+  conversation?: Prisma.ConversationUncheckedUpdateOneWithoutClientNestedInput
+  notes?: Prisma.ClientNoteUncheckedUpdateManyWithoutClientNestedInput
 }
 
 export type ClientCreateWithoutFinancialEntriesInput = {
@@ -2621,9 +3057,12 @@ export type ClientCreateWithoutFinancialEntriesInput = {
   surname?: string | null
   email?: string | null
   communicationEmail?: string | null
-  phone: string
-  normalizedPhone: string
+  phone?: string | null
+  normalizedPhone?: string | null
   alternatePhone?: string | null
+  whatsappPhone?: string | null
+  whatsappUserId?: string | null
+  whatsappUsername?: string | null
   dateOfBirth?: Date | string | null
   gender?: $Enums.ClientGender | null
   maritalStatus?: $Enums.MaritalStatus | null
@@ -2644,7 +3083,8 @@ export type ClientCreateWithoutFinancialEntriesInput = {
   applications?: Prisma.ApplicationCreateNestedManyWithoutClientInput
   invoices?: Prisma.InvoiceCreateNestedManyWithoutClientInput
   registrations?: Prisma.RegistrationCreateNestedManyWithoutClientInput
-  whatsappConversations?: Prisma.WhatsAppConversationCreateNestedManyWithoutClientInput
+  conversation?: Prisma.ConversationCreateNestedOneWithoutClientInput
+  notes?: Prisma.ClientNoteCreateNestedManyWithoutClientInput
 }
 
 export type ClientUncheckedCreateWithoutFinancialEntriesInput = {
@@ -2655,9 +3095,12 @@ export type ClientUncheckedCreateWithoutFinancialEntriesInput = {
   surname?: string | null
   email?: string | null
   communicationEmail?: string | null
-  phone: string
-  normalizedPhone: string
+  phone?: string | null
+  normalizedPhone?: string | null
   alternatePhone?: string | null
+  whatsappPhone?: string | null
+  whatsappUserId?: string | null
+  whatsappUsername?: string | null
   dateOfBirth?: Date | string | null
   gender?: $Enums.ClientGender | null
   maritalStatus?: $Enums.MaritalStatus | null
@@ -2678,7 +3121,8 @@ export type ClientUncheckedCreateWithoutFinancialEntriesInput = {
   applications?: Prisma.ApplicationUncheckedCreateNestedManyWithoutClientInput
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutClientInput
   registrations?: Prisma.RegistrationUncheckedCreateNestedManyWithoutClientInput
-  whatsappConversations?: Prisma.WhatsAppConversationUncheckedCreateNestedManyWithoutClientInput
+  conversation?: Prisma.ConversationUncheckedCreateNestedOneWithoutClientInput
+  notes?: Prisma.ClientNoteUncheckedCreateNestedManyWithoutClientInput
 }
 
 export type ClientCreateOrConnectWithoutFinancialEntriesInput = {
@@ -2705,9 +3149,12 @@ export type ClientUpdateWithoutFinancialEntriesInput = {
   surname?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   communicationEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  phone?: Prisma.StringFieldUpdateOperationsInput | string
-  normalizedPhone?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  normalizedPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   alternatePhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  whatsappPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  whatsappUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  whatsappUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   gender?: Prisma.NullableEnumClientGenderFieldUpdateOperationsInput | $Enums.ClientGender | null
   maritalStatus?: Prisma.NullableEnumMaritalStatusFieldUpdateOperationsInput | $Enums.MaritalStatus | null
@@ -2728,7 +3175,8 @@ export type ClientUpdateWithoutFinancialEntriesInput = {
   applications?: Prisma.ApplicationUpdateManyWithoutClientNestedInput
   invoices?: Prisma.InvoiceUpdateManyWithoutClientNestedInput
   registrations?: Prisma.RegistrationUpdateManyWithoutClientNestedInput
-  whatsappConversations?: Prisma.WhatsAppConversationUpdateManyWithoutClientNestedInput
+  conversation?: Prisma.ConversationUpdateOneWithoutClientNestedInput
+  notes?: Prisma.ClientNoteUpdateManyWithoutClientNestedInput
 }
 
 export type ClientUncheckedUpdateWithoutFinancialEntriesInput = {
@@ -2739,9 +3187,12 @@ export type ClientUncheckedUpdateWithoutFinancialEntriesInput = {
   surname?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   communicationEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  phone?: Prisma.StringFieldUpdateOperationsInput | string
-  normalizedPhone?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  normalizedPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   alternatePhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  whatsappPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  whatsappUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  whatsappUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   gender?: Prisma.NullableEnumClientGenderFieldUpdateOperationsInput | $Enums.ClientGender | null
   maritalStatus?: Prisma.NullableEnumMaritalStatusFieldUpdateOperationsInput | $Enums.MaritalStatus | null
@@ -2762,10 +3213,11 @@ export type ClientUncheckedUpdateWithoutFinancialEntriesInput = {
   applications?: Prisma.ApplicationUncheckedUpdateManyWithoutClientNestedInput
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutClientNestedInput
   registrations?: Prisma.RegistrationUncheckedUpdateManyWithoutClientNestedInput
-  whatsappConversations?: Prisma.WhatsAppConversationUncheckedUpdateManyWithoutClientNestedInput
+  conversation?: Prisma.ConversationUncheckedUpdateOneWithoutClientNestedInput
+  notes?: Prisma.ClientNoteUncheckedUpdateManyWithoutClientNestedInput
 }
 
-export type ClientCreateWithoutWhatsappConversationsInput = {
+export type ClientCreateWithoutConversationInput = {
   id?: string
   clientCode: string
   givenName?: string | null
@@ -2773,9 +3225,12 @@ export type ClientCreateWithoutWhatsappConversationsInput = {
   surname?: string | null
   email?: string | null
   communicationEmail?: string | null
-  phone: string
-  normalizedPhone: string
+  phone?: string | null
+  normalizedPhone?: string | null
   alternatePhone?: string | null
+  whatsappPhone?: string | null
+  whatsappUserId?: string | null
+  whatsappUsername?: string | null
   dateOfBirth?: Date | string | null
   gender?: $Enums.ClientGender | null
   maritalStatus?: $Enums.MaritalStatus | null
@@ -2797,9 +3252,10 @@ export type ClientCreateWithoutWhatsappConversationsInput = {
   invoices?: Prisma.InvoiceCreateNestedManyWithoutClientInput
   registrations?: Prisma.RegistrationCreateNestedManyWithoutClientInput
   financialEntries?: Prisma.FinancialEntryCreateNestedManyWithoutClientInput
+  notes?: Prisma.ClientNoteCreateNestedManyWithoutClientInput
 }
 
-export type ClientUncheckedCreateWithoutWhatsappConversationsInput = {
+export type ClientUncheckedCreateWithoutConversationInput = {
   id?: string
   clientCode: string
   givenName?: string | null
@@ -2807,9 +3263,12 @@ export type ClientUncheckedCreateWithoutWhatsappConversationsInput = {
   surname?: string | null
   email?: string | null
   communicationEmail?: string | null
-  phone: string
-  normalizedPhone: string
+  phone?: string | null
+  normalizedPhone?: string | null
   alternatePhone?: string | null
+  whatsappPhone?: string | null
+  whatsappUserId?: string | null
+  whatsappUsername?: string | null
   dateOfBirth?: Date | string | null
   gender?: $Enums.ClientGender | null
   maritalStatus?: $Enums.MaritalStatus | null
@@ -2831,25 +3290,26 @@ export type ClientUncheckedCreateWithoutWhatsappConversationsInput = {
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutClientInput
   registrations?: Prisma.RegistrationUncheckedCreateNestedManyWithoutClientInput
   financialEntries?: Prisma.FinancialEntryUncheckedCreateNestedManyWithoutClientInput
+  notes?: Prisma.ClientNoteUncheckedCreateNestedManyWithoutClientInput
 }
 
-export type ClientCreateOrConnectWithoutWhatsappConversationsInput = {
+export type ClientCreateOrConnectWithoutConversationInput = {
   where: Prisma.ClientWhereUniqueInput
-  create: Prisma.XOR<Prisma.ClientCreateWithoutWhatsappConversationsInput, Prisma.ClientUncheckedCreateWithoutWhatsappConversationsInput>
+  create: Prisma.XOR<Prisma.ClientCreateWithoutConversationInput, Prisma.ClientUncheckedCreateWithoutConversationInput>
 }
 
-export type ClientUpsertWithoutWhatsappConversationsInput = {
-  update: Prisma.XOR<Prisma.ClientUpdateWithoutWhatsappConversationsInput, Prisma.ClientUncheckedUpdateWithoutWhatsappConversationsInput>
-  create: Prisma.XOR<Prisma.ClientCreateWithoutWhatsappConversationsInput, Prisma.ClientUncheckedCreateWithoutWhatsappConversationsInput>
+export type ClientUpsertWithoutConversationInput = {
+  update: Prisma.XOR<Prisma.ClientUpdateWithoutConversationInput, Prisma.ClientUncheckedUpdateWithoutConversationInput>
+  create: Prisma.XOR<Prisma.ClientCreateWithoutConversationInput, Prisma.ClientUncheckedCreateWithoutConversationInput>
   where?: Prisma.ClientWhereInput
 }
 
-export type ClientUpdateToOneWithWhereWithoutWhatsappConversationsInput = {
+export type ClientUpdateToOneWithWhereWithoutConversationInput = {
   where?: Prisma.ClientWhereInput
-  data: Prisma.XOR<Prisma.ClientUpdateWithoutWhatsappConversationsInput, Prisma.ClientUncheckedUpdateWithoutWhatsappConversationsInput>
+  data: Prisma.XOR<Prisma.ClientUpdateWithoutConversationInput, Prisma.ClientUncheckedUpdateWithoutConversationInput>
 }
 
-export type ClientUpdateWithoutWhatsappConversationsInput = {
+export type ClientUpdateWithoutConversationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   clientCode?: Prisma.StringFieldUpdateOperationsInput | string
   givenName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2857,9 +3317,12 @@ export type ClientUpdateWithoutWhatsappConversationsInput = {
   surname?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   communicationEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  phone?: Prisma.StringFieldUpdateOperationsInput | string
-  normalizedPhone?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  normalizedPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   alternatePhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  whatsappPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  whatsappUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  whatsappUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   gender?: Prisma.NullableEnumClientGenderFieldUpdateOperationsInput | $Enums.ClientGender | null
   maritalStatus?: Prisma.NullableEnumMaritalStatusFieldUpdateOperationsInput | $Enums.MaritalStatus | null
@@ -2881,9 +3344,10 @@ export type ClientUpdateWithoutWhatsappConversationsInput = {
   invoices?: Prisma.InvoiceUpdateManyWithoutClientNestedInput
   registrations?: Prisma.RegistrationUpdateManyWithoutClientNestedInput
   financialEntries?: Prisma.FinancialEntryUpdateManyWithoutClientNestedInput
+  notes?: Prisma.ClientNoteUpdateManyWithoutClientNestedInput
 }
 
-export type ClientUncheckedUpdateWithoutWhatsappConversationsInput = {
+export type ClientUncheckedUpdateWithoutConversationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   clientCode?: Prisma.StringFieldUpdateOperationsInput | string
   givenName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2891,9 +3355,12 @@ export type ClientUncheckedUpdateWithoutWhatsappConversationsInput = {
   surname?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   communicationEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  phone?: Prisma.StringFieldUpdateOperationsInput | string
-  normalizedPhone?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  normalizedPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   alternatePhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  whatsappPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  whatsappUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  whatsappUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   gender?: Prisma.NullableEnumClientGenderFieldUpdateOperationsInput | $Enums.ClientGender | null
   maritalStatus?: Prisma.NullableEnumMaritalStatusFieldUpdateOperationsInput | $Enums.MaritalStatus | null
@@ -2915,6 +3382,7 @@ export type ClientUncheckedUpdateWithoutWhatsappConversationsInput = {
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutClientNestedInput
   registrations?: Prisma.RegistrationUncheckedUpdateManyWithoutClientNestedInput
   financialEntries?: Prisma.FinancialEntryUncheckedUpdateManyWithoutClientNestedInput
+  notes?: Prisma.ClientNoteUncheckedUpdateManyWithoutClientNestedInput
 }
 
 export type ClientCreateManyBranchInput = {
@@ -2925,9 +3393,12 @@ export type ClientCreateManyBranchInput = {
   surname?: string | null
   email?: string | null
   communicationEmail?: string | null
-  phone: string
-  normalizedPhone: string
+  phone?: string | null
+  normalizedPhone?: string | null
   alternatePhone?: string | null
+  whatsappPhone?: string | null
+  whatsappUserId?: string | null
+  whatsappUsername?: string | null
   dateOfBirth?: Date | string | null
   gender?: $Enums.ClientGender | null
   maritalStatus?: $Enums.MaritalStatus | null
@@ -2947,9 +3418,12 @@ export type ClientUpdateWithoutBranchInput = {
   surname?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   communicationEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  phone?: Prisma.StringFieldUpdateOperationsInput | string
-  normalizedPhone?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  normalizedPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   alternatePhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  whatsappPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  whatsappUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  whatsappUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   gender?: Prisma.NullableEnumClientGenderFieldUpdateOperationsInput | $Enums.ClientGender | null
   maritalStatus?: Prisma.NullableEnumMaritalStatusFieldUpdateOperationsInput | $Enums.MaritalStatus | null
@@ -2970,7 +3444,8 @@ export type ClientUpdateWithoutBranchInput = {
   invoices?: Prisma.InvoiceUpdateManyWithoutClientNestedInput
   registrations?: Prisma.RegistrationUpdateManyWithoutClientNestedInput
   financialEntries?: Prisma.FinancialEntryUpdateManyWithoutClientNestedInput
-  whatsappConversations?: Prisma.WhatsAppConversationUpdateManyWithoutClientNestedInput
+  conversation?: Prisma.ConversationUpdateOneWithoutClientNestedInput
+  notes?: Prisma.ClientNoteUpdateManyWithoutClientNestedInput
 }
 
 export type ClientUncheckedUpdateWithoutBranchInput = {
@@ -2981,9 +3456,12 @@ export type ClientUncheckedUpdateWithoutBranchInput = {
   surname?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   communicationEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  phone?: Prisma.StringFieldUpdateOperationsInput | string
-  normalizedPhone?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  normalizedPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   alternatePhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  whatsappPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  whatsappUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  whatsappUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   gender?: Prisma.NullableEnumClientGenderFieldUpdateOperationsInput | $Enums.ClientGender | null
   maritalStatus?: Prisma.NullableEnumMaritalStatusFieldUpdateOperationsInput | $Enums.MaritalStatus | null
@@ -3004,7 +3482,8 @@ export type ClientUncheckedUpdateWithoutBranchInput = {
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutClientNestedInput
   registrations?: Prisma.RegistrationUncheckedUpdateManyWithoutClientNestedInput
   financialEntries?: Prisma.FinancialEntryUncheckedUpdateManyWithoutClientNestedInput
-  whatsappConversations?: Prisma.WhatsAppConversationUncheckedUpdateManyWithoutClientNestedInput
+  conversation?: Prisma.ConversationUncheckedUpdateOneWithoutClientNestedInput
+  notes?: Prisma.ClientNoteUncheckedUpdateManyWithoutClientNestedInput
 }
 
 export type ClientUncheckedUpdateManyWithoutBranchInput = {
@@ -3015,9 +3494,12 @@ export type ClientUncheckedUpdateManyWithoutBranchInput = {
   surname?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   communicationEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  phone?: Prisma.StringFieldUpdateOperationsInput | string
-  normalizedPhone?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  normalizedPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   alternatePhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  whatsappPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  whatsappUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  whatsappUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   gender?: Prisma.NullableEnumClientGenderFieldUpdateOperationsInput | $Enums.ClientGender | null
   maritalStatus?: Prisma.NullableEnumMaritalStatusFieldUpdateOperationsInput | $Enums.MaritalStatus | null
@@ -3045,7 +3527,7 @@ export type ClientCountOutputType = {
   invoices: number
   registrations: number
   financialEntries: number
-  whatsappConversations: number
+  notes: number
 }
 
 export type ClientCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -3059,7 +3541,7 @@ export type ClientCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions
   invoices?: boolean | ClientCountOutputTypeCountInvoicesArgs
   registrations?: boolean | ClientCountOutputTypeCountRegistrationsArgs
   financialEntries?: boolean | ClientCountOutputTypeCountFinancialEntriesArgs
-  whatsappConversations?: boolean | ClientCountOutputTypeCountWhatsappConversationsArgs
+  notes?: boolean | ClientCountOutputTypeCountNotesArgs
 }
 
 /**
@@ -3145,8 +3627,8 @@ export type ClientCountOutputTypeCountFinancialEntriesArgs<ExtArgs extends runti
 /**
  * ClientCountOutputType without action
  */
-export type ClientCountOutputTypeCountWhatsappConversationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.WhatsAppConversationWhereInput
+export type ClientCountOutputTypeCountNotesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ClientNoteWhereInput
 }
 
 
@@ -3161,6 +3643,9 @@ export type ClientSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   phone?: boolean
   normalizedPhone?: boolean
   alternatePhone?: boolean
+  whatsappPhone?: boolean
+  whatsappUserId?: boolean
+  whatsappUsername?: boolean
   dateOfBirth?: boolean
   gender?: boolean
   maritalStatus?: boolean
@@ -3183,7 +3668,8 @@ export type ClientSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   invoices?: boolean | Prisma.Client$invoicesArgs<ExtArgs>
   registrations?: boolean | Prisma.Client$registrationsArgs<ExtArgs>
   financialEntries?: boolean | Prisma.Client$financialEntriesArgs<ExtArgs>
-  whatsappConversations?: boolean | Prisma.Client$whatsappConversationsArgs<ExtArgs>
+  conversation?: boolean | Prisma.Client$conversationArgs<ExtArgs>
+  notes?: boolean | Prisma.Client$notesArgs<ExtArgs>
   _count?: boolean | Prisma.ClientCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["client"]>
 
@@ -3198,6 +3684,9 @@ export type ClientSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extens
   phone?: boolean
   normalizedPhone?: boolean
   alternatePhone?: boolean
+  whatsappPhone?: boolean
+  whatsappUserId?: boolean
+  whatsappUsername?: boolean
   dateOfBirth?: boolean
   gender?: boolean
   maritalStatus?: boolean
@@ -3222,6 +3711,9 @@ export type ClientSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extens
   phone?: boolean
   normalizedPhone?: boolean
   alternatePhone?: boolean
+  whatsappPhone?: boolean
+  whatsappUserId?: boolean
+  whatsappUsername?: boolean
   dateOfBirth?: boolean
   gender?: boolean
   maritalStatus?: boolean
@@ -3246,6 +3738,9 @@ export type ClientSelectScalar = {
   phone?: boolean
   normalizedPhone?: boolean
   alternatePhone?: boolean
+  whatsappPhone?: boolean
+  whatsappUserId?: boolean
+  whatsappUsername?: boolean
   dateOfBirth?: boolean
   gender?: boolean
   maritalStatus?: boolean
@@ -3258,7 +3753,7 @@ export type ClientSelectScalar = {
   updatedAt?: boolean
 }
 
-export type ClientOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "clientCode" | "givenName" | "middleName" | "surname" | "email" | "communicationEmail" | "phone" | "normalizedPhone" | "alternatePhone" | "dateOfBirth" | "gender" | "maritalStatus" | "nationality" | "nationalId" | "isPreviousVisaRefusal" | "previousVisaRefusalDetails" | "branchId" | "createdAt" | "updatedAt", ExtArgs["result"]["client"]>
+export type ClientOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "clientCode" | "givenName" | "middleName" | "surname" | "email" | "communicationEmail" | "phone" | "normalizedPhone" | "alternatePhone" | "whatsappPhone" | "whatsappUserId" | "whatsappUsername" | "dateOfBirth" | "gender" | "maritalStatus" | "nationality" | "nationalId" | "isPreviousVisaRefusal" | "previousVisaRefusalDetails" | "branchId" | "createdAt" | "updatedAt", ExtArgs["result"]["client"]>
 export type ClientInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   branch?: boolean | Prisma.Client$branchArgs<ExtArgs>
   addresses?: boolean | Prisma.Client$addressesArgs<ExtArgs>
@@ -3272,7 +3767,8 @@ export type ClientInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   invoices?: boolean | Prisma.Client$invoicesArgs<ExtArgs>
   registrations?: boolean | Prisma.Client$registrationsArgs<ExtArgs>
   financialEntries?: boolean | Prisma.Client$financialEntriesArgs<ExtArgs>
-  whatsappConversations?: boolean | Prisma.Client$whatsappConversationsArgs<ExtArgs>
+  conversation?: boolean | Prisma.Client$conversationArgs<ExtArgs>
+  notes?: boolean | Prisma.Client$notesArgs<ExtArgs>
   _count?: boolean | Prisma.ClientCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type ClientIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -3297,7 +3793,8 @@ export type $ClientPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
     invoices: Prisma.$InvoicePayload<ExtArgs>[]
     registrations: Prisma.$RegistrationPayload<ExtArgs>[]
     financialEntries: Prisma.$FinancialEntryPayload<ExtArgs>[]
-    whatsappConversations: Prisma.$WhatsAppConversationPayload<ExtArgs>[]
+    conversation: Prisma.$ConversationPayload<ExtArgs> | null
+    notes: Prisma.$ClientNotePayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -3307,9 +3804,12 @@ export type $ClientPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
     surname: string | null
     email: string | null
     communicationEmail: string | null
-    phone: string
-    normalizedPhone: string
+    phone: string | null
+    normalizedPhone: string | null
     alternatePhone: string | null
+    whatsappPhone: string | null
+    whatsappUserId: string | null
+    whatsappUsername: string | null
     dateOfBirth: Date | null
     gender: $Enums.ClientGender | null
     maritalStatus: $Enums.MaritalStatus | null
@@ -3726,7 +4226,8 @@ export interface Prisma__ClientClient<T, Null = never, ExtArgs extends runtime.T
   invoices<T extends Prisma.Client$invoicesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Client$invoicesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InvoicePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   registrations<T extends Prisma.Client$registrationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Client$registrationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RegistrationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   financialEntries<T extends Prisma.Client$financialEntriesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Client$financialEntriesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FinancialEntryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  whatsappConversations<T extends Prisma.Client$whatsappConversationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Client$whatsappConversationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$WhatsAppConversationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  conversation<T extends Prisma.Client$conversationArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Client$conversationArgs<ExtArgs>>): Prisma.Prisma__ConversationClient<runtime.Types.Result.GetResult<Prisma.$ConversationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  notes<T extends Prisma.Client$notesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Client$notesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ClientNotePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -3766,6 +4267,9 @@ export interface ClientFieldRefs {
   readonly phone: Prisma.FieldRef<"Client", 'String'>
   readonly normalizedPhone: Prisma.FieldRef<"Client", 'String'>
   readonly alternatePhone: Prisma.FieldRef<"Client", 'String'>
+  readonly whatsappPhone: Prisma.FieldRef<"Client", 'String'>
+  readonly whatsappUserId: Prisma.FieldRef<"Client", 'String'>
+  readonly whatsappUsername: Prisma.FieldRef<"Client", 'String'>
   readonly dateOfBirth: Prisma.FieldRef<"Client", 'DateTime'>
   readonly gender: Prisma.FieldRef<"Client", 'ClientGender'>
   readonly maritalStatus: Prisma.FieldRef<"Client", 'MaritalStatus'>
@@ -4455,27 +4959,46 @@ export type Client$financialEntriesArgs<ExtArgs extends runtime.Types.Extensions
 }
 
 /**
- * Client.whatsappConversations
+ * Client.conversation
  */
-export type Client$whatsappConversationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type Client$conversationArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Select specific fields to fetch from the WhatsAppConversation
+   * Select specific fields to fetch from the Conversation
    */
-  select?: Prisma.WhatsAppConversationSelect<ExtArgs> | null
+  select?: Prisma.ConversationSelect<ExtArgs> | null
   /**
-   * Omit specific fields from the WhatsAppConversation
+   * Omit specific fields from the Conversation
    */
-  omit?: Prisma.WhatsAppConversationOmit<ExtArgs> | null
+  omit?: Prisma.ConversationOmit<ExtArgs> | null
   /**
    * Choose, which related nodes to fetch as well
    */
-  include?: Prisma.WhatsAppConversationInclude<ExtArgs> | null
-  where?: Prisma.WhatsAppConversationWhereInput
-  orderBy?: Prisma.WhatsAppConversationOrderByWithRelationInput | Prisma.WhatsAppConversationOrderByWithRelationInput[]
-  cursor?: Prisma.WhatsAppConversationWhereUniqueInput
+  include?: Prisma.ConversationInclude<ExtArgs> | null
+  where?: Prisma.ConversationWhereInput
+}
+
+/**
+ * Client.notes
+ */
+export type Client$notesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ClientNote
+   */
+  select?: Prisma.ClientNoteSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ClientNote
+   */
+  omit?: Prisma.ClientNoteOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ClientNoteInclude<ExtArgs> | null
+  where?: Prisma.ClientNoteWhereInput
+  orderBy?: Prisma.ClientNoteOrderByWithRelationInput | Prisma.ClientNoteOrderByWithRelationInput[]
+  cursor?: Prisma.ClientNoteWhereUniqueInput
   take?: number
   skip?: number
-  distinct?: Prisma.WhatsAppConversationScalarFieldEnum | Prisma.WhatsAppConversationScalarFieldEnum[]
+  distinct?: Prisma.ClientNoteScalarFieldEnum | Prisma.ClientNoteScalarFieldEnum[]
 }
 
 /**

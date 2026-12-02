@@ -40,7 +40,7 @@ import { Separator } from "@/components/ui/separator";
 import { Textarea } from "@/components/ui/textarea";
 import { todayLocalDate } from "@/lib/utils";
 
-import { useActiveBranches } from "../api/use-active-branches";
+import { useBranchContext } from "@/providers/branch-provider";
 import { useLeadAssignees } from "../api/use-lead-assignees";
 import {
   createLeadSchema,
@@ -141,23 +141,20 @@ export default function LeadForm({
   disabled = false,
   error,
 }: LeadFormProps) {
+  // Only active branches this user can access: inactive branches are read-only.
   const {
-    data: branches,
-    isPending: branchesLoading,
-    isError: branchesError,
-  } = useActiveBranches();
+    activeBranches: branches,
+    selectedBranchId,
+    isReady: branchesReady,
+  } = useBranchContext();
 
-  const {
-    data: assignees,
-    isPending: assigneesLoading,
-    isError: assigneesError,
-  } = useLeadAssignees();
+  const selectedIsActive = branches.some((branch) => branch.id === selectedBranchId);
 
   const form = useForm<CreateLeadInput>({
     resolver: zodResolver(createLeadSchema),
 
     defaultValues: {
-      branchId: "",
+      branchId: selectedIsActive && selectedBranchId ? selectedBranchId : "",
       source: LeadSource.WALK_IN,
       applicationType: ApplicationType.STUDY,
       assignedToId: "",
@@ -243,6 +240,25 @@ export default function LeadForm({
       ],
     });
 
+  const assignmentType = useWatch({ control, name: "assignmentType" });
+
+  const {
+    data: assignees,
+    isLoading: assigneesLoading,
+    isError: assigneesError,
+  } = useLeadAssignees(assignmentType, branchId);
+
+  // Clear the assignee if they don't belong to the newly selected branch.
+  React.useEffect(() => {
+    if (
+      assignees &&
+      assignedToId &&
+      !assignees.some((person) => person.id === assignedToId)
+    ) {
+      setValue("assignedToId", "");
+    }
+  }, [assignees, assignedToId, setValue]);
+
   const permanentSameAsCurrent = useWatch({
     control,
     name: "permanentSameAsCurrent",
@@ -313,9 +329,10 @@ export default function LeadForm({
   const progress = Math.round((requiredComplete / 6) * 100);
 
   const isDisabled =
-    disabled || isSubmitting || branchesLoading || assigneesLoading;
+    disabled || isSubmitting || !branchesReady || assigneesLoading;
 
-  const lookupError = branchesError || assigneesError;
+  const lookupError =
+    assigneesError || (branchesReady && branches.length === 0);
 
   return (
     <form

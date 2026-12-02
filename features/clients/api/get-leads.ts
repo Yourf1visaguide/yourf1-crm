@@ -1,4 +1,5 @@
 import { apiFetch } from "@/lib/api-fetch";
+import { branchHeaders } from "@/lib/branch/branch-headers";
 import type { LeadListQuery, LeadListResponse } from "../schemas/lead-list-schema";
 
 export type GetLeadsParams = {
@@ -29,7 +30,7 @@ export async function getLeads({
   assignmentScope = "ALL",
   sortBy = "createdAt",
   sortOrder = "desc",
-}: GetLeadsParams): Promise<LeadListResponse> {
+}: GetLeadsParams, branchId: string): Promise<LeadListResponse> {
   const params = new URLSearchParams({
     from,
     to,
@@ -46,6 +47,8 @@ export async function getLeads({
   if (applicationType) params.set("applicationType", applicationType);
   if (preferredCountry) params.set("preferredCountry", preferredCountry);
 
-  const response = await apiFetch<LeadListResponse>(`/api/leads/list?${params.toString()}`);
+  const response = await apiFetch<LeadListResponse>(`/api/leads/list?${params.toString()}`, {
+    headers: branchHeaders(branchId),
+  });
   return response.data;
 }

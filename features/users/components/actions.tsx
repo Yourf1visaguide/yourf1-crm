@@ -21,6 +21,12 @@ import {
 import { useRouter } from "next/navigation";
 import { useUserSheet } from "@/features/users/store/use-user-sheet";
 import { EmployeeListItem } from "../types";
+import { ROLES } from "@/prisma/generated/prisma/enums";
+import { useBranchWriteGuard } from "@/hooks/use-branch-write-guard";
+import { usePermission } from "@/hooks/use-permission";
+import { useConfirmDialog } from "@/hooks/use-confirm-dialog";
+import { useSessionUser } from "@/providers/permission-provider";
+import { useDeactivateUsers } from "../api/use-deactivate-users";
 
 export default function EmployeeActions({
   employee,
@@ -29,6 +35,37 @@ export default function EmployeeActions({
 }) {
   const router = useRouter();
   const onOpen = useUserSheet((state) => state.onOpen )
+  const { openConfirm } = useConfirmDialog();
+  const deactivateUsers = useDeactivateUsers();
+
+  // Admin accounts are editable by admins only (server enforces this too).
+  const { roles } = useSessionUser();
+  const actorIsAdmin = roles.includes(ROLES.ADMIN);
+  const isProtectedAdmin =
+    !actorIsAdmin && employee.user.roles.includes(ROLES.ADMIN);
+
+  // Menu items only for permitted actions (the API checks again).
+  const canEdit = usePermission("EMPLOYEE_UPDATE");
+  const canChangeSalary = usePermission("SALARY_UPDATE");
+  const canDeactivate = usePermission("EMPLOYEE_DEACTIVE");
+  const canManage = canEdit || canChangeSalary;
+
+  // Changes are checked against the employee's own branch (read-only if inactive).
+  const { guard } = useBranchWriteGuard();
+  const branchId = employee.user.branchId;
+
+  function confirmDeactivate() {
+    guard(() => openConfirm({
+      title: `Deactivate ${employee.name}?`,
+      description: "This employee will lose access to the CRM. Their HR, payroll and other records are kept.",
+      confirmLabel: "Deactivate",
+      cancelLabel: "Cancel",
+      variant: "destructive",
+      onConfirm: async () => {
+        await deactivateUsers.mutateAsync([employee.id]);
+      },
+    }), branchId);
+  }
 
   return (
     <DropdownMenu>
@@ -56,32 +93,43 @@ export default function EmployeeActions({
           </DropdownMenuItem>
         </DropdownMenuGroup>
 
-        <DropdownMenuSeparator className="my-1.5" />
+        {canManage && (
+          <>
+            <DropdownMenuSeparator className="my-1.5" />
 
-        {/* Employee management */}
-        <DropdownMenuGroup>
-          <DropdownMenuLabel className="px-2.5 pb-1.5 pt-1 text-[11px] font-medium uppercase tracking-wider text-muted-foreground/70">
-            Manage
-          </DropdownMenuLabel>
-          <DropdownMenuItem className="gap-2.5 rounded-lg px-2.5 py-2"
-          onClick={() => onOpen("edit", employee)}
-          >
-            <Pencil className="size-4 text-muted-foreground" />
-            <span>Edit employee</span>
-          </DropdownMenuItem>
+            {/* Employee management */}
+            <DropdownMenuGroup>
+              <DropdownMenuLabel className="px-2.5 pb-1.5 pt-1 text-[11px] font-medium uppercase tracking-wider text-muted-foreground/70">
+                Manage
+              </DropdownMenuLabel>
+              {canEdit && (
+                <DropdownMenuItem className="gap-2.5 rounded-lg px-2.5 py-2"
+                disabled={isProtectedAdmin}
+                onClick={() => guard(() => onOpen("edit", employee), branchId)}
+                >
+                  <Pencil className="size-4 text-muted-foreground" />
+                  <span>{isProtectedAdmin ? "Edit (admin only)" : "Edit employee"}</span>
+                </DropdownMenuItem>
+              )}
 
-          <DropdownMenuItem className="gap-2.5 rounded-lg px-2.5 py-2"
-          onClick={() => onOpen("salary", employee)}
-            >
-            <WalletCards className="size-4 text-muted-foreground" />
-            <span>Change salary</span>
-          </DropdownMenuItem>
+              {canChangeSalary && (
+                <DropdownMenuItem className="gap-2.5 rounded-lg px-2.5 py-2"
+                onClick={() => guard(() => onOpen("salary", employee), branchId)}
+                  >
+                  <WalletCards className="size-4 text-muted-foreground" />
+                  <span>Change salary</span>
+                </DropdownMenuItem>
+              )}
 
-          <DropdownMenuItem className="gap-2.5 rounded-lg px-2.5 py-2" onClick={() => onOpen("schedule", employee)}>
-            <CalendarClock className="size-4 text-muted-foreground" />
-            <span>Change schedule</span>
-          </DropdownMenuItem>
-        </DropdownMenuGroup>
+              {canEdit && (
+                <DropdownMenuItem className="gap-2.5 rounded-lg px-2.5 py-2" onClick={() => guard(() => onOpen("schedule", employee), branchId)}>
+                  <CalendarClock className="size-4 text-muted-foreground" />
+                  <span>Change schedule</span>
+                </DropdownMenuItem>
+              )}
+            </DropdownMenuGroup>
+          </>
+        )}
 
         <DropdownMenuSeparator className="my-1.5" />
 
@@ -94,20 +142,26 @@ export default function EmployeeActions({
           <span>Copy employee ID</span>
         </DropdownMenuItem>
 
-        <DropdownMenuSeparator className="my-1.5" />
+        {canDeactivate && (
+          <>
+            <DropdownMenuSeparator className="my-1.5" />
 
-        {/* Destructive */}
-        <DropdownMenuItem
-          className="
-                gap-2.5 rounded-lg px-2.5 py-2
-                text-destructive
-                focus:bg-destructive/10
-                focus:text-destructive
-              "
-        >
-          <UserX className="size-4" />
-          <span>Deactivate employee</span>
-        </DropdownMenuItem>
+            {/* Destructive */}
+            <DropdownMenuItem
+              disabled={isProtectedAdmin}
+              onClick={confirmDeactivate}
+              className="
+                    gap-2.5 rounded-lg px-2.5 py-2
+                    text-destructive
+                    focus:bg-destructive/10
+                    focus:text-destructive
+                  "
+            >
+              <UserX className="size-4" />
+              <span>Deactivate employee</span>
+            </DropdownMenuItem>
+          </>
+        )}
       </DropdownMenuContent>
     </DropdownMenu>
   );

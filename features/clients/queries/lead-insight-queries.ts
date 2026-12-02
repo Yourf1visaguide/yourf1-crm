@@ -48,6 +48,7 @@ export async function getLeadInsights(
         gte: officeDateStart(query.from),
         lt: officeDateEndExclusive(query.to),
       },
+      ...(access.branchId ? { branchId: access.branchId } : {}),
       ...(access.canReadAll
         ? {}
         : {

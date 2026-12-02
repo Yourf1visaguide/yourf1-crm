@@ -5,6 +5,7 @@ import { getCurrentUserId } from "./get-current-user-id";
 import { ApiError } from "@/lib/api-error";
 import { type Permission } from "./permissions";
 import { ROLE_PERMISSIONS } from "./role-permission-mapping";
+import { isAdmin } from "./admin-guard";
 
 export async function requirePermission(permission: Permission) {
   const userId = await getCurrentUserId();
@@ -12,7 +13,7 @@ export async function requirePermission(permission: Permission) {
   if (!userId) {
     throw new ApiError(
       "UNAUTHENTICATED",
-      "You do not have permission to create employees.",
+      "Authentication is required.",
       401,
     );
   }
@@ -28,6 +29,7 @@ export async function requirePermission(permission: Permission) {
       isActive: true,
       roles: true,
       branchId: true,
+      branch: { select: { isActive: true } },
 
       branchAccesses: {
         select: {
@@ -53,6 +55,15 @@ export async function requirePermission(permission: Permission) {
 
   const roles = user?.roles ?? [];
 
+  // Non-admins are locked out while their primary branch is inactive. Admins never are.
+  if (user.branch && !user.branch.isActive && !isAdmin(roles)) {
+    throw new ApiError(
+      "BRANCH_INACTIVE",
+      "Your branch has been deactivated. Please contact an administrator.",
+      403,
+    );
+  }
+
   const hasPermission = roles.some((role) =>
     ROLE_PERMISSIONS[role].includes(permission),
   );
@@ -74,4 +85,3 @@ export async function requirePermission(permission: Permission) {
     branchAccesses: user.branchAccesses,
   };
 }
-

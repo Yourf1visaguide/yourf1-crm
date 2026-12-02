@@ -5,7 +5,6 @@ import * as React from "react";
 import { AlertCircle, RefreshCw } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { DataTable } from "@/components/table/data-table";
 import { DataTableSkeleton } from "@/features/users/components/data-table-skelton";
 
@@ -76,7 +75,7 @@ export default function IntegrationsTable({
           </h3>
 
           <p className="mt-1.5 text-sm leading-6 text-muted-foreground">
-            We couldn't retrieve the integration configurations.
+            We couldn&apos;t retrieve the integration configurations.
             Check your access and try again.
           </p>
 

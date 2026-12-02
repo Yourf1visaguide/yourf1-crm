@@ -1,4 +1,5 @@
 import { apiFetch } from "@/lib/api-fetch";
+import { branchHeaders } from "@/lib/branch/branch-headers";
 
 import type {
   LeadInsightsResponse,
@@ -12,7 +13,7 @@ export type GetLeadInsightsParams = {
 export async function getLeadInsights({
   from,
   to,
-}: GetLeadInsightsParams): Promise<LeadInsightsResponse> {
+}: GetLeadInsightsParams, branchId: string): Promise<LeadInsightsResponse> {
   const params = new URLSearchParams({
     from,
     to,
@@ -20,6 +21,7 @@ export async function getLeadInsights({
 
   const response = await apiFetch<LeadInsightsResponse>(
     `/api/leads/insights?${params.toString()}`,
+    { headers: branchHeaders(branchId) },
   );
 
   return response.data;

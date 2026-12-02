@@ -1,20 +1,22 @@
 "use client";
 
+import Link from "next/link";
 import { ArrowUpDown } from "lucide-react";
 import { createColumnHelper } from "@tanstack/react-table";
 import { format } from "date-fns";
 
 import { type DataTableFeatures } from "@/components/table/data-table-features";
 import { Badge } from "@/components/ui/badge";
+import { ClientAssignActions } from "@/features/lead-work/components/client-assign-actions";
 import type { LeadListItem } from "../schemas/lead-list-schema";
 
 const columnHelper = createColumnHelper<DataTableFeatures, LeadListItem>();
 
-function enumLabel(value: string) {
+export function enumLabel(value: string) {
   return value.replaceAll("_", " ").toLowerCase().replace(/\b\w/g, (character) => character.toUpperCase());
 }
 
-function statusVariant(status: LeadListItem["status"]) {
+export function statusVariant(status: LeadListItem["status"]) {
   switch (status) {
     case "NEW":
       return "info" as const;
@@ -49,7 +51,7 @@ export const leadsColumns = columnHelper.columns([
     ),
     cell: ({ row }) => (
       <div className="min-w-[170px] max-w-[220px]">
-        <p className="truncate font-medium text-foreground">{row.original.clientName}</p>
+        <Link href={`/clients/${row.original.clientId}?lead=${row.original.id}`} className="block truncate font-medium text-foreground hover:text-primary hover:underline underline-offset-4">{row.original.clientName}</Link>
         <p className="truncate font-mono text-[11px] text-muted-foreground" title={row.original.leadCode}>{row.original.leadCode}</p>
       </div>
     ),
@@ -111,5 +113,11 @@ export const leadsColumns = columnHelper.columns([
         <p className="text-xs text-muted-foreground">{format(new Date(row.original.createdAt), "hh:mm a")}</p>
       </div>
     ),
+  }),
+  // Assign counsellor / telecaller (shown only with LEAD_ASSIGN: Admin + Reception).
+  columnHelper.display({
+    id: "actions",
+    header: () => <span className="sr-only">Actions</span>,
+    cell: ({ row }) => <ClientAssignActions lead={row.original} />,
   }),
 ]);

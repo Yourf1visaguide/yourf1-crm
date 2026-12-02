@@ -34,6 +34,10 @@ export type BranchIntegrationEndpointMinAggregateOutputType = {
   providerAccountId: string | null
   credentialsEncrypted: string | null
   isActive: boolean | null
+  lastEventAt: Date | null
+  lastError: string | null
+  lastErrorAt: Date | null
+  lastSyncAt: Date | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -48,6 +52,10 @@ export type BranchIntegrationEndpointMaxAggregateOutputType = {
   providerAccountId: string | null
   credentialsEncrypted: string | null
   isActive: boolean | null
+  lastEventAt: Date | null
+  lastError: string | null
+  lastErrorAt: Date | null
+  lastSyncAt: Date | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -62,6 +70,10 @@ export type BranchIntegrationEndpointCountAggregateOutputType = {
   providerAccountId: number
   credentialsEncrypted: number
   isActive: number
+  lastEventAt: number
+  lastError: number
+  lastErrorAt: number
+  lastSyncAt: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -78,6 +90,10 @@ export type BranchIntegrationEndpointMinAggregateInputType = {
   providerAccountId?: true
   credentialsEncrypted?: true
   isActive?: true
+  lastEventAt?: true
+  lastError?: true
+  lastErrorAt?: true
+  lastSyncAt?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -92,6 +108,10 @@ export type BranchIntegrationEndpointMaxAggregateInputType = {
   providerAccountId?: true
   credentialsEncrypted?: true
   isActive?: true
+  lastEventAt?: true
+  lastError?: true
+  lastErrorAt?: true
+  lastSyncAt?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -106,6 +126,10 @@ export type BranchIntegrationEndpointCountAggregateInputType = {
   providerAccountId?: true
   credentialsEncrypted?: true
   isActive?: true
+  lastEventAt?: true
+  lastError?: true
+  lastErrorAt?: true
+  lastSyncAt?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -188,11 +212,15 @@ export type BranchIntegrationEndpointGroupByOutputType = {
   branchId: string
   provider: $Enums.IntegrationProvider
   displayName: string
-  phoneNumber: string
+  phoneNumber: string | null
   providerEndpointId: string
   providerAccountId: string | null
   credentialsEncrypted: string
   isActive: boolean
+  lastEventAt: Date | null
+  lastError: string | null
+  lastErrorAt: Date | null
+  lastSyncAt: Date | null
   createdAt: Date
   updatedAt: Date
   _count: BranchIntegrationEndpointCountAggregateOutputType | null
@@ -223,14 +251,22 @@ export type BranchIntegrationEndpointWhereInput = {
   branchId?: Prisma.StringFilter<"BranchIntegrationEndpoint"> | string
   provider?: Prisma.EnumIntegrationProviderFilter<"BranchIntegrationEndpoint"> | $Enums.IntegrationProvider
   displayName?: Prisma.StringFilter<"BranchIntegrationEndpoint"> | string
-  phoneNumber?: Prisma.StringFilter<"BranchIntegrationEndpoint"> | string
+  phoneNumber?: Prisma.StringNullableFilter<"BranchIntegrationEndpoint"> | string | null
   providerEndpointId?: Prisma.StringFilter<"BranchIntegrationEndpoint"> | string
   providerAccountId?: Prisma.StringNullableFilter<"BranchIntegrationEndpoint"> | string | null
   credentialsEncrypted?: Prisma.StringFilter<"BranchIntegrationEndpoint"> | string
   isActive?: Prisma.BoolFilter<"BranchIntegrationEndpoint"> | boolean
+  lastEventAt?: Prisma.DateTimeNullableFilter<"BranchIntegrationEndpoint"> | Date | string | null
+  lastError?: Prisma.StringNullableFilter<"BranchIntegrationEndpoint"> | string | null
+  lastErrorAt?: Prisma.DateTimeNullableFilter<"BranchIntegrationEndpoint"> | Date | string | null
+  lastSyncAt?: Prisma.DateTimeNullableFilter<"BranchIntegrationEndpoint"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"BranchIntegrationEndpoint"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"BranchIntegrationEndpoint"> | Date | string
   branch?: Prisma.XOR<Prisma.BranchScalarRelationFilter, Prisma.BranchWhereInput>
+  conversationsLastInbound?: Prisma.ConversationListRelationFilter
+  messages?: Prisma.ConversationMessageListRelationFilter
+  inboundEvents?: Prisma.InboundEventListRelationFilter
+  leadSourceRefs?: Prisma.LeadSourceRefListRelationFilter
 }
 
 export type BranchIntegrationEndpointOrderByWithRelationInput = {
@@ -238,14 +274,22 @@ export type BranchIntegrationEndpointOrderByWithRelationInput = {
   branchId?: Prisma.SortOrder
   provider?: Prisma.SortOrder
   displayName?: Prisma.SortOrder
-  phoneNumber?: Prisma.SortOrder
+  phoneNumber?: Prisma.SortOrderInput | Prisma.SortOrder
   providerEndpointId?: Prisma.SortOrder
   providerAccountId?: Prisma.SortOrderInput | Prisma.SortOrder
   credentialsEncrypted?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
+  lastEventAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  lastError?: Prisma.SortOrderInput | Prisma.SortOrder
+  lastErrorAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  lastSyncAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   branch?: Prisma.BranchOrderByWithRelationInput
+  conversationsLastInbound?: Prisma.ConversationOrderByRelationAggregateInput
+  messages?: Prisma.ConversationMessageOrderByRelationAggregateInput
+  inboundEvents?: Prisma.InboundEventOrderByRelationAggregateInput
+  leadSourceRefs?: Prisma.LeadSourceRefOrderByRelationAggregateInput
 }
 
 export type BranchIntegrationEndpointWhereUniqueInput = Prisma.AtLeast<{
@@ -258,14 +302,22 @@ export type BranchIntegrationEndpointWhereUniqueInput = Prisma.AtLeast<{
   branchId?: Prisma.StringFilter<"BranchIntegrationEndpoint"> | string
   provider?: Prisma.EnumIntegrationProviderFilter<"BranchIntegrationEndpoint"> | $Enums.IntegrationProvider
   displayName?: Prisma.StringFilter<"BranchIntegrationEndpoint"> | string
-  phoneNumber?: Prisma.StringFilter<"BranchIntegrationEndpoint"> | string
+  phoneNumber?: Prisma.StringNullableFilter<"BranchIntegrationEndpoint"> | string | null
   providerEndpointId?: Prisma.StringFilter<"BranchIntegrationEndpoint"> | string
   providerAccountId?: Prisma.StringNullableFilter<"BranchIntegrationEndpoint"> | string | null
   credentialsEncrypted?: Prisma.StringFilter<"BranchIntegrationEndpoint"> | string
   isActive?: Prisma.BoolFilter<"BranchIntegrationEndpoint"> | boolean
+  lastEventAt?: Prisma.DateTimeNullableFilter<"BranchIntegrationEndpoint"> | Date | string | null
+  lastError?: Prisma.StringNullableFilter<"BranchIntegrationEndpoint"> | string | null
+  lastErrorAt?: Prisma.DateTimeNullableFilter<"BranchIntegrationEndpoint"> | Date | string | null
+  lastSyncAt?: Prisma.DateTimeNullableFilter<"BranchIntegrationEndpoint"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"BranchIntegrationEndpoint"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"BranchIntegrationEndpoint"> | Date | string
   branch?: Prisma.XOR<Prisma.BranchScalarRelationFilter, Prisma.BranchWhereInput>
+  conversationsLastInbound?: Prisma.ConversationListRelationFilter
+  messages?: Prisma.ConversationMessageListRelationFilter
+  inboundEvents?: Prisma.InboundEventListRelationFilter
+  leadSourceRefs?: Prisma.LeadSourceRefListRelationFilter
 }, "id" | "branchId_provider_phoneNumber" | "provider_providerEndpointId">
 
 export type BranchIntegrationEndpointOrderByWithAggregationInput = {
@@ -273,11 +325,15 @@ export type BranchIntegrationEndpointOrderByWithAggregationInput = {
   branchId?: Prisma.SortOrder
   provider?: Prisma.SortOrder
   displayName?: Prisma.SortOrder
-  phoneNumber?: Prisma.SortOrder
+  phoneNumber?: Prisma.SortOrderInput | Prisma.SortOrder
   providerEndpointId?: Prisma.SortOrder
   providerAccountId?: Prisma.SortOrderInput | Prisma.SortOrder
   credentialsEncrypted?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
+  lastEventAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  lastError?: Prisma.SortOrderInput | Prisma.SortOrder
+  lastErrorAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  lastSyncAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.BranchIntegrationEndpointCountOrderByAggregateInput
@@ -293,11 +349,15 @@ export type BranchIntegrationEndpointScalarWhereWithAggregatesInput = {
   branchId?: Prisma.StringWithAggregatesFilter<"BranchIntegrationEndpoint"> | string
   provider?: Prisma.EnumIntegrationProviderWithAggregatesFilter<"BranchIntegrationEndpoint"> | $Enums.IntegrationProvider
   displayName?: Prisma.StringWithAggregatesFilter<"BranchIntegrationEndpoint"> | string
-  phoneNumber?: Prisma.StringWithAggregatesFilter<"BranchIntegrationEndpoint"> | string
+  phoneNumber?: Prisma.StringNullableWithAggregatesFilter<"BranchIntegrationEndpoint"> | string | null
   providerEndpointId?: Prisma.StringWithAggregatesFilter<"BranchIntegrationEndpoint"> | string
   providerAccountId?: Prisma.StringNullableWithAggregatesFilter<"BranchIntegrationEndpoint"> | string | null
   credentialsEncrypted?: Prisma.StringWithAggregatesFilter<"BranchIntegrationEndpoint"> | string
   isActive?: Prisma.BoolWithAggregatesFilter<"BranchIntegrationEndpoint"> | boolean
+  lastEventAt?: Prisma.DateTimeNullableWithAggregatesFilter<"BranchIntegrationEndpoint"> | Date | string | null
+  lastError?: Prisma.StringNullableWithAggregatesFilter<"BranchIntegrationEndpoint"> | string | null
+  lastErrorAt?: Prisma.DateTimeNullableWithAggregatesFilter<"BranchIntegrationEndpoint"> | Date | string | null
+  lastSyncAt?: Prisma.DateTimeNullableWithAggregatesFilter<"BranchIntegrationEndpoint"> | Date | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"BranchIntegrationEndpoint"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"BranchIntegrationEndpoint"> | Date | string
 }
@@ -306,14 +366,22 @@ export type BranchIntegrationEndpointCreateInput = {
   id?: string
   provider: $Enums.IntegrationProvider
   displayName: string
-  phoneNumber: string
+  phoneNumber?: string | null
   providerEndpointId: string
   providerAccountId?: string | null
   credentialsEncrypted: string
   isActive?: boolean
+  lastEventAt?: Date | string | null
+  lastError?: string | null
+  lastErrorAt?: Date | string | null
+  lastSyncAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   branch: Prisma.BranchCreateNestedOneWithoutIntegrationEndpointsInput
+  conversationsLastInbound?: Prisma.ConversationCreateNestedManyWithoutLastInboundEndpointInput
+  messages?: Prisma.ConversationMessageCreateNestedManyWithoutEndpointInput
+  inboundEvents?: Prisma.InboundEventCreateNestedManyWithoutEndpointInput
+  leadSourceRefs?: Prisma.LeadSourceRefCreateNestedManyWithoutEndpointInput
 }
 
 export type BranchIntegrationEndpointUncheckedCreateInput = {
@@ -321,27 +389,43 @@ export type BranchIntegrationEndpointUncheckedCreateInput = {
   branchId: string
   provider: $Enums.IntegrationProvider
   displayName: string
-  phoneNumber: string
+  phoneNumber?: string | null
   providerEndpointId: string
   providerAccountId?: string | null
   credentialsEncrypted: string
   isActive?: boolean
+  lastEventAt?: Date | string | null
+  lastError?: string | null
+  lastErrorAt?: Date | string | null
+  lastSyncAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  conversationsLastInbound?: Prisma.ConversationUncheckedCreateNestedManyWithoutLastInboundEndpointInput
+  messages?: Prisma.ConversationMessageUncheckedCreateNestedManyWithoutEndpointInput
+  inboundEvents?: Prisma.InboundEventUncheckedCreateNestedManyWithoutEndpointInput
+  leadSourceRefs?: Prisma.LeadSourceRefUncheckedCreateNestedManyWithoutEndpointInput
 }
 
 export type BranchIntegrationEndpointUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   provider?: Prisma.EnumIntegrationProviderFieldUpdateOperationsInput | $Enums.IntegrationProvider
   displayName?: Prisma.StringFieldUpdateOperationsInput | string
-  phoneNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   providerEndpointId?: Prisma.StringFieldUpdateOperationsInput | string
   providerAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   credentialsEncrypted?: Prisma.StringFieldUpdateOperationsInput | string
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastEventAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastErrorAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastSyncAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   branch?: Prisma.BranchUpdateOneRequiredWithoutIntegrationEndpointsNestedInput
+  conversationsLastInbound?: Prisma.ConversationUpdateManyWithoutLastInboundEndpointNestedInput
+  messages?: Prisma.ConversationMessageUpdateManyWithoutEndpointNestedInput
+  inboundEvents?: Prisma.InboundEventUpdateManyWithoutEndpointNestedInput
+  leadSourceRefs?: Prisma.LeadSourceRefUpdateManyWithoutEndpointNestedInput
 }
 
 export type BranchIntegrationEndpointUncheckedUpdateInput = {
@@ -349,13 +433,21 @@ export type BranchIntegrationEndpointUncheckedUpdateInput = {
   branchId?: Prisma.StringFieldUpdateOperationsInput | string
   provider?: Prisma.EnumIntegrationProviderFieldUpdateOperationsInput | $Enums.IntegrationProvider
   displayName?: Prisma.StringFieldUpdateOperationsInput | string
-  phoneNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   providerEndpointId?: Prisma.StringFieldUpdateOperationsInput | string
   providerAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   credentialsEncrypted?: Prisma.StringFieldUpdateOperationsInput | string
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastEventAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastErrorAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastSyncAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  conversationsLastInbound?: Prisma.ConversationUncheckedUpdateManyWithoutLastInboundEndpointNestedInput
+  messages?: Prisma.ConversationMessageUncheckedUpdateManyWithoutEndpointNestedInput
+  inboundEvents?: Prisma.InboundEventUncheckedUpdateManyWithoutEndpointNestedInput
+  leadSourceRefs?: Prisma.LeadSourceRefUncheckedUpdateManyWithoutEndpointNestedInput
 }
 
 export type BranchIntegrationEndpointCreateManyInput = {
@@ -363,11 +455,15 @@ export type BranchIntegrationEndpointCreateManyInput = {
   branchId: string
   provider: $Enums.IntegrationProvider
   displayName: string
-  phoneNumber: string
+  phoneNumber?: string | null
   providerEndpointId: string
   providerAccountId?: string | null
   credentialsEncrypted: string
   isActive?: boolean
+  lastEventAt?: Date | string | null
+  lastError?: string | null
+  lastErrorAt?: Date | string | null
+  lastSyncAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -376,11 +472,15 @@ export type BranchIntegrationEndpointUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   provider?: Prisma.EnumIntegrationProviderFieldUpdateOperationsInput | $Enums.IntegrationProvider
   displayName?: Prisma.StringFieldUpdateOperationsInput | string
-  phoneNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   providerEndpointId?: Prisma.StringFieldUpdateOperationsInput | string
   providerAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   credentialsEncrypted?: Prisma.StringFieldUpdateOperationsInput | string
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastEventAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastErrorAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastSyncAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -390,11 +490,15 @@ export type BranchIntegrationEndpointUncheckedUpdateManyInput = {
   branchId?: Prisma.StringFieldUpdateOperationsInput | string
   provider?: Prisma.EnumIntegrationProviderFieldUpdateOperationsInput | $Enums.IntegrationProvider
   displayName?: Prisma.StringFieldUpdateOperationsInput | string
-  phoneNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   providerEndpointId?: Prisma.StringFieldUpdateOperationsInput | string
   providerAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   credentialsEncrypted?: Prisma.StringFieldUpdateOperationsInput | string
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastEventAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastErrorAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastSyncAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -407,6 +511,11 @@ export type BranchIntegrationEndpointListRelationFilter = {
 
 export type BranchIntegrationEndpointOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
+}
+
+export type BranchIntegrationEndpointNullableScalarRelationFilter = {
+  is?: Prisma.BranchIntegrationEndpointWhereInput | null
+  isNot?: Prisma.BranchIntegrationEndpointWhereInput | null
 }
 
 export type BranchIntegrationEndpointBranchIdProviderPhoneNumberCompoundUniqueInput = {
@@ -430,6 +539,10 @@ export type BranchIntegrationEndpointCountOrderByAggregateInput = {
   providerAccountId?: Prisma.SortOrder
   credentialsEncrypted?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
+  lastEventAt?: Prisma.SortOrder
+  lastError?: Prisma.SortOrder
+  lastErrorAt?: Prisma.SortOrder
+  lastSyncAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -444,6 +557,10 @@ export type BranchIntegrationEndpointMaxOrderByAggregateInput = {
   providerAccountId?: Prisma.SortOrder
   credentialsEncrypted?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
+  lastEventAt?: Prisma.SortOrder
+  lastError?: Prisma.SortOrder
+  lastErrorAt?: Prisma.SortOrder
+  lastSyncAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -458,6 +575,10 @@ export type BranchIntegrationEndpointMinOrderByAggregateInput = {
   providerAccountId?: Prisma.SortOrder
   credentialsEncrypted?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
+  lastEventAt?: Prisma.SortOrder
+  lastError?: Prisma.SortOrder
+  lastErrorAt?: Prisma.SortOrder
+  lastSyncAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -504,34 +625,114 @@ export type BranchIntegrationEndpointUncheckedUpdateManyWithoutBranchNestedInput
   deleteMany?: Prisma.BranchIntegrationEndpointScalarWhereInput | Prisma.BranchIntegrationEndpointScalarWhereInput[]
 }
 
+export type BranchIntegrationEndpointCreateNestedOneWithoutConversationsLastInboundInput = {
+  create?: Prisma.XOR<Prisma.BranchIntegrationEndpointCreateWithoutConversationsLastInboundInput, Prisma.BranchIntegrationEndpointUncheckedCreateWithoutConversationsLastInboundInput>
+  connectOrCreate?: Prisma.BranchIntegrationEndpointCreateOrConnectWithoutConversationsLastInboundInput
+  connect?: Prisma.BranchIntegrationEndpointWhereUniqueInput
+}
+
+export type BranchIntegrationEndpointUpdateOneWithoutConversationsLastInboundNestedInput = {
+  create?: Prisma.XOR<Prisma.BranchIntegrationEndpointCreateWithoutConversationsLastInboundInput, Prisma.BranchIntegrationEndpointUncheckedCreateWithoutConversationsLastInboundInput>
+  connectOrCreate?: Prisma.BranchIntegrationEndpointCreateOrConnectWithoutConversationsLastInboundInput
+  upsert?: Prisma.BranchIntegrationEndpointUpsertWithoutConversationsLastInboundInput
+  disconnect?: Prisma.BranchIntegrationEndpointWhereInput | boolean
+  delete?: Prisma.BranchIntegrationEndpointWhereInput | boolean
+  connect?: Prisma.BranchIntegrationEndpointWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.BranchIntegrationEndpointUpdateToOneWithWhereWithoutConversationsLastInboundInput, Prisma.BranchIntegrationEndpointUpdateWithoutConversationsLastInboundInput>, Prisma.BranchIntegrationEndpointUncheckedUpdateWithoutConversationsLastInboundInput>
+}
+
+export type BranchIntegrationEndpointCreateNestedOneWithoutMessagesInput = {
+  create?: Prisma.XOR<Prisma.BranchIntegrationEndpointCreateWithoutMessagesInput, Prisma.BranchIntegrationEndpointUncheckedCreateWithoutMessagesInput>
+  connectOrCreate?: Prisma.BranchIntegrationEndpointCreateOrConnectWithoutMessagesInput
+  connect?: Prisma.BranchIntegrationEndpointWhereUniqueInput
+}
+
+export type BranchIntegrationEndpointUpdateOneWithoutMessagesNestedInput = {
+  create?: Prisma.XOR<Prisma.BranchIntegrationEndpointCreateWithoutMessagesInput, Prisma.BranchIntegrationEndpointUncheckedCreateWithoutMessagesInput>
+  connectOrCreate?: Prisma.BranchIntegrationEndpointCreateOrConnectWithoutMessagesInput
+  upsert?: Prisma.BranchIntegrationEndpointUpsertWithoutMessagesInput
+  disconnect?: Prisma.BranchIntegrationEndpointWhereInput | boolean
+  delete?: Prisma.BranchIntegrationEndpointWhereInput | boolean
+  connect?: Prisma.BranchIntegrationEndpointWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.BranchIntegrationEndpointUpdateToOneWithWhereWithoutMessagesInput, Prisma.BranchIntegrationEndpointUpdateWithoutMessagesInput>, Prisma.BranchIntegrationEndpointUncheckedUpdateWithoutMessagesInput>
+}
+
 export type EnumIntegrationProviderFieldUpdateOperationsInput = {
   set?: $Enums.IntegrationProvider
+}
+
+export type BranchIntegrationEndpointCreateNestedOneWithoutInboundEventsInput = {
+  create?: Prisma.XOR<Prisma.BranchIntegrationEndpointCreateWithoutInboundEventsInput, Prisma.BranchIntegrationEndpointUncheckedCreateWithoutInboundEventsInput>
+  connectOrCreate?: Prisma.BranchIntegrationEndpointCreateOrConnectWithoutInboundEventsInput
+  connect?: Prisma.BranchIntegrationEndpointWhereUniqueInput
+}
+
+export type BranchIntegrationEndpointUpdateOneWithoutInboundEventsNestedInput = {
+  create?: Prisma.XOR<Prisma.BranchIntegrationEndpointCreateWithoutInboundEventsInput, Prisma.BranchIntegrationEndpointUncheckedCreateWithoutInboundEventsInput>
+  connectOrCreate?: Prisma.BranchIntegrationEndpointCreateOrConnectWithoutInboundEventsInput
+  upsert?: Prisma.BranchIntegrationEndpointUpsertWithoutInboundEventsInput
+  disconnect?: Prisma.BranchIntegrationEndpointWhereInput | boolean
+  delete?: Prisma.BranchIntegrationEndpointWhereInput | boolean
+  connect?: Prisma.BranchIntegrationEndpointWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.BranchIntegrationEndpointUpdateToOneWithWhereWithoutInboundEventsInput, Prisma.BranchIntegrationEndpointUpdateWithoutInboundEventsInput>, Prisma.BranchIntegrationEndpointUncheckedUpdateWithoutInboundEventsInput>
+}
+
+export type BranchIntegrationEndpointCreateNestedOneWithoutLeadSourceRefsInput = {
+  create?: Prisma.XOR<Prisma.BranchIntegrationEndpointCreateWithoutLeadSourceRefsInput, Prisma.BranchIntegrationEndpointUncheckedCreateWithoutLeadSourceRefsInput>
+  connectOrCreate?: Prisma.BranchIntegrationEndpointCreateOrConnectWithoutLeadSourceRefsInput
+  connect?: Prisma.BranchIntegrationEndpointWhereUniqueInput
+}
+
+export type BranchIntegrationEndpointUpdateOneWithoutLeadSourceRefsNestedInput = {
+  create?: Prisma.XOR<Prisma.BranchIntegrationEndpointCreateWithoutLeadSourceRefsInput, Prisma.BranchIntegrationEndpointUncheckedCreateWithoutLeadSourceRefsInput>
+  connectOrCreate?: Prisma.BranchIntegrationEndpointCreateOrConnectWithoutLeadSourceRefsInput
+  upsert?: Prisma.BranchIntegrationEndpointUpsertWithoutLeadSourceRefsInput
+  disconnect?: Prisma.BranchIntegrationEndpointWhereInput | boolean
+  delete?: Prisma.BranchIntegrationEndpointWhereInput | boolean
+  connect?: Prisma.BranchIntegrationEndpointWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.BranchIntegrationEndpointUpdateToOneWithWhereWithoutLeadSourceRefsInput, Prisma.BranchIntegrationEndpointUpdateWithoutLeadSourceRefsInput>, Prisma.BranchIntegrationEndpointUncheckedUpdateWithoutLeadSourceRefsInput>
 }
 
 export type BranchIntegrationEndpointCreateWithoutBranchInput = {
   id?: string
   provider: $Enums.IntegrationProvider
   displayName: string
-  phoneNumber: string
+  phoneNumber?: string | null
   providerEndpointId: string
   providerAccountId?: string | null
   credentialsEncrypted: string
   isActive?: boolean
+  lastEventAt?: Date | string | null
+  lastError?: string | null
+  lastErrorAt?: Date | string | null
+  lastSyncAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  conversationsLastInbound?: Prisma.ConversationCreateNestedManyWithoutLastInboundEndpointInput
+  messages?: Prisma.ConversationMessageCreateNestedManyWithoutEndpointInput
+  inboundEvents?: Prisma.InboundEventCreateNestedManyWithoutEndpointInput
+  leadSourceRefs?: Prisma.LeadSourceRefCreateNestedManyWithoutEndpointInput
 }
 
 export type BranchIntegrationEndpointUncheckedCreateWithoutBranchInput = {
   id?: string
   provider: $Enums.IntegrationProvider
   displayName: string
-  phoneNumber: string
+  phoneNumber?: string | null
   providerEndpointId: string
   providerAccountId?: string | null
   credentialsEncrypted: string
   isActive?: boolean
+  lastEventAt?: Date | string | null
+  lastError?: string | null
+  lastErrorAt?: Date | string | null
+  lastSyncAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  conversationsLastInbound?: Prisma.ConversationUncheckedCreateNestedManyWithoutLastInboundEndpointInput
+  messages?: Prisma.ConversationMessageUncheckedCreateNestedManyWithoutEndpointInput
+  inboundEvents?: Prisma.InboundEventUncheckedCreateNestedManyWithoutEndpointInput
+  leadSourceRefs?: Prisma.LeadSourceRefUncheckedCreateNestedManyWithoutEndpointInput
 }
 
 export type BranchIntegrationEndpointCreateOrConnectWithoutBranchInput = {
@@ -568,24 +769,432 @@ export type BranchIntegrationEndpointScalarWhereInput = {
   branchId?: Prisma.StringFilter<"BranchIntegrationEndpoint"> | string
   provider?: Prisma.EnumIntegrationProviderFilter<"BranchIntegrationEndpoint"> | $Enums.IntegrationProvider
   displayName?: Prisma.StringFilter<"BranchIntegrationEndpoint"> | string
-  phoneNumber?: Prisma.StringFilter<"BranchIntegrationEndpoint"> | string
+  phoneNumber?: Prisma.StringNullableFilter<"BranchIntegrationEndpoint"> | string | null
   providerEndpointId?: Prisma.StringFilter<"BranchIntegrationEndpoint"> | string
   providerAccountId?: Prisma.StringNullableFilter<"BranchIntegrationEndpoint"> | string | null
   credentialsEncrypted?: Prisma.StringFilter<"BranchIntegrationEndpoint"> | string
   isActive?: Prisma.BoolFilter<"BranchIntegrationEndpoint"> | boolean
+  lastEventAt?: Prisma.DateTimeNullableFilter<"BranchIntegrationEndpoint"> | Date | string | null
+  lastError?: Prisma.StringNullableFilter<"BranchIntegrationEndpoint"> | string | null
+  lastErrorAt?: Prisma.DateTimeNullableFilter<"BranchIntegrationEndpoint"> | Date | string | null
+  lastSyncAt?: Prisma.DateTimeNullableFilter<"BranchIntegrationEndpoint"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"BranchIntegrationEndpoint"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"BranchIntegrationEndpoint"> | Date | string
+}
+
+export type BranchIntegrationEndpointCreateWithoutConversationsLastInboundInput = {
+  id?: string
+  provider: $Enums.IntegrationProvider
+  displayName: string
+  phoneNumber?: string | null
+  providerEndpointId: string
+  providerAccountId?: string | null
+  credentialsEncrypted: string
+  isActive?: boolean
+  lastEventAt?: Date | string | null
+  lastError?: string | null
+  lastErrorAt?: Date | string | null
+  lastSyncAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  branch: Prisma.BranchCreateNestedOneWithoutIntegrationEndpointsInput
+  messages?: Prisma.ConversationMessageCreateNestedManyWithoutEndpointInput
+  inboundEvents?: Prisma.InboundEventCreateNestedManyWithoutEndpointInput
+  leadSourceRefs?: Prisma.LeadSourceRefCreateNestedManyWithoutEndpointInput
+}
+
+export type BranchIntegrationEndpointUncheckedCreateWithoutConversationsLastInboundInput = {
+  id?: string
+  branchId: string
+  provider: $Enums.IntegrationProvider
+  displayName: string
+  phoneNumber?: string | null
+  providerEndpointId: string
+  providerAccountId?: string | null
+  credentialsEncrypted: string
+  isActive?: boolean
+  lastEventAt?: Date | string | null
+  lastError?: string | null
+  lastErrorAt?: Date | string | null
+  lastSyncAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  messages?: Prisma.ConversationMessageUncheckedCreateNestedManyWithoutEndpointInput
+  inboundEvents?: Prisma.InboundEventUncheckedCreateNestedManyWithoutEndpointInput
+  leadSourceRefs?: Prisma.LeadSourceRefUncheckedCreateNestedManyWithoutEndpointInput
+}
+
+export type BranchIntegrationEndpointCreateOrConnectWithoutConversationsLastInboundInput = {
+  where: Prisma.BranchIntegrationEndpointWhereUniqueInput
+  create: Prisma.XOR<Prisma.BranchIntegrationEndpointCreateWithoutConversationsLastInboundInput, Prisma.BranchIntegrationEndpointUncheckedCreateWithoutConversationsLastInboundInput>
+}
+
+export type BranchIntegrationEndpointUpsertWithoutConversationsLastInboundInput = {
+  update: Prisma.XOR<Prisma.BranchIntegrationEndpointUpdateWithoutConversationsLastInboundInput, Prisma.BranchIntegrationEndpointUncheckedUpdateWithoutConversationsLastInboundInput>
+  create: Prisma.XOR<Prisma.BranchIntegrationEndpointCreateWithoutConversationsLastInboundInput, Prisma.BranchIntegrationEndpointUncheckedCreateWithoutConversationsLastInboundInput>
+  where?: Prisma.BranchIntegrationEndpointWhereInput
+}
+
+export type BranchIntegrationEndpointUpdateToOneWithWhereWithoutConversationsLastInboundInput = {
+  where?: Prisma.BranchIntegrationEndpointWhereInput
+  data: Prisma.XOR<Prisma.BranchIntegrationEndpointUpdateWithoutConversationsLastInboundInput, Prisma.BranchIntegrationEndpointUncheckedUpdateWithoutConversationsLastInboundInput>
+}
+
+export type BranchIntegrationEndpointUpdateWithoutConversationsLastInboundInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  provider?: Prisma.EnumIntegrationProviderFieldUpdateOperationsInput | $Enums.IntegrationProvider
+  displayName?: Prisma.StringFieldUpdateOperationsInput | string
+  phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  providerEndpointId?: Prisma.StringFieldUpdateOperationsInput | string
+  providerAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  credentialsEncrypted?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastEventAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastErrorAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastSyncAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  branch?: Prisma.BranchUpdateOneRequiredWithoutIntegrationEndpointsNestedInput
+  messages?: Prisma.ConversationMessageUpdateManyWithoutEndpointNestedInput
+  inboundEvents?: Prisma.InboundEventUpdateManyWithoutEndpointNestedInput
+  leadSourceRefs?: Prisma.LeadSourceRefUpdateManyWithoutEndpointNestedInput
+}
+
+export type BranchIntegrationEndpointUncheckedUpdateWithoutConversationsLastInboundInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  branchId?: Prisma.StringFieldUpdateOperationsInput | string
+  provider?: Prisma.EnumIntegrationProviderFieldUpdateOperationsInput | $Enums.IntegrationProvider
+  displayName?: Prisma.StringFieldUpdateOperationsInput | string
+  phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  providerEndpointId?: Prisma.StringFieldUpdateOperationsInput | string
+  providerAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  credentialsEncrypted?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastEventAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastErrorAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastSyncAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  messages?: Prisma.ConversationMessageUncheckedUpdateManyWithoutEndpointNestedInput
+  inboundEvents?: Prisma.InboundEventUncheckedUpdateManyWithoutEndpointNestedInput
+  leadSourceRefs?: Prisma.LeadSourceRefUncheckedUpdateManyWithoutEndpointNestedInput
+}
+
+export type BranchIntegrationEndpointCreateWithoutMessagesInput = {
+  id?: string
+  provider: $Enums.IntegrationProvider
+  displayName: string
+  phoneNumber?: string | null
+  providerEndpointId: string
+  providerAccountId?: string | null
+  credentialsEncrypted: string
+  isActive?: boolean
+  lastEventAt?: Date | string | null
+  lastError?: string | null
+  lastErrorAt?: Date | string | null
+  lastSyncAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  branch: Prisma.BranchCreateNestedOneWithoutIntegrationEndpointsInput
+  conversationsLastInbound?: Prisma.ConversationCreateNestedManyWithoutLastInboundEndpointInput
+  inboundEvents?: Prisma.InboundEventCreateNestedManyWithoutEndpointInput
+  leadSourceRefs?: Prisma.LeadSourceRefCreateNestedManyWithoutEndpointInput
+}
+
+export type BranchIntegrationEndpointUncheckedCreateWithoutMessagesInput = {
+  id?: string
+  branchId: string
+  provider: $Enums.IntegrationProvider
+  displayName: string
+  phoneNumber?: string | null
+  providerEndpointId: string
+  providerAccountId?: string | null
+  credentialsEncrypted: string
+  isActive?: boolean
+  lastEventAt?: Date | string | null
+  lastError?: string | null
+  lastErrorAt?: Date | string | null
+  lastSyncAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  conversationsLastInbound?: Prisma.ConversationUncheckedCreateNestedManyWithoutLastInboundEndpointInput
+  inboundEvents?: Prisma.InboundEventUncheckedCreateNestedManyWithoutEndpointInput
+  leadSourceRefs?: Prisma.LeadSourceRefUncheckedCreateNestedManyWithoutEndpointInput
+}
+
+export type BranchIntegrationEndpointCreateOrConnectWithoutMessagesInput = {
+  where: Prisma.BranchIntegrationEndpointWhereUniqueInput
+  create: Prisma.XOR<Prisma.BranchIntegrationEndpointCreateWithoutMessagesInput, Prisma.BranchIntegrationEndpointUncheckedCreateWithoutMessagesInput>
+}
+
+export type BranchIntegrationEndpointUpsertWithoutMessagesInput = {
+  update: Prisma.XOR<Prisma.BranchIntegrationEndpointUpdateWithoutMessagesInput, Prisma.BranchIntegrationEndpointUncheckedUpdateWithoutMessagesInput>
+  create: Prisma.XOR<Prisma.BranchIntegrationEndpointCreateWithoutMessagesInput, Prisma.BranchIntegrationEndpointUncheckedCreateWithoutMessagesInput>
+  where?: Prisma.BranchIntegrationEndpointWhereInput
+}
+
+export type BranchIntegrationEndpointUpdateToOneWithWhereWithoutMessagesInput = {
+  where?: Prisma.BranchIntegrationEndpointWhereInput
+  data: Prisma.XOR<Prisma.BranchIntegrationEndpointUpdateWithoutMessagesInput, Prisma.BranchIntegrationEndpointUncheckedUpdateWithoutMessagesInput>
+}
+
+export type BranchIntegrationEndpointUpdateWithoutMessagesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  provider?: Prisma.EnumIntegrationProviderFieldUpdateOperationsInput | $Enums.IntegrationProvider
+  displayName?: Prisma.StringFieldUpdateOperationsInput | string
+  phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  providerEndpointId?: Prisma.StringFieldUpdateOperationsInput | string
+  providerAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  credentialsEncrypted?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastEventAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastErrorAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastSyncAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  branch?: Prisma.BranchUpdateOneRequiredWithoutIntegrationEndpointsNestedInput
+  conversationsLastInbound?: Prisma.ConversationUpdateManyWithoutLastInboundEndpointNestedInput
+  inboundEvents?: Prisma.InboundEventUpdateManyWithoutEndpointNestedInput
+  leadSourceRefs?: Prisma.LeadSourceRefUpdateManyWithoutEndpointNestedInput
+}
+
+export type BranchIntegrationEndpointUncheckedUpdateWithoutMessagesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  branchId?: Prisma.StringFieldUpdateOperationsInput | string
+  provider?: Prisma.EnumIntegrationProviderFieldUpdateOperationsInput | $Enums.IntegrationProvider
+  displayName?: Prisma.StringFieldUpdateOperationsInput | string
+  phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  providerEndpointId?: Prisma.StringFieldUpdateOperationsInput | string
+  providerAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  credentialsEncrypted?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastEventAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastErrorAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastSyncAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  conversationsLastInbound?: Prisma.ConversationUncheckedUpdateManyWithoutLastInboundEndpointNestedInput
+  inboundEvents?: Prisma.InboundEventUncheckedUpdateManyWithoutEndpointNestedInput
+  leadSourceRefs?: Prisma.LeadSourceRefUncheckedUpdateManyWithoutEndpointNestedInput
+}
+
+export type BranchIntegrationEndpointCreateWithoutInboundEventsInput = {
+  id?: string
+  provider: $Enums.IntegrationProvider
+  displayName: string
+  phoneNumber?: string | null
+  providerEndpointId: string
+  providerAccountId?: string | null
+  credentialsEncrypted: string
+  isActive?: boolean
+  lastEventAt?: Date | string | null
+  lastError?: string | null
+  lastErrorAt?: Date | string | null
+  lastSyncAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  branch: Prisma.BranchCreateNestedOneWithoutIntegrationEndpointsInput
+  conversationsLastInbound?: Prisma.ConversationCreateNestedManyWithoutLastInboundEndpointInput
+  messages?: Prisma.ConversationMessageCreateNestedManyWithoutEndpointInput
+  leadSourceRefs?: Prisma.LeadSourceRefCreateNestedManyWithoutEndpointInput
+}
+
+export type BranchIntegrationEndpointUncheckedCreateWithoutInboundEventsInput = {
+  id?: string
+  branchId: string
+  provider: $Enums.IntegrationProvider
+  displayName: string
+  phoneNumber?: string | null
+  providerEndpointId: string
+  providerAccountId?: string | null
+  credentialsEncrypted: string
+  isActive?: boolean
+  lastEventAt?: Date | string | null
+  lastError?: string | null
+  lastErrorAt?: Date | string | null
+  lastSyncAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  conversationsLastInbound?: Prisma.ConversationUncheckedCreateNestedManyWithoutLastInboundEndpointInput
+  messages?: Prisma.ConversationMessageUncheckedCreateNestedManyWithoutEndpointInput
+  leadSourceRefs?: Prisma.LeadSourceRefUncheckedCreateNestedManyWithoutEndpointInput
+}
+
+export type BranchIntegrationEndpointCreateOrConnectWithoutInboundEventsInput = {
+  where: Prisma.BranchIntegrationEndpointWhereUniqueInput
+  create: Prisma.XOR<Prisma.BranchIntegrationEndpointCreateWithoutInboundEventsInput, Prisma.BranchIntegrationEndpointUncheckedCreateWithoutInboundEventsInput>
+}
+
+export type BranchIntegrationEndpointUpsertWithoutInboundEventsInput = {
+  update: Prisma.XOR<Prisma.BranchIntegrationEndpointUpdateWithoutInboundEventsInput, Prisma.BranchIntegrationEndpointUncheckedUpdateWithoutInboundEventsInput>
+  create: Prisma.XOR<Prisma.BranchIntegrationEndpointCreateWithoutInboundEventsInput, Prisma.BranchIntegrationEndpointUncheckedCreateWithoutInboundEventsInput>
+  where?: Prisma.BranchIntegrationEndpointWhereInput
+}
+
+export type BranchIntegrationEndpointUpdateToOneWithWhereWithoutInboundEventsInput = {
+  where?: Prisma.BranchIntegrationEndpointWhereInput
+  data: Prisma.XOR<Prisma.BranchIntegrationEndpointUpdateWithoutInboundEventsInput, Prisma.BranchIntegrationEndpointUncheckedUpdateWithoutInboundEventsInput>
+}
+
+export type BranchIntegrationEndpointUpdateWithoutInboundEventsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  provider?: Prisma.EnumIntegrationProviderFieldUpdateOperationsInput | $Enums.IntegrationProvider
+  displayName?: Prisma.StringFieldUpdateOperationsInput | string
+  phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  providerEndpointId?: Prisma.StringFieldUpdateOperationsInput | string
+  providerAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  credentialsEncrypted?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastEventAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastErrorAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastSyncAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  branch?: Prisma.BranchUpdateOneRequiredWithoutIntegrationEndpointsNestedInput
+  conversationsLastInbound?: Prisma.ConversationUpdateManyWithoutLastInboundEndpointNestedInput
+  messages?: Prisma.ConversationMessageUpdateManyWithoutEndpointNestedInput
+  leadSourceRefs?: Prisma.LeadSourceRefUpdateManyWithoutEndpointNestedInput
+}
+
+export type BranchIntegrationEndpointUncheckedUpdateWithoutInboundEventsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  branchId?: Prisma.StringFieldUpdateOperationsInput | string
+  provider?: Prisma.EnumIntegrationProviderFieldUpdateOperationsInput | $Enums.IntegrationProvider
+  displayName?: Prisma.StringFieldUpdateOperationsInput | string
+  phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  providerEndpointId?: Prisma.StringFieldUpdateOperationsInput | string
+  providerAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  credentialsEncrypted?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastEventAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastErrorAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastSyncAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  conversationsLastInbound?: Prisma.ConversationUncheckedUpdateManyWithoutLastInboundEndpointNestedInput
+  messages?: Prisma.ConversationMessageUncheckedUpdateManyWithoutEndpointNestedInput
+  leadSourceRefs?: Prisma.LeadSourceRefUncheckedUpdateManyWithoutEndpointNestedInput
+}
+
+export type BranchIntegrationEndpointCreateWithoutLeadSourceRefsInput = {
+  id?: string
+  provider: $Enums.IntegrationProvider
+  displayName: string
+  phoneNumber?: string | null
+  providerEndpointId: string
+  providerAccountId?: string | null
+  credentialsEncrypted: string
+  isActive?: boolean
+  lastEventAt?: Date | string | null
+  lastError?: string | null
+  lastErrorAt?: Date | string | null
+  lastSyncAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  branch: Prisma.BranchCreateNestedOneWithoutIntegrationEndpointsInput
+  conversationsLastInbound?: Prisma.ConversationCreateNestedManyWithoutLastInboundEndpointInput
+  messages?: Prisma.ConversationMessageCreateNestedManyWithoutEndpointInput
+  inboundEvents?: Prisma.InboundEventCreateNestedManyWithoutEndpointInput
+}
+
+export type BranchIntegrationEndpointUncheckedCreateWithoutLeadSourceRefsInput = {
+  id?: string
+  branchId: string
+  provider: $Enums.IntegrationProvider
+  displayName: string
+  phoneNumber?: string | null
+  providerEndpointId: string
+  providerAccountId?: string | null
+  credentialsEncrypted: string
+  isActive?: boolean
+  lastEventAt?: Date | string | null
+  lastError?: string | null
+  lastErrorAt?: Date | string | null
+  lastSyncAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  conversationsLastInbound?: Prisma.ConversationUncheckedCreateNestedManyWithoutLastInboundEndpointInput
+  messages?: Prisma.ConversationMessageUncheckedCreateNestedManyWithoutEndpointInput
+  inboundEvents?: Prisma.InboundEventUncheckedCreateNestedManyWithoutEndpointInput
+}
+
+export type BranchIntegrationEndpointCreateOrConnectWithoutLeadSourceRefsInput = {
+  where: Prisma.BranchIntegrationEndpointWhereUniqueInput
+  create: Prisma.XOR<Prisma.BranchIntegrationEndpointCreateWithoutLeadSourceRefsInput, Prisma.BranchIntegrationEndpointUncheckedCreateWithoutLeadSourceRefsInput>
+}
+
+export type BranchIntegrationEndpointUpsertWithoutLeadSourceRefsInput = {
+  update: Prisma.XOR<Prisma.BranchIntegrationEndpointUpdateWithoutLeadSourceRefsInput, Prisma.BranchIntegrationEndpointUncheckedUpdateWithoutLeadSourceRefsInput>
+  create: Prisma.XOR<Prisma.BranchIntegrationEndpointCreateWithoutLeadSourceRefsInput, Prisma.BranchIntegrationEndpointUncheckedCreateWithoutLeadSourceRefsInput>
+  where?: Prisma.BranchIntegrationEndpointWhereInput
+}
+
+export type BranchIntegrationEndpointUpdateToOneWithWhereWithoutLeadSourceRefsInput = {
+  where?: Prisma.BranchIntegrationEndpointWhereInput
+  data: Prisma.XOR<Prisma.BranchIntegrationEndpointUpdateWithoutLeadSourceRefsInput, Prisma.BranchIntegrationEndpointUncheckedUpdateWithoutLeadSourceRefsInput>
+}
+
+export type BranchIntegrationEndpointUpdateWithoutLeadSourceRefsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  provider?: Prisma.EnumIntegrationProviderFieldUpdateOperationsInput | $Enums.IntegrationProvider
+  displayName?: Prisma.StringFieldUpdateOperationsInput | string
+  phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  providerEndpointId?: Prisma.StringFieldUpdateOperationsInput | string
+  providerAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  credentialsEncrypted?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastEventAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastErrorAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastSyncAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  branch?: Prisma.BranchUpdateOneRequiredWithoutIntegrationEndpointsNestedInput
+  conversationsLastInbound?: Prisma.ConversationUpdateManyWithoutLastInboundEndpointNestedInput
+  messages?: Prisma.ConversationMessageUpdateManyWithoutEndpointNestedInput
+  inboundEvents?: Prisma.InboundEventUpdateManyWithoutEndpointNestedInput
+}
+
+export type BranchIntegrationEndpointUncheckedUpdateWithoutLeadSourceRefsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  branchId?: Prisma.StringFieldUpdateOperationsInput | string
+  provider?: Prisma.EnumIntegrationProviderFieldUpdateOperationsInput | $Enums.IntegrationProvider
+  displayName?: Prisma.StringFieldUpdateOperationsInput | string
+  phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  providerEndpointId?: Prisma.StringFieldUpdateOperationsInput | string
+  providerAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  credentialsEncrypted?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastEventAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastErrorAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastSyncAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  conversationsLastInbound?: Prisma.ConversationUncheckedUpdateManyWithoutLastInboundEndpointNestedInput
+  messages?: Prisma.ConversationMessageUncheckedUpdateManyWithoutEndpointNestedInput
+  inboundEvents?: Prisma.InboundEventUncheckedUpdateManyWithoutEndpointNestedInput
 }
 
 export type BranchIntegrationEndpointCreateManyBranchInput = {
   id?: string
   provider: $Enums.IntegrationProvider
   displayName: string
-  phoneNumber: string
+  phoneNumber?: string | null
   providerEndpointId: string
   providerAccountId?: string | null
   credentialsEncrypted: string
   isActive?: boolean
+  lastEventAt?: Date | string | null
+  lastError?: string | null
+  lastErrorAt?: Date | string | null
+  lastSyncAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -594,41 +1203,117 @@ export type BranchIntegrationEndpointUpdateWithoutBranchInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   provider?: Prisma.EnumIntegrationProviderFieldUpdateOperationsInput | $Enums.IntegrationProvider
   displayName?: Prisma.StringFieldUpdateOperationsInput | string
-  phoneNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   providerEndpointId?: Prisma.StringFieldUpdateOperationsInput | string
   providerAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   credentialsEncrypted?: Prisma.StringFieldUpdateOperationsInput | string
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastEventAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastErrorAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastSyncAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  conversationsLastInbound?: Prisma.ConversationUpdateManyWithoutLastInboundEndpointNestedInput
+  messages?: Prisma.ConversationMessageUpdateManyWithoutEndpointNestedInput
+  inboundEvents?: Prisma.InboundEventUpdateManyWithoutEndpointNestedInput
+  leadSourceRefs?: Prisma.LeadSourceRefUpdateManyWithoutEndpointNestedInput
 }
 
 export type BranchIntegrationEndpointUncheckedUpdateWithoutBranchInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   provider?: Prisma.EnumIntegrationProviderFieldUpdateOperationsInput | $Enums.IntegrationProvider
   displayName?: Prisma.StringFieldUpdateOperationsInput | string
-  phoneNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   providerEndpointId?: Prisma.StringFieldUpdateOperationsInput | string
   providerAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   credentialsEncrypted?: Prisma.StringFieldUpdateOperationsInput | string
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastEventAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastErrorAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastSyncAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  conversationsLastInbound?: Prisma.ConversationUncheckedUpdateManyWithoutLastInboundEndpointNestedInput
+  messages?: Prisma.ConversationMessageUncheckedUpdateManyWithoutEndpointNestedInput
+  inboundEvents?: Prisma.InboundEventUncheckedUpdateManyWithoutEndpointNestedInput
+  leadSourceRefs?: Prisma.LeadSourceRefUncheckedUpdateManyWithoutEndpointNestedInput
 }
 
 export type BranchIntegrationEndpointUncheckedUpdateManyWithoutBranchInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   provider?: Prisma.EnumIntegrationProviderFieldUpdateOperationsInput | $Enums.IntegrationProvider
   displayName?: Prisma.StringFieldUpdateOperationsInput | string
-  phoneNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   providerEndpointId?: Prisma.StringFieldUpdateOperationsInput | string
   providerAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   credentialsEncrypted?: Prisma.StringFieldUpdateOperationsInput | string
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastEventAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastErrorAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastSyncAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
+
+/**
+ * Count Type BranchIntegrationEndpointCountOutputType
+ */
+
+export type BranchIntegrationEndpointCountOutputType = {
+  conversationsLastInbound: number
+  messages: number
+  inboundEvents: number
+  leadSourceRefs: number
+}
+
+export type BranchIntegrationEndpointCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  conversationsLastInbound?: boolean | BranchIntegrationEndpointCountOutputTypeCountConversationsLastInboundArgs
+  messages?: boolean | BranchIntegrationEndpointCountOutputTypeCountMessagesArgs
+  inboundEvents?: boolean | BranchIntegrationEndpointCountOutputTypeCountInboundEventsArgs
+  leadSourceRefs?: boolean | BranchIntegrationEndpointCountOutputTypeCountLeadSourceRefsArgs
+}
+
+/**
+ * BranchIntegrationEndpointCountOutputType without action
+ */
+export type BranchIntegrationEndpointCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the BranchIntegrationEndpointCountOutputType
+   */
+  select?: Prisma.BranchIntegrationEndpointCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * BranchIntegrationEndpointCountOutputType without action
+ */
+export type BranchIntegrationEndpointCountOutputTypeCountConversationsLastInboundArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ConversationWhereInput
+}
+
+/**
+ * BranchIntegrationEndpointCountOutputType without action
+ */
+export type BranchIntegrationEndpointCountOutputTypeCountMessagesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ConversationMessageWhereInput
+}
+
+/**
+ * BranchIntegrationEndpointCountOutputType without action
+ */
+export type BranchIntegrationEndpointCountOutputTypeCountInboundEventsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.InboundEventWhereInput
+}
+
+/**
+ * BranchIntegrationEndpointCountOutputType without action
+ */
+export type BranchIntegrationEndpointCountOutputTypeCountLeadSourceRefsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.LeadSourceRefWhereInput
+}
 
 
 export type BranchIntegrationEndpointSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -641,9 +1326,18 @@ export type BranchIntegrationEndpointSelect<ExtArgs extends runtime.Types.Extens
   providerAccountId?: boolean
   credentialsEncrypted?: boolean
   isActive?: boolean
+  lastEventAt?: boolean
+  lastError?: boolean
+  lastErrorAt?: boolean
+  lastSyncAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   branch?: boolean | Prisma.BranchDefaultArgs<ExtArgs>
+  conversationsLastInbound?: boolean | Prisma.BranchIntegrationEndpoint$conversationsLastInboundArgs<ExtArgs>
+  messages?: boolean | Prisma.BranchIntegrationEndpoint$messagesArgs<ExtArgs>
+  inboundEvents?: boolean | Prisma.BranchIntegrationEndpoint$inboundEventsArgs<ExtArgs>
+  leadSourceRefs?: boolean | Prisma.BranchIntegrationEndpoint$leadSourceRefsArgs<ExtArgs>
+  _count?: boolean | Prisma.BranchIntegrationEndpointCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["branchIntegrationEndpoint"]>
 
 export type BranchIntegrationEndpointSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -656,6 +1350,10 @@ export type BranchIntegrationEndpointSelectCreateManyAndReturn<ExtArgs extends r
   providerAccountId?: boolean
   credentialsEncrypted?: boolean
   isActive?: boolean
+  lastEventAt?: boolean
+  lastError?: boolean
+  lastErrorAt?: boolean
+  lastSyncAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   branch?: boolean | Prisma.BranchDefaultArgs<ExtArgs>
@@ -671,6 +1369,10 @@ export type BranchIntegrationEndpointSelectUpdateManyAndReturn<ExtArgs extends r
   providerAccountId?: boolean
   credentialsEncrypted?: boolean
   isActive?: boolean
+  lastEventAt?: boolean
+  lastError?: boolean
+  lastErrorAt?: boolean
+  lastSyncAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   branch?: boolean | Prisma.BranchDefaultArgs<ExtArgs>
@@ -686,13 +1388,22 @@ export type BranchIntegrationEndpointSelectScalar = {
   providerAccountId?: boolean
   credentialsEncrypted?: boolean
   isActive?: boolean
+  lastEventAt?: boolean
+  lastError?: boolean
+  lastErrorAt?: boolean
+  lastSyncAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type BranchIntegrationEndpointOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "branchId" | "provider" | "displayName" | "phoneNumber" | "providerEndpointId" | "providerAccountId" | "credentialsEncrypted" | "isActive" | "createdAt" | "updatedAt", ExtArgs["result"]["branchIntegrationEndpoint"]>
+export type BranchIntegrationEndpointOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "branchId" | "provider" | "displayName" | "phoneNumber" | "providerEndpointId" | "providerAccountId" | "credentialsEncrypted" | "isActive" | "lastEventAt" | "lastError" | "lastErrorAt" | "lastSyncAt" | "createdAt" | "updatedAt", ExtArgs["result"]["branchIntegrationEndpoint"]>
 export type BranchIntegrationEndpointInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   branch?: boolean | Prisma.BranchDefaultArgs<ExtArgs>
+  conversationsLastInbound?: boolean | Prisma.BranchIntegrationEndpoint$conversationsLastInboundArgs<ExtArgs>
+  messages?: boolean | Prisma.BranchIntegrationEndpoint$messagesArgs<ExtArgs>
+  inboundEvents?: boolean | Prisma.BranchIntegrationEndpoint$inboundEventsArgs<ExtArgs>
+  leadSourceRefs?: boolean | Prisma.BranchIntegrationEndpoint$leadSourceRefsArgs<ExtArgs>
+  _count?: boolean | Prisma.BranchIntegrationEndpointCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type BranchIntegrationEndpointIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   branch?: boolean | Prisma.BranchDefaultArgs<ExtArgs>
@@ -705,17 +1416,25 @@ export type $BranchIntegrationEndpointPayload<ExtArgs extends runtime.Types.Exte
   name: "BranchIntegrationEndpoint"
   objects: {
     branch: Prisma.$BranchPayload<ExtArgs>
+    conversationsLastInbound: Prisma.$ConversationPayload<ExtArgs>[]
+    messages: Prisma.$ConversationMessagePayload<ExtArgs>[]
+    inboundEvents: Prisma.$InboundEventPayload<ExtArgs>[]
+    leadSourceRefs: Prisma.$LeadSourceRefPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     branchId: string
     provider: $Enums.IntegrationProvider
     displayName: string
-    phoneNumber: string
+    phoneNumber: string | null
     providerEndpointId: string
     providerAccountId: string | null
     credentialsEncrypted: string
     isActive: boolean
+    lastEventAt: Date | null
+    lastError: string | null
+    lastErrorAt: Date | null
+    lastSyncAt: Date | null
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["branchIntegrationEndpoint"]>
@@ -1113,6 +1832,10 @@ readonly fields: BranchIntegrationEndpointFieldRefs;
 export interface Prisma__BranchIntegrationEndpointClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   branch<T extends Prisma.BranchDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.BranchDefaultArgs<ExtArgs>>): Prisma.Prisma__BranchClient<runtime.Types.Result.GetResult<Prisma.$BranchPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  conversationsLastInbound<T extends Prisma.BranchIntegrationEndpoint$conversationsLastInboundArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.BranchIntegrationEndpoint$conversationsLastInboundArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ConversationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  messages<T extends Prisma.BranchIntegrationEndpoint$messagesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.BranchIntegrationEndpoint$messagesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ConversationMessagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  inboundEvents<T extends Prisma.BranchIntegrationEndpoint$inboundEventsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.BranchIntegrationEndpoint$inboundEventsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InboundEventPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  leadSourceRefs<T extends Prisma.BranchIntegrationEndpoint$leadSourceRefsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.BranchIntegrationEndpoint$leadSourceRefsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LeadSourceRefPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1151,6 +1874,10 @@ export interface BranchIntegrationEndpointFieldRefs {
   readonly providerAccountId: Prisma.FieldRef<"BranchIntegrationEndpoint", 'String'>
   readonly credentialsEncrypted: Prisma.FieldRef<"BranchIntegrationEndpoint", 'String'>
   readonly isActive: Prisma.FieldRef<"BranchIntegrationEndpoint", 'Boolean'>
+  readonly lastEventAt: Prisma.FieldRef<"BranchIntegrationEndpoint", 'DateTime'>
+  readonly lastError: Prisma.FieldRef<"BranchIntegrationEndpoint", 'String'>
+  readonly lastErrorAt: Prisma.FieldRef<"BranchIntegrationEndpoint", 'DateTime'>
+  readonly lastSyncAt: Prisma.FieldRef<"BranchIntegrationEndpoint", 'DateTime'>
   readonly createdAt: Prisma.FieldRef<"BranchIntegrationEndpoint", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"BranchIntegrationEndpoint", 'DateTime'>
 }
@@ -1551,6 +2278,102 @@ export type BranchIntegrationEndpointDeleteManyArgs<ExtArgs extends runtime.Type
    * Limit how many BranchIntegrationEndpoints to delete.
    */
   limit?: number
+}
+
+/**
+ * BranchIntegrationEndpoint.conversationsLastInbound
+ */
+export type BranchIntegrationEndpoint$conversationsLastInboundArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Conversation
+   */
+  select?: Prisma.ConversationSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Conversation
+   */
+  omit?: Prisma.ConversationOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ConversationInclude<ExtArgs> | null
+  where?: Prisma.ConversationWhereInput
+  orderBy?: Prisma.ConversationOrderByWithRelationInput | Prisma.ConversationOrderByWithRelationInput[]
+  cursor?: Prisma.ConversationWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ConversationScalarFieldEnum | Prisma.ConversationScalarFieldEnum[]
+}
+
+/**
+ * BranchIntegrationEndpoint.messages
+ */
+export type BranchIntegrationEndpoint$messagesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ConversationMessage
+   */
+  select?: Prisma.ConversationMessageSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ConversationMessage
+   */
+  omit?: Prisma.ConversationMessageOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ConversationMessageInclude<ExtArgs> | null
+  where?: Prisma.ConversationMessageWhereInput
+  orderBy?: Prisma.ConversationMessageOrderByWithRelationInput | Prisma.ConversationMessageOrderByWithRelationInput[]
+  cursor?: Prisma.ConversationMessageWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ConversationMessageScalarFieldEnum | Prisma.ConversationMessageScalarFieldEnum[]
+}
+
+/**
+ * BranchIntegrationEndpoint.inboundEvents
+ */
+export type BranchIntegrationEndpoint$inboundEventsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the InboundEvent
+   */
+  select?: Prisma.InboundEventSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the InboundEvent
+   */
+  omit?: Prisma.InboundEventOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.InboundEventInclude<ExtArgs> | null
+  where?: Prisma.InboundEventWhereInput
+  orderBy?: Prisma.InboundEventOrderByWithRelationInput | Prisma.InboundEventOrderByWithRelationInput[]
+  cursor?: Prisma.InboundEventWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.InboundEventScalarFieldEnum | Prisma.InboundEventScalarFieldEnum[]
+}
+
+/**
+ * BranchIntegrationEndpoint.leadSourceRefs
+ */
+export type BranchIntegrationEndpoint$leadSourceRefsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the LeadSourceRef
+   */
+  select?: Prisma.LeadSourceRefSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the LeadSourceRef
+   */
+  omit?: Prisma.LeadSourceRefOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.LeadSourceRefInclude<ExtArgs> | null
+  where?: Prisma.LeadSourceRefWhereInput
+  orderBy?: Prisma.LeadSourceRefOrderByWithRelationInput | Prisma.LeadSourceRefOrderByWithRelationInput[]
+  cursor?: Prisma.LeadSourceRefWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.LeadSourceRefScalarFieldEnum | Prisma.LeadSourceRefScalarFieldEnum[]
 }
 
 /**

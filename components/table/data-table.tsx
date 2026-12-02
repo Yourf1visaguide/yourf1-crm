@@ -349,17 +349,25 @@ export function DataTable<TData extends RowData, TValue = unknown>({
                   <TableRow
                   key={row.id}
                   data-state={row.getIsSelected() ? "selected" : undefined}
-                  onClick={() => onRowClick?.(row.original)}
-                  className="
+                  onClick={(event) => {
+                    if (!onRowClick) return;
+                    const target = event.target as HTMLElement;
+                    // Clicks on controls inside the row (menus, buttons, links, checkboxes) do their own
+                    // thing. Menus open in a portal (outside the row) but React still bubbles them here.
+                    if (!event.currentTarget.contains(target)) return;
+                    if (target.closest("a, button, input, select, textarea, label, [role='menuitem'], [role='checkbox'], [data-no-row-click]")) return;
+                    onRowClick(row.original);
+                  }}
+                  className={`
                   group
-                  cursor-pointer
+                  ${onRowClick ? "cursor-pointer" : ""}
                   border-b border-border/50
                   transition-colors duration-150
                   hover:bg-accent/50
                   data-[state=selected]:bg-primary/5
                   data-[state=selected]:hover:bg-primary/10
                   last:border-b-0
-                "
+                `}
                 >
                     {row.getVisibleCells().map((cell) => (
                       <TableCell

@@ -1,0 +1,151 @@
+# YourF1 CRM — what is done, what is left
+
+Last updated: **2 Dec 2026**. Updated at the end of every phase.
+
+**Sources:**
+1. **The owner's requirements** (Finance CRM, Customer Relations, Teaching, Filing), given 2 Dec 2026, quoted in short below.
+2. The owner's workflow (Phases 11–23, `../project-workflow/` screenshots).
+3. The client-profile specification (`../client-profile process/`).
+4. Decisions made during development.
+
+**Legend:** ✅ done · 🟡 partly done · ⬜ not started · 🔒 needs a decision or setup from the owner/you
+
+---
+
+## At a glance
+
+| Department | Done | Left |
+|---|---|---|
+| Foundations (sign-in, roles, branches, users, audit, notifications) | ✅ most | attendance/payroll, partner role |
+| Customer Relations (leads, intake, inbox, follow-ups, SLA, post-visa) | 🟡 | tablet intake, 48 h task, inbox routing, SLA, post-visa |
+| Filing | 🟡 | credential vault screens, documents, 5-day reminders, urgent prep |
+| Teaching | ⬜ | everything (10-day sprint, attendance, flags, progress, exam, tourist prep) |
+| Finance (invoices, payments, commissions, expenses, partner dashboard) | ⬜ | everything |
+| HR payroll (biometric, salary) | ⬜ | everything |
+| Going live | 🔒 | hosting, scheduler, Meta, secrets |
+
+---
+
+## 1. Foundations (shared by every department)
+
+| Requirement | Status | Notes |
+|---|---|---|
+| Sign-in (email or username), no public sign-up | ✅ | Accounts are created by HR/Admin |
+| Role-based access (RBAC) on API, pages and buttons | ✅ | Admin, Reception, Telecaller, Counsellor, Filing, Teacher, Finance, Marketing, HR |
+| Field-level access on the client profile | ✅ | e.g. passport hidden from telecaller/counsellor; credentials Filing + Admin only |
+| Branches: selector, per-user access, inactive = read-only | ✅ | |
+| Users / employees: create, edit, roles, deactivate, password reset, salary history, work schedule | ✅ | Usernames from email for @mentions |
+| Audit of every change + Activity page (Admin) | ✅ | Sign-ins and failed sign-ins too |
+| Notifications: bell, page, sidebar counts, configurable recipients | ✅ | Settings → Notifications |
+| Background jobs (reminders, retries) + `npm run jobs` | ✅ | Needs a scheduler when hosted 🔒 |
+| Office daily reports | ✅ | |
+| **Partner role** (owner + partners only) | ⬜ | Needed for the Partner Dashboard; permission `PARTNER_PROFIT_READ` already exists |
+| Staff see only their own leads | ✅ | Telecaller/counsellor: assigned leads; Filing: converted leads of the branch |
+
+---
+
+## 2. Customer Relations
+
+| Requirement (owner) | Status | What exists / what is left |
+|---|---|---|
+| Lead pipeline: enquiry → telecalling → visit → counselling → convert | ✅ | Queues, call outcomes, visits with reminders, reject/cold/convert, registration created |
+| WhatsApp / Facebook / Instagram / IVR leads auto-created | ✅ 🔒 | Built; real test needs the Meta setup |
+| **Tablet intake & auto-routing:** tablet-friendly form creates the lead and assigns the **primary counsellor**, **fallback to partners** if busy | 🟡 | Profile captures everything and Reception can assign. Left: a tablet intake form (big, simple, kiosk-style), primary-counsellor rule and fallback to partners. 🔒 Define "busy" (e.g. in a session, or more than N open leads?) |
+| **48-hour follow-up:** walk-in not converted on day one → follow-up task for the counsellor 48 h later | 🟡 | Follow-ups with reminders exist (from notes). Left: create it **automatically** for walk-ins not converted the same day |
+| **Unified WhatsApp inbox (Helpdesk)** | 🟡 | Inbox exists (one inbox per branch, replies, attachments, close/reopen). Left: **internal tags and routing** to Filing, Teaching or Finance, invisible to the student |
+| **SLA escalation:** enquiry not "Resolved" within e.g. 24 h → escalate to Admin | ⬜ | Needs a "resolved" state per enquiry, a configurable time, and an escalation job + notification |
+| **Post-visa automation:** "Visa stamped" → auto **€1,100 invoice** (study visa) + checklist for **Flights, Forex, Accommodation** | ⬜ | `PostVisaTask` table exists. Needs the Finance invoices (EUR) |
+| Client profile: one shared record, per-role sections, notes & @mentions, follow-ups, timeline, re-enquiry | ✅ | Phase 4a |
+| "My follow-ups" page across all clients | ⬜ | Sidebar item is "soon" |
+| Dashboard per role (today's calls, visits, follow-ups, conversions) | ⬜ | Page is a placeholder |
+| Marketing report: conversion rate by lead source | ⬜ | Marketing role |
+
+---
+
+## 3. Filing
+
+| Requirement (owner) | Status | What exists / what is left |
+|---|---|---|
+| **Digital intake form** (tablet) with in-depth data incl. **past visa refusals**, synced to the profile | 🟡 | All sections are on the profile and editable by role. Left: the tablet intake form, and a **travel history** section |
+| **Credential vault**: student email + password, USA **CGI / DS-160**, other; Admin + Filing only | 🟡 | Database table and permissions ready. Left: encryption key, API and screen (hidden by default, reveal 30 s with every reveal audited, copy, add/edit/delete). **Next: 4b** |
+| Application status (intake → … → visa stamped / denied / cancelled) | ✅ | |
+| **Missing document "Other" needs a reason** | ⬜ | Document checklist per application, statuses received / verified / missing / not required; "Other" forces an explanation. **4c** |
+| **5-day stagnation:** document still missing → WhatsApp reminder to student + internal alert to Filing every 5 days (interval configurable) | ⬜ | Needs documents (4c) + approved WhatsApp templates 🔒 |
+| **Urgent prep ping** to Teaching when only the language score blocks submission | ⬜ | Teacher sees "Student is blocking file submission". Needs Teaching |
+| IELTS/PTE result: **exactly one file**; a new upload replaces the old one | 🟡 | Scores are stored. Left: the single-file rule (documents, 4c) |
+
+---
+
+## 4. Teaching
+
+| Requirement (owner) | Status | Notes |
+|---|---|---|
+| **10-day free language sprint** (IELTS/PTE) per study-visa student, strict limit | ⬜ | Tables exist: TeachingEnrollment, TeachingDailyRecord |
+| Daily toggles: **Online/Offline**, **Group / Special attention** | ⬜ | |
+| **Attendance**; **2 absences in a row → Reception task "call parents/guardian"** | ⬜ | |
+| **One-click discipline flag** → Reception notified to contact parents | ⬜ | |
+| **Private teacher log** (daily strategy, weak/strong areas, days to exam readiness): **only that teacher + Admin** | ⬜ | Table exists: TeacherDailyProgress |
+| **Exam booking broadcast:** exam date logged → notify Counsellor, Reception, Filing; Reception task "collect exam fee" | ⬜ | |
+| **Tourist visa:** skip the sprint → **Tourist Prep Queue**; worksheet with **Itinerary Builder** + **Interview Q&A**; complete → itinerary attached to profile + Filing notified | ⬜ | Table exists: TouristPrep. Visa type (study/tourist) already chosen per lead ✅ |
+
+---
+
+## 5. Finance
+
+| Requirement (owner) | Status | Notes |
+|---|---|---|
+| **Smart invoice ₹36,000**; **18% GST only if paid online / bank transfer** | ⬜ | Tables exist: Invoice, Payment, Refund. 🔒 Confirm: is GST added on top (₹42,480) or included in ₹36,000? |
+| **Partial payments** (e.g. ₹10k / ₹15k) with balance tracked as **Due** | ⬜ | |
+| **WhatsApp payment reminders** at set intervals (e.g. day 3) + notify the assigned staff | ⬜ | Uses the same WhatsApp connection; needs approved templates 🔒 |
+| **Revenue vs pass-through:** blocked account (₹12 L), embassy fees = non-revenue pipeline steps; university commission, flight margin = company revenue | ⬜ | Table exists: FinancialEntry |
+| Staff see only their leads and the **₹36k invoice**, never company revenue or expenses | ⬜ | Rule decided; applies when Finance is built |
+| **Hidden commissions:** ₹1,000 telecaller + ₹4,000 counsellor credited **when the registration payment is logged**; **reversed if the client backs out** | ⬜ | Table exists: CommissionEntry. (Earlier note said "on convert"; the owner's wording is "registration payment logged", which is followed.) |
+| **Partner dashboard** (owner + partners only): **Net Profit** by default, toggle to show Gross Revenue vs Total Expenses | ⬜ | Needs the Partner role |
+| **Credit-card feeds** (IDFC, ICICI): statement upload, auto-categorise Meta ads and subscriptions | ⬜ | 🔒 Direct bank feeds in India need a licensed aggregator; **statement upload (CSV/PDF)** is the practical start |
+| **Quick misc expense** on the Partner Dashboard (lunch, repairs) | ⬜ | Table exists: Expense |
+| Post-visa **€1,100 invoice** (study visa) | ⬜ | Needs EUR invoices (see Customer Relations) |
+
+---
+
+## 6. HR & payroll
+
+| Requirement (owner) | Status | Notes |
+|---|---|---|
+| **Biometric integration:** pull attendance from the office machine | ⬜ | 🔒 Confirm the device model (there is a `hik vision` folder: Hikvision devices offer an API / ISAPI). Table exists: EmployeeAttendance |
+| **Automatic month-end salary:** attendance + **late fines by shift rules** − **advances** | ⬜ | Work schedules ✅ and salary history ✅ exist; tables PayrollEntry, EmployeeSalaryAdvance exist. 🔒 Late-fine rules needed |
+
+---
+
+## 🔒 Decisions needed from the owner
+
+1. **GST:** added on top of ₹36,000 or included? And is the GST invoice numbered separately?
+2. **"Busy" counsellor** for tablet auto-routing, and which partners are the fallback.
+3. **SLA:** the time limit (24 h?), whether it counts office hours only, and what counts as "Resolved".
+4. **Payment reminder** schedule (day 3, then?) and the WhatsApp **message templates** (Meta must approve them).
+5. **Late-fine rules** per shift, and the **biometric device model**.
+6. **Commission reversal:** what "backs out" means (registration cancelled? refund issued?).
+
+## 🔒 Before going live
+
+- [ ] Choose **hosting**, then the **scheduler** that calls `/api/internal/jobs/tick` every minute.
+- [ ] **Meta setup:** business verification, Blue Tick WhatsApp number, app with WhatsApp + Lead Ads, approved templates.
+- [ ] New random **CRON_SECRET** on the server; rotate the **Sukam token** (both appeared in chat).
+- [ ] Change the admin credentials in `scripts/create-admin.ts` (they are in git) and reset the database.
+- [ ] Secrets only in the host's environment settings; database backups.
+- [ ] Clean-up: `app/test/page.tsx`, the old demo profile files (`features/clients/components/profile/`), and the older lint errors.
+- [ ] Optional: instant notifications (SSE or a managed service).
+
+---
+
+## Suggested order from here
+
+1. **4b: Credential vault** (Filing)
+2. **4c: Documents**: checklist, "Other" reason, single result file, 5-day missing reminders
+3. **Finance core**: Partner role, ₹36k invoice with GST rule, partial payments and Due, **hidden commissions** (credit/reverse), payment reminders
+4. **Customer Relations automations**: tablet intake + routing, 48 h follow-up, inbox tags/routing, SLA escalation
+5. **Teaching**: sprint, attendance, flags, private log, exam booking; then **Tourist prep**; then the **urgent prep** ping
+6. **Post-visa**: €1,100 invoice + flights/forex/accommodation checklist
+7. **Partner dashboard & expenses**: net profit toggle, quick expense, card statement upload
+8. **HR payroll**: biometric attendance, salary run
+9. Dashboard per role, follow-ups page, marketing report
+10. Going live

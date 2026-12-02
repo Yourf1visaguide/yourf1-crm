@@ -16,7 +16,7 @@ export function useLeads(params: GetLeadsParams) {
       applicationType: params.applicationType ?? null,
       preferredCountry: params.preferredCountry ?? null,
     }),
-    queryFn: () => getLeads(params),
+    queryFn: () => getLeads(params, selectedBranchId as string),
     // Do not show rows from the previously selected branch while the new
     // branch request is loading.
     enabled: isReady && selectedBranchId !== null,

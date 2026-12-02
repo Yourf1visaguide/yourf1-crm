@@ -2,12 +2,13 @@ import "server-only";
 
 import { ApiError } from "@/lib/api-error";
 import { prisma } from "@/lib/prisma";
-import { getAccessibleBranchIds, hasPermission, type BranchAccessActor } from "@/lib/auth/branch-access";
+import { assertCanAccessBranch, hasPermission, type BranchAccessActor } from "@/lib/auth/branch-access";
 import { PERMISSIONS } from "@/lib/auth/permissions";
 import type { NextRequest } from "next/server";
 
+// isActive false = the branch can be read but not changed.
 export type BranchContext =
-  | { mode: "SINGLE"; branchId: string; branchIds: string[] }
+  | { mode: "SINGLE"; branchId: string; branchIds: string[]; isActive: boolean }
   | { mode: "ALL"; branchId: null; branchIds: null };
 
 export async function resolveBranchContext(actor: BranchAccessActor, requestedBranchId: string | null): Promise<BranchContext> {
@@ -17,11 +18,11 @@ export async function resolveBranchContext(actor: BranchAccessActor, requestedBr
   }
   const branchId = requestedBranchId ?? actor.branchId;
   if (!branchId) throw new ApiError("FORBIDDEN", "Your account does not have a primary branch assigned.", 403);
-  const accessibleIds = getAccessibleBranchIds(actor);
-  if (accessibleIds !== null && !accessibleIds.includes(branchId)) throw new ApiError("FORBIDDEN", "You do not have access to the selected branch.", 403);
-  const branch = await prisma.branch.findFirst({ where: { id: branchId, isActive: true }, select: { id: true } });
-  if (!branch) throw new ApiError("BAD_REQUEST", "The selected branch does not exist or is inactive.", 400);
-  return { mode: "SINGLE", branchId, branchIds: [branchId] };
+  assertCanAccessBranch(actor, branchId);
+  // Inactive branches are allowed here (read-only); writes check isActive.
+  const branch = await prisma.branch.findUnique({ where: { id: branchId }, select: { isActive: true } });
+  if (!branch) throw new ApiError("BAD_REQUEST", "The selected branch does not exist.", 400);
+  return { mode: "SINGLE", branchId, branchIds: [branchId], isActive: branch.isActive };
 }
 
 /** Resolve branch context from the client header. Call only after authenticating the actor. */

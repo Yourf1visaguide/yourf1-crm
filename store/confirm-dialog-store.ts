@@ -11,6 +11,9 @@ type ConfirmDialogOptions = {
 
   variant?: ConfirmDialogVariant;
 
+  // Alert mode: only the confirm button is shown.
+  hideCancel?: boolean;
+
   onConfirm: () => void | Promise<void>;
 };
 

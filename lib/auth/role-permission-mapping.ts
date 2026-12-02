@@ -1,52 +1,108 @@
-import { ROLES } from "@/prisma/generated/prisma/client";
+// From "enums" (plain constants), NOT ".../client": this file is also bundled for the browser,
+// and the Prisma client pulls in server-only Node modules (breaks the client build).
+import { ROLES } from "@/prisma/generated/prisma/enums";
 import { PERMISSIONS, type Permission } from "./permissions";
 
+/**
+ * Who may do what. The APIs, page guards, sidebar and buttons all read this one table,
+ * so changing a role here changes the whole app.
+ *
+ * Lead sections: Clients (every lead) = Admin + Reception; Telecalling / Counselling = leads
+ * assigned to that person; Filing = converted leads. Users (employees) = Admin + HR.
+ */
 export const ROLE_PERMISSIONS: Record<ROLES, readonly Permission[]> = {
   [ROLES.ADMIN]: Object.values(PERMISSIONS),
 
   [ROLES.RECEPTION]: [
-    PERMISSIONS.LEAD_READ_ASSIGNED,
-    PERMISSIONS.EMPLOYEE_READ,
+    // Clients section: every lead (manual, WhatsApp, Facebook, IVR); manual entry.
+    PERMISSIONS.LEAD_READ_ALL,
+    PERMISSIONS.LEAD_CREATE,
+    PERMISSIONS.LEAD_UPDATE,
+    // Walk-in visit: Reception assigns (or reassigns) the counsellor / telecaller.
+    PERMISSIONS.LEAD_ASSIGN,
+
     PERMISSIONS.OFFICE_REPORT_READ,
     PERMISSIONS.OFFICE_REPORT_CREATE,
     PERMISSIONS.OFFICE_REPORT_UPDATE,
     PERMISSIONS.OFFICE_REPORT_DELETE,
     PERMISSIONS.OFFICE_REPORT_SUBMIT,
-    PERMISSIONS.LEAD_READ_ASSIGNED,
-    PERMISSIONS.LEAD_CREATE,
-    PERMISSIONS.LEAD_UPDATE,
 
     PERMISSIONS.BRANCH_READ,
 
-    PERMISSIONS.EMPLOYEE_READ,
+    // Front desk sees the whole branch inbox.
+    PERMISSIONS.CONVERSATION_READ_ALL,
+    PERMISSIONS.CONVERSATION_REPLY,
+
+    // Profile: edit personal details, see passport, see/upload documents, notes. No credentials.
+    PERMISSIONS.CLIENT_PROFILE_READ,
+    PERMISSIONS.CLIENT_PERSONAL_UPDATE,
+    PERMISSIONS.CLIENT_IDENTITY_READ,
+    PERMISSIONS.DOCUMENT_READ,
+    PERMISSIONS.DOCUMENT_UPLOAD,
+    PERMISSIONS.CLIENT_NOTE_CREATE,
   ],
 
   [ROLES.TELECALLER]: [
-    PERMISSIONS.LEAD_READ_ASSIGNED,
-    PERMISSIONS.LEAD_CREATE,
+    // Telecalling section: leads assigned to them (any status).
+    PERMISSIONS.TELECALLING_READ,
     PERMISSIONS.LEAD_UPDATE,
     PERMISSIONS.BRANCH_READ,
+
+    // Only conversations of leads assigned to them.
+    PERMISSIONS.CONVERSATION_READ_ASSIGNED,
+    PERMISSIONS.CONVERSATION_REPLY,
+
+    // Profile (same as counsellor): personal details, education, visa type, notes.
+    // No passport, documents or credentials.
+    PERMISSIONS.CLIENT_PROFILE_READ,
+    PERMISSIONS.CLIENT_PERSONAL_UPDATE,
+    PERMISSIONS.CLIENT_BACKGROUND_UPDATE,
+    PERMISSIONS.CLIENT_NOTE_CREATE,
   ],
 
   [ROLES.COUNSELOR]: [
-    PERMISSIONS.LEAD_READ_ASSIGNED,
+    // Counselling section: leads assigned to them.
+    PERMISSIONS.COUNSELLING_READ,
     PERMISSIONS.LEAD_UPDATE,
+    PERMISSIONS.LEAD_CONVERT,
     PERMISSIONS.APPLICATION_READ_ASSIGNED,
     PERMISSIONS.APPLICATION_UPDATE,
+
+    PERMISSIONS.CONVERSATION_READ_ASSIGNED,
+    PERMISSIONS.CONVERSATION_REPLY,
+
+    // Profile (same as telecaller): personal details, education, visa type, notes.
+    // No passport, documents or credentials.
+    PERMISSIONS.CLIENT_PROFILE_READ,
+    PERMISSIONS.CLIENT_PERSONAL_UPDATE,
+    PERMISSIONS.CLIENT_BACKGROUND_UPDATE,
+    PERMISSIONS.CLIENT_NOTE_CREATE,
   ],
 
   [ROLES.TEACHER]: [
+    PERMISSIONS.TEACHING_READ,
     PERMISSIONS.APPLICATION_READ_ASSIGNED,
     PERMISSIONS.APPLICATION_UPDATE,
   ],
 
   [ROLES.FILING]: [
+    // Filing section: converted leads.
+    PERMISSIONS.FILING_READ,
     PERMISSIONS.APPLICATION_READ_ASSIGNED,
     PERMISSIONS.APPLICATION_UPDATE,
     PERMISSIONS.DOCUMENT_READ,
     PERMISSIONS.DOCUMENT_UPLOAD,
     PERMISSIONS.CREDENTIAL_READ,
     PERMISSIONS.BRANCH_READ,
+
+    // Profile: Filing handles everything in the end (whole Filing team of the branch).
+    PERMISSIONS.CLIENT_PROFILE_READ,
+    PERMISSIONS.CLIENT_PERSONAL_UPDATE,
+    PERMISSIONS.CLIENT_BACKGROUND_UPDATE,
+    PERMISSIONS.CLIENT_IDENTITY_READ,
+    PERMISSIONS.CLIENT_IDENTITY_UPDATE,
+    PERMISSIONS.CLIENT_NOTE_CREATE,
+    PERMISSIONS.CREDENTIAL_MANAGE,
   ],
 
   [ROLES.FINANCE]: [
@@ -65,13 +121,13 @@ export const ROLE_PERMISSIONS: Record<ROLES, readonly Permission[]> = {
   ],
 
   [ROLES.MARKETING]: [
-    PERMISSIONS.LEAD_READ_ALL,
-    PERMISSIONS.LEAD_CREATE,
-    PERMISSIONS.LEAD_UPDATE,
+    // No leads or inbox: only success / conversion rates by source (Marketing section).
+    PERMISSIONS.MARKETING_REPORT_READ,
     PERMISSIONS.BRANCH_READ,
   ],
 
   [ROLES.HR]: [
+    // Users (employees): read, add, edit, deactivate, roles.
     PERMISSIONS.EMPLOYEE_READ,
     PERMISSIONS.EMPLOYEE_CREATE,
     PERMISSIONS.EMPLOYEE_UPDATE,

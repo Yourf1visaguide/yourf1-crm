@@ -1,0 +1,52 @@
+import { z } from "zod";
+
+import { ApplicationStatus, ApplicationType } from "@/prisma/generated/prisma/enums";
+
+import { CALL_OUTCOMES, REJECTION_REASONS } from "./views";
+
+export const leadWorkListQuerySchema = z.object({
+  tab: z.string().trim().max(40).default("all"),
+  page: z.coerce.number().int().min(1).default(1),
+  limit: z.coerce.number().int().min(1).max(100).default(10),
+  search: z.string().trim().max(200).optional().or(z.literal("")),
+  sortBy: z.enum(["clientName", "status", "source", "createdAt"]).default("createdAt"),
+  sortOrder: z.enum(["asc", "desc"]).default("desc"),
+});
+
+export type LeadWorkListQuery = z.infer<typeof leadWorkListQuerySchema>;
+
+const note = z.string().trim().max(1000).optional().or(z.literal(""));
+const callOutcome = z.enum(CALL_OUTCOMES.map((outcome) => outcome.value) as [string, ...string[]]);
+const rejectionReason = z.enum(REJECTION_REASONS.map((reason) => reason.value) as [string, ...string[]]);
+// Visit time from the browser (ISO with offset).
+const visitTime = z.iso.datetime({ offset: true });
+
+/** Every action on a lead goes through one endpoint; the server checks who may do which. */
+export const leadActionSchema = z.discriminatedUnion("type", [
+  z.object({ type: z.literal("log_call"), outcome: callOutcome, note }),
+  z.object({ type: z.literal("schedule_visit"), promisedAt: visitTime, note }),
+  z.object({
+    type: z.literal("update_visit"),
+    visitId: z.string().min(1).max(64),
+    change: z.enum(["confirm", "not_confirmed", "missed", "cancel"]),
+    note,
+  }),
+  z.object({
+    type: z.literal("assign"),
+    assignmentType: z.enum(["TELECALLING", "COUNSELLING"]),
+    assignedToId: z.string().min(1).max(64),
+    note,
+  }),
+  z.object({ type: z.literal("counselling_status"), status: z.enum(["COUNSELLING", "COLD"]), note }),
+  z.object({ type: z.literal("reject"), reason: rejectionReason, note }),
+  // applicationType: only needed when the lead has no application yet (e.g. WhatsApp / IVR leads).
+  z.object({ type: z.literal("convert"), applicationType: z.enum(ApplicationType).optional(), note }),
+  z.object({
+    type: z.literal("application_status"),
+    status: z.enum(ApplicationStatus),
+    applicationType: z.enum(ApplicationType).optional(),
+    note,
+  }),
+]);
+
+export type LeadActionInput = z.infer<typeof leadActionSchema>;

@@ -17,6 +17,10 @@ import { DataTableSkeleton } from "@/features/users/components/data-table-skelto
 import { useOfficeReports } from "../api/use-office-reports";
 import { useOfficeReportSheet } from "../store/use-office-report-sheet";
 import { reportsColumns } from "./reports-columns";
+import { useBranchContext } from "@/providers/branch-provider";
+import { useBranchWriteGuard } from "@/hooks/use-branch-write-guard";
+import { Can } from "@/components/auth/can";
+import { useCurrentUser } from "@/hooks/use-current-user";
 
 type OfficeReportTableProps = {
   from: string;
@@ -40,19 +44,19 @@ export default function OfficeReportTable({
   const [sorting, setSorting] =
     React.useState<SortingState>([]);
 
-  /*
-   * The header calendar changes the URL.
-   * The page passes the new from/to here.
-   *
-   * Reset pagination because page 5 of the previous
-   * date range should not carry over to the new range.
-   */
-  React.useEffect(() => {
-    setPagination((previous) => ({
-      ...previous,
-      pageIndex: 0,
-    }));
-  }, [from, to]);
+  const { selectedBranchId } = useBranchContext();
+
+  // Reports are always created for the user's own branch, so check that one.
+  const { guard } = useBranchWriteGuard();
+  const { data: currentUser } = useCurrentUser();
+
+  // A new branch or date range is a new result set: return to page 1.
+  const filterKey = `${selectedBranchId}|${from}|${to}`;
+  const [previousFilterKey, setPreviousFilterKey] = React.useState(filterKey);
+  if (previousFilterKey !== filterKey) {
+    setPreviousFilterKey(filterKey);
+    setPagination((previous) => ({ ...previous, pageIndex: 0 }));
+  }
 
   const sort = sorting[0];
 
@@ -122,13 +126,16 @@ export default function OfficeReportTable({
           </p>
         </div>
 
-        <Button
-          size="default"
-          onClick={() => onOpen("new")}
-          className="w-full sm:w-auto"
-        >
-          Add Office Report
-        </Button>
+        {/* Admin + Reception (OFFICE_REPORT_CREATE). */}
+        <Can anyOf="OFFICE_REPORT_CREATE">
+          <Button
+            size="default"
+            onClick={() => guard(() => onOpen("new"), currentUser?.branchId)}
+            className="w-full sm:w-auto"
+          >
+            Add Office Report
+          </Button>
+        </Can>
       </div>
 
       <DataTable

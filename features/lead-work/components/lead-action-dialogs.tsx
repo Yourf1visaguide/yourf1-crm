@@ -1,0 +1,345 @@
+"use client";
+
+import * as React from "react";
+import { format } from "date-fns";
+import { CalendarClock, CheckCircle2, FileCheck2, PhoneCall, UserCheck, XCircle } from "lucide-react";
+
+import { FormDialog } from "@/components/resuable-components/form-dialog";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Textarea } from "@/components/ui/textarea";
+import { useLeadAssignees } from "@/features/clients/api/use-lead-assignees";
+import { useBranchContext } from "@/providers/branch-provider";
+import type { ApplicationStatus, ApplicationType } from "@/prisma/generated/prisma/enums";
+
+import { useLeadAction } from "../api/use-lead-work";
+import type { LeadActionInput } from "../schemas";
+import type { LeadWorkItem } from "../types";
+import { APPLICATION_STATUS_LABEL, CALL_OUTCOMES, REJECTION_REASONS } from "../views";
+
+export type ActionKind = "log_call" | "visit" | "reject" | "convert" | "application_status" | "assign_telecaller" | "assign_counsellor";
+
+// What a dialog needs to know about the lead (Clients rows have fewer fields than work rows).
+export type ActionLead = Pick<LeadWorkItem, "id" | "clientName" | "leadCode"> &
+  Partial<Pick<LeadWorkItem, "applicationType" | "applicationStatus" | "openVisit" | "telecaller" | "counsellor">>;
+
+export type ActionRequest = { kind: ActionKind; lead: ActionLead };
+
+const APPLICATION_TYPES: { value: ApplicationType; label: string }[] = [
+  { value: "STUDY", label: "Study abroad" },
+  { value: "TOURIST", label: "Tourist visa" },
+];
+
+/** Renders the dialog for the requested action (fresh state each time it opens). */
+export function LeadActionDialogs({ request, onClose }: { request: ActionRequest | null; onClose: () => void }) {
+  if (!request) return null;
+  const props = { lead: request.lead, onClose };
+  const key = `${request.kind}:${request.lead.id}`;
+  switch (request.kind) {
+    case "log_call":
+      return <LogCallDialog key={key} {...props} />;
+    case "visit":
+      return <VisitDialog key={key} {...props} />;
+    case "reject":
+      return <RejectDialog key={key} {...props} />;
+    case "convert":
+      return <ConvertDialog key={key} {...props} />;
+    case "application_status":
+      return <ApplicationStatusDialog key={key} {...props} />;
+    case "assign_telecaller":
+      return <AssignDialog key={key} {...props} assignmentType="TELECALLING" />;
+    case "assign_counsellor":
+      return <AssignDialog key={key} {...props} assignmentType="COUNSELLING" />;
+  }
+}
+
+type DialogProps = { lead: ActionLead; onClose: () => void };
+
+/** Submit an action and close on success (errors stay in the dialog via toast). */
+function useSubmit(lead: ActionLead, onClose: () => void) {
+  const action = useLeadAction();
+  const submit = (input: LeadActionInput, successMessage: string) =>
+    action.mutate({ leadId: lead.id, input, successMessage }, { onSuccess: onClose });
+  return { submit, pending: action.isPending };
+}
+
+function LeadLine({ lead }: { lead: ActionLead }) {
+  return (
+    <>
+      <span className="font-medium text-foreground">{lead.clientName}</span> · <span className="font-mono text-xs">{lead.leadCode}</span>
+    </>
+  );
+}
+
+function NoteField({ value, onChange, label = "Note (optional)" }: { value: string; onChange: (value: string) => void; label?: string }) {
+  return (
+    <div className="space-y-2">
+      <Label htmlFor="lead-action-note">{label}</Label>
+      <Textarea id="lead-action-note" value={value} onChange={(event) => onChange(event.target.value)} maxLength={1000} rows={3} />
+    </div>
+  );
+}
+
+function ChoiceField<T extends string>({
+  id,
+  label,
+  value,
+  onChange,
+  options,
+  placeholder,
+}: {
+  id: string;
+  label: string;
+  value: T | "";
+  onChange: (value: T) => void;
+  options: readonly { value: T; label: string }[];
+  placeholder: string;
+}) {
+  return (
+    <div className="space-y-2">
+      <Label htmlFor={id}>{label}</Label>
+      <Select items={options} value={value || null} onValueChange={(next) => next && onChange(next as T)}>
+        <SelectTrigger id={id} className="w-full">
+          <SelectValue placeholder={placeholder} />
+        </SelectTrigger>
+        <SelectContent>
+          {options.map((option) => (
+            <SelectItem key={option.value} value={option.value}>
+              {option.label}
+            </SelectItem>
+          ))}
+        </SelectContent>
+      </Select>
+    </div>
+  );
+}
+
+// ------------------------------------------------------------------------------------- telecalling
+
+function LogCallDialog({ lead, onClose }: DialogProps) {
+  const { submit, pending } = useSubmit(lead, onClose);
+  const [outcome, setOutcome] = React.useState<(typeof CALL_OUTCOMES)[number]["value"] | "">("");
+  const [note, setNote] = React.useState("");
+
+  return (
+    <FormDialog
+      open
+      onOpenChange={(open) => !open && onClose()}
+      title="Log call"
+      description={<LeadLine lead={lead} />}
+      icon={<PhoneCall className="size-5" />}
+      submitLabel="Save call"
+      pending={pending}
+      submitDisabled={!outcome}
+      onSubmit={() => outcome && submit({ type: "log_call", outcome, note }, "Call logged")}
+    >
+      <ChoiceField id="call-outcome" label="Outcome" value={outcome} onChange={setOutcome} options={CALL_OUTCOMES} placeholder="How did the call go?" />
+      <NoteField value={note} onChange={setNote} />
+    </FormDialog>
+  );
+}
+
+function defaultVisitTime() {
+  const date = new Date();
+  date.setDate(date.getDate() + 1);
+  date.setHours(11, 0, 0, 0);
+  return format(date, "yyyy-MM-dd'T'HH:mm");
+}
+
+function VisitDialog({ lead, onClose }: DialogProps) {
+  const { submit, pending } = useSubmit(lead, onClose);
+  const visit = lead.openVisit ?? null;
+  const [when, setWhen] = React.useState(() => (visit ? format(new Date(visit.promisedAt), "yyyy-MM-dd'T'HH:mm") : defaultVisitTime()));
+  const [note, setNote] = React.useState("");
+  const date = when ? new Date(when) : null;
+  const valid = Boolean(date && !Number.isNaN(date.getTime()));
+
+  function updateVisit(change: "confirm" | "not_confirmed" | "missed" | "cancel", message: string) {
+    if (visit) submit({ type: "update_visit", visitId: visit.id, change, note }, message);
+  }
+
+  return (
+    <FormDialog
+      open
+      onOpenChange={(open) => !open && onClose()}
+      title={visit ? "Visit" : "Schedule visit"}
+      description={<LeadLine lead={lead} />}
+      icon={<CalendarClock className="size-5" />}
+      submitLabel={visit ? "Reschedule" : "Schedule visit"}
+      pending={pending}
+      submitDisabled={!valid}
+      onSubmit={() => date && submit({ type: "schedule_visit", promisedAt: date.toISOString(), note }, visit ? "Visit rescheduled" : "Visit scheduled")}
+    >
+      {visit && (
+        <div className="space-y-3 rounded-xl border bg-muted/30 p-3">
+          <p className="text-sm">
+            Visit on <span className="font-semibold">{format(new Date(visit.promisedAt), "dd MMM yyyy, hh:mm a")}</span>
+            <span className="ml-2 text-xs text-muted-foreground">({visit.status.replaceAll("_", " ").toLowerCase()})</span>
+          </p>
+          <div className="flex flex-wrap gap-2">
+            <Button type="button" size="sm" variant="outline" disabled={pending} onClick={() => updateVisit("confirm", "Visit confirmed")}>
+              <CheckCircle2 className="mr-1.5 size-4" /> Confirmed
+            </Button>
+            <Button type="button" size="sm" variant="outline" disabled={pending} onClick={() => updateVisit("not_confirmed", "Marked not confirmed")}>
+              Not confirmed
+            </Button>
+            <Button type="button" size="sm" variant="outline" disabled={pending} onClick={() => updateVisit("missed", "Marked as missed")}>
+              Didn&apos;t come
+            </Button>
+            <Button type="button" size="sm" variant="outline" className="text-destructive" disabled={pending} onClick={() => updateVisit("cancel", "Visit cancelled")}>
+              <XCircle className="mr-1.5 size-4" /> Cancel visit
+            </Button>
+          </div>
+        </div>
+      )}
+      <div className="space-y-2">
+        <Label htmlFor="visit-time">{visit ? "New date and time" : "Date and time"}</Label>
+        <Input id="visit-time" type="datetime-local" value={when} onChange={(event) => setWhen(event.target.value)} />
+        <p className="text-xs text-muted-foreground">You get a reminder the day before and on the day to call and confirm.</p>
+      </div>
+      <NoteField value={note} onChange={setNote} />
+    </FormDialog>
+  );
+}
+
+function RejectDialog({ lead, onClose }: DialogProps) {
+  const { submit, pending } = useSubmit(lead, onClose);
+  const [reason, setReason] = React.useState<(typeof REJECTION_REASONS)[number]["value"] | "">("");
+  const [note, setNote] = React.useState("");
+
+  return (
+    <FormDialog
+      open
+      onOpenChange={(open) => !open && onClose()}
+      title="Reject lead"
+      description={<LeadLine lead={lead} />}
+      icon={<XCircle className="size-5" />}
+      submitLabel="Reject"
+      destructive
+      pending={pending}
+      submitDisabled={!reason}
+      onSubmit={() => reason && submit({ type: "reject", reason, note }, "Lead rejected")}
+    >
+      <ChoiceField id="reject-reason" label="Reason" value={reason} onChange={setReason} options={REJECTION_REASONS} placeholder="Choose a reason" />
+      <NoteField value={note} onChange={setNote} />
+    </FormDialog>
+  );
+}
+
+// ------------------------------------------------------------------------------------- counselling
+
+function ConvertDialog({ lead, onClose }: DialogProps) {
+  const { submit, pending } = useSubmit(lead, onClose);
+  const needsType = !lead.applicationType;
+  const [applicationType, setApplicationType] = React.useState<ApplicationType | "">("");
+  const [note, setNote] = React.useState("");
+
+  return (
+    <FormDialog
+      open
+      onOpenChange={(open) => !open && onClose()}
+      title="Convert lead"
+      description={
+        <>
+          <LeadLine lead={lead} />
+          <span className="mt-1 block">The student is registered and the lead moves to Filing. It stays in your Converted tab.</span>
+        </>
+      }
+      icon={<UserCheck className="size-5" />}
+      submitLabel="Convert"
+      pending={pending}
+      submitDisabled={needsType && !applicationType}
+      onSubmit={() => submit({ type: "convert", applicationType: applicationType || undefined, note }, "Lead converted")}
+    >
+      {needsType && (
+        <ChoiceField id="convert-type" label="Application type" value={applicationType} onChange={setApplicationType} options={APPLICATION_TYPES} placeholder="Study abroad or tourist visa?" />
+      )}
+      <NoteField value={note} onChange={setNote} />
+    </FormDialog>
+  );
+}
+
+// ------------------------------------------------------------------------------------- filing
+
+const APPLICATION_STATUS_OPTIONS = (Object.keys(APPLICATION_STATUS_LABEL) as ApplicationStatus[]).map((value) => ({
+  value,
+  label: APPLICATION_STATUS_LABEL[value],
+}));
+
+function ApplicationStatusDialog({ lead, onClose }: DialogProps) {
+  const { submit, pending } = useSubmit(lead, onClose);
+  const needsType = !lead.applicationType;
+  const [status, setStatus] = React.useState<ApplicationStatus | "">("");
+  const [applicationType, setApplicationType] = React.useState<ApplicationType | "">("");
+  const [note, setNote] = React.useState("");
+  const options = APPLICATION_STATUS_OPTIONS.filter((option) => option.value !== lead.applicationStatus);
+
+  return (
+    <FormDialog
+      open
+      onOpenChange={(open) => !open && onClose()}
+      title="Update application"
+      description={
+        <>
+          <LeadLine lead={lead} />
+          {lead.applicationStatus && <span className="mt-1 block">Now: {APPLICATION_STATUS_LABEL[lead.applicationStatus]}</span>}
+        </>
+      }
+      icon={<FileCheck2 className="size-5" />}
+      submitLabel="Update"
+      pending={pending}
+      submitDisabled={!status || (needsType && !applicationType)}
+      onSubmit={() => status && submit({ type: "application_status", status, applicationType: applicationType || undefined, note }, "Application updated")}
+    >
+      {needsType && (
+        <ChoiceField id="app-type" label="Application type" value={applicationType} onChange={setApplicationType} options={APPLICATION_TYPES} placeholder="Study abroad or tourist visa?" />
+      )}
+      <ChoiceField id="app-status" label="New status" value={status} onChange={setStatus} options={options} placeholder="Choose status" />
+      <NoteField value={note} onChange={setNote} />
+    </FormDialog>
+  );
+}
+
+// ------------------------------------------------------------------------------------- assignment
+
+function AssignDialog({ lead, onClose, assignmentType }: DialogProps & { assignmentType: "TELECALLING" | "COUNSELLING" }) {
+  const { submit, pending } = useSubmit(lead, onClose);
+  const { selectedBranchId } = useBranchContext();
+  const assignees = useLeadAssignees(assignmentType, selectedBranchId ?? "");
+  const current = assignmentType === "TELECALLING" ? lead.telecaller : lead.counsellor;
+  const [assignedToId, setAssignedToId] = React.useState("");
+  const [note, setNote] = React.useState("");
+  const options = (assignees.data ?? []).filter((user) => user.id !== current?.id).map((user) => ({ value: user.id, label: user.name }));
+  const who = assignmentType === "TELECALLING" ? "telecaller" : "counsellor";
+
+  return (
+    <FormDialog
+      open
+      onOpenChange={(open) => !open && onClose()}
+      title={current ? `Change ${who}` : `Assign ${who}`}
+      description={
+        <>
+          <LeadLine lead={lead} />
+          {current && <span className="mt-1 block">Now: {current.name}</span>}
+        </>
+      }
+      icon={<UserCheck className="size-5" />}
+      submitLabel="Assign"
+      pending={pending}
+      submitDisabled={!assignedToId}
+      onSubmit={() => submit({ type: "assign", assignmentType, assignedToId, note }, `${who[0].toUpperCase()}${who.slice(1)} assigned`)}
+    >
+      <ChoiceField
+        id="assignee"
+        label={who[0].toUpperCase() + who.slice(1)}
+        value={assignedToId}
+        onChange={setAssignedToId}
+        options={options}
+        placeholder={assignees.isPending ? "Loading..." : options.length ? `Choose a ${who}` : `No ${who}s in this branch`}
+      />
+      <NoteField value={note} onChange={setNote} />
+    </FormDialog>
+  );
+}

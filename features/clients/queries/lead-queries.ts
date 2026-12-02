@@ -10,6 +10,8 @@ import type { LeadListItem, LeadListQuery } from "../schemas/lead-list-schema";
 export type LeadListAccess = {
   userId: string;
   canReadAll: boolean;
+  /** null = all branches (admin "All" mode); otherwise only this branch. */
+  branchId: string | null;
 };
 
 function officeDateStart(value: string) {
@@ -37,7 +39,7 @@ function getSearchCountry(search: string) {
   );
 }
 
-function getOrderBy(
+export function getOrderBy(
   sortBy: LeadListQuery["sortBy"],
   sortOrder: LeadListQuery["sortOrder"],
 ): Prisma.LeadOrderByWithRelationInput {
@@ -56,7 +58,7 @@ function getOrderBy(
   }
 }
 
-function buildSearchWhere(search?: string): Prisma.LeadWhereInput | undefined {
+export function buildSearchWhere(search?: string): Prisma.LeadWhereInput | undefined {
   const value = search?.trim();
   if (!value) return undefined;
 
@@ -102,6 +104,10 @@ function buildCommonWhere(
       },
     },
   ];
+
+  if (access.branchId) {
+    andConditions.push({ branchId: access.branchId });
+  }
 
   if (query.applicationType || query.preferredCountry) {
     const applicationWhere: Prisma.ApplicationWhereInput = {};

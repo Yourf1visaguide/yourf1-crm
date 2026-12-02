@@ -6,6 +6,7 @@ import {
 } from "@/lib/api-response";
 
 import { requirePermission } from "@/lib/auth/require-permission";
+import { assertEmployeesInActorBranches } from "@/features/users/services/employee-access";
 
 import {
   workScheduleSchema,
@@ -26,9 +27,11 @@ export async function POST(
   { params }: RouteContext,
 ) {
   try {
-    await requirePermission("EMPLOYEE_UPDATE");
+    const actor = await requirePermission("EMPLOYEE_UPDATE");
 
     const { employeeId } = await params;
+
+    await assertEmployeesInActorBranches(actor, [employeeId], "write");
 
     const body = await request.json();
 
@@ -38,6 +41,7 @@ export async function POST(
       await changeEmployeeSchedule(
         employeeId,
         data,
+        actor.id,
       );
 
     return successResponse(schedule, {

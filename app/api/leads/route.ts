@@ -2,15 +2,14 @@ import { NextRequest } from "next/server";
 
 import { handleApiError, successResponse } from "@/lib/api-response";
 import { ApiError } from "@/lib/api-error";
-import { requirePermission } from "@/lib/auth/require-permission";
-import { resolveRequestBranchContext } from "@/lib/auth/resolve-branch-context";
+import { requireBranchPermission } from "@/lib/auth/require-branch-permission";
 import { createLeadSchema } from "@/features/clients/schemas/leads-schema";
 import { createLead } from "@/features/clients/services/lead-service";
 
 export async function POST(request: NextRequest) {
   try {
-    const actor = await requirePermission("LEAD_CREATE");
-    const branchContext = await resolveRequestBranchContext(request, actor);
+    // Refuses writes when the selected branch is inactive (read-only).
+    const { actor, branchContext } = await requireBranchPermission("LEAD_CREATE", request);
 
     let body: unknown;
     try {

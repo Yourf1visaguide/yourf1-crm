@@ -398,6 +398,7 @@ type FieldRefInputType<Model, FieldType> = Model extends never ? never : FieldRe
 
 export const ModelName = {
   Branch: 'Branch',
+  StoredFile: 'StoredFile',
   UserBranchAccess: 'UserBranchAccess',
   User: 'User',
   Session: 'Session',
@@ -426,10 +427,13 @@ export const ModelName = {
   ClientPassport: 'ClientPassport',
   Application: 'Application',
   ApplicationCredential: 'ApplicationCredential',
+  ClientNote: 'ClientNote',
+  ClientNoteMention: 'ClientNoteMention',
   Registration: 'Registration',
   CommissionEntry: 'CommissionEntry',
   Task: 'Task',
   Notification: 'Notification',
+  NotificationRule: 'NotificationRule',
   AuditLog: 'AuditLog',
   DocumentRequirement: 'DocumentRequirement',
   ApplicationDocument: 'ApplicationDocument',
@@ -439,13 +443,15 @@ export const ModelName = {
   Expense: 'Expense',
   FinancialEntry: 'FinancialEntry',
   PostVisaTask: 'PostVisaTask',
-  WhatsAppConversation: 'WhatsAppConversation',
-  WhatsAppMessage: 'WhatsAppMessage',
+  Conversation: 'Conversation',
+  ConversationMessage: 'ConversationMessage',
   TeachingEnrollment: 'TeachingEnrollment',
   TeachingDailyRecord: 'TeachingDailyRecord',
   TeacherDailyProgress: 'TeacherDailyProgress',
   TouristPrep: 'TouristPrep',
-  BranchIntegrationEndpoint: 'BranchIntegrationEndpoint'
+  BranchIntegrationEndpoint: 'BranchIntegrationEndpoint',
+  InboundEvent: 'InboundEvent',
+  LeadSourceRef: 'LeadSourceRef'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -461,7 +467,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "branch" | "userBranchAccess" | "user" | "session" | "account" | "verification" | "employee" | "employeeCompensation" | "employeeWorkSchedule" | "payrollEntry" | "employeeAttendance" | "employeeSalaryAdvance" | "officeDailyReport" | "officeDailyReportCheck" | "client" | "lead" | "leadStatusHistory" | "leadAssignment" | "leadCallAttempt" | "leadVisit" | "leadVisitEvent" | "clientAddress" | "clientFamilyMember" | "clientEducation" | "clientTest" | "clientWorkExperience" | "clientPassport" | "application" | "applicationCredential" | "registration" | "commissionEntry" | "task" | "notification" | "auditLog" | "documentRequirement" | "applicationDocument" | "invoice" | "payment" | "refund" | "expense" | "financialEntry" | "postVisaTask" | "whatsAppConversation" | "whatsAppMessage" | "teachingEnrollment" | "teachingDailyRecord" | "teacherDailyProgress" | "touristPrep" | "branchIntegrationEndpoint"
+    modelProps: "branch" | "storedFile" | "userBranchAccess" | "user" | "session" | "account" | "verification" | "employee" | "employeeCompensation" | "employeeWorkSchedule" | "payrollEntry" | "employeeAttendance" | "employeeSalaryAdvance" | "officeDailyReport" | "officeDailyReportCheck" | "client" | "lead" | "leadStatusHistory" | "leadAssignment" | "leadCallAttempt" | "leadVisit" | "leadVisitEvent" | "clientAddress" | "clientFamilyMember" | "clientEducation" | "clientTest" | "clientWorkExperience" | "clientPassport" | "application" | "applicationCredential" | "clientNote" | "clientNoteMention" | "registration" | "commissionEntry" | "task" | "notification" | "notificationRule" | "auditLog" | "documentRequirement" | "applicationDocument" | "invoice" | "payment" | "refund" | "expense" | "financialEntry" | "postVisaTask" | "conversation" | "conversationMessage" | "teachingEnrollment" | "teachingDailyRecord" | "teacherDailyProgress" | "touristPrep" | "branchIntegrationEndpoint" | "inboundEvent" | "leadSourceRef"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -536,6 +542,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.BranchCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.BranchCountAggregateOutputType> | number
+        }
+      }
+    }
+    StoredFile: {
+      payload: Prisma.$StoredFilePayload<ExtArgs>
+      fields: Prisma.StoredFileFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.StoredFileFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StoredFilePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.StoredFileFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StoredFilePayload>
+        }
+        findFirst: {
+          args: Prisma.StoredFileFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StoredFilePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.StoredFileFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StoredFilePayload>
+        }
+        findMany: {
+          args: Prisma.StoredFileFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StoredFilePayload>[]
+        }
+        create: {
+          args: Prisma.StoredFileCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StoredFilePayload>
+        }
+        createMany: {
+          args: Prisma.StoredFileCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.StoredFileCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StoredFilePayload>[]
+        }
+        delete: {
+          args: Prisma.StoredFileDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StoredFilePayload>
+        }
+        update: {
+          args: Prisma.StoredFileUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StoredFilePayload>
+        }
+        deleteMany: {
+          args: Prisma.StoredFileDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.StoredFileUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.StoredFileUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StoredFilePayload>[]
+        }
+        upsert: {
+          args: Prisma.StoredFileUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StoredFilePayload>
+        }
+        aggregate: {
+          args: Prisma.StoredFileAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateStoredFile>
+        }
+        groupBy: {
+          args: Prisma.StoredFileGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.StoredFileGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.StoredFileCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.StoredFileCountAggregateOutputType> | number
         }
       }
     }
@@ -2611,6 +2691,154 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    ClientNote: {
+      payload: Prisma.$ClientNotePayload<ExtArgs>
+      fields: Prisma.ClientNoteFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ClientNoteFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClientNotePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ClientNoteFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClientNotePayload>
+        }
+        findFirst: {
+          args: Prisma.ClientNoteFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClientNotePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ClientNoteFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClientNotePayload>
+        }
+        findMany: {
+          args: Prisma.ClientNoteFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClientNotePayload>[]
+        }
+        create: {
+          args: Prisma.ClientNoteCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClientNotePayload>
+        }
+        createMany: {
+          args: Prisma.ClientNoteCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.ClientNoteCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClientNotePayload>[]
+        }
+        delete: {
+          args: Prisma.ClientNoteDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClientNotePayload>
+        }
+        update: {
+          args: Prisma.ClientNoteUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClientNotePayload>
+        }
+        deleteMany: {
+          args: Prisma.ClientNoteDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ClientNoteUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.ClientNoteUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClientNotePayload>[]
+        }
+        upsert: {
+          args: Prisma.ClientNoteUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClientNotePayload>
+        }
+        aggregate: {
+          args: Prisma.ClientNoteAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateClientNote>
+        }
+        groupBy: {
+          args: Prisma.ClientNoteGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ClientNoteGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ClientNoteCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ClientNoteCountAggregateOutputType> | number
+        }
+      }
+    }
+    ClientNoteMention: {
+      payload: Prisma.$ClientNoteMentionPayload<ExtArgs>
+      fields: Prisma.ClientNoteMentionFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ClientNoteMentionFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClientNoteMentionPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ClientNoteMentionFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClientNoteMentionPayload>
+        }
+        findFirst: {
+          args: Prisma.ClientNoteMentionFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClientNoteMentionPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ClientNoteMentionFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClientNoteMentionPayload>
+        }
+        findMany: {
+          args: Prisma.ClientNoteMentionFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClientNoteMentionPayload>[]
+        }
+        create: {
+          args: Prisma.ClientNoteMentionCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClientNoteMentionPayload>
+        }
+        createMany: {
+          args: Prisma.ClientNoteMentionCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.ClientNoteMentionCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClientNoteMentionPayload>[]
+        }
+        delete: {
+          args: Prisma.ClientNoteMentionDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClientNoteMentionPayload>
+        }
+        update: {
+          args: Prisma.ClientNoteMentionUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClientNoteMentionPayload>
+        }
+        deleteMany: {
+          args: Prisma.ClientNoteMentionDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ClientNoteMentionUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.ClientNoteMentionUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClientNoteMentionPayload>[]
+        }
+        upsert: {
+          args: Prisma.ClientNoteMentionUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClientNoteMentionPayload>
+        }
+        aggregate: {
+          args: Prisma.ClientNoteMentionAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateClientNoteMention>
+        }
+        groupBy: {
+          args: Prisma.ClientNoteMentionGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ClientNoteMentionGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ClientNoteMentionCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ClientNoteMentionCountAggregateOutputType> | number
+        }
+      }
+    }
     Registration: {
       payload: Prisma.$RegistrationPayload<ExtArgs>
       fields: Prisma.RegistrationFieldRefs
@@ -2904,6 +3132,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.NotificationCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.NotificationCountAggregateOutputType> | number
+        }
+      }
+    }
+    NotificationRule: {
+      payload: Prisma.$NotificationRulePayload<ExtArgs>
+      fields: Prisma.NotificationRuleFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.NotificationRuleFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NotificationRulePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.NotificationRuleFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NotificationRulePayload>
+        }
+        findFirst: {
+          args: Prisma.NotificationRuleFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NotificationRulePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.NotificationRuleFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NotificationRulePayload>
+        }
+        findMany: {
+          args: Prisma.NotificationRuleFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NotificationRulePayload>[]
+        }
+        create: {
+          args: Prisma.NotificationRuleCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NotificationRulePayload>
+        }
+        createMany: {
+          args: Prisma.NotificationRuleCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.NotificationRuleCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NotificationRulePayload>[]
+        }
+        delete: {
+          args: Prisma.NotificationRuleDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NotificationRulePayload>
+        }
+        update: {
+          args: Prisma.NotificationRuleUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NotificationRulePayload>
+        }
+        deleteMany: {
+          args: Prisma.NotificationRuleDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.NotificationRuleUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.NotificationRuleUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NotificationRulePayload>[]
+        }
+        upsert: {
+          args: Prisma.NotificationRuleUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NotificationRulePayload>
+        }
+        aggregate: {
+          args: Prisma.NotificationRuleAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateNotificationRule>
+        }
+        groupBy: {
+          args: Prisma.NotificationRuleGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.NotificationRuleGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.NotificationRuleCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.NotificationRuleCountAggregateOutputType> | number
         }
       }
     }
@@ -3573,151 +3875,151 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
-    WhatsAppConversation: {
-      payload: Prisma.$WhatsAppConversationPayload<ExtArgs>
-      fields: Prisma.WhatsAppConversationFieldRefs
+    Conversation: {
+      payload: Prisma.$ConversationPayload<ExtArgs>
+      fields: Prisma.ConversationFieldRefs
       operations: {
         findUnique: {
-          args: Prisma.WhatsAppConversationFindUniqueArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$WhatsAppConversationPayload> | null
+          args: Prisma.ConversationFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ConversationPayload> | null
         }
         findUniqueOrThrow: {
-          args: Prisma.WhatsAppConversationFindUniqueOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$WhatsAppConversationPayload>
+          args: Prisma.ConversationFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ConversationPayload>
         }
         findFirst: {
-          args: Prisma.WhatsAppConversationFindFirstArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$WhatsAppConversationPayload> | null
+          args: Prisma.ConversationFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ConversationPayload> | null
         }
         findFirstOrThrow: {
-          args: Prisma.WhatsAppConversationFindFirstOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$WhatsAppConversationPayload>
+          args: Prisma.ConversationFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ConversationPayload>
         }
         findMany: {
-          args: Prisma.WhatsAppConversationFindManyArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$WhatsAppConversationPayload>[]
+          args: Prisma.ConversationFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ConversationPayload>[]
         }
         create: {
-          args: Prisma.WhatsAppConversationCreateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$WhatsAppConversationPayload>
+          args: Prisma.ConversationCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ConversationPayload>
         }
         createMany: {
-          args: Prisma.WhatsAppConversationCreateManyArgs<ExtArgs>
+          args: Prisma.ConversationCreateManyArgs<ExtArgs>
           result: BatchPayload
         }
         createManyAndReturn: {
-          args: Prisma.WhatsAppConversationCreateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$WhatsAppConversationPayload>[]
+          args: Prisma.ConversationCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ConversationPayload>[]
         }
         delete: {
-          args: Prisma.WhatsAppConversationDeleteArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$WhatsAppConversationPayload>
+          args: Prisma.ConversationDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ConversationPayload>
         }
         update: {
-          args: Prisma.WhatsAppConversationUpdateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$WhatsAppConversationPayload>
+          args: Prisma.ConversationUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ConversationPayload>
         }
         deleteMany: {
-          args: Prisma.WhatsAppConversationDeleteManyArgs<ExtArgs>
+          args: Prisma.ConversationDeleteManyArgs<ExtArgs>
           result: BatchPayload
         }
         updateMany: {
-          args: Prisma.WhatsAppConversationUpdateManyArgs<ExtArgs>
+          args: Prisma.ConversationUpdateManyArgs<ExtArgs>
           result: BatchPayload
         }
         updateManyAndReturn: {
-          args: Prisma.WhatsAppConversationUpdateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$WhatsAppConversationPayload>[]
+          args: Prisma.ConversationUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ConversationPayload>[]
         }
         upsert: {
-          args: Prisma.WhatsAppConversationUpsertArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$WhatsAppConversationPayload>
+          args: Prisma.ConversationUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ConversationPayload>
         }
         aggregate: {
-          args: Prisma.WhatsAppConversationAggregateArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.AggregateWhatsAppConversation>
+          args: Prisma.ConversationAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateConversation>
         }
         groupBy: {
-          args: Prisma.WhatsAppConversationGroupByArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.WhatsAppConversationGroupByOutputType>[]
+          args: Prisma.ConversationGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ConversationGroupByOutputType>[]
         }
         count: {
-          args: Prisma.WhatsAppConversationCountArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.WhatsAppConversationCountAggregateOutputType> | number
+          args: Prisma.ConversationCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ConversationCountAggregateOutputType> | number
         }
       }
     }
-    WhatsAppMessage: {
-      payload: Prisma.$WhatsAppMessagePayload<ExtArgs>
-      fields: Prisma.WhatsAppMessageFieldRefs
+    ConversationMessage: {
+      payload: Prisma.$ConversationMessagePayload<ExtArgs>
+      fields: Prisma.ConversationMessageFieldRefs
       operations: {
         findUnique: {
-          args: Prisma.WhatsAppMessageFindUniqueArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$WhatsAppMessagePayload> | null
+          args: Prisma.ConversationMessageFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ConversationMessagePayload> | null
         }
         findUniqueOrThrow: {
-          args: Prisma.WhatsAppMessageFindUniqueOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$WhatsAppMessagePayload>
+          args: Prisma.ConversationMessageFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ConversationMessagePayload>
         }
         findFirst: {
-          args: Prisma.WhatsAppMessageFindFirstArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$WhatsAppMessagePayload> | null
+          args: Prisma.ConversationMessageFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ConversationMessagePayload> | null
         }
         findFirstOrThrow: {
-          args: Prisma.WhatsAppMessageFindFirstOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$WhatsAppMessagePayload>
+          args: Prisma.ConversationMessageFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ConversationMessagePayload>
         }
         findMany: {
-          args: Prisma.WhatsAppMessageFindManyArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$WhatsAppMessagePayload>[]
+          args: Prisma.ConversationMessageFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ConversationMessagePayload>[]
         }
         create: {
-          args: Prisma.WhatsAppMessageCreateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$WhatsAppMessagePayload>
+          args: Prisma.ConversationMessageCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ConversationMessagePayload>
         }
         createMany: {
-          args: Prisma.WhatsAppMessageCreateManyArgs<ExtArgs>
+          args: Prisma.ConversationMessageCreateManyArgs<ExtArgs>
           result: BatchPayload
         }
         createManyAndReturn: {
-          args: Prisma.WhatsAppMessageCreateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$WhatsAppMessagePayload>[]
+          args: Prisma.ConversationMessageCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ConversationMessagePayload>[]
         }
         delete: {
-          args: Prisma.WhatsAppMessageDeleteArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$WhatsAppMessagePayload>
+          args: Prisma.ConversationMessageDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ConversationMessagePayload>
         }
         update: {
-          args: Prisma.WhatsAppMessageUpdateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$WhatsAppMessagePayload>
+          args: Prisma.ConversationMessageUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ConversationMessagePayload>
         }
         deleteMany: {
-          args: Prisma.WhatsAppMessageDeleteManyArgs<ExtArgs>
+          args: Prisma.ConversationMessageDeleteManyArgs<ExtArgs>
           result: BatchPayload
         }
         updateMany: {
-          args: Prisma.WhatsAppMessageUpdateManyArgs<ExtArgs>
+          args: Prisma.ConversationMessageUpdateManyArgs<ExtArgs>
           result: BatchPayload
         }
         updateManyAndReturn: {
-          args: Prisma.WhatsAppMessageUpdateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$WhatsAppMessagePayload>[]
+          args: Prisma.ConversationMessageUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ConversationMessagePayload>[]
         }
         upsert: {
-          args: Prisma.WhatsAppMessageUpsertArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$WhatsAppMessagePayload>
+          args: Prisma.ConversationMessageUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ConversationMessagePayload>
         }
         aggregate: {
-          args: Prisma.WhatsAppMessageAggregateArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.AggregateWhatsAppMessage>
+          args: Prisma.ConversationMessageAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateConversationMessage>
         }
         groupBy: {
-          args: Prisma.WhatsAppMessageGroupByArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.WhatsAppMessageGroupByOutputType>[]
+          args: Prisma.ConversationMessageGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ConversationMessageGroupByOutputType>[]
         }
         count: {
-          args: Prisma.WhatsAppMessageCountArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.WhatsAppMessageCountAggregateOutputType> | number
+          args: Prisma.ConversationMessageCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ConversationMessageCountAggregateOutputType> | number
         }
       }
     }
@@ -4091,6 +4393,154 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    InboundEvent: {
+      payload: Prisma.$InboundEventPayload<ExtArgs>
+      fields: Prisma.InboundEventFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.InboundEventFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InboundEventPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.InboundEventFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InboundEventPayload>
+        }
+        findFirst: {
+          args: Prisma.InboundEventFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InboundEventPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.InboundEventFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InboundEventPayload>
+        }
+        findMany: {
+          args: Prisma.InboundEventFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InboundEventPayload>[]
+        }
+        create: {
+          args: Prisma.InboundEventCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InboundEventPayload>
+        }
+        createMany: {
+          args: Prisma.InboundEventCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.InboundEventCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InboundEventPayload>[]
+        }
+        delete: {
+          args: Prisma.InboundEventDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InboundEventPayload>
+        }
+        update: {
+          args: Prisma.InboundEventUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InboundEventPayload>
+        }
+        deleteMany: {
+          args: Prisma.InboundEventDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.InboundEventUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.InboundEventUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InboundEventPayload>[]
+        }
+        upsert: {
+          args: Prisma.InboundEventUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InboundEventPayload>
+        }
+        aggregate: {
+          args: Prisma.InboundEventAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateInboundEvent>
+        }
+        groupBy: {
+          args: Prisma.InboundEventGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.InboundEventGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.InboundEventCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.InboundEventCountAggregateOutputType> | number
+        }
+      }
+    }
+    LeadSourceRef: {
+      payload: Prisma.$LeadSourceRefPayload<ExtArgs>
+      fields: Prisma.LeadSourceRefFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.LeadSourceRefFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeadSourceRefPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.LeadSourceRefFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeadSourceRefPayload>
+        }
+        findFirst: {
+          args: Prisma.LeadSourceRefFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeadSourceRefPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.LeadSourceRefFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeadSourceRefPayload>
+        }
+        findMany: {
+          args: Prisma.LeadSourceRefFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeadSourceRefPayload>[]
+        }
+        create: {
+          args: Prisma.LeadSourceRefCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeadSourceRefPayload>
+        }
+        createMany: {
+          args: Prisma.LeadSourceRefCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.LeadSourceRefCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeadSourceRefPayload>[]
+        }
+        delete: {
+          args: Prisma.LeadSourceRefDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeadSourceRefPayload>
+        }
+        update: {
+          args: Prisma.LeadSourceRefUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeadSourceRefPayload>
+        }
+        deleteMany: {
+          args: Prisma.LeadSourceRefDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.LeadSourceRefUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.LeadSourceRefUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeadSourceRefPayload>[]
+        }
+        upsert: {
+          args: Prisma.LeadSourceRefUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeadSourceRefPayload>
+        }
+        aggregate: {
+          args: Prisma.LeadSourceRefAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateLeadSourceRef>
+        }
+        groupBy: {
+          args: Prisma.LeadSourceRefGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.LeadSourceRefGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.LeadSourceRefCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.LeadSourceRefCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -4141,12 +4591,35 @@ export const BranchScalarFieldEnum = {
   city: 'city',
   state: 'state',
   postalCode: 'postalCode',
+  gstin: 'gstin',
+  invoicePrefix: 'invoicePrefix',
+  letterheadFileId: 'letterheadFileId',
   isActive: 'isActive',
+  deactivatedAt: 'deactivatedAt',
+  deactivatedById: 'deactivatedById',
+  deactivationReason: 'deactivationReason',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
 
 export type BranchScalarFieldEnum = (typeof BranchScalarFieldEnum)[keyof typeof BranchScalarFieldEnum]
+
+
+export const StoredFileScalarFieldEnum = {
+  id: 'id',
+  driver: 'driver',
+  storageKey: 'storageKey',
+  purpose: 'purpose',
+  originalName: 'originalName',
+  mimeType: 'mimeType',
+  sizeBytes: 'sizeBytes',
+  sha256: 'sha256',
+  uploadedById: 'uploadedById',
+  attachedAt: 'attachedAt',
+  createdAt: 'createdAt'
+} as const
+
+export type StoredFileScalarFieldEnum = (typeof StoredFileScalarFieldEnum)[keyof typeof StoredFileScalarFieldEnum]
 
 
 export const UserBranchAccessScalarFieldEnum = {
@@ -4239,7 +4712,8 @@ export const EmployeeCompensationScalarFieldEnum = {
   employeeId: 'employeeId',
   monthlySalary: 'monthlySalary',
   effectiveFrom: 'effectiveFrom',
-  effectiveTo: 'effectiveTo'
+  effectiveTo: 'effectiveTo',
+  branchId: 'branchId'
 } as const
 
 export type EmployeeCompensationScalarFieldEnum = (typeof EmployeeCompensationScalarFieldEnum)[keyof typeof EmployeeCompensationScalarFieldEnum]
@@ -4319,6 +4793,7 @@ export const OfficeDailyReportScalarFieldEnum = {
   reportDate: 'reportDate',
   generalNotes: 'generalNotes',
   createdById: 'createdById',
+  branchId: 'branchId',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -4352,6 +4827,9 @@ export const ClientScalarFieldEnum = {
   phone: 'phone',
   normalizedPhone: 'normalizedPhone',
   alternatePhone: 'alternatePhone',
+  whatsappPhone: 'whatsappPhone',
+  whatsappUserId: 'whatsappUserId',
+  whatsappUsername: 'whatsappUsername',
   dateOfBirth: 'dateOfBirth',
   gender: 'gender',
   maritalStatus: 'maritalStatus',
@@ -4376,7 +4854,8 @@ export const LeadScalarFieldEnum = {
   branchId: 'branchId',
   clientId: 'clientId',
   createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
+  updatedAt: 'updatedAt',
+  previousLeadId: 'previousLeadId'
 } as const
 
 export type LeadScalarFieldEnum = (typeof LeadScalarFieldEnum)[keyof typeof LeadScalarFieldEnum]
@@ -4401,6 +4880,7 @@ export const LeadAssignmentScalarFieldEnum = {
   leadId: 'leadId',
   assignedToId: 'assignedToId',
   assignedById: 'assignedById',
+  source: 'source',
   assignedAt: 'assignedAt',
   endedAt: 'endedAt',
   note: 'note',
@@ -4600,12 +5080,45 @@ export const ApplicationCredentialScalarFieldEnum = {
   id: 'id',
   applicationId: 'applicationId',
   type: 'type',
+  label: 'label',
+  url: 'url',
+  usernameEncrypted: 'usernameEncrypted',
   valueEncrypted: 'valueEncrypted',
+  notesEncrypted: 'notesEncrypted',
+  keyVersion: 'keyVersion',
+  createdById: 'createdById',
+  updatedById: 'updatedById',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
 
 export type ApplicationCredentialScalarFieldEnum = (typeof ApplicationCredentialScalarFieldEnum)[keyof typeof ApplicationCredentialScalarFieldEnum]
+
+
+export const ClientNoteScalarFieldEnum = {
+  id: 'id',
+  clientId: 'clientId',
+  leadId: 'leadId',
+  authorId: 'authorId',
+  body: 'body',
+  followUpTaskId: 'followUpTaskId',
+  editedAt: 'editedAt',
+  deletedAt: 'deletedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ClientNoteScalarFieldEnum = (typeof ClientNoteScalarFieldEnum)[keyof typeof ClientNoteScalarFieldEnum]
+
+
+export const ClientNoteMentionScalarFieldEnum = {
+  id: 'id',
+  noteId: 'noteId',
+  userId: 'userId',
+  createdAt: 'createdAt'
+} as const
+
+export type ClientNoteMentionScalarFieldEnum = (typeof ClientNoteMentionScalarFieldEnum)[keyof typeof ClientNoteMentionScalarFieldEnum]
 
 
 export const RegistrationScalarFieldEnum = {
@@ -4668,12 +5181,20 @@ export const NotificationScalarFieldEnum = {
   priority: 'priority',
   surfaces: 'surfaces',
   type: 'type',
+  category: 'category',
+  section: 'section',
   title: 'title',
   message: 'message',
+  context: 'context',
+  link: 'link',
+  dueAt: 'dueAt',
+  branchId: 'branchId',
   entityType: 'entityType',
   entityId: 'entityId',
+  dedupeKey: 'dedupeKey',
   taskId: 'taskId',
   readAt: 'readAt',
+  archivedAt: 'archivedAt',
   acknowledgedAt: 'acknowledgedAt',
   resolvedAt: 'resolvedAt',
   resolvedById: 'resolvedById',
@@ -4681,6 +5202,22 @@ export const NotificationScalarFieldEnum = {
 } as const
 
 export type NotificationScalarFieldEnum = (typeof NotificationScalarFieldEnum)[keyof typeof NotificationScalarFieldEnum]
+
+
+export const NotificationRuleScalarFieldEnum = {
+  eventType: 'eventType',
+  enabled: 'enabled',
+  priority: 'priority',
+  category: 'category',
+  recipientRoles: 'recipientRoles',
+  includeAssignee: 'includeAssignee',
+  includeAdmins: 'includeAdmins',
+  surfaces: 'surfaces',
+  updatedAt: 'updatedAt',
+  updatedById: 'updatedById'
+} as const
+
+export type NotificationRuleScalarFieldEnum = (typeof NotificationRuleScalarFieldEnum)[keyof typeof NotificationRuleScalarFieldEnum]
 
 
 export const AuditLogScalarFieldEnum = {
@@ -4847,12 +5384,15 @@ export const PostVisaTaskScalarFieldEnum = {
 export type PostVisaTaskScalarFieldEnum = (typeof PostVisaTaskScalarFieldEnum)[keyof typeof PostVisaTaskScalarFieldEnum]
 
 
-export const WhatsAppConversationScalarFieldEnum = {
+export const ConversationScalarFieldEnum = {
   id: 'id',
-  contactWaId: 'contactWaId',
   contactPhone: 'contactPhone',
+  contactWaId: 'contactWaId',
+  contactWaUserId: 'contactWaUserId',
+  contactUsername: 'contactUsername',
   contactName: 'contactName',
   status: 'status',
+  lastInboundEndpointId: 'lastInboundEndpointId',
   clientId: 'clientId',
   leadId: 'leadId',
   assignedDepartment: 'assignedDepartment',
@@ -4872,17 +5412,21 @@ export const WhatsAppConversationScalarFieldEnum = {
   branchId: 'branchId'
 } as const
 
-export type WhatsAppConversationScalarFieldEnum = (typeof WhatsAppConversationScalarFieldEnum)[keyof typeof WhatsAppConversationScalarFieldEnum]
+export type ConversationScalarFieldEnum = (typeof ConversationScalarFieldEnum)[keyof typeof ConversationScalarFieldEnum]
 
 
-export const WhatsAppMessageScalarFieldEnum = {
+export const ConversationMessageScalarFieldEnum = {
   id: 'id',
   conversationId: 'conversationId',
+  channel: 'channel',
+  endpointId: 'endpointId',
   externalMessageId: 'externalMessageId',
   direction: 'direction',
   type: 'type',
   status: 'status',
   body: 'body',
+  details: 'details',
+  providerMediaId: 'providerMediaId',
   storageKey: 'storageKey',
   fileName: 'fileName',
   mimeType: 'mimeType',
@@ -4897,11 +5441,12 @@ export const WhatsAppMessageScalarFieldEnum = {
   deliveredAt: 'deliveredAt',
   readAt: 'readAt',
   failedAt: 'failedAt',
+  failureCode: 'failureCode',
   failureReason: 'failureReason',
   createdAt: 'createdAt'
 } as const
 
-export type WhatsAppMessageScalarFieldEnum = (typeof WhatsAppMessageScalarFieldEnum)[keyof typeof WhatsAppMessageScalarFieldEnum]
+export type ConversationMessageScalarFieldEnum = (typeof ConversationMessageScalarFieldEnum)[keyof typeof ConversationMessageScalarFieldEnum]
 
 
 export const TeachingEnrollmentScalarFieldEnum = {
@@ -4986,11 +5531,52 @@ export const BranchIntegrationEndpointScalarFieldEnum = {
   providerAccountId: 'providerAccountId',
   credentialsEncrypted: 'credentialsEncrypted',
   isActive: 'isActive',
+  lastEventAt: 'lastEventAt',
+  lastError: 'lastError',
+  lastErrorAt: 'lastErrorAt',
+  lastSyncAt: 'lastSyncAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
 
 export type BranchIntegrationEndpointScalarFieldEnum = (typeof BranchIntegrationEndpointScalarFieldEnum)[keyof typeof BranchIntegrationEndpointScalarFieldEnum]
+
+
+export const InboundEventScalarFieldEnum = {
+  id: 'id',
+  source: 'source',
+  dedupeKey: 'dedupeKey',
+  subjectId: 'subjectId',
+  eventType: 'eventType',
+  provider: 'provider',
+  endpointId: 'endpointId',
+  branchId: 'branchId',
+  payload: 'payload',
+  payloadPurgedAt: 'payloadPurgedAt',
+  status: 'status',
+  attempts: 'attempts',
+  nextAttemptAt: 'nextAttemptAt',
+  lastError: 'lastError',
+  leadId: 'leadId',
+  messageId: 'messageId',
+  receivedAt: 'receivedAt',
+  processedAt: 'processedAt'
+} as const
+
+export type InboundEventScalarFieldEnum = (typeof InboundEventScalarFieldEnum)[keyof typeof InboundEventScalarFieldEnum]
+
+
+export const LeadSourceRefScalarFieldEnum = {
+  id: 'id',
+  leadId: 'leadId',
+  provider: 'provider',
+  endpointId: 'endpointId',
+  subjectId: 'subjectId',
+  details: 'details',
+  createdAt: 'createdAt'
+} as const
+
+export type LeadSourceRefScalarFieldEnum = (typeof LeadSourceRefScalarFieldEnum)[keyof typeof LeadSourceRefScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -5072,6 +5658,20 @@ export type DateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel
  * Reference to a field of type 'DateTime[]'
  */
 export type ListDateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateTime[]'>
+    
+
+
+/**
+ * Reference to a field of type 'Int'
+ */
+export type IntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int'>
+    
+
+
+/**
+ * Reference to a field of type 'Int[]'
+ */
+export type ListIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int[]'>
     
 
 
@@ -5170,20 +5770,6 @@ export type EnumEmployeeAttendanceSourceFieldRefInput<$PrismaModel> = FieldRefIn
  * Reference to a field of type 'EmployeeAttendanceSource[]'
  */
 export type ListEnumEmployeeAttendanceSourceFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'EmployeeAttendanceSource[]'>
-    
-
-
-/**
- * Reference to a field of type 'Int'
- */
-export type IntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int'>
-    
-
-
-/**
- * Reference to a field of type 'Int[]'
- */
-export type ListIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int[]'>
     
 
 
@@ -5310,6 +5896,20 @@ export type EnumLeadStatusChangeSourceFieldRefInput<$PrismaModel> = FieldRefInpu
  * Reference to a field of type 'LeadStatusChangeSource[]'
  */
 export type ListEnumLeadStatusChangeSourceFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'LeadStatusChangeSource[]'>
+    
+
+
+/**
+ * Reference to a field of type 'LeadAssignmentSource'
+ */
+export type EnumLeadAssignmentSourceFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'LeadAssignmentSource'>
+    
+
+
+/**
+ * Reference to a field of type 'LeadAssignmentSource[]'
+ */
+export type ListEnumLeadAssignmentSourceFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'LeadAssignmentSource[]'>
     
 
 
@@ -5580,6 +6180,20 @@ export type EnumNotificationSurfaceFieldRefInput<$PrismaModel> = FieldRefInputTy
 
 
 /**
+ * Reference to a field of type 'NotificationCategory'
+ */
+export type EnumNotificationCategoryFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'NotificationCategory'>
+    
+
+
+/**
+ * Reference to a field of type 'NotificationCategory[]'
+ */
+export type ListEnumNotificationCategoryFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'NotificationCategory[]'>
+    
+
+
+/**
  * Reference to a field of type 'Json'
  */
 export type JsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Json'>
@@ -5776,58 +6390,72 @@ export type ListEnumPostVisaTaskStatusFieldRefInput<$PrismaModel> = FieldRefInpu
 
 
 /**
- * Reference to a field of type 'WhatsAppConversationStatus'
+ * Reference to a field of type 'ConversationStatus'
  */
-export type EnumWhatsAppConversationStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'WhatsAppConversationStatus'>
+export type EnumConversationStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ConversationStatus'>
     
 
 
 /**
- * Reference to a field of type 'WhatsAppConversationStatus[]'
+ * Reference to a field of type 'ConversationStatus[]'
  */
-export type ListEnumWhatsAppConversationStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'WhatsAppConversationStatus[]'>
+export type ListEnumConversationStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ConversationStatus[]'>
     
 
 
 /**
- * Reference to a field of type 'WhatsAppMessageDirection'
+ * Reference to a field of type 'ConversationChannel'
  */
-export type EnumWhatsAppMessageDirectionFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'WhatsAppMessageDirection'>
+export type EnumConversationChannelFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ConversationChannel'>
     
 
 
 /**
- * Reference to a field of type 'WhatsAppMessageDirection[]'
+ * Reference to a field of type 'ConversationChannel[]'
  */
-export type ListEnumWhatsAppMessageDirectionFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'WhatsAppMessageDirection[]'>
+export type ListEnumConversationChannelFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ConversationChannel[]'>
     
 
 
 /**
- * Reference to a field of type 'WhatsAppMessageType'
+ * Reference to a field of type 'MessageDirection'
  */
-export type EnumWhatsAppMessageTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'WhatsAppMessageType'>
+export type EnumMessageDirectionFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'MessageDirection'>
     
 
 
 /**
- * Reference to a field of type 'WhatsAppMessageType[]'
+ * Reference to a field of type 'MessageDirection[]'
  */
-export type ListEnumWhatsAppMessageTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'WhatsAppMessageType[]'>
+export type ListEnumMessageDirectionFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'MessageDirection[]'>
     
 
 
 /**
- * Reference to a field of type 'WhatsAppMessageStatus'
+ * Reference to a field of type 'MessageType'
  */
-export type EnumWhatsAppMessageStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'WhatsAppMessageStatus'>
+export type EnumMessageTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'MessageType'>
     
 
 
 /**
- * Reference to a field of type 'WhatsAppMessageStatus[]'
+ * Reference to a field of type 'MessageType[]'
  */
-export type ListEnumWhatsAppMessageStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'WhatsAppMessageStatus[]'>
+export type ListEnumMessageTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'MessageType[]'>
+    
+
+
+/**
+ * Reference to a field of type 'MessageStatus'
+ */
+export type EnumMessageStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'MessageStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'MessageStatus[]'
+ */
+export type ListEnumMessageStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'MessageStatus[]'>
     
 
 
@@ -5926,6 +6554,34 @@ export type EnumIntegrationProviderFieldRefInput<$PrismaModel> = FieldRefInputTy
  * Reference to a field of type 'IntegrationProvider[]'
  */
 export type ListEnumIntegrationProviderFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'IntegrationProvider[]'>
+    
+
+
+/**
+ * Reference to a field of type 'InboundEventSource'
+ */
+export type EnumInboundEventSourceFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'InboundEventSource'>
+    
+
+
+/**
+ * Reference to a field of type 'InboundEventSource[]'
+ */
+export type ListEnumInboundEventSourceFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'InboundEventSource[]'>
+    
+
+
+/**
+ * Reference to a field of type 'InboundEventStatus'
+ */
+export type EnumInboundEventStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'InboundEventStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'InboundEventStatus[]'
+ */
+export type ListEnumInboundEventStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'InboundEventStatus[]'>
     
 
 
@@ -6094,6 +6750,7 @@ export interface PrismaClientOptionsWithAdapter extends PrismaClientBaseOptions 
 export type PrismaClientOptions = PrismaClientOptionsWithAccelerateUrl | PrismaClientOptionsWithAdapter
 export type GlobalOmitConfig = {
   branch?: Prisma.BranchOmit
+  storedFile?: Prisma.StoredFileOmit
   userBranchAccess?: Prisma.UserBranchAccessOmit
   user?: Prisma.UserOmit
   session?: Prisma.SessionOmit
@@ -6122,10 +6779,13 @@ export type GlobalOmitConfig = {
   clientPassport?: Prisma.ClientPassportOmit
   application?: Prisma.ApplicationOmit
   applicationCredential?: Prisma.ApplicationCredentialOmit
+  clientNote?: Prisma.ClientNoteOmit
+  clientNoteMention?: Prisma.ClientNoteMentionOmit
   registration?: Prisma.RegistrationOmit
   commissionEntry?: Prisma.CommissionEntryOmit
   task?: Prisma.TaskOmit
   notification?: Prisma.NotificationOmit
+  notificationRule?: Prisma.NotificationRuleOmit
   auditLog?: Prisma.AuditLogOmit
   documentRequirement?: Prisma.DocumentRequirementOmit
   applicationDocument?: Prisma.ApplicationDocumentOmit
@@ -6135,13 +6795,15 @@ export type GlobalOmitConfig = {
   expense?: Prisma.ExpenseOmit
   financialEntry?: Prisma.FinancialEntryOmit
   postVisaTask?: Prisma.PostVisaTaskOmit
-  whatsAppConversation?: Prisma.WhatsAppConversationOmit
-  whatsAppMessage?: Prisma.WhatsAppMessageOmit
+  conversation?: Prisma.ConversationOmit
+  conversationMessage?: Prisma.ConversationMessageOmit
   teachingEnrollment?: Prisma.TeachingEnrollmentOmit
   teachingDailyRecord?: Prisma.TeachingDailyRecordOmit
   teacherDailyProgress?: Prisma.TeacherDailyProgressOmit
   touristPrep?: Prisma.TouristPrepOmit
   branchIntegrationEndpoint?: Prisma.BranchIntegrationEndpointOmit
+  inboundEvent?: Prisma.InboundEventOmit
+  leadSourceRef?: Prisma.LeadSourceRefOmit
 }
 
 /* Types for Logging */

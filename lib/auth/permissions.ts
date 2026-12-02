@@ -20,6 +20,8 @@ export const PERMISSIONS = {
   LEAD_CREATE: "LEAD_CREATE",
   LEAD_UPDATE: "LEAD_UPDATE",
   LEAD_ASSIGN: "LEAD_ASSIGN",
+  // Counsellor marks the lead converted (creates the registration; lead moves to Filing).
+  LEAD_CONVERT: "LEAD_CONVERT",
 
   // Applications
   APPLICATION_READ_ASSIGNED: "APPLICATION_READ_ASSIGNED",
@@ -70,8 +72,45 @@ export const PERMISSIONS = {
   BRANCH_CREATE:"BRANCH_CREATE",
   BRANCH_UPDATE:"BRANCH_UPDATE",
   BRANCH_DEACTIVATE:"BRANCH_DEACTIVATE",
+  BRANCH_DELETE:"BRANCH_DELETE",
   BRANCH_ACCESS_ALL:"BRANCH_ACCESS_ALL",
-  BRANCH_ACCESS_MANAGE:"BRANCH_ACCESS_MANAGE"
+  BRANCH_ACCESS_MANAGE:"BRANCH_ACCESS_MANAGE",
+
+  // WhatsApp inbox: see every conversation in accessible branches, or only those whose lead
+  // is assigned to you; reply (a write: blocked for inactive branches).
+  CONVERSATION_READ_ALL: "CONVERSATION_READ_ALL",
+  CONVERSATION_READ_ASSIGNED: "CONVERSATION_READ_ASSIGNED",
+  CONVERSATION_REPLY: "CONVERSATION_REPLY",
+
+  // Work sections (pages). Named *_READ so isReadPermission() treats them as reads.
+  TELECALLING_READ: "TELECALLING_READ", // leads assigned to me for calling
+  COUNSELLING_READ: "COUNSELLING_READ", // leads assigned to me for counselling
+  FILING_READ: "FILING_READ", // converted leads in the filing process
+  TEACHING_READ: "TEACHING_READ",
+  MARKETING_REPORT_READ: "MARKETING_REPORT_READ", // lead success/conversion rates by source
+  AUDIT_LOG_READ: "AUDIT_LOG_READ",
+
+  // Change who receives which notification (Settings → Notifications). Admin only.
+  NOTIFICATION_RULE_MANAGE: "NOTIFICATION_RULE_MANAGE",
+
+  // Client profile. Which leads of the client a person sees is decided by the lead sections above
+  // (Clients = branch, Telecalling/Counselling = assigned to me, Filing = converted in branch).
+  CLIENT_PROFILE_READ: "CLIENT_PROFILE_READ",
+  CLIENT_PERSONAL_UPDATE: "CLIENT_PERSONAL_UPDATE", // identity, contact, addresses, family
+  CLIENT_BACKGROUND_UPDATE: "CLIENT_BACKGROUND_UPDATE", // education, tests, work, visa type / study plan
+  CLIENT_IDENTITY_READ: "CLIENT_IDENTITY_READ", // passport, national ID, Aadhaar
+  CLIENT_IDENTITY_UPDATE: "CLIENT_IDENTITY_UPDATE",
+  CLIENT_NOTE_CREATE: "CLIENT_NOTE_CREATE", // notes, @mentions, follow-ups on the profile
+  // Credentials vault (university portal, VFS... logins). Filing + Admin.
+  CREDENTIAL_MANAGE: "CREDENTIAL_MANAGE",
 } as const;
 
 export type Permission = (typeof PERMISSIONS)[keyof typeof PERMISSIONS];
+
+/**
+ * Read permissions still work in an inactive (read-only) branch.
+ * Everything else counts as a write, so new permissions are blocked by default.
+ */
+export function isReadPermission(permission: Permission): boolean {
+  return /_READ(_|$)/.test(permission) || permission === PERMISSIONS.BRANCH_ACCESS_ALL;
+}

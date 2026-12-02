@@ -35,7 +35,13 @@ export type BranchMinAggregateOutputType = {
   city: string | null
   state: string | null
   postalCode: string | null
+  gstin: string | null
+  invoicePrefix: string | null
+  letterheadFileId: string | null
   isActive: boolean | null
+  deactivatedAt: Date | null
+  deactivatedById: string | null
+  deactivationReason: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -51,7 +57,13 @@ export type BranchMaxAggregateOutputType = {
   city: string | null
   state: string | null
   postalCode: string | null
+  gstin: string | null
+  invoicePrefix: string | null
+  letterheadFileId: string | null
   isActive: boolean | null
+  deactivatedAt: Date | null
+  deactivatedById: string | null
+  deactivationReason: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -67,7 +79,13 @@ export type BranchCountAggregateOutputType = {
   city: number
   state: number
   postalCode: number
+  gstin: number
+  invoicePrefix: number
+  letterheadFileId: number
   isActive: number
+  deactivatedAt: number
+  deactivatedById: number
+  deactivationReason: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -85,7 +103,13 @@ export type BranchMinAggregateInputType = {
   city?: true
   state?: true
   postalCode?: true
+  gstin?: true
+  invoicePrefix?: true
+  letterheadFileId?: true
   isActive?: true
+  deactivatedAt?: true
+  deactivatedById?: true
+  deactivationReason?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -101,7 +125,13 @@ export type BranchMaxAggregateInputType = {
   city?: true
   state?: true
   postalCode?: true
+  gstin?: true
+  invoicePrefix?: true
+  letterheadFileId?: true
   isActive?: true
+  deactivatedAt?: true
+  deactivatedById?: true
+  deactivationReason?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -117,7 +147,13 @@ export type BranchCountAggregateInputType = {
   city?: true
   state?: true
   postalCode?: true
+  gstin?: true
+  invoicePrefix?: true
+  letterheadFileId?: true
   isActive?: true
+  deactivatedAt?: true
+  deactivatedById?: true
+  deactivationReason?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -206,7 +242,13 @@ export type BranchGroupByOutputType = {
   city: string | null
   state: string | null
   postalCode: string | null
+  gstin: string | null
+  invoicePrefix: string | null
+  letterheadFileId: string | null
   isActive: boolean
+  deactivatedAt: Date | null
+  deactivatedById: string | null
+  deactivationReason: string | null
   createdAt: Date
   updatedAt: Date
   _count: BranchCountAggregateOutputType | null
@@ -243,9 +285,17 @@ export type BranchWhereInput = {
   city?: Prisma.StringNullableFilter<"Branch"> | string | null
   state?: Prisma.StringNullableFilter<"Branch"> | string | null
   postalCode?: Prisma.StringNullableFilter<"Branch"> | string | null
+  gstin?: Prisma.StringNullableFilter<"Branch"> | string | null
+  invoicePrefix?: Prisma.StringNullableFilter<"Branch"> | string | null
+  letterheadFileId?: Prisma.StringNullableFilter<"Branch"> | string | null
   isActive?: Prisma.BoolFilter<"Branch"> | boolean
+  deactivatedAt?: Prisma.DateTimeNullableFilter<"Branch"> | Date | string | null
+  deactivatedById?: Prisma.StringNullableFilter<"Branch"> | string | null
+  deactivationReason?: Prisma.StringNullableFilter<"Branch"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Branch"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Branch"> | Date | string
+  letterheadFile?: Prisma.XOR<Prisma.StoredFileNullableScalarRelationFilter, Prisma.StoredFileWhereInput> | null
+  deactivatedBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   primaryUsers?: Prisma.UserListRelationFilter
   userAccess?: Prisma.UserBranchAccessListRelationFilter
   leads?: Prisma.LeadListRelationFilter
@@ -254,8 +304,12 @@ export type BranchWhereInput = {
   invoices?: Prisma.InvoiceListRelationFilter
   expenses?: Prisma.ExpenseListRelationFilter
   financialEntries?: Prisma.FinancialEntryListRelationFilter
-  whatsappConversations?: Prisma.WhatsAppConversationListRelationFilter
+  conversations?: Prisma.ConversationListRelationFilter
+  inboundEvents?: Prisma.InboundEventListRelationFilter
+  notifications?: Prisma.NotificationListRelationFilter
   tasks?: Prisma.TaskListRelationFilter
+  officeReports?: Prisma.OfficeDailyReportListRelationFilter
+  employeeCompensations?: Prisma.EmployeeCompensationListRelationFilter
   teachingEnrollments?: Prisma.TeachingEnrollmentListRelationFilter
   employeeAttendance?: Prisma.EmployeeAttendanceListRelationFilter
   payrollEntries?: Prisma.PayrollEntryListRelationFilter
@@ -274,9 +328,17 @@ export type BranchOrderByWithRelationInput = {
   city?: Prisma.SortOrderInput | Prisma.SortOrder
   state?: Prisma.SortOrderInput | Prisma.SortOrder
   postalCode?: Prisma.SortOrderInput | Prisma.SortOrder
+  gstin?: Prisma.SortOrderInput | Prisma.SortOrder
+  invoicePrefix?: Prisma.SortOrderInput | Prisma.SortOrder
+  letterheadFileId?: Prisma.SortOrderInput | Prisma.SortOrder
   isActive?: Prisma.SortOrder
+  deactivatedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  deactivatedById?: Prisma.SortOrderInput | Prisma.SortOrder
+  deactivationReason?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  letterheadFile?: Prisma.StoredFileOrderByWithRelationInput
+  deactivatedBy?: Prisma.UserOrderByWithRelationInput
   primaryUsers?: Prisma.UserOrderByRelationAggregateInput
   userAccess?: Prisma.UserBranchAccessOrderByRelationAggregateInput
   leads?: Prisma.LeadOrderByRelationAggregateInput
@@ -285,8 +347,12 @@ export type BranchOrderByWithRelationInput = {
   invoices?: Prisma.InvoiceOrderByRelationAggregateInput
   expenses?: Prisma.ExpenseOrderByRelationAggregateInput
   financialEntries?: Prisma.FinancialEntryOrderByRelationAggregateInput
-  whatsappConversations?: Prisma.WhatsAppConversationOrderByRelationAggregateInput
+  conversations?: Prisma.ConversationOrderByRelationAggregateInput
+  inboundEvents?: Prisma.InboundEventOrderByRelationAggregateInput
+  notifications?: Prisma.NotificationOrderByRelationAggregateInput
   tasks?: Prisma.TaskOrderByRelationAggregateInput
+  officeReports?: Prisma.OfficeDailyReportOrderByRelationAggregateInput
+  employeeCompensations?: Prisma.EmployeeCompensationOrderByRelationAggregateInput
   teachingEnrollments?: Prisma.TeachingEnrollmentOrderByRelationAggregateInput
   employeeAttendance?: Prisma.EmployeeAttendanceOrderByRelationAggregateInput
   payrollEntries?: Prisma.PayrollEntryOrderByRelationAggregateInput
@@ -297,6 +363,8 @@ export type BranchOrderByWithRelationInput = {
 export type BranchWhereUniqueInput = Prisma.AtLeast<{
   id?: string
   branchCode?: string
+  invoicePrefix?: string
+  letterheadFileId?: string
   AND?: Prisma.BranchWhereInput | Prisma.BranchWhereInput[]
   OR?: Prisma.BranchWhereInput[]
   NOT?: Prisma.BranchWhereInput | Prisma.BranchWhereInput[]
@@ -308,9 +376,15 @@ export type BranchWhereUniqueInput = Prisma.AtLeast<{
   city?: Prisma.StringNullableFilter<"Branch"> | string | null
   state?: Prisma.StringNullableFilter<"Branch"> | string | null
   postalCode?: Prisma.StringNullableFilter<"Branch"> | string | null
+  gstin?: Prisma.StringNullableFilter<"Branch"> | string | null
   isActive?: Prisma.BoolFilter<"Branch"> | boolean
+  deactivatedAt?: Prisma.DateTimeNullableFilter<"Branch"> | Date | string | null
+  deactivatedById?: Prisma.StringNullableFilter<"Branch"> | string | null
+  deactivationReason?: Prisma.StringNullableFilter<"Branch"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Branch"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Branch"> | Date | string
+  letterheadFile?: Prisma.XOR<Prisma.StoredFileNullableScalarRelationFilter, Prisma.StoredFileWhereInput> | null
+  deactivatedBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   primaryUsers?: Prisma.UserListRelationFilter
   userAccess?: Prisma.UserBranchAccessListRelationFilter
   leads?: Prisma.LeadListRelationFilter
@@ -319,14 +393,18 @@ export type BranchWhereUniqueInput = Prisma.AtLeast<{
   invoices?: Prisma.InvoiceListRelationFilter
   expenses?: Prisma.ExpenseListRelationFilter
   financialEntries?: Prisma.FinancialEntryListRelationFilter
-  whatsappConversations?: Prisma.WhatsAppConversationListRelationFilter
+  conversations?: Prisma.ConversationListRelationFilter
+  inboundEvents?: Prisma.InboundEventListRelationFilter
+  notifications?: Prisma.NotificationListRelationFilter
   tasks?: Prisma.TaskListRelationFilter
+  officeReports?: Prisma.OfficeDailyReportListRelationFilter
+  employeeCompensations?: Prisma.EmployeeCompensationListRelationFilter
   teachingEnrollments?: Prisma.TeachingEnrollmentListRelationFilter
   employeeAttendance?: Prisma.EmployeeAttendanceListRelationFilter
   payrollEntries?: Prisma.PayrollEntryListRelationFilter
   clients?: Prisma.ClientListRelationFilter
   integrationEndpoints?: Prisma.BranchIntegrationEndpointListRelationFilter
-}, "id" | "branchCode">
+}, "id" | "branchCode" | "invoicePrefix" | "letterheadFileId">
 
 export type BranchOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
@@ -339,7 +417,13 @@ export type BranchOrderByWithAggregationInput = {
   city?: Prisma.SortOrderInput | Prisma.SortOrder
   state?: Prisma.SortOrderInput | Prisma.SortOrder
   postalCode?: Prisma.SortOrderInput | Prisma.SortOrder
+  gstin?: Prisma.SortOrderInput | Prisma.SortOrder
+  invoicePrefix?: Prisma.SortOrderInput | Prisma.SortOrder
+  letterheadFileId?: Prisma.SortOrderInput | Prisma.SortOrder
   isActive?: Prisma.SortOrder
+  deactivatedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  deactivatedById?: Prisma.SortOrderInput | Prisma.SortOrder
+  deactivationReason?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.BranchCountOrderByAggregateInput
@@ -361,7 +445,13 @@ export type BranchScalarWhereWithAggregatesInput = {
   city?: Prisma.StringNullableWithAggregatesFilter<"Branch"> | string | null
   state?: Prisma.StringNullableWithAggregatesFilter<"Branch"> | string | null
   postalCode?: Prisma.StringNullableWithAggregatesFilter<"Branch"> | string | null
+  gstin?: Prisma.StringNullableWithAggregatesFilter<"Branch"> | string | null
+  invoicePrefix?: Prisma.StringNullableWithAggregatesFilter<"Branch"> | string | null
+  letterheadFileId?: Prisma.StringNullableWithAggregatesFilter<"Branch"> | string | null
   isActive?: Prisma.BoolWithAggregatesFilter<"Branch"> | boolean
+  deactivatedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Branch"> | Date | string | null
+  deactivatedById?: Prisma.StringNullableWithAggregatesFilter<"Branch"> | string | null
+  deactivationReason?: Prisma.StringNullableWithAggregatesFilter<"Branch"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Branch"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Branch"> | Date | string
 }
@@ -377,9 +467,15 @@ export type BranchCreateInput = {
   city?: string | null
   state?: string | null
   postalCode?: string | null
+  gstin?: string | null
+  invoicePrefix?: string | null
   isActive?: boolean
+  deactivatedAt?: Date | string | null
+  deactivationReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  letterheadFile?: Prisma.StoredFileCreateNestedOneWithoutBranchLetterheadInput
+  deactivatedBy?: Prisma.UserCreateNestedOneWithoutBranchesDeactivatedInput
   primaryUsers?: Prisma.UserCreateNestedManyWithoutBranchInput
   userAccess?: Prisma.UserBranchAccessCreateNestedManyWithoutBranchInput
   leads?: Prisma.LeadCreateNestedManyWithoutBranchInput
@@ -388,8 +484,12 @@ export type BranchCreateInput = {
   invoices?: Prisma.InvoiceCreateNestedManyWithoutBranchInput
   expenses?: Prisma.ExpenseCreateNestedManyWithoutBranchInput
   financialEntries?: Prisma.FinancialEntryCreateNestedManyWithoutBranchInput
-  whatsappConversations?: Prisma.WhatsAppConversationCreateNestedManyWithoutBranchInput
+  conversations?: Prisma.ConversationCreateNestedManyWithoutBranchInput
+  inboundEvents?: Prisma.InboundEventCreateNestedManyWithoutBranchInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutBranchInput
   tasks?: Prisma.TaskCreateNestedManyWithoutBranchInput
+  officeReports?: Prisma.OfficeDailyReportCreateNestedManyWithoutBranchInput
+  employeeCompensations?: Prisma.EmployeeCompensationCreateNestedManyWithoutBranchInput
   teachingEnrollments?: Prisma.TeachingEnrollmentCreateNestedManyWithoutBranchInput
   employeeAttendance?: Prisma.EmployeeAttendanceCreateNestedManyWithoutBranchInput
   payrollEntries?: Prisma.PayrollEntryCreateNestedManyWithoutBranchInput
@@ -408,7 +508,13 @@ export type BranchUncheckedCreateInput = {
   city?: string | null
   state?: string | null
   postalCode?: string | null
+  gstin?: string | null
+  invoicePrefix?: string | null
+  letterheadFileId?: string | null
   isActive?: boolean
+  deactivatedAt?: Date | string | null
+  deactivatedById?: string | null
+  deactivationReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   primaryUsers?: Prisma.UserUncheckedCreateNestedManyWithoutBranchInput
@@ -419,8 +525,12 @@ export type BranchUncheckedCreateInput = {
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutBranchInput
   expenses?: Prisma.ExpenseUncheckedCreateNestedManyWithoutBranchInput
   financialEntries?: Prisma.FinancialEntryUncheckedCreateNestedManyWithoutBranchInput
-  whatsappConversations?: Prisma.WhatsAppConversationUncheckedCreateNestedManyWithoutBranchInput
+  conversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutBranchInput
+  inboundEvents?: Prisma.InboundEventUncheckedCreateNestedManyWithoutBranchInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutBranchInput
   tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutBranchInput
+  officeReports?: Prisma.OfficeDailyReportUncheckedCreateNestedManyWithoutBranchInput
+  employeeCompensations?: Prisma.EmployeeCompensationUncheckedCreateNestedManyWithoutBranchInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutBranchInput
   employeeAttendance?: Prisma.EmployeeAttendanceUncheckedCreateNestedManyWithoutBranchInput
   payrollEntries?: Prisma.PayrollEntryUncheckedCreateNestedManyWithoutBranchInput
@@ -439,9 +549,15 @@ export type BranchUpdateInput = {
   city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gstin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  invoicePrefix?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deactivationReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  letterheadFile?: Prisma.StoredFileUpdateOneWithoutBranchLetterheadNestedInput
+  deactivatedBy?: Prisma.UserUpdateOneWithoutBranchesDeactivatedNestedInput
   primaryUsers?: Prisma.UserUpdateManyWithoutBranchNestedInput
   userAccess?: Prisma.UserBranchAccessUpdateManyWithoutBranchNestedInput
   leads?: Prisma.LeadUpdateManyWithoutBranchNestedInput
@@ -450,8 +566,12 @@ export type BranchUpdateInput = {
   invoices?: Prisma.InvoiceUpdateManyWithoutBranchNestedInput
   expenses?: Prisma.ExpenseUpdateManyWithoutBranchNestedInput
   financialEntries?: Prisma.FinancialEntryUpdateManyWithoutBranchNestedInput
-  whatsappConversations?: Prisma.WhatsAppConversationUpdateManyWithoutBranchNestedInput
+  conversations?: Prisma.ConversationUpdateManyWithoutBranchNestedInput
+  inboundEvents?: Prisma.InboundEventUpdateManyWithoutBranchNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutBranchNestedInput
   tasks?: Prisma.TaskUpdateManyWithoutBranchNestedInput
+  officeReports?: Prisma.OfficeDailyReportUpdateManyWithoutBranchNestedInput
+  employeeCompensations?: Prisma.EmployeeCompensationUpdateManyWithoutBranchNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUpdateManyWithoutBranchNestedInput
   employeeAttendance?: Prisma.EmployeeAttendanceUpdateManyWithoutBranchNestedInput
   payrollEntries?: Prisma.PayrollEntryUpdateManyWithoutBranchNestedInput
@@ -470,7 +590,13 @@ export type BranchUncheckedUpdateInput = {
   city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gstin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  invoicePrefix?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  letterheadFileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deactivatedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deactivationReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   primaryUsers?: Prisma.UserUncheckedUpdateManyWithoutBranchNestedInput
@@ -481,8 +607,12 @@ export type BranchUncheckedUpdateInput = {
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutBranchNestedInput
   expenses?: Prisma.ExpenseUncheckedUpdateManyWithoutBranchNestedInput
   financialEntries?: Prisma.FinancialEntryUncheckedUpdateManyWithoutBranchNestedInput
-  whatsappConversations?: Prisma.WhatsAppConversationUncheckedUpdateManyWithoutBranchNestedInput
+  conversations?: Prisma.ConversationUncheckedUpdateManyWithoutBranchNestedInput
+  inboundEvents?: Prisma.InboundEventUncheckedUpdateManyWithoutBranchNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutBranchNestedInput
   tasks?: Prisma.TaskUncheckedUpdateManyWithoutBranchNestedInput
+  officeReports?: Prisma.OfficeDailyReportUncheckedUpdateManyWithoutBranchNestedInput
+  employeeCompensations?: Prisma.EmployeeCompensationUncheckedUpdateManyWithoutBranchNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutBranchNestedInput
   employeeAttendance?: Prisma.EmployeeAttendanceUncheckedUpdateManyWithoutBranchNestedInput
   payrollEntries?: Prisma.PayrollEntryUncheckedUpdateManyWithoutBranchNestedInput
@@ -501,7 +631,13 @@ export type BranchCreateManyInput = {
   city?: string | null
   state?: string | null
   postalCode?: string | null
+  gstin?: string | null
+  invoicePrefix?: string | null
+  letterheadFileId?: string | null
   isActive?: boolean
+  deactivatedAt?: Date | string | null
+  deactivatedById?: string | null
+  deactivationReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -517,7 +653,11 @@ export type BranchUpdateManyMutationInput = {
   city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gstin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  invoicePrefix?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deactivationReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -533,7 +673,13 @@ export type BranchUncheckedUpdateManyInput = {
   city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gstin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  invoicePrefix?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  letterheadFileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deactivatedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deactivationReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -549,7 +695,13 @@ export type BranchCountOrderByAggregateInput = {
   city?: Prisma.SortOrder
   state?: Prisma.SortOrder
   postalCode?: Prisma.SortOrder
+  gstin?: Prisma.SortOrder
+  invoicePrefix?: Prisma.SortOrder
+  letterheadFileId?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
+  deactivatedAt?: Prisma.SortOrder
+  deactivatedById?: Prisma.SortOrder
+  deactivationReason?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -565,7 +717,13 @@ export type BranchMaxOrderByAggregateInput = {
   city?: Prisma.SortOrder
   state?: Prisma.SortOrder
   postalCode?: Prisma.SortOrder
+  gstin?: Prisma.SortOrder
+  invoicePrefix?: Prisma.SortOrder
+  letterheadFileId?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
+  deactivatedAt?: Prisma.SortOrder
+  deactivatedById?: Prisma.SortOrder
+  deactivationReason?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -581,9 +739,20 @@ export type BranchMinOrderByAggregateInput = {
   city?: Prisma.SortOrder
   state?: Prisma.SortOrder
   postalCode?: Prisma.SortOrder
+  gstin?: Prisma.SortOrder
+  invoicePrefix?: Prisma.SortOrder
+  letterheadFileId?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
+  deactivatedAt?: Prisma.SortOrder
+  deactivatedById?: Prisma.SortOrder
+  deactivationReason?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+}
+
+export type BranchNullableScalarRelationFilter = {
+  is?: Prisma.BranchWhereInput | null
+  isNot?: Prisma.BranchWhereInput | null
 }
 
 export type BranchScalarRelationFilter = {
@@ -591,9 +760,14 @@ export type BranchScalarRelationFilter = {
   isNot?: Prisma.BranchWhereInput
 }
 
-export type BranchNullableScalarRelationFilter = {
-  is?: Prisma.BranchWhereInput | null
-  isNot?: Prisma.BranchWhereInput | null
+export type BranchListRelationFilter = {
+  every?: Prisma.BranchWhereInput
+  some?: Prisma.BranchWhereInput
+  none?: Prisma.BranchWhereInput
+}
+
+export type BranchOrderByRelationAggregateInput = {
+  _count?: Prisma.SortOrder
 }
 
 export type StringFieldUpdateOperationsInput = {
@@ -608,8 +782,44 @@ export type BoolFieldUpdateOperationsInput = {
   set?: boolean
 }
 
+export type NullableDateTimeFieldUpdateOperationsInput = {
+  set?: Date | string | null
+}
+
 export type DateTimeFieldUpdateOperationsInput = {
   set?: Date | string
+}
+
+export type BranchCreateNestedOneWithoutLetterheadFileInput = {
+  create?: Prisma.XOR<Prisma.BranchCreateWithoutLetterheadFileInput, Prisma.BranchUncheckedCreateWithoutLetterheadFileInput>
+  connectOrCreate?: Prisma.BranchCreateOrConnectWithoutLetterheadFileInput
+  connect?: Prisma.BranchWhereUniqueInput
+}
+
+export type BranchUncheckedCreateNestedOneWithoutLetterheadFileInput = {
+  create?: Prisma.XOR<Prisma.BranchCreateWithoutLetterheadFileInput, Prisma.BranchUncheckedCreateWithoutLetterheadFileInput>
+  connectOrCreate?: Prisma.BranchCreateOrConnectWithoutLetterheadFileInput
+  connect?: Prisma.BranchWhereUniqueInput
+}
+
+export type BranchUpdateOneWithoutLetterheadFileNestedInput = {
+  create?: Prisma.XOR<Prisma.BranchCreateWithoutLetterheadFileInput, Prisma.BranchUncheckedCreateWithoutLetterheadFileInput>
+  connectOrCreate?: Prisma.BranchCreateOrConnectWithoutLetterheadFileInput
+  upsert?: Prisma.BranchUpsertWithoutLetterheadFileInput
+  disconnect?: Prisma.BranchWhereInput | boolean
+  delete?: Prisma.BranchWhereInput | boolean
+  connect?: Prisma.BranchWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.BranchUpdateToOneWithWhereWithoutLetterheadFileInput, Prisma.BranchUpdateWithoutLetterheadFileInput>, Prisma.BranchUncheckedUpdateWithoutLetterheadFileInput>
+}
+
+export type BranchUncheckedUpdateOneWithoutLetterheadFileNestedInput = {
+  create?: Prisma.XOR<Prisma.BranchCreateWithoutLetterheadFileInput, Prisma.BranchUncheckedCreateWithoutLetterheadFileInput>
+  connectOrCreate?: Prisma.BranchCreateOrConnectWithoutLetterheadFileInput
+  upsert?: Prisma.BranchUpsertWithoutLetterheadFileInput
+  disconnect?: Prisma.BranchWhereInput | boolean
+  delete?: Prisma.BranchWhereInput | boolean
+  connect?: Prisma.BranchWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.BranchUpdateToOneWithWhereWithoutLetterheadFileInput, Prisma.BranchUpdateWithoutLetterheadFileInput>, Prisma.BranchUncheckedUpdateWithoutLetterheadFileInput>
 }
 
 export type BranchCreateNestedOneWithoutUserAccessInput = {
@@ -632,6 +842,20 @@ export type BranchCreateNestedOneWithoutPrimaryUsersInput = {
   connect?: Prisma.BranchWhereUniqueInput
 }
 
+export type BranchCreateNestedManyWithoutDeactivatedByInput = {
+  create?: Prisma.XOR<Prisma.BranchCreateWithoutDeactivatedByInput, Prisma.BranchUncheckedCreateWithoutDeactivatedByInput> | Prisma.BranchCreateWithoutDeactivatedByInput[] | Prisma.BranchUncheckedCreateWithoutDeactivatedByInput[]
+  connectOrCreate?: Prisma.BranchCreateOrConnectWithoutDeactivatedByInput | Prisma.BranchCreateOrConnectWithoutDeactivatedByInput[]
+  createMany?: Prisma.BranchCreateManyDeactivatedByInputEnvelope
+  connect?: Prisma.BranchWhereUniqueInput | Prisma.BranchWhereUniqueInput[]
+}
+
+export type BranchUncheckedCreateNestedManyWithoutDeactivatedByInput = {
+  create?: Prisma.XOR<Prisma.BranchCreateWithoutDeactivatedByInput, Prisma.BranchUncheckedCreateWithoutDeactivatedByInput> | Prisma.BranchCreateWithoutDeactivatedByInput[] | Prisma.BranchUncheckedCreateWithoutDeactivatedByInput[]
+  connectOrCreate?: Prisma.BranchCreateOrConnectWithoutDeactivatedByInput | Prisma.BranchCreateOrConnectWithoutDeactivatedByInput[]
+  createMany?: Prisma.BranchCreateManyDeactivatedByInputEnvelope
+  connect?: Prisma.BranchWhereUniqueInput | Prisma.BranchWhereUniqueInput[]
+}
+
 export type BranchUpdateOneWithoutPrimaryUsersNestedInput = {
   create?: Prisma.XOR<Prisma.BranchCreateWithoutPrimaryUsersInput, Prisma.BranchUncheckedCreateWithoutPrimaryUsersInput>
   connectOrCreate?: Prisma.BranchCreateOrConnectWithoutPrimaryUsersInput
@@ -640,6 +864,48 @@ export type BranchUpdateOneWithoutPrimaryUsersNestedInput = {
   delete?: Prisma.BranchWhereInput | boolean
   connect?: Prisma.BranchWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.BranchUpdateToOneWithWhereWithoutPrimaryUsersInput, Prisma.BranchUpdateWithoutPrimaryUsersInput>, Prisma.BranchUncheckedUpdateWithoutPrimaryUsersInput>
+}
+
+export type BranchUpdateManyWithoutDeactivatedByNestedInput = {
+  create?: Prisma.XOR<Prisma.BranchCreateWithoutDeactivatedByInput, Prisma.BranchUncheckedCreateWithoutDeactivatedByInput> | Prisma.BranchCreateWithoutDeactivatedByInput[] | Prisma.BranchUncheckedCreateWithoutDeactivatedByInput[]
+  connectOrCreate?: Prisma.BranchCreateOrConnectWithoutDeactivatedByInput | Prisma.BranchCreateOrConnectWithoutDeactivatedByInput[]
+  upsert?: Prisma.BranchUpsertWithWhereUniqueWithoutDeactivatedByInput | Prisma.BranchUpsertWithWhereUniqueWithoutDeactivatedByInput[]
+  createMany?: Prisma.BranchCreateManyDeactivatedByInputEnvelope
+  set?: Prisma.BranchWhereUniqueInput | Prisma.BranchWhereUniqueInput[]
+  disconnect?: Prisma.BranchWhereUniqueInput | Prisma.BranchWhereUniqueInput[]
+  delete?: Prisma.BranchWhereUniqueInput | Prisma.BranchWhereUniqueInput[]
+  connect?: Prisma.BranchWhereUniqueInput | Prisma.BranchWhereUniqueInput[]
+  update?: Prisma.BranchUpdateWithWhereUniqueWithoutDeactivatedByInput | Prisma.BranchUpdateWithWhereUniqueWithoutDeactivatedByInput[]
+  updateMany?: Prisma.BranchUpdateManyWithWhereWithoutDeactivatedByInput | Prisma.BranchUpdateManyWithWhereWithoutDeactivatedByInput[]
+  deleteMany?: Prisma.BranchScalarWhereInput | Prisma.BranchScalarWhereInput[]
+}
+
+export type BranchUncheckedUpdateManyWithoutDeactivatedByNestedInput = {
+  create?: Prisma.XOR<Prisma.BranchCreateWithoutDeactivatedByInput, Prisma.BranchUncheckedCreateWithoutDeactivatedByInput> | Prisma.BranchCreateWithoutDeactivatedByInput[] | Prisma.BranchUncheckedCreateWithoutDeactivatedByInput[]
+  connectOrCreate?: Prisma.BranchCreateOrConnectWithoutDeactivatedByInput | Prisma.BranchCreateOrConnectWithoutDeactivatedByInput[]
+  upsert?: Prisma.BranchUpsertWithWhereUniqueWithoutDeactivatedByInput | Prisma.BranchUpsertWithWhereUniqueWithoutDeactivatedByInput[]
+  createMany?: Prisma.BranchCreateManyDeactivatedByInputEnvelope
+  set?: Prisma.BranchWhereUniqueInput | Prisma.BranchWhereUniqueInput[]
+  disconnect?: Prisma.BranchWhereUniqueInput | Prisma.BranchWhereUniqueInput[]
+  delete?: Prisma.BranchWhereUniqueInput | Prisma.BranchWhereUniqueInput[]
+  connect?: Prisma.BranchWhereUniqueInput | Prisma.BranchWhereUniqueInput[]
+  update?: Prisma.BranchUpdateWithWhereUniqueWithoutDeactivatedByInput | Prisma.BranchUpdateWithWhereUniqueWithoutDeactivatedByInput[]
+  updateMany?: Prisma.BranchUpdateManyWithWhereWithoutDeactivatedByInput | Prisma.BranchUpdateManyWithWhereWithoutDeactivatedByInput[]
+  deleteMany?: Prisma.BranchScalarWhereInput | Prisma.BranchScalarWhereInput[]
+}
+
+export type BranchCreateNestedOneWithoutEmployeeCompensationsInput = {
+  create?: Prisma.XOR<Prisma.BranchCreateWithoutEmployeeCompensationsInput, Prisma.BranchUncheckedCreateWithoutEmployeeCompensationsInput>
+  connectOrCreate?: Prisma.BranchCreateOrConnectWithoutEmployeeCompensationsInput
+  connect?: Prisma.BranchWhereUniqueInput
+}
+
+export type BranchUpdateOneRequiredWithoutEmployeeCompensationsNestedInput = {
+  create?: Prisma.XOR<Prisma.BranchCreateWithoutEmployeeCompensationsInput, Prisma.BranchUncheckedCreateWithoutEmployeeCompensationsInput>
+  connectOrCreate?: Prisma.BranchCreateOrConnectWithoutEmployeeCompensationsInput
+  upsert?: Prisma.BranchUpsertWithoutEmployeeCompensationsInput
+  connect?: Prisma.BranchWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.BranchUpdateToOneWithWhereWithoutEmployeeCompensationsInput, Prisma.BranchUpdateWithoutEmployeeCompensationsInput>, Prisma.BranchUncheckedUpdateWithoutEmployeeCompensationsInput>
 }
 
 export type BranchCreateNestedOneWithoutPayrollEntriesInput = {
@@ -668,6 +934,20 @@ export type BranchUpdateOneRequiredWithoutEmployeeAttendanceNestedInput = {
   upsert?: Prisma.BranchUpsertWithoutEmployeeAttendanceInput
   connect?: Prisma.BranchWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.BranchUpdateToOneWithWhereWithoutEmployeeAttendanceInput, Prisma.BranchUpdateWithoutEmployeeAttendanceInput>, Prisma.BranchUncheckedUpdateWithoutEmployeeAttendanceInput>
+}
+
+export type BranchCreateNestedOneWithoutOfficeReportsInput = {
+  create?: Prisma.XOR<Prisma.BranchCreateWithoutOfficeReportsInput, Prisma.BranchUncheckedCreateWithoutOfficeReportsInput>
+  connectOrCreate?: Prisma.BranchCreateOrConnectWithoutOfficeReportsInput
+  connect?: Prisma.BranchWhereUniqueInput
+}
+
+export type BranchUpdateOneRequiredWithoutOfficeReportsNestedInput = {
+  create?: Prisma.XOR<Prisma.BranchCreateWithoutOfficeReportsInput, Prisma.BranchUncheckedCreateWithoutOfficeReportsInput>
+  connectOrCreate?: Prisma.BranchCreateOrConnectWithoutOfficeReportsInput
+  upsert?: Prisma.BranchUpsertWithoutOfficeReportsInput
+  connect?: Prisma.BranchWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.BranchUpdateToOneWithWhereWithoutOfficeReportsInput, Prisma.BranchUpdateWithoutOfficeReportsInput>, Prisma.BranchUncheckedUpdateWithoutOfficeReportsInput>
 }
 
 export type BranchCreateNestedOneWithoutClientsInput = {
@@ -744,6 +1024,22 @@ export type BranchUpdateOneRequiredWithoutTasksNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.BranchUpdateToOneWithWhereWithoutTasksInput, Prisma.BranchUpdateWithoutTasksInput>, Prisma.BranchUncheckedUpdateWithoutTasksInput>
 }
 
+export type BranchCreateNestedOneWithoutNotificationsInput = {
+  create?: Prisma.XOR<Prisma.BranchCreateWithoutNotificationsInput, Prisma.BranchUncheckedCreateWithoutNotificationsInput>
+  connectOrCreate?: Prisma.BranchCreateOrConnectWithoutNotificationsInput
+  connect?: Prisma.BranchWhereUniqueInput
+}
+
+export type BranchUpdateOneWithoutNotificationsNestedInput = {
+  create?: Prisma.XOR<Prisma.BranchCreateWithoutNotificationsInput, Prisma.BranchUncheckedCreateWithoutNotificationsInput>
+  connectOrCreate?: Prisma.BranchCreateOrConnectWithoutNotificationsInput
+  upsert?: Prisma.BranchUpsertWithoutNotificationsInput
+  disconnect?: Prisma.BranchWhereInput | boolean
+  delete?: Prisma.BranchWhereInput | boolean
+  connect?: Prisma.BranchWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.BranchUpdateToOneWithWhereWithoutNotificationsInput, Prisma.BranchUpdateWithoutNotificationsInput>, Prisma.BranchUncheckedUpdateWithoutNotificationsInput>
+}
+
 export type BranchCreateNestedOneWithoutInvoicesInput = {
   create?: Prisma.XOR<Prisma.BranchCreateWithoutInvoicesInput, Prisma.BranchUncheckedCreateWithoutInvoicesInput>
   connectOrCreate?: Prisma.BranchCreateOrConnectWithoutInvoicesInput
@@ -786,18 +1082,18 @@ export type BranchUpdateOneRequiredWithoutFinancialEntriesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.BranchUpdateToOneWithWhereWithoutFinancialEntriesInput, Prisma.BranchUpdateWithoutFinancialEntriesInput>, Prisma.BranchUncheckedUpdateWithoutFinancialEntriesInput>
 }
 
-export type BranchCreateNestedOneWithoutWhatsappConversationsInput = {
-  create?: Prisma.XOR<Prisma.BranchCreateWithoutWhatsappConversationsInput, Prisma.BranchUncheckedCreateWithoutWhatsappConversationsInput>
-  connectOrCreate?: Prisma.BranchCreateOrConnectWithoutWhatsappConversationsInput
+export type BranchCreateNestedOneWithoutConversationsInput = {
+  create?: Prisma.XOR<Prisma.BranchCreateWithoutConversationsInput, Prisma.BranchUncheckedCreateWithoutConversationsInput>
+  connectOrCreate?: Prisma.BranchCreateOrConnectWithoutConversationsInput
   connect?: Prisma.BranchWhereUniqueInput
 }
 
-export type BranchUpdateOneRequiredWithoutWhatsappConversationsNestedInput = {
-  create?: Prisma.XOR<Prisma.BranchCreateWithoutWhatsappConversationsInput, Prisma.BranchUncheckedCreateWithoutWhatsappConversationsInput>
-  connectOrCreate?: Prisma.BranchCreateOrConnectWithoutWhatsappConversationsInput
-  upsert?: Prisma.BranchUpsertWithoutWhatsappConversationsInput
+export type BranchUpdateOneRequiredWithoutConversationsNestedInput = {
+  create?: Prisma.XOR<Prisma.BranchCreateWithoutConversationsInput, Prisma.BranchUncheckedCreateWithoutConversationsInput>
+  connectOrCreate?: Prisma.BranchCreateOrConnectWithoutConversationsInput
+  upsert?: Prisma.BranchUpsertWithoutConversationsInput
   connect?: Prisma.BranchWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.BranchUpdateToOneWithWhereWithoutWhatsappConversationsInput, Prisma.BranchUpdateWithoutWhatsappConversationsInput>, Prisma.BranchUncheckedUpdateWithoutWhatsappConversationsInput>
+  update?: Prisma.XOR<Prisma.XOR<Prisma.BranchUpdateToOneWithWhereWithoutConversationsInput, Prisma.BranchUpdateWithoutConversationsInput>, Prisma.BranchUncheckedUpdateWithoutConversationsInput>
 }
 
 export type BranchCreateNestedOneWithoutTeachingEnrollmentsInput = {
@@ -828,6 +1124,198 @@ export type BranchUpdateOneRequiredWithoutIntegrationEndpointsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.BranchUpdateToOneWithWhereWithoutIntegrationEndpointsInput, Prisma.BranchUpdateWithoutIntegrationEndpointsInput>, Prisma.BranchUncheckedUpdateWithoutIntegrationEndpointsInput>
 }
 
+export type BranchCreateNestedOneWithoutInboundEventsInput = {
+  create?: Prisma.XOR<Prisma.BranchCreateWithoutInboundEventsInput, Prisma.BranchUncheckedCreateWithoutInboundEventsInput>
+  connectOrCreate?: Prisma.BranchCreateOrConnectWithoutInboundEventsInput
+  connect?: Prisma.BranchWhereUniqueInput
+}
+
+export type BranchUpdateOneWithoutInboundEventsNestedInput = {
+  create?: Prisma.XOR<Prisma.BranchCreateWithoutInboundEventsInput, Prisma.BranchUncheckedCreateWithoutInboundEventsInput>
+  connectOrCreate?: Prisma.BranchCreateOrConnectWithoutInboundEventsInput
+  upsert?: Prisma.BranchUpsertWithoutInboundEventsInput
+  disconnect?: Prisma.BranchWhereInput | boolean
+  delete?: Prisma.BranchWhereInput | boolean
+  connect?: Prisma.BranchWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.BranchUpdateToOneWithWhereWithoutInboundEventsInput, Prisma.BranchUpdateWithoutInboundEventsInput>, Prisma.BranchUncheckedUpdateWithoutInboundEventsInput>
+}
+
+export type BranchCreateWithoutLetterheadFileInput = {
+  id?: string
+  branchCode: string
+  name: string
+  phone?: string | null
+  email?: string | null
+  addressLine1?: string | null
+  addressLine2?: string | null
+  city?: string | null
+  state?: string | null
+  postalCode?: string | null
+  gstin?: string | null
+  invoicePrefix?: string | null
+  isActive?: boolean
+  deactivatedAt?: Date | string | null
+  deactivationReason?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deactivatedBy?: Prisma.UserCreateNestedOneWithoutBranchesDeactivatedInput
+  primaryUsers?: Prisma.UserCreateNestedManyWithoutBranchInput
+  userAccess?: Prisma.UserBranchAccessCreateNestedManyWithoutBranchInput
+  leads?: Prisma.LeadCreateNestedManyWithoutBranchInput
+  registrations?: Prisma.RegistrationCreateNestedManyWithoutBranchInput
+  applications?: Prisma.ApplicationCreateNestedManyWithoutBranchInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutBranchInput
+  expenses?: Prisma.ExpenseCreateNestedManyWithoutBranchInput
+  financialEntries?: Prisma.FinancialEntryCreateNestedManyWithoutBranchInput
+  conversations?: Prisma.ConversationCreateNestedManyWithoutBranchInput
+  inboundEvents?: Prisma.InboundEventCreateNestedManyWithoutBranchInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutBranchInput
+  tasks?: Prisma.TaskCreateNestedManyWithoutBranchInput
+  officeReports?: Prisma.OfficeDailyReportCreateNestedManyWithoutBranchInput
+  employeeCompensations?: Prisma.EmployeeCompensationCreateNestedManyWithoutBranchInput
+  teachingEnrollments?: Prisma.TeachingEnrollmentCreateNestedManyWithoutBranchInput
+  employeeAttendance?: Prisma.EmployeeAttendanceCreateNestedManyWithoutBranchInput
+  payrollEntries?: Prisma.PayrollEntryCreateNestedManyWithoutBranchInput
+  clients?: Prisma.ClientCreateNestedManyWithoutBranchInput
+  integrationEndpoints?: Prisma.BranchIntegrationEndpointCreateNestedManyWithoutBranchInput
+}
+
+export type BranchUncheckedCreateWithoutLetterheadFileInput = {
+  id?: string
+  branchCode: string
+  name: string
+  phone?: string | null
+  email?: string | null
+  addressLine1?: string | null
+  addressLine2?: string | null
+  city?: string | null
+  state?: string | null
+  postalCode?: string | null
+  gstin?: string | null
+  invoicePrefix?: string | null
+  isActive?: boolean
+  deactivatedAt?: Date | string | null
+  deactivatedById?: string | null
+  deactivationReason?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  primaryUsers?: Prisma.UserUncheckedCreateNestedManyWithoutBranchInput
+  userAccess?: Prisma.UserBranchAccessUncheckedCreateNestedManyWithoutBranchInput
+  leads?: Prisma.LeadUncheckedCreateNestedManyWithoutBranchInput
+  registrations?: Prisma.RegistrationUncheckedCreateNestedManyWithoutBranchInput
+  applications?: Prisma.ApplicationUncheckedCreateNestedManyWithoutBranchInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutBranchInput
+  expenses?: Prisma.ExpenseUncheckedCreateNestedManyWithoutBranchInput
+  financialEntries?: Prisma.FinancialEntryUncheckedCreateNestedManyWithoutBranchInput
+  conversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutBranchInput
+  inboundEvents?: Prisma.InboundEventUncheckedCreateNestedManyWithoutBranchInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutBranchInput
+  tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutBranchInput
+  officeReports?: Prisma.OfficeDailyReportUncheckedCreateNestedManyWithoutBranchInput
+  employeeCompensations?: Prisma.EmployeeCompensationUncheckedCreateNestedManyWithoutBranchInput
+  teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutBranchInput
+  employeeAttendance?: Prisma.EmployeeAttendanceUncheckedCreateNestedManyWithoutBranchInput
+  payrollEntries?: Prisma.PayrollEntryUncheckedCreateNestedManyWithoutBranchInput
+  clients?: Prisma.ClientUncheckedCreateNestedManyWithoutBranchInput
+  integrationEndpoints?: Prisma.BranchIntegrationEndpointUncheckedCreateNestedManyWithoutBranchInput
+}
+
+export type BranchCreateOrConnectWithoutLetterheadFileInput = {
+  where: Prisma.BranchWhereUniqueInput
+  create: Prisma.XOR<Prisma.BranchCreateWithoutLetterheadFileInput, Prisma.BranchUncheckedCreateWithoutLetterheadFileInput>
+}
+
+export type BranchUpsertWithoutLetterheadFileInput = {
+  update: Prisma.XOR<Prisma.BranchUpdateWithoutLetterheadFileInput, Prisma.BranchUncheckedUpdateWithoutLetterheadFileInput>
+  create: Prisma.XOR<Prisma.BranchCreateWithoutLetterheadFileInput, Prisma.BranchUncheckedCreateWithoutLetterheadFileInput>
+  where?: Prisma.BranchWhereInput
+}
+
+export type BranchUpdateToOneWithWhereWithoutLetterheadFileInput = {
+  where?: Prisma.BranchWhereInput
+  data: Prisma.XOR<Prisma.BranchUpdateWithoutLetterheadFileInput, Prisma.BranchUncheckedUpdateWithoutLetterheadFileInput>
+}
+
+export type BranchUpdateWithoutLetterheadFileInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  branchCode?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressLine1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressLine2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gstin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  invoicePrefix?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deactivationReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deactivatedBy?: Prisma.UserUpdateOneWithoutBranchesDeactivatedNestedInput
+  primaryUsers?: Prisma.UserUpdateManyWithoutBranchNestedInput
+  userAccess?: Prisma.UserBranchAccessUpdateManyWithoutBranchNestedInput
+  leads?: Prisma.LeadUpdateManyWithoutBranchNestedInput
+  registrations?: Prisma.RegistrationUpdateManyWithoutBranchNestedInput
+  applications?: Prisma.ApplicationUpdateManyWithoutBranchNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutBranchNestedInput
+  expenses?: Prisma.ExpenseUpdateManyWithoutBranchNestedInput
+  financialEntries?: Prisma.FinancialEntryUpdateManyWithoutBranchNestedInput
+  conversations?: Prisma.ConversationUpdateManyWithoutBranchNestedInput
+  inboundEvents?: Prisma.InboundEventUpdateManyWithoutBranchNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutBranchNestedInput
+  tasks?: Prisma.TaskUpdateManyWithoutBranchNestedInput
+  officeReports?: Prisma.OfficeDailyReportUpdateManyWithoutBranchNestedInput
+  employeeCompensations?: Prisma.EmployeeCompensationUpdateManyWithoutBranchNestedInput
+  teachingEnrollments?: Prisma.TeachingEnrollmentUpdateManyWithoutBranchNestedInput
+  employeeAttendance?: Prisma.EmployeeAttendanceUpdateManyWithoutBranchNestedInput
+  payrollEntries?: Prisma.PayrollEntryUpdateManyWithoutBranchNestedInput
+  clients?: Prisma.ClientUpdateManyWithoutBranchNestedInput
+  integrationEndpoints?: Prisma.BranchIntegrationEndpointUpdateManyWithoutBranchNestedInput
+}
+
+export type BranchUncheckedUpdateWithoutLetterheadFileInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  branchCode?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressLine1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressLine2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gstin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  invoicePrefix?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deactivatedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deactivationReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  primaryUsers?: Prisma.UserUncheckedUpdateManyWithoutBranchNestedInput
+  userAccess?: Prisma.UserBranchAccessUncheckedUpdateManyWithoutBranchNestedInput
+  leads?: Prisma.LeadUncheckedUpdateManyWithoutBranchNestedInput
+  registrations?: Prisma.RegistrationUncheckedUpdateManyWithoutBranchNestedInput
+  applications?: Prisma.ApplicationUncheckedUpdateManyWithoutBranchNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutBranchNestedInput
+  expenses?: Prisma.ExpenseUncheckedUpdateManyWithoutBranchNestedInput
+  financialEntries?: Prisma.FinancialEntryUncheckedUpdateManyWithoutBranchNestedInput
+  conversations?: Prisma.ConversationUncheckedUpdateManyWithoutBranchNestedInput
+  inboundEvents?: Prisma.InboundEventUncheckedUpdateManyWithoutBranchNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutBranchNestedInput
+  tasks?: Prisma.TaskUncheckedUpdateManyWithoutBranchNestedInput
+  officeReports?: Prisma.OfficeDailyReportUncheckedUpdateManyWithoutBranchNestedInput
+  employeeCompensations?: Prisma.EmployeeCompensationUncheckedUpdateManyWithoutBranchNestedInput
+  teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutBranchNestedInput
+  employeeAttendance?: Prisma.EmployeeAttendanceUncheckedUpdateManyWithoutBranchNestedInput
+  payrollEntries?: Prisma.PayrollEntryUncheckedUpdateManyWithoutBranchNestedInput
+  clients?: Prisma.ClientUncheckedUpdateManyWithoutBranchNestedInput
+  integrationEndpoints?: Prisma.BranchIntegrationEndpointUncheckedUpdateManyWithoutBranchNestedInput
+}
+
 export type BranchCreateWithoutUserAccessInput = {
   id?: string
   branchCode: string
@@ -839,9 +1327,15 @@ export type BranchCreateWithoutUserAccessInput = {
   city?: string | null
   state?: string | null
   postalCode?: string | null
+  gstin?: string | null
+  invoicePrefix?: string | null
   isActive?: boolean
+  deactivatedAt?: Date | string | null
+  deactivationReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  letterheadFile?: Prisma.StoredFileCreateNestedOneWithoutBranchLetterheadInput
+  deactivatedBy?: Prisma.UserCreateNestedOneWithoutBranchesDeactivatedInput
   primaryUsers?: Prisma.UserCreateNestedManyWithoutBranchInput
   leads?: Prisma.LeadCreateNestedManyWithoutBranchInput
   registrations?: Prisma.RegistrationCreateNestedManyWithoutBranchInput
@@ -849,8 +1343,12 @@ export type BranchCreateWithoutUserAccessInput = {
   invoices?: Prisma.InvoiceCreateNestedManyWithoutBranchInput
   expenses?: Prisma.ExpenseCreateNestedManyWithoutBranchInput
   financialEntries?: Prisma.FinancialEntryCreateNestedManyWithoutBranchInput
-  whatsappConversations?: Prisma.WhatsAppConversationCreateNestedManyWithoutBranchInput
+  conversations?: Prisma.ConversationCreateNestedManyWithoutBranchInput
+  inboundEvents?: Prisma.InboundEventCreateNestedManyWithoutBranchInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutBranchInput
   tasks?: Prisma.TaskCreateNestedManyWithoutBranchInput
+  officeReports?: Prisma.OfficeDailyReportCreateNestedManyWithoutBranchInput
+  employeeCompensations?: Prisma.EmployeeCompensationCreateNestedManyWithoutBranchInput
   teachingEnrollments?: Prisma.TeachingEnrollmentCreateNestedManyWithoutBranchInput
   employeeAttendance?: Prisma.EmployeeAttendanceCreateNestedManyWithoutBranchInput
   payrollEntries?: Prisma.PayrollEntryCreateNestedManyWithoutBranchInput
@@ -869,7 +1367,13 @@ export type BranchUncheckedCreateWithoutUserAccessInput = {
   city?: string | null
   state?: string | null
   postalCode?: string | null
+  gstin?: string | null
+  invoicePrefix?: string | null
+  letterheadFileId?: string | null
   isActive?: boolean
+  deactivatedAt?: Date | string | null
+  deactivatedById?: string | null
+  deactivationReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   primaryUsers?: Prisma.UserUncheckedCreateNestedManyWithoutBranchInput
@@ -879,8 +1383,12 @@ export type BranchUncheckedCreateWithoutUserAccessInput = {
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutBranchInput
   expenses?: Prisma.ExpenseUncheckedCreateNestedManyWithoutBranchInput
   financialEntries?: Prisma.FinancialEntryUncheckedCreateNestedManyWithoutBranchInput
-  whatsappConversations?: Prisma.WhatsAppConversationUncheckedCreateNestedManyWithoutBranchInput
+  conversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutBranchInput
+  inboundEvents?: Prisma.InboundEventUncheckedCreateNestedManyWithoutBranchInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutBranchInput
   tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutBranchInput
+  officeReports?: Prisma.OfficeDailyReportUncheckedCreateNestedManyWithoutBranchInput
+  employeeCompensations?: Prisma.EmployeeCompensationUncheckedCreateNestedManyWithoutBranchInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutBranchInput
   employeeAttendance?: Prisma.EmployeeAttendanceUncheckedCreateNestedManyWithoutBranchInput
   payrollEntries?: Prisma.PayrollEntryUncheckedCreateNestedManyWithoutBranchInput
@@ -915,9 +1423,15 @@ export type BranchUpdateWithoutUserAccessInput = {
   city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gstin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  invoicePrefix?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deactivationReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  letterheadFile?: Prisma.StoredFileUpdateOneWithoutBranchLetterheadNestedInput
+  deactivatedBy?: Prisma.UserUpdateOneWithoutBranchesDeactivatedNestedInput
   primaryUsers?: Prisma.UserUpdateManyWithoutBranchNestedInput
   leads?: Prisma.LeadUpdateManyWithoutBranchNestedInput
   registrations?: Prisma.RegistrationUpdateManyWithoutBranchNestedInput
@@ -925,8 +1439,12 @@ export type BranchUpdateWithoutUserAccessInput = {
   invoices?: Prisma.InvoiceUpdateManyWithoutBranchNestedInput
   expenses?: Prisma.ExpenseUpdateManyWithoutBranchNestedInput
   financialEntries?: Prisma.FinancialEntryUpdateManyWithoutBranchNestedInput
-  whatsappConversations?: Prisma.WhatsAppConversationUpdateManyWithoutBranchNestedInput
+  conversations?: Prisma.ConversationUpdateManyWithoutBranchNestedInput
+  inboundEvents?: Prisma.InboundEventUpdateManyWithoutBranchNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutBranchNestedInput
   tasks?: Prisma.TaskUpdateManyWithoutBranchNestedInput
+  officeReports?: Prisma.OfficeDailyReportUpdateManyWithoutBranchNestedInput
+  employeeCompensations?: Prisma.EmployeeCompensationUpdateManyWithoutBranchNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUpdateManyWithoutBranchNestedInput
   employeeAttendance?: Prisma.EmployeeAttendanceUpdateManyWithoutBranchNestedInput
   payrollEntries?: Prisma.PayrollEntryUpdateManyWithoutBranchNestedInput
@@ -945,7 +1463,13 @@ export type BranchUncheckedUpdateWithoutUserAccessInput = {
   city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gstin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  invoicePrefix?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  letterheadFileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deactivatedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deactivationReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   primaryUsers?: Prisma.UserUncheckedUpdateManyWithoutBranchNestedInput
@@ -955,8 +1479,12 @@ export type BranchUncheckedUpdateWithoutUserAccessInput = {
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutBranchNestedInput
   expenses?: Prisma.ExpenseUncheckedUpdateManyWithoutBranchNestedInput
   financialEntries?: Prisma.FinancialEntryUncheckedUpdateManyWithoutBranchNestedInput
-  whatsappConversations?: Prisma.WhatsAppConversationUncheckedUpdateManyWithoutBranchNestedInput
+  conversations?: Prisma.ConversationUncheckedUpdateManyWithoutBranchNestedInput
+  inboundEvents?: Prisma.InboundEventUncheckedUpdateManyWithoutBranchNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutBranchNestedInput
   tasks?: Prisma.TaskUncheckedUpdateManyWithoutBranchNestedInput
+  officeReports?: Prisma.OfficeDailyReportUncheckedUpdateManyWithoutBranchNestedInput
+  employeeCompensations?: Prisma.EmployeeCompensationUncheckedUpdateManyWithoutBranchNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutBranchNestedInput
   employeeAttendance?: Prisma.EmployeeAttendanceUncheckedUpdateManyWithoutBranchNestedInput
   payrollEntries?: Prisma.PayrollEntryUncheckedUpdateManyWithoutBranchNestedInput
@@ -975,9 +1503,15 @@ export type BranchCreateWithoutPrimaryUsersInput = {
   city?: string | null
   state?: string | null
   postalCode?: string | null
+  gstin?: string | null
+  invoicePrefix?: string | null
   isActive?: boolean
+  deactivatedAt?: Date | string | null
+  deactivationReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  letterheadFile?: Prisma.StoredFileCreateNestedOneWithoutBranchLetterheadInput
+  deactivatedBy?: Prisma.UserCreateNestedOneWithoutBranchesDeactivatedInput
   userAccess?: Prisma.UserBranchAccessCreateNestedManyWithoutBranchInput
   leads?: Prisma.LeadCreateNestedManyWithoutBranchInput
   registrations?: Prisma.RegistrationCreateNestedManyWithoutBranchInput
@@ -985,8 +1519,12 @@ export type BranchCreateWithoutPrimaryUsersInput = {
   invoices?: Prisma.InvoiceCreateNestedManyWithoutBranchInput
   expenses?: Prisma.ExpenseCreateNestedManyWithoutBranchInput
   financialEntries?: Prisma.FinancialEntryCreateNestedManyWithoutBranchInput
-  whatsappConversations?: Prisma.WhatsAppConversationCreateNestedManyWithoutBranchInput
+  conversations?: Prisma.ConversationCreateNestedManyWithoutBranchInput
+  inboundEvents?: Prisma.InboundEventCreateNestedManyWithoutBranchInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutBranchInput
   tasks?: Prisma.TaskCreateNestedManyWithoutBranchInput
+  officeReports?: Prisma.OfficeDailyReportCreateNestedManyWithoutBranchInput
+  employeeCompensations?: Prisma.EmployeeCompensationCreateNestedManyWithoutBranchInput
   teachingEnrollments?: Prisma.TeachingEnrollmentCreateNestedManyWithoutBranchInput
   employeeAttendance?: Prisma.EmployeeAttendanceCreateNestedManyWithoutBranchInput
   payrollEntries?: Prisma.PayrollEntryCreateNestedManyWithoutBranchInput
@@ -1005,7 +1543,13 @@ export type BranchUncheckedCreateWithoutPrimaryUsersInput = {
   city?: string | null
   state?: string | null
   postalCode?: string | null
+  gstin?: string | null
+  invoicePrefix?: string | null
+  letterheadFileId?: string | null
   isActive?: boolean
+  deactivatedAt?: Date | string | null
+  deactivatedById?: string | null
+  deactivationReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   userAccess?: Prisma.UserBranchAccessUncheckedCreateNestedManyWithoutBranchInput
@@ -1015,8 +1559,12 @@ export type BranchUncheckedCreateWithoutPrimaryUsersInput = {
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutBranchInput
   expenses?: Prisma.ExpenseUncheckedCreateNestedManyWithoutBranchInput
   financialEntries?: Prisma.FinancialEntryUncheckedCreateNestedManyWithoutBranchInput
-  whatsappConversations?: Prisma.WhatsAppConversationUncheckedCreateNestedManyWithoutBranchInput
+  conversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutBranchInput
+  inboundEvents?: Prisma.InboundEventUncheckedCreateNestedManyWithoutBranchInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutBranchInput
   tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutBranchInput
+  officeReports?: Prisma.OfficeDailyReportUncheckedCreateNestedManyWithoutBranchInput
+  employeeCompensations?: Prisma.EmployeeCompensationUncheckedCreateNestedManyWithoutBranchInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutBranchInput
   employeeAttendance?: Prisma.EmployeeAttendanceUncheckedCreateNestedManyWithoutBranchInput
   payrollEntries?: Prisma.PayrollEntryUncheckedCreateNestedManyWithoutBranchInput
@@ -1027,6 +1575,96 @@ export type BranchUncheckedCreateWithoutPrimaryUsersInput = {
 export type BranchCreateOrConnectWithoutPrimaryUsersInput = {
   where: Prisma.BranchWhereUniqueInput
   create: Prisma.XOR<Prisma.BranchCreateWithoutPrimaryUsersInput, Prisma.BranchUncheckedCreateWithoutPrimaryUsersInput>
+}
+
+export type BranchCreateWithoutDeactivatedByInput = {
+  id?: string
+  branchCode: string
+  name: string
+  phone?: string | null
+  email?: string | null
+  addressLine1?: string | null
+  addressLine2?: string | null
+  city?: string | null
+  state?: string | null
+  postalCode?: string | null
+  gstin?: string | null
+  invoicePrefix?: string | null
+  isActive?: boolean
+  deactivatedAt?: Date | string | null
+  deactivationReason?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  letterheadFile?: Prisma.StoredFileCreateNestedOneWithoutBranchLetterheadInput
+  primaryUsers?: Prisma.UserCreateNestedManyWithoutBranchInput
+  userAccess?: Prisma.UserBranchAccessCreateNestedManyWithoutBranchInput
+  leads?: Prisma.LeadCreateNestedManyWithoutBranchInput
+  registrations?: Prisma.RegistrationCreateNestedManyWithoutBranchInput
+  applications?: Prisma.ApplicationCreateNestedManyWithoutBranchInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutBranchInput
+  expenses?: Prisma.ExpenseCreateNestedManyWithoutBranchInput
+  financialEntries?: Prisma.FinancialEntryCreateNestedManyWithoutBranchInput
+  conversations?: Prisma.ConversationCreateNestedManyWithoutBranchInput
+  inboundEvents?: Prisma.InboundEventCreateNestedManyWithoutBranchInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutBranchInput
+  tasks?: Prisma.TaskCreateNestedManyWithoutBranchInput
+  officeReports?: Prisma.OfficeDailyReportCreateNestedManyWithoutBranchInput
+  employeeCompensations?: Prisma.EmployeeCompensationCreateNestedManyWithoutBranchInput
+  teachingEnrollments?: Prisma.TeachingEnrollmentCreateNestedManyWithoutBranchInput
+  employeeAttendance?: Prisma.EmployeeAttendanceCreateNestedManyWithoutBranchInput
+  payrollEntries?: Prisma.PayrollEntryCreateNestedManyWithoutBranchInput
+  clients?: Prisma.ClientCreateNestedManyWithoutBranchInput
+  integrationEndpoints?: Prisma.BranchIntegrationEndpointCreateNestedManyWithoutBranchInput
+}
+
+export type BranchUncheckedCreateWithoutDeactivatedByInput = {
+  id?: string
+  branchCode: string
+  name: string
+  phone?: string | null
+  email?: string | null
+  addressLine1?: string | null
+  addressLine2?: string | null
+  city?: string | null
+  state?: string | null
+  postalCode?: string | null
+  gstin?: string | null
+  invoicePrefix?: string | null
+  letterheadFileId?: string | null
+  isActive?: boolean
+  deactivatedAt?: Date | string | null
+  deactivationReason?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  primaryUsers?: Prisma.UserUncheckedCreateNestedManyWithoutBranchInput
+  userAccess?: Prisma.UserBranchAccessUncheckedCreateNestedManyWithoutBranchInput
+  leads?: Prisma.LeadUncheckedCreateNestedManyWithoutBranchInput
+  registrations?: Prisma.RegistrationUncheckedCreateNestedManyWithoutBranchInput
+  applications?: Prisma.ApplicationUncheckedCreateNestedManyWithoutBranchInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutBranchInput
+  expenses?: Prisma.ExpenseUncheckedCreateNestedManyWithoutBranchInput
+  financialEntries?: Prisma.FinancialEntryUncheckedCreateNestedManyWithoutBranchInput
+  conversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutBranchInput
+  inboundEvents?: Prisma.InboundEventUncheckedCreateNestedManyWithoutBranchInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutBranchInput
+  tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutBranchInput
+  officeReports?: Prisma.OfficeDailyReportUncheckedCreateNestedManyWithoutBranchInput
+  employeeCompensations?: Prisma.EmployeeCompensationUncheckedCreateNestedManyWithoutBranchInput
+  teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutBranchInput
+  employeeAttendance?: Prisma.EmployeeAttendanceUncheckedCreateNestedManyWithoutBranchInput
+  payrollEntries?: Prisma.PayrollEntryUncheckedCreateNestedManyWithoutBranchInput
+  clients?: Prisma.ClientUncheckedCreateNestedManyWithoutBranchInput
+  integrationEndpoints?: Prisma.BranchIntegrationEndpointUncheckedCreateNestedManyWithoutBranchInput
+}
+
+export type BranchCreateOrConnectWithoutDeactivatedByInput = {
+  where: Prisma.BranchWhereUniqueInput
+  create: Prisma.XOR<Prisma.BranchCreateWithoutDeactivatedByInput, Prisma.BranchUncheckedCreateWithoutDeactivatedByInput>
+}
+
+export type BranchCreateManyDeactivatedByInputEnvelope = {
+  data: Prisma.BranchCreateManyDeactivatedByInput | Prisma.BranchCreateManyDeactivatedByInput[]
+  skipDuplicates?: boolean
 }
 
 export type BranchUpsertWithoutPrimaryUsersInput = {
@@ -1051,9 +1689,15 @@ export type BranchUpdateWithoutPrimaryUsersInput = {
   city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gstin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  invoicePrefix?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deactivationReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  letterheadFile?: Prisma.StoredFileUpdateOneWithoutBranchLetterheadNestedInput
+  deactivatedBy?: Prisma.UserUpdateOneWithoutBranchesDeactivatedNestedInput
   userAccess?: Prisma.UserBranchAccessUpdateManyWithoutBranchNestedInput
   leads?: Prisma.LeadUpdateManyWithoutBranchNestedInput
   registrations?: Prisma.RegistrationUpdateManyWithoutBranchNestedInput
@@ -1061,8 +1705,12 @@ export type BranchUpdateWithoutPrimaryUsersInput = {
   invoices?: Prisma.InvoiceUpdateManyWithoutBranchNestedInput
   expenses?: Prisma.ExpenseUpdateManyWithoutBranchNestedInput
   financialEntries?: Prisma.FinancialEntryUpdateManyWithoutBranchNestedInput
-  whatsappConversations?: Prisma.WhatsAppConversationUpdateManyWithoutBranchNestedInput
+  conversations?: Prisma.ConversationUpdateManyWithoutBranchNestedInput
+  inboundEvents?: Prisma.InboundEventUpdateManyWithoutBranchNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutBranchNestedInput
   tasks?: Prisma.TaskUpdateManyWithoutBranchNestedInput
+  officeReports?: Prisma.OfficeDailyReportUpdateManyWithoutBranchNestedInput
+  employeeCompensations?: Prisma.EmployeeCompensationUpdateManyWithoutBranchNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUpdateManyWithoutBranchNestedInput
   employeeAttendance?: Prisma.EmployeeAttendanceUpdateManyWithoutBranchNestedInput
   payrollEntries?: Prisma.PayrollEntryUpdateManyWithoutBranchNestedInput
@@ -1081,7 +1729,13 @@ export type BranchUncheckedUpdateWithoutPrimaryUsersInput = {
   city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gstin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  invoicePrefix?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  letterheadFileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deactivatedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deactivationReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   userAccess?: Prisma.UserBranchAccessUncheckedUpdateManyWithoutBranchNestedInput
@@ -1091,8 +1745,229 @@ export type BranchUncheckedUpdateWithoutPrimaryUsersInput = {
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutBranchNestedInput
   expenses?: Prisma.ExpenseUncheckedUpdateManyWithoutBranchNestedInput
   financialEntries?: Prisma.FinancialEntryUncheckedUpdateManyWithoutBranchNestedInput
-  whatsappConversations?: Prisma.WhatsAppConversationUncheckedUpdateManyWithoutBranchNestedInput
+  conversations?: Prisma.ConversationUncheckedUpdateManyWithoutBranchNestedInput
+  inboundEvents?: Prisma.InboundEventUncheckedUpdateManyWithoutBranchNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutBranchNestedInput
   tasks?: Prisma.TaskUncheckedUpdateManyWithoutBranchNestedInput
+  officeReports?: Prisma.OfficeDailyReportUncheckedUpdateManyWithoutBranchNestedInput
+  employeeCompensations?: Prisma.EmployeeCompensationUncheckedUpdateManyWithoutBranchNestedInput
+  teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutBranchNestedInput
+  employeeAttendance?: Prisma.EmployeeAttendanceUncheckedUpdateManyWithoutBranchNestedInput
+  payrollEntries?: Prisma.PayrollEntryUncheckedUpdateManyWithoutBranchNestedInput
+  clients?: Prisma.ClientUncheckedUpdateManyWithoutBranchNestedInput
+  integrationEndpoints?: Prisma.BranchIntegrationEndpointUncheckedUpdateManyWithoutBranchNestedInput
+}
+
+export type BranchUpsertWithWhereUniqueWithoutDeactivatedByInput = {
+  where: Prisma.BranchWhereUniqueInput
+  update: Prisma.XOR<Prisma.BranchUpdateWithoutDeactivatedByInput, Prisma.BranchUncheckedUpdateWithoutDeactivatedByInput>
+  create: Prisma.XOR<Prisma.BranchCreateWithoutDeactivatedByInput, Prisma.BranchUncheckedCreateWithoutDeactivatedByInput>
+}
+
+export type BranchUpdateWithWhereUniqueWithoutDeactivatedByInput = {
+  where: Prisma.BranchWhereUniqueInput
+  data: Prisma.XOR<Prisma.BranchUpdateWithoutDeactivatedByInput, Prisma.BranchUncheckedUpdateWithoutDeactivatedByInput>
+}
+
+export type BranchUpdateManyWithWhereWithoutDeactivatedByInput = {
+  where: Prisma.BranchScalarWhereInput
+  data: Prisma.XOR<Prisma.BranchUpdateManyMutationInput, Prisma.BranchUncheckedUpdateManyWithoutDeactivatedByInput>
+}
+
+export type BranchScalarWhereInput = {
+  AND?: Prisma.BranchScalarWhereInput | Prisma.BranchScalarWhereInput[]
+  OR?: Prisma.BranchScalarWhereInput[]
+  NOT?: Prisma.BranchScalarWhereInput | Prisma.BranchScalarWhereInput[]
+  id?: Prisma.StringFilter<"Branch"> | string
+  branchCode?: Prisma.StringFilter<"Branch"> | string
+  name?: Prisma.StringFilter<"Branch"> | string
+  phone?: Prisma.StringNullableFilter<"Branch"> | string | null
+  email?: Prisma.StringNullableFilter<"Branch"> | string | null
+  addressLine1?: Prisma.StringNullableFilter<"Branch"> | string | null
+  addressLine2?: Prisma.StringNullableFilter<"Branch"> | string | null
+  city?: Prisma.StringNullableFilter<"Branch"> | string | null
+  state?: Prisma.StringNullableFilter<"Branch"> | string | null
+  postalCode?: Prisma.StringNullableFilter<"Branch"> | string | null
+  gstin?: Prisma.StringNullableFilter<"Branch"> | string | null
+  invoicePrefix?: Prisma.StringNullableFilter<"Branch"> | string | null
+  letterheadFileId?: Prisma.StringNullableFilter<"Branch"> | string | null
+  isActive?: Prisma.BoolFilter<"Branch"> | boolean
+  deactivatedAt?: Prisma.DateTimeNullableFilter<"Branch"> | Date | string | null
+  deactivatedById?: Prisma.StringNullableFilter<"Branch"> | string | null
+  deactivationReason?: Prisma.StringNullableFilter<"Branch"> | string | null
+  createdAt?: Prisma.DateTimeFilter<"Branch"> | Date | string
+  updatedAt?: Prisma.DateTimeFilter<"Branch"> | Date | string
+}
+
+export type BranchCreateWithoutEmployeeCompensationsInput = {
+  id?: string
+  branchCode: string
+  name: string
+  phone?: string | null
+  email?: string | null
+  addressLine1?: string | null
+  addressLine2?: string | null
+  city?: string | null
+  state?: string | null
+  postalCode?: string | null
+  gstin?: string | null
+  invoicePrefix?: string | null
+  isActive?: boolean
+  deactivatedAt?: Date | string | null
+  deactivationReason?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  letterheadFile?: Prisma.StoredFileCreateNestedOneWithoutBranchLetterheadInput
+  deactivatedBy?: Prisma.UserCreateNestedOneWithoutBranchesDeactivatedInput
+  primaryUsers?: Prisma.UserCreateNestedManyWithoutBranchInput
+  userAccess?: Prisma.UserBranchAccessCreateNestedManyWithoutBranchInput
+  leads?: Prisma.LeadCreateNestedManyWithoutBranchInput
+  registrations?: Prisma.RegistrationCreateNestedManyWithoutBranchInput
+  applications?: Prisma.ApplicationCreateNestedManyWithoutBranchInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutBranchInput
+  expenses?: Prisma.ExpenseCreateNestedManyWithoutBranchInput
+  financialEntries?: Prisma.FinancialEntryCreateNestedManyWithoutBranchInput
+  conversations?: Prisma.ConversationCreateNestedManyWithoutBranchInput
+  inboundEvents?: Prisma.InboundEventCreateNestedManyWithoutBranchInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutBranchInput
+  tasks?: Prisma.TaskCreateNestedManyWithoutBranchInput
+  officeReports?: Prisma.OfficeDailyReportCreateNestedManyWithoutBranchInput
+  teachingEnrollments?: Prisma.TeachingEnrollmentCreateNestedManyWithoutBranchInput
+  employeeAttendance?: Prisma.EmployeeAttendanceCreateNestedManyWithoutBranchInput
+  payrollEntries?: Prisma.PayrollEntryCreateNestedManyWithoutBranchInput
+  clients?: Prisma.ClientCreateNestedManyWithoutBranchInput
+  integrationEndpoints?: Prisma.BranchIntegrationEndpointCreateNestedManyWithoutBranchInput
+}
+
+export type BranchUncheckedCreateWithoutEmployeeCompensationsInput = {
+  id?: string
+  branchCode: string
+  name: string
+  phone?: string | null
+  email?: string | null
+  addressLine1?: string | null
+  addressLine2?: string | null
+  city?: string | null
+  state?: string | null
+  postalCode?: string | null
+  gstin?: string | null
+  invoicePrefix?: string | null
+  letterheadFileId?: string | null
+  isActive?: boolean
+  deactivatedAt?: Date | string | null
+  deactivatedById?: string | null
+  deactivationReason?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  primaryUsers?: Prisma.UserUncheckedCreateNestedManyWithoutBranchInput
+  userAccess?: Prisma.UserBranchAccessUncheckedCreateNestedManyWithoutBranchInput
+  leads?: Prisma.LeadUncheckedCreateNestedManyWithoutBranchInput
+  registrations?: Prisma.RegistrationUncheckedCreateNestedManyWithoutBranchInput
+  applications?: Prisma.ApplicationUncheckedCreateNestedManyWithoutBranchInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutBranchInput
+  expenses?: Prisma.ExpenseUncheckedCreateNestedManyWithoutBranchInput
+  financialEntries?: Prisma.FinancialEntryUncheckedCreateNestedManyWithoutBranchInput
+  conversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutBranchInput
+  inboundEvents?: Prisma.InboundEventUncheckedCreateNestedManyWithoutBranchInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutBranchInput
+  tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutBranchInput
+  officeReports?: Prisma.OfficeDailyReportUncheckedCreateNestedManyWithoutBranchInput
+  teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutBranchInput
+  employeeAttendance?: Prisma.EmployeeAttendanceUncheckedCreateNestedManyWithoutBranchInput
+  payrollEntries?: Prisma.PayrollEntryUncheckedCreateNestedManyWithoutBranchInput
+  clients?: Prisma.ClientUncheckedCreateNestedManyWithoutBranchInput
+  integrationEndpoints?: Prisma.BranchIntegrationEndpointUncheckedCreateNestedManyWithoutBranchInput
+}
+
+export type BranchCreateOrConnectWithoutEmployeeCompensationsInput = {
+  where: Prisma.BranchWhereUniqueInput
+  create: Prisma.XOR<Prisma.BranchCreateWithoutEmployeeCompensationsInput, Prisma.BranchUncheckedCreateWithoutEmployeeCompensationsInput>
+}
+
+export type BranchUpsertWithoutEmployeeCompensationsInput = {
+  update: Prisma.XOR<Prisma.BranchUpdateWithoutEmployeeCompensationsInput, Prisma.BranchUncheckedUpdateWithoutEmployeeCompensationsInput>
+  create: Prisma.XOR<Prisma.BranchCreateWithoutEmployeeCompensationsInput, Prisma.BranchUncheckedCreateWithoutEmployeeCompensationsInput>
+  where?: Prisma.BranchWhereInput
+}
+
+export type BranchUpdateToOneWithWhereWithoutEmployeeCompensationsInput = {
+  where?: Prisma.BranchWhereInput
+  data: Prisma.XOR<Prisma.BranchUpdateWithoutEmployeeCompensationsInput, Prisma.BranchUncheckedUpdateWithoutEmployeeCompensationsInput>
+}
+
+export type BranchUpdateWithoutEmployeeCompensationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  branchCode?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressLine1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressLine2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gstin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  invoicePrefix?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deactivationReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  letterheadFile?: Prisma.StoredFileUpdateOneWithoutBranchLetterheadNestedInput
+  deactivatedBy?: Prisma.UserUpdateOneWithoutBranchesDeactivatedNestedInput
+  primaryUsers?: Prisma.UserUpdateManyWithoutBranchNestedInput
+  userAccess?: Prisma.UserBranchAccessUpdateManyWithoutBranchNestedInput
+  leads?: Prisma.LeadUpdateManyWithoutBranchNestedInput
+  registrations?: Prisma.RegistrationUpdateManyWithoutBranchNestedInput
+  applications?: Prisma.ApplicationUpdateManyWithoutBranchNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutBranchNestedInput
+  expenses?: Prisma.ExpenseUpdateManyWithoutBranchNestedInput
+  financialEntries?: Prisma.FinancialEntryUpdateManyWithoutBranchNestedInput
+  conversations?: Prisma.ConversationUpdateManyWithoutBranchNestedInput
+  inboundEvents?: Prisma.InboundEventUpdateManyWithoutBranchNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutBranchNestedInput
+  tasks?: Prisma.TaskUpdateManyWithoutBranchNestedInput
+  officeReports?: Prisma.OfficeDailyReportUpdateManyWithoutBranchNestedInput
+  teachingEnrollments?: Prisma.TeachingEnrollmentUpdateManyWithoutBranchNestedInput
+  employeeAttendance?: Prisma.EmployeeAttendanceUpdateManyWithoutBranchNestedInput
+  payrollEntries?: Prisma.PayrollEntryUpdateManyWithoutBranchNestedInput
+  clients?: Prisma.ClientUpdateManyWithoutBranchNestedInput
+  integrationEndpoints?: Prisma.BranchIntegrationEndpointUpdateManyWithoutBranchNestedInput
+}
+
+export type BranchUncheckedUpdateWithoutEmployeeCompensationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  branchCode?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressLine1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressLine2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gstin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  invoicePrefix?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  letterheadFileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deactivatedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deactivationReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  primaryUsers?: Prisma.UserUncheckedUpdateManyWithoutBranchNestedInput
+  userAccess?: Prisma.UserBranchAccessUncheckedUpdateManyWithoutBranchNestedInput
+  leads?: Prisma.LeadUncheckedUpdateManyWithoutBranchNestedInput
+  registrations?: Prisma.RegistrationUncheckedUpdateManyWithoutBranchNestedInput
+  applications?: Prisma.ApplicationUncheckedUpdateManyWithoutBranchNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutBranchNestedInput
+  expenses?: Prisma.ExpenseUncheckedUpdateManyWithoutBranchNestedInput
+  financialEntries?: Prisma.FinancialEntryUncheckedUpdateManyWithoutBranchNestedInput
+  conversations?: Prisma.ConversationUncheckedUpdateManyWithoutBranchNestedInput
+  inboundEvents?: Prisma.InboundEventUncheckedUpdateManyWithoutBranchNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutBranchNestedInput
+  tasks?: Prisma.TaskUncheckedUpdateManyWithoutBranchNestedInput
+  officeReports?: Prisma.OfficeDailyReportUncheckedUpdateManyWithoutBranchNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutBranchNestedInput
   employeeAttendance?: Prisma.EmployeeAttendanceUncheckedUpdateManyWithoutBranchNestedInput
   payrollEntries?: Prisma.PayrollEntryUncheckedUpdateManyWithoutBranchNestedInput
@@ -1111,9 +1986,15 @@ export type BranchCreateWithoutPayrollEntriesInput = {
   city?: string | null
   state?: string | null
   postalCode?: string | null
+  gstin?: string | null
+  invoicePrefix?: string | null
   isActive?: boolean
+  deactivatedAt?: Date | string | null
+  deactivationReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  letterheadFile?: Prisma.StoredFileCreateNestedOneWithoutBranchLetterheadInput
+  deactivatedBy?: Prisma.UserCreateNestedOneWithoutBranchesDeactivatedInput
   primaryUsers?: Prisma.UserCreateNestedManyWithoutBranchInput
   userAccess?: Prisma.UserBranchAccessCreateNestedManyWithoutBranchInput
   leads?: Prisma.LeadCreateNestedManyWithoutBranchInput
@@ -1122,8 +2003,12 @@ export type BranchCreateWithoutPayrollEntriesInput = {
   invoices?: Prisma.InvoiceCreateNestedManyWithoutBranchInput
   expenses?: Prisma.ExpenseCreateNestedManyWithoutBranchInput
   financialEntries?: Prisma.FinancialEntryCreateNestedManyWithoutBranchInput
-  whatsappConversations?: Prisma.WhatsAppConversationCreateNestedManyWithoutBranchInput
+  conversations?: Prisma.ConversationCreateNestedManyWithoutBranchInput
+  inboundEvents?: Prisma.InboundEventCreateNestedManyWithoutBranchInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutBranchInput
   tasks?: Prisma.TaskCreateNestedManyWithoutBranchInput
+  officeReports?: Prisma.OfficeDailyReportCreateNestedManyWithoutBranchInput
+  employeeCompensations?: Prisma.EmployeeCompensationCreateNestedManyWithoutBranchInput
   teachingEnrollments?: Prisma.TeachingEnrollmentCreateNestedManyWithoutBranchInput
   employeeAttendance?: Prisma.EmployeeAttendanceCreateNestedManyWithoutBranchInput
   clients?: Prisma.ClientCreateNestedManyWithoutBranchInput
@@ -1141,7 +2026,13 @@ export type BranchUncheckedCreateWithoutPayrollEntriesInput = {
   city?: string | null
   state?: string | null
   postalCode?: string | null
+  gstin?: string | null
+  invoicePrefix?: string | null
+  letterheadFileId?: string | null
   isActive?: boolean
+  deactivatedAt?: Date | string | null
+  deactivatedById?: string | null
+  deactivationReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   primaryUsers?: Prisma.UserUncheckedCreateNestedManyWithoutBranchInput
@@ -1152,8 +2043,12 @@ export type BranchUncheckedCreateWithoutPayrollEntriesInput = {
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutBranchInput
   expenses?: Prisma.ExpenseUncheckedCreateNestedManyWithoutBranchInput
   financialEntries?: Prisma.FinancialEntryUncheckedCreateNestedManyWithoutBranchInput
-  whatsappConversations?: Prisma.WhatsAppConversationUncheckedCreateNestedManyWithoutBranchInput
+  conversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutBranchInput
+  inboundEvents?: Prisma.InboundEventUncheckedCreateNestedManyWithoutBranchInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutBranchInput
   tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutBranchInput
+  officeReports?: Prisma.OfficeDailyReportUncheckedCreateNestedManyWithoutBranchInput
+  employeeCompensations?: Prisma.EmployeeCompensationUncheckedCreateNestedManyWithoutBranchInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutBranchInput
   employeeAttendance?: Prisma.EmployeeAttendanceUncheckedCreateNestedManyWithoutBranchInput
   clients?: Prisma.ClientUncheckedCreateNestedManyWithoutBranchInput
@@ -1187,9 +2082,15 @@ export type BranchUpdateWithoutPayrollEntriesInput = {
   city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gstin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  invoicePrefix?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deactivationReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  letterheadFile?: Prisma.StoredFileUpdateOneWithoutBranchLetterheadNestedInput
+  deactivatedBy?: Prisma.UserUpdateOneWithoutBranchesDeactivatedNestedInput
   primaryUsers?: Prisma.UserUpdateManyWithoutBranchNestedInput
   userAccess?: Prisma.UserBranchAccessUpdateManyWithoutBranchNestedInput
   leads?: Prisma.LeadUpdateManyWithoutBranchNestedInput
@@ -1198,8 +2099,12 @@ export type BranchUpdateWithoutPayrollEntriesInput = {
   invoices?: Prisma.InvoiceUpdateManyWithoutBranchNestedInput
   expenses?: Prisma.ExpenseUpdateManyWithoutBranchNestedInput
   financialEntries?: Prisma.FinancialEntryUpdateManyWithoutBranchNestedInput
-  whatsappConversations?: Prisma.WhatsAppConversationUpdateManyWithoutBranchNestedInput
+  conversations?: Prisma.ConversationUpdateManyWithoutBranchNestedInput
+  inboundEvents?: Prisma.InboundEventUpdateManyWithoutBranchNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutBranchNestedInput
   tasks?: Prisma.TaskUpdateManyWithoutBranchNestedInput
+  officeReports?: Prisma.OfficeDailyReportUpdateManyWithoutBranchNestedInput
+  employeeCompensations?: Prisma.EmployeeCompensationUpdateManyWithoutBranchNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUpdateManyWithoutBranchNestedInput
   employeeAttendance?: Prisma.EmployeeAttendanceUpdateManyWithoutBranchNestedInput
   clients?: Prisma.ClientUpdateManyWithoutBranchNestedInput
@@ -1217,7 +2122,13 @@ export type BranchUncheckedUpdateWithoutPayrollEntriesInput = {
   city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gstin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  invoicePrefix?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  letterheadFileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deactivatedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deactivationReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   primaryUsers?: Prisma.UserUncheckedUpdateManyWithoutBranchNestedInput
@@ -1228,8 +2139,12 @@ export type BranchUncheckedUpdateWithoutPayrollEntriesInput = {
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutBranchNestedInput
   expenses?: Prisma.ExpenseUncheckedUpdateManyWithoutBranchNestedInput
   financialEntries?: Prisma.FinancialEntryUncheckedUpdateManyWithoutBranchNestedInput
-  whatsappConversations?: Prisma.WhatsAppConversationUncheckedUpdateManyWithoutBranchNestedInput
+  conversations?: Prisma.ConversationUncheckedUpdateManyWithoutBranchNestedInput
+  inboundEvents?: Prisma.InboundEventUncheckedUpdateManyWithoutBranchNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutBranchNestedInput
   tasks?: Prisma.TaskUncheckedUpdateManyWithoutBranchNestedInput
+  officeReports?: Prisma.OfficeDailyReportUncheckedUpdateManyWithoutBranchNestedInput
+  employeeCompensations?: Prisma.EmployeeCompensationUncheckedUpdateManyWithoutBranchNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutBranchNestedInput
   employeeAttendance?: Prisma.EmployeeAttendanceUncheckedUpdateManyWithoutBranchNestedInput
   clients?: Prisma.ClientUncheckedUpdateManyWithoutBranchNestedInput
@@ -1247,9 +2162,15 @@ export type BranchCreateWithoutEmployeeAttendanceInput = {
   city?: string | null
   state?: string | null
   postalCode?: string | null
+  gstin?: string | null
+  invoicePrefix?: string | null
   isActive?: boolean
+  deactivatedAt?: Date | string | null
+  deactivationReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  letterheadFile?: Prisma.StoredFileCreateNestedOneWithoutBranchLetterheadInput
+  deactivatedBy?: Prisma.UserCreateNestedOneWithoutBranchesDeactivatedInput
   primaryUsers?: Prisma.UserCreateNestedManyWithoutBranchInput
   userAccess?: Prisma.UserBranchAccessCreateNestedManyWithoutBranchInput
   leads?: Prisma.LeadCreateNestedManyWithoutBranchInput
@@ -1258,8 +2179,12 @@ export type BranchCreateWithoutEmployeeAttendanceInput = {
   invoices?: Prisma.InvoiceCreateNestedManyWithoutBranchInput
   expenses?: Prisma.ExpenseCreateNestedManyWithoutBranchInput
   financialEntries?: Prisma.FinancialEntryCreateNestedManyWithoutBranchInput
-  whatsappConversations?: Prisma.WhatsAppConversationCreateNestedManyWithoutBranchInput
+  conversations?: Prisma.ConversationCreateNestedManyWithoutBranchInput
+  inboundEvents?: Prisma.InboundEventCreateNestedManyWithoutBranchInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutBranchInput
   tasks?: Prisma.TaskCreateNestedManyWithoutBranchInput
+  officeReports?: Prisma.OfficeDailyReportCreateNestedManyWithoutBranchInput
+  employeeCompensations?: Prisma.EmployeeCompensationCreateNestedManyWithoutBranchInput
   teachingEnrollments?: Prisma.TeachingEnrollmentCreateNestedManyWithoutBranchInput
   payrollEntries?: Prisma.PayrollEntryCreateNestedManyWithoutBranchInput
   clients?: Prisma.ClientCreateNestedManyWithoutBranchInput
@@ -1277,7 +2202,13 @@ export type BranchUncheckedCreateWithoutEmployeeAttendanceInput = {
   city?: string | null
   state?: string | null
   postalCode?: string | null
+  gstin?: string | null
+  invoicePrefix?: string | null
+  letterheadFileId?: string | null
   isActive?: boolean
+  deactivatedAt?: Date | string | null
+  deactivatedById?: string | null
+  deactivationReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   primaryUsers?: Prisma.UserUncheckedCreateNestedManyWithoutBranchInput
@@ -1288,8 +2219,12 @@ export type BranchUncheckedCreateWithoutEmployeeAttendanceInput = {
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutBranchInput
   expenses?: Prisma.ExpenseUncheckedCreateNestedManyWithoutBranchInput
   financialEntries?: Prisma.FinancialEntryUncheckedCreateNestedManyWithoutBranchInput
-  whatsappConversations?: Prisma.WhatsAppConversationUncheckedCreateNestedManyWithoutBranchInput
+  conversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutBranchInput
+  inboundEvents?: Prisma.InboundEventUncheckedCreateNestedManyWithoutBranchInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutBranchInput
   tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutBranchInput
+  officeReports?: Prisma.OfficeDailyReportUncheckedCreateNestedManyWithoutBranchInput
+  employeeCompensations?: Prisma.EmployeeCompensationUncheckedCreateNestedManyWithoutBranchInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutBranchInput
   payrollEntries?: Prisma.PayrollEntryUncheckedCreateNestedManyWithoutBranchInput
   clients?: Prisma.ClientUncheckedCreateNestedManyWithoutBranchInput
@@ -1323,9 +2258,15 @@ export type BranchUpdateWithoutEmployeeAttendanceInput = {
   city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gstin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  invoicePrefix?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deactivationReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  letterheadFile?: Prisma.StoredFileUpdateOneWithoutBranchLetterheadNestedInput
+  deactivatedBy?: Prisma.UserUpdateOneWithoutBranchesDeactivatedNestedInput
   primaryUsers?: Prisma.UserUpdateManyWithoutBranchNestedInput
   userAccess?: Prisma.UserBranchAccessUpdateManyWithoutBranchNestedInput
   leads?: Prisma.LeadUpdateManyWithoutBranchNestedInput
@@ -1334,8 +2275,12 @@ export type BranchUpdateWithoutEmployeeAttendanceInput = {
   invoices?: Prisma.InvoiceUpdateManyWithoutBranchNestedInput
   expenses?: Prisma.ExpenseUpdateManyWithoutBranchNestedInput
   financialEntries?: Prisma.FinancialEntryUpdateManyWithoutBranchNestedInput
-  whatsappConversations?: Prisma.WhatsAppConversationUpdateManyWithoutBranchNestedInput
+  conversations?: Prisma.ConversationUpdateManyWithoutBranchNestedInput
+  inboundEvents?: Prisma.InboundEventUpdateManyWithoutBranchNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutBranchNestedInput
   tasks?: Prisma.TaskUpdateManyWithoutBranchNestedInput
+  officeReports?: Prisma.OfficeDailyReportUpdateManyWithoutBranchNestedInput
+  employeeCompensations?: Prisma.EmployeeCompensationUpdateManyWithoutBranchNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUpdateManyWithoutBranchNestedInput
   payrollEntries?: Prisma.PayrollEntryUpdateManyWithoutBranchNestedInput
   clients?: Prisma.ClientUpdateManyWithoutBranchNestedInput
@@ -1353,7 +2298,13 @@ export type BranchUncheckedUpdateWithoutEmployeeAttendanceInput = {
   city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gstin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  invoicePrefix?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  letterheadFileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deactivatedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deactivationReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   primaryUsers?: Prisma.UserUncheckedUpdateManyWithoutBranchNestedInput
@@ -1364,9 +2315,189 @@ export type BranchUncheckedUpdateWithoutEmployeeAttendanceInput = {
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutBranchNestedInput
   expenses?: Prisma.ExpenseUncheckedUpdateManyWithoutBranchNestedInput
   financialEntries?: Prisma.FinancialEntryUncheckedUpdateManyWithoutBranchNestedInput
-  whatsappConversations?: Prisma.WhatsAppConversationUncheckedUpdateManyWithoutBranchNestedInput
+  conversations?: Prisma.ConversationUncheckedUpdateManyWithoutBranchNestedInput
+  inboundEvents?: Prisma.InboundEventUncheckedUpdateManyWithoutBranchNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutBranchNestedInput
   tasks?: Prisma.TaskUncheckedUpdateManyWithoutBranchNestedInput
+  officeReports?: Prisma.OfficeDailyReportUncheckedUpdateManyWithoutBranchNestedInput
+  employeeCompensations?: Prisma.EmployeeCompensationUncheckedUpdateManyWithoutBranchNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutBranchNestedInput
+  payrollEntries?: Prisma.PayrollEntryUncheckedUpdateManyWithoutBranchNestedInput
+  clients?: Prisma.ClientUncheckedUpdateManyWithoutBranchNestedInput
+  integrationEndpoints?: Prisma.BranchIntegrationEndpointUncheckedUpdateManyWithoutBranchNestedInput
+}
+
+export type BranchCreateWithoutOfficeReportsInput = {
+  id?: string
+  branchCode: string
+  name: string
+  phone?: string | null
+  email?: string | null
+  addressLine1?: string | null
+  addressLine2?: string | null
+  city?: string | null
+  state?: string | null
+  postalCode?: string | null
+  gstin?: string | null
+  invoicePrefix?: string | null
+  isActive?: boolean
+  deactivatedAt?: Date | string | null
+  deactivationReason?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  letterheadFile?: Prisma.StoredFileCreateNestedOneWithoutBranchLetterheadInput
+  deactivatedBy?: Prisma.UserCreateNestedOneWithoutBranchesDeactivatedInput
+  primaryUsers?: Prisma.UserCreateNestedManyWithoutBranchInput
+  userAccess?: Prisma.UserBranchAccessCreateNestedManyWithoutBranchInput
+  leads?: Prisma.LeadCreateNestedManyWithoutBranchInput
+  registrations?: Prisma.RegistrationCreateNestedManyWithoutBranchInput
+  applications?: Prisma.ApplicationCreateNestedManyWithoutBranchInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutBranchInput
+  expenses?: Prisma.ExpenseCreateNestedManyWithoutBranchInput
+  financialEntries?: Prisma.FinancialEntryCreateNestedManyWithoutBranchInput
+  conversations?: Prisma.ConversationCreateNestedManyWithoutBranchInput
+  inboundEvents?: Prisma.InboundEventCreateNestedManyWithoutBranchInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutBranchInput
+  tasks?: Prisma.TaskCreateNestedManyWithoutBranchInput
+  employeeCompensations?: Prisma.EmployeeCompensationCreateNestedManyWithoutBranchInput
+  teachingEnrollments?: Prisma.TeachingEnrollmentCreateNestedManyWithoutBranchInput
+  employeeAttendance?: Prisma.EmployeeAttendanceCreateNestedManyWithoutBranchInput
+  payrollEntries?: Prisma.PayrollEntryCreateNestedManyWithoutBranchInput
+  clients?: Prisma.ClientCreateNestedManyWithoutBranchInput
+  integrationEndpoints?: Prisma.BranchIntegrationEndpointCreateNestedManyWithoutBranchInput
+}
+
+export type BranchUncheckedCreateWithoutOfficeReportsInput = {
+  id?: string
+  branchCode: string
+  name: string
+  phone?: string | null
+  email?: string | null
+  addressLine1?: string | null
+  addressLine2?: string | null
+  city?: string | null
+  state?: string | null
+  postalCode?: string | null
+  gstin?: string | null
+  invoicePrefix?: string | null
+  letterheadFileId?: string | null
+  isActive?: boolean
+  deactivatedAt?: Date | string | null
+  deactivatedById?: string | null
+  deactivationReason?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  primaryUsers?: Prisma.UserUncheckedCreateNestedManyWithoutBranchInput
+  userAccess?: Prisma.UserBranchAccessUncheckedCreateNestedManyWithoutBranchInput
+  leads?: Prisma.LeadUncheckedCreateNestedManyWithoutBranchInput
+  registrations?: Prisma.RegistrationUncheckedCreateNestedManyWithoutBranchInput
+  applications?: Prisma.ApplicationUncheckedCreateNestedManyWithoutBranchInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutBranchInput
+  expenses?: Prisma.ExpenseUncheckedCreateNestedManyWithoutBranchInput
+  financialEntries?: Prisma.FinancialEntryUncheckedCreateNestedManyWithoutBranchInput
+  conversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutBranchInput
+  inboundEvents?: Prisma.InboundEventUncheckedCreateNestedManyWithoutBranchInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutBranchInput
+  tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutBranchInput
+  employeeCompensations?: Prisma.EmployeeCompensationUncheckedCreateNestedManyWithoutBranchInput
+  teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutBranchInput
+  employeeAttendance?: Prisma.EmployeeAttendanceUncheckedCreateNestedManyWithoutBranchInput
+  payrollEntries?: Prisma.PayrollEntryUncheckedCreateNestedManyWithoutBranchInput
+  clients?: Prisma.ClientUncheckedCreateNestedManyWithoutBranchInput
+  integrationEndpoints?: Prisma.BranchIntegrationEndpointUncheckedCreateNestedManyWithoutBranchInput
+}
+
+export type BranchCreateOrConnectWithoutOfficeReportsInput = {
+  where: Prisma.BranchWhereUniqueInput
+  create: Prisma.XOR<Prisma.BranchCreateWithoutOfficeReportsInput, Prisma.BranchUncheckedCreateWithoutOfficeReportsInput>
+}
+
+export type BranchUpsertWithoutOfficeReportsInput = {
+  update: Prisma.XOR<Prisma.BranchUpdateWithoutOfficeReportsInput, Prisma.BranchUncheckedUpdateWithoutOfficeReportsInput>
+  create: Prisma.XOR<Prisma.BranchCreateWithoutOfficeReportsInput, Prisma.BranchUncheckedCreateWithoutOfficeReportsInput>
+  where?: Prisma.BranchWhereInput
+}
+
+export type BranchUpdateToOneWithWhereWithoutOfficeReportsInput = {
+  where?: Prisma.BranchWhereInput
+  data: Prisma.XOR<Prisma.BranchUpdateWithoutOfficeReportsInput, Prisma.BranchUncheckedUpdateWithoutOfficeReportsInput>
+}
+
+export type BranchUpdateWithoutOfficeReportsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  branchCode?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressLine1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressLine2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gstin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  invoicePrefix?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deactivationReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  letterheadFile?: Prisma.StoredFileUpdateOneWithoutBranchLetterheadNestedInput
+  deactivatedBy?: Prisma.UserUpdateOneWithoutBranchesDeactivatedNestedInput
+  primaryUsers?: Prisma.UserUpdateManyWithoutBranchNestedInput
+  userAccess?: Prisma.UserBranchAccessUpdateManyWithoutBranchNestedInput
+  leads?: Prisma.LeadUpdateManyWithoutBranchNestedInput
+  registrations?: Prisma.RegistrationUpdateManyWithoutBranchNestedInput
+  applications?: Prisma.ApplicationUpdateManyWithoutBranchNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutBranchNestedInput
+  expenses?: Prisma.ExpenseUpdateManyWithoutBranchNestedInput
+  financialEntries?: Prisma.FinancialEntryUpdateManyWithoutBranchNestedInput
+  conversations?: Prisma.ConversationUpdateManyWithoutBranchNestedInput
+  inboundEvents?: Prisma.InboundEventUpdateManyWithoutBranchNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutBranchNestedInput
+  tasks?: Prisma.TaskUpdateManyWithoutBranchNestedInput
+  employeeCompensations?: Prisma.EmployeeCompensationUpdateManyWithoutBranchNestedInput
+  teachingEnrollments?: Prisma.TeachingEnrollmentUpdateManyWithoutBranchNestedInput
+  employeeAttendance?: Prisma.EmployeeAttendanceUpdateManyWithoutBranchNestedInput
+  payrollEntries?: Prisma.PayrollEntryUpdateManyWithoutBranchNestedInput
+  clients?: Prisma.ClientUpdateManyWithoutBranchNestedInput
+  integrationEndpoints?: Prisma.BranchIntegrationEndpointUpdateManyWithoutBranchNestedInput
+}
+
+export type BranchUncheckedUpdateWithoutOfficeReportsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  branchCode?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressLine1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressLine2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gstin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  invoicePrefix?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  letterheadFileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deactivatedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deactivationReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  primaryUsers?: Prisma.UserUncheckedUpdateManyWithoutBranchNestedInput
+  userAccess?: Prisma.UserBranchAccessUncheckedUpdateManyWithoutBranchNestedInput
+  leads?: Prisma.LeadUncheckedUpdateManyWithoutBranchNestedInput
+  registrations?: Prisma.RegistrationUncheckedUpdateManyWithoutBranchNestedInput
+  applications?: Prisma.ApplicationUncheckedUpdateManyWithoutBranchNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutBranchNestedInput
+  expenses?: Prisma.ExpenseUncheckedUpdateManyWithoutBranchNestedInput
+  financialEntries?: Prisma.FinancialEntryUncheckedUpdateManyWithoutBranchNestedInput
+  conversations?: Prisma.ConversationUncheckedUpdateManyWithoutBranchNestedInput
+  inboundEvents?: Prisma.InboundEventUncheckedUpdateManyWithoutBranchNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutBranchNestedInput
+  tasks?: Prisma.TaskUncheckedUpdateManyWithoutBranchNestedInput
+  employeeCompensations?: Prisma.EmployeeCompensationUncheckedUpdateManyWithoutBranchNestedInput
+  teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutBranchNestedInput
+  employeeAttendance?: Prisma.EmployeeAttendanceUncheckedUpdateManyWithoutBranchNestedInput
   payrollEntries?: Prisma.PayrollEntryUncheckedUpdateManyWithoutBranchNestedInput
   clients?: Prisma.ClientUncheckedUpdateManyWithoutBranchNestedInput
   integrationEndpoints?: Prisma.BranchIntegrationEndpointUncheckedUpdateManyWithoutBranchNestedInput
@@ -1383,9 +2514,15 @@ export type BranchCreateWithoutClientsInput = {
   city?: string | null
   state?: string | null
   postalCode?: string | null
+  gstin?: string | null
+  invoicePrefix?: string | null
   isActive?: boolean
+  deactivatedAt?: Date | string | null
+  deactivationReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  letterheadFile?: Prisma.StoredFileCreateNestedOneWithoutBranchLetterheadInput
+  deactivatedBy?: Prisma.UserCreateNestedOneWithoutBranchesDeactivatedInput
   primaryUsers?: Prisma.UserCreateNestedManyWithoutBranchInput
   userAccess?: Prisma.UserBranchAccessCreateNestedManyWithoutBranchInput
   leads?: Prisma.LeadCreateNestedManyWithoutBranchInput
@@ -1394,8 +2531,12 @@ export type BranchCreateWithoutClientsInput = {
   invoices?: Prisma.InvoiceCreateNestedManyWithoutBranchInput
   expenses?: Prisma.ExpenseCreateNestedManyWithoutBranchInput
   financialEntries?: Prisma.FinancialEntryCreateNestedManyWithoutBranchInput
-  whatsappConversations?: Prisma.WhatsAppConversationCreateNestedManyWithoutBranchInput
+  conversations?: Prisma.ConversationCreateNestedManyWithoutBranchInput
+  inboundEvents?: Prisma.InboundEventCreateNestedManyWithoutBranchInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutBranchInput
   tasks?: Prisma.TaskCreateNestedManyWithoutBranchInput
+  officeReports?: Prisma.OfficeDailyReportCreateNestedManyWithoutBranchInput
+  employeeCompensations?: Prisma.EmployeeCompensationCreateNestedManyWithoutBranchInput
   teachingEnrollments?: Prisma.TeachingEnrollmentCreateNestedManyWithoutBranchInput
   employeeAttendance?: Prisma.EmployeeAttendanceCreateNestedManyWithoutBranchInput
   payrollEntries?: Prisma.PayrollEntryCreateNestedManyWithoutBranchInput
@@ -1413,7 +2554,13 @@ export type BranchUncheckedCreateWithoutClientsInput = {
   city?: string | null
   state?: string | null
   postalCode?: string | null
+  gstin?: string | null
+  invoicePrefix?: string | null
+  letterheadFileId?: string | null
   isActive?: boolean
+  deactivatedAt?: Date | string | null
+  deactivatedById?: string | null
+  deactivationReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   primaryUsers?: Prisma.UserUncheckedCreateNestedManyWithoutBranchInput
@@ -1424,8 +2571,12 @@ export type BranchUncheckedCreateWithoutClientsInput = {
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutBranchInput
   expenses?: Prisma.ExpenseUncheckedCreateNestedManyWithoutBranchInput
   financialEntries?: Prisma.FinancialEntryUncheckedCreateNestedManyWithoutBranchInput
-  whatsappConversations?: Prisma.WhatsAppConversationUncheckedCreateNestedManyWithoutBranchInput
+  conversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutBranchInput
+  inboundEvents?: Prisma.InboundEventUncheckedCreateNestedManyWithoutBranchInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutBranchInput
   tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutBranchInput
+  officeReports?: Prisma.OfficeDailyReportUncheckedCreateNestedManyWithoutBranchInput
+  employeeCompensations?: Prisma.EmployeeCompensationUncheckedCreateNestedManyWithoutBranchInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutBranchInput
   employeeAttendance?: Prisma.EmployeeAttendanceUncheckedCreateNestedManyWithoutBranchInput
   payrollEntries?: Prisma.PayrollEntryUncheckedCreateNestedManyWithoutBranchInput
@@ -1459,9 +2610,15 @@ export type BranchUpdateWithoutClientsInput = {
   city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gstin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  invoicePrefix?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deactivationReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  letterheadFile?: Prisma.StoredFileUpdateOneWithoutBranchLetterheadNestedInput
+  deactivatedBy?: Prisma.UserUpdateOneWithoutBranchesDeactivatedNestedInput
   primaryUsers?: Prisma.UserUpdateManyWithoutBranchNestedInput
   userAccess?: Prisma.UserBranchAccessUpdateManyWithoutBranchNestedInput
   leads?: Prisma.LeadUpdateManyWithoutBranchNestedInput
@@ -1470,8 +2627,12 @@ export type BranchUpdateWithoutClientsInput = {
   invoices?: Prisma.InvoiceUpdateManyWithoutBranchNestedInput
   expenses?: Prisma.ExpenseUpdateManyWithoutBranchNestedInput
   financialEntries?: Prisma.FinancialEntryUpdateManyWithoutBranchNestedInput
-  whatsappConversations?: Prisma.WhatsAppConversationUpdateManyWithoutBranchNestedInput
+  conversations?: Prisma.ConversationUpdateManyWithoutBranchNestedInput
+  inboundEvents?: Prisma.InboundEventUpdateManyWithoutBranchNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutBranchNestedInput
   tasks?: Prisma.TaskUpdateManyWithoutBranchNestedInput
+  officeReports?: Prisma.OfficeDailyReportUpdateManyWithoutBranchNestedInput
+  employeeCompensations?: Prisma.EmployeeCompensationUpdateManyWithoutBranchNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUpdateManyWithoutBranchNestedInput
   employeeAttendance?: Prisma.EmployeeAttendanceUpdateManyWithoutBranchNestedInput
   payrollEntries?: Prisma.PayrollEntryUpdateManyWithoutBranchNestedInput
@@ -1489,7 +2650,13 @@ export type BranchUncheckedUpdateWithoutClientsInput = {
   city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gstin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  invoicePrefix?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  letterheadFileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deactivatedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deactivationReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   primaryUsers?: Prisma.UserUncheckedUpdateManyWithoutBranchNestedInput
@@ -1500,8 +2667,12 @@ export type BranchUncheckedUpdateWithoutClientsInput = {
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutBranchNestedInput
   expenses?: Prisma.ExpenseUncheckedUpdateManyWithoutBranchNestedInput
   financialEntries?: Prisma.FinancialEntryUncheckedUpdateManyWithoutBranchNestedInput
-  whatsappConversations?: Prisma.WhatsAppConversationUncheckedUpdateManyWithoutBranchNestedInput
+  conversations?: Prisma.ConversationUncheckedUpdateManyWithoutBranchNestedInput
+  inboundEvents?: Prisma.InboundEventUncheckedUpdateManyWithoutBranchNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutBranchNestedInput
   tasks?: Prisma.TaskUncheckedUpdateManyWithoutBranchNestedInput
+  officeReports?: Prisma.OfficeDailyReportUncheckedUpdateManyWithoutBranchNestedInput
+  employeeCompensations?: Prisma.EmployeeCompensationUncheckedUpdateManyWithoutBranchNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutBranchNestedInput
   employeeAttendance?: Prisma.EmployeeAttendanceUncheckedUpdateManyWithoutBranchNestedInput
   payrollEntries?: Prisma.PayrollEntryUncheckedUpdateManyWithoutBranchNestedInput
@@ -1519,9 +2690,15 @@ export type BranchCreateWithoutLeadsInput = {
   city?: string | null
   state?: string | null
   postalCode?: string | null
+  gstin?: string | null
+  invoicePrefix?: string | null
   isActive?: boolean
+  deactivatedAt?: Date | string | null
+  deactivationReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  letterheadFile?: Prisma.StoredFileCreateNestedOneWithoutBranchLetterheadInput
+  deactivatedBy?: Prisma.UserCreateNestedOneWithoutBranchesDeactivatedInput
   primaryUsers?: Prisma.UserCreateNestedManyWithoutBranchInput
   userAccess?: Prisma.UserBranchAccessCreateNestedManyWithoutBranchInput
   registrations?: Prisma.RegistrationCreateNestedManyWithoutBranchInput
@@ -1529,8 +2706,12 @@ export type BranchCreateWithoutLeadsInput = {
   invoices?: Prisma.InvoiceCreateNestedManyWithoutBranchInput
   expenses?: Prisma.ExpenseCreateNestedManyWithoutBranchInput
   financialEntries?: Prisma.FinancialEntryCreateNestedManyWithoutBranchInput
-  whatsappConversations?: Prisma.WhatsAppConversationCreateNestedManyWithoutBranchInput
+  conversations?: Prisma.ConversationCreateNestedManyWithoutBranchInput
+  inboundEvents?: Prisma.InboundEventCreateNestedManyWithoutBranchInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutBranchInput
   tasks?: Prisma.TaskCreateNestedManyWithoutBranchInput
+  officeReports?: Prisma.OfficeDailyReportCreateNestedManyWithoutBranchInput
+  employeeCompensations?: Prisma.EmployeeCompensationCreateNestedManyWithoutBranchInput
   teachingEnrollments?: Prisma.TeachingEnrollmentCreateNestedManyWithoutBranchInput
   employeeAttendance?: Prisma.EmployeeAttendanceCreateNestedManyWithoutBranchInput
   payrollEntries?: Prisma.PayrollEntryCreateNestedManyWithoutBranchInput
@@ -1549,7 +2730,13 @@ export type BranchUncheckedCreateWithoutLeadsInput = {
   city?: string | null
   state?: string | null
   postalCode?: string | null
+  gstin?: string | null
+  invoicePrefix?: string | null
+  letterheadFileId?: string | null
   isActive?: boolean
+  deactivatedAt?: Date | string | null
+  deactivatedById?: string | null
+  deactivationReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   primaryUsers?: Prisma.UserUncheckedCreateNestedManyWithoutBranchInput
@@ -1559,8 +2746,12 @@ export type BranchUncheckedCreateWithoutLeadsInput = {
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutBranchInput
   expenses?: Prisma.ExpenseUncheckedCreateNestedManyWithoutBranchInput
   financialEntries?: Prisma.FinancialEntryUncheckedCreateNestedManyWithoutBranchInput
-  whatsappConversations?: Prisma.WhatsAppConversationUncheckedCreateNestedManyWithoutBranchInput
+  conversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutBranchInput
+  inboundEvents?: Prisma.InboundEventUncheckedCreateNestedManyWithoutBranchInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutBranchInput
   tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutBranchInput
+  officeReports?: Prisma.OfficeDailyReportUncheckedCreateNestedManyWithoutBranchInput
+  employeeCompensations?: Prisma.EmployeeCompensationUncheckedCreateNestedManyWithoutBranchInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutBranchInput
   employeeAttendance?: Prisma.EmployeeAttendanceUncheckedCreateNestedManyWithoutBranchInput
   payrollEntries?: Prisma.PayrollEntryUncheckedCreateNestedManyWithoutBranchInput
@@ -1595,9 +2786,15 @@ export type BranchUpdateWithoutLeadsInput = {
   city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gstin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  invoicePrefix?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deactivationReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  letterheadFile?: Prisma.StoredFileUpdateOneWithoutBranchLetterheadNestedInput
+  deactivatedBy?: Prisma.UserUpdateOneWithoutBranchesDeactivatedNestedInput
   primaryUsers?: Prisma.UserUpdateManyWithoutBranchNestedInput
   userAccess?: Prisma.UserBranchAccessUpdateManyWithoutBranchNestedInput
   registrations?: Prisma.RegistrationUpdateManyWithoutBranchNestedInput
@@ -1605,8 +2802,12 @@ export type BranchUpdateWithoutLeadsInput = {
   invoices?: Prisma.InvoiceUpdateManyWithoutBranchNestedInput
   expenses?: Prisma.ExpenseUpdateManyWithoutBranchNestedInput
   financialEntries?: Prisma.FinancialEntryUpdateManyWithoutBranchNestedInput
-  whatsappConversations?: Prisma.WhatsAppConversationUpdateManyWithoutBranchNestedInput
+  conversations?: Prisma.ConversationUpdateManyWithoutBranchNestedInput
+  inboundEvents?: Prisma.InboundEventUpdateManyWithoutBranchNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutBranchNestedInput
   tasks?: Prisma.TaskUpdateManyWithoutBranchNestedInput
+  officeReports?: Prisma.OfficeDailyReportUpdateManyWithoutBranchNestedInput
+  employeeCompensations?: Prisma.EmployeeCompensationUpdateManyWithoutBranchNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUpdateManyWithoutBranchNestedInput
   employeeAttendance?: Prisma.EmployeeAttendanceUpdateManyWithoutBranchNestedInput
   payrollEntries?: Prisma.PayrollEntryUpdateManyWithoutBranchNestedInput
@@ -1625,7 +2826,13 @@ export type BranchUncheckedUpdateWithoutLeadsInput = {
   city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gstin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  invoicePrefix?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  letterheadFileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deactivatedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deactivationReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   primaryUsers?: Prisma.UserUncheckedUpdateManyWithoutBranchNestedInput
@@ -1635,8 +2842,12 @@ export type BranchUncheckedUpdateWithoutLeadsInput = {
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutBranchNestedInput
   expenses?: Prisma.ExpenseUncheckedUpdateManyWithoutBranchNestedInput
   financialEntries?: Prisma.FinancialEntryUncheckedUpdateManyWithoutBranchNestedInput
-  whatsappConversations?: Prisma.WhatsAppConversationUncheckedUpdateManyWithoutBranchNestedInput
+  conversations?: Prisma.ConversationUncheckedUpdateManyWithoutBranchNestedInput
+  inboundEvents?: Prisma.InboundEventUncheckedUpdateManyWithoutBranchNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutBranchNestedInput
   tasks?: Prisma.TaskUncheckedUpdateManyWithoutBranchNestedInput
+  officeReports?: Prisma.OfficeDailyReportUncheckedUpdateManyWithoutBranchNestedInput
+  employeeCompensations?: Prisma.EmployeeCompensationUncheckedUpdateManyWithoutBranchNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutBranchNestedInput
   employeeAttendance?: Prisma.EmployeeAttendanceUncheckedUpdateManyWithoutBranchNestedInput
   payrollEntries?: Prisma.PayrollEntryUncheckedUpdateManyWithoutBranchNestedInput
@@ -1655,9 +2866,15 @@ export type BranchCreateWithoutApplicationsInput = {
   city?: string | null
   state?: string | null
   postalCode?: string | null
+  gstin?: string | null
+  invoicePrefix?: string | null
   isActive?: boolean
+  deactivatedAt?: Date | string | null
+  deactivationReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  letterheadFile?: Prisma.StoredFileCreateNestedOneWithoutBranchLetterheadInput
+  deactivatedBy?: Prisma.UserCreateNestedOneWithoutBranchesDeactivatedInput
   primaryUsers?: Prisma.UserCreateNestedManyWithoutBranchInput
   userAccess?: Prisma.UserBranchAccessCreateNestedManyWithoutBranchInput
   leads?: Prisma.LeadCreateNestedManyWithoutBranchInput
@@ -1665,8 +2882,12 @@ export type BranchCreateWithoutApplicationsInput = {
   invoices?: Prisma.InvoiceCreateNestedManyWithoutBranchInput
   expenses?: Prisma.ExpenseCreateNestedManyWithoutBranchInput
   financialEntries?: Prisma.FinancialEntryCreateNestedManyWithoutBranchInput
-  whatsappConversations?: Prisma.WhatsAppConversationCreateNestedManyWithoutBranchInput
+  conversations?: Prisma.ConversationCreateNestedManyWithoutBranchInput
+  inboundEvents?: Prisma.InboundEventCreateNestedManyWithoutBranchInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutBranchInput
   tasks?: Prisma.TaskCreateNestedManyWithoutBranchInput
+  officeReports?: Prisma.OfficeDailyReportCreateNestedManyWithoutBranchInput
+  employeeCompensations?: Prisma.EmployeeCompensationCreateNestedManyWithoutBranchInput
   teachingEnrollments?: Prisma.TeachingEnrollmentCreateNestedManyWithoutBranchInput
   employeeAttendance?: Prisma.EmployeeAttendanceCreateNestedManyWithoutBranchInput
   payrollEntries?: Prisma.PayrollEntryCreateNestedManyWithoutBranchInput
@@ -1685,7 +2906,13 @@ export type BranchUncheckedCreateWithoutApplicationsInput = {
   city?: string | null
   state?: string | null
   postalCode?: string | null
+  gstin?: string | null
+  invoicePrefix?: string | null
+  letterheadFileId?: string | null
   isActive?: boolean
+  deactivatedAt?: Date | string | null
+  deactivatedById?: string | null
+  deactivationReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   primaryUsers?: Prisma.UserUncheckedCreateNestedManyWithoutBranchInput
@@ -1695,8 +2922,12 @@ export type BranchUncheckedCreateWithoutApplicationsInput = {
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutBranchInput
   expenses?: Prisma.ExpenseUncheckedCreateNestedManyWithoutBranchInput
   financialEntries?: Prisma.FinancialEntryUncheckedCreateNestedManyWithoutBranchInput
-  whatsappConversations?: Prisma.WhatsAppConversationUncheckedCreateNestedManyWithoutBranchInput
+  conversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutBranchInput
+  inboundEvents?: Prisma.InboundEventUncheckedCreateNestedManyWithoutBranchInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutBranchInput
   tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutBranchInput
+  officeReports?: Prisma.OfficeDailyReportUncheckedCreateNestedManyWithoutBranchInput
+  employeeCompensations?: Prisma.EmployeeCompensationUncheckedCreateNestedManyWithoutBranchInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutBranchInput
   employeeAttendance?: Prisma.EmployeeAttendanceUncheckedCreateNestedManyWithoutBranchInput
   payrollEntries?: Prisma.PayrollEntryUncheckedCreateNestedManyWithoutBranchInput
@@ -1731,9 +2962,15 @@ export type BranchUpdateWithoutApplicationsInput = {
   city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gstin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  invoicePrefix?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deactivationReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  letterheadFile?: Prisma.StoredFileUpdateOneWithoutBranchLetterheadNestedInput
+  deactivatedBy?: Prisma.UserUpdateOneWithoutBranchesDeactivatedNestedInput
   primaryUsers?: Prisma.UserUpdateManyWithoutBranchNestedInput
   userAccess?: Prisma.UserBranchAccessUpdateManyWithoutBranchNestedInput
   leads?: Prisma.LeadUpdateManyWithoutBranchNestedInput
@@ -1741,8 +2978,12 @@ export type BranchUpdateWithoutApplicationsInput = {
   invoices?: Prisma.InvoiceUpdateManyWithoutBranchNestedInput
   expenses?: Prisma.ExpenseUpdateManyWithoutBranchNestedInput
   financialEntries?: Prisma.FinancialEntryUpdateManyWithoutBranchNestedInput
-  whatsappConversations?: Prisma.WhatsAppConversationUpdateManyWithoutBranchNestedInput
+  conversations?: Prisma.ConversationUpdateManyWithoutBranchNestedInput
+  inboundEvents?: Prisma.InboundEventUpdateManyWithoutBranchNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutBranchNestedInput
   tasks?: Prisma.TaskUpdateManyWithoutBranchNestedInput
+  officeReports?: Prisma.OfficeDailyReportUpdateManyWithoutBranchNestedInput
+  employeeCompensations?: Prisma.EmployeeCompensationUpdateManyWithoutBranchNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUpdateManyWithoutBranchNestedInput
   employeeAttendance?: Prisma.EmployeeAttendanceUpdateManyWithoutBranchNestedInput
   payrollEntries?: Prisma.PayrollEntryUpdateManyWithoutBranchNestedInput
@@ -1761,7 +3002,13 @@ export type BranchUncheckedUpdateWithoutApplicationsInput = {
   city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gstin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  invoicePrefix?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  letterheadFileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deactivatedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deactivationReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   primaryUsers?: Prisma.UserUncheckedUpdateManyWithoutBranchNestedInput
@@ -1771,8 +3018,12 @@ export type BranchUncheckedUpdateWithoutApplicationsInput = {
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutBranchNestedInput
   expenses?: Prisma.ExpenseUncheckedUpdateManyWithoutBranchNestedInput
   financialEntries?: Prisma.FinancialEntryUncheckedUpdateManyWithoutBranchNestedInput
-  whatsappConversations?: Prisma.WhatsAppConversationUncheckedUpdateManyWithoutBranchNestedInput
+  conversations?: Prisma.ConversationUncheckedUpdateManyWithoutBranchNestedInput
+  inboundEvents?: Prisma.InboundEventUncheckedUpdateManyWithoutBranchNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutBranchNestedInput
   tasks?: Prisma.TaskUncheckedUpdateManyWithoutBranchNestedInput
+  officeReports?: Prisma.OfficeDailyReportUncheckedUpdateManyWithoutBranchNestedInput
+  employeeCompensations?: Prisma.EmployeeCompensationUncheckedUpdateManyWithoutBranchNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutBranchNestedInput
   employeeAttendance?: Prisma.EmployeeAttendanceUncheckedUpdateManyWithoutBranchNestedInput
   payrollEntries?: Prisma.PayrollEntryUncheckedUpdateManyWithoutBranchNestedInput
@@ -1791,9 +3042,15 @@ export type BranchCreateWithoutRegistrationsInput = {
   city?: string | null
   state?: string | null
   postalCode?: string | null
+  gstin?: string | null
+  invoicePrefix?: string | null
   isActive?: boolean
+  deactivatedAt?: Date | string | null
+  deactivationReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  letterheadFile?: Prisma.StoredFileCreateNestedOneWithoutBranchLetterheadInput
+  deactivatedBy?: Prisma.UserCreateNestedOneWithoutBranchesDeactivatedInput
   primaryUsers?: Prisma.UserCreateNestedManyWithoutBranchInput
   userAccess?: Prisma.UserBranchAccessCreateNestedManyWithoutBranchInput
   leads?: Prisma.LeadCreateNestedManyWithoutBranchInput
@@ -1801,8 +3058,12 @@ export type BranchCreateWithoutRegistrationsInput = {
   invoices?: Prisma.InvoiceCreateNestedManyWithoutBranchInput
   expenses?: Prisma.ExpenseCreateNestedManyWithoutBranchInput
   financialEntries?: Prisma.FinancialEntryCreateNestedManyWithoutBranchInput
-  whatsappConversations?: Prisma.WhatsAppConversationCreateNestedManyWithoutBranchInput
+  conversations?: Prisma.ConversationCreateNestedManyWithoutBranchInput
+  inboundEvents?: Prisma.InboundEventCreateNestedManyWithoutBranchInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutBranchInput
   tasks?: Prisma.TaskCreateNestedManyWithoutBranchInput
+  officeReports?: Prisma.OfficeDailyReportCreateNestedManyWithoutBranchInput
+  employeeCompensations?: Prisma.EmployeeCompensationCreateNestedManyWithoutBranchInput
   teachingEnrollments?: Prisma.TeachingEnrollmentCreateNestedManyWithoutBranchInput
   employeeAttendance?: Prisma.EmployeeAttendanceCreateNestedManyWithoutBranchInput
   payrollEntries?: Prisma.PayrollEntryCreateNestedManyWithoutBranchInput
@@ -1821,7 +3082,13 @@ export type BranchUncheckedCreateWithoutRegistrationsInput = {
   city?: string | null
   state?: string | null
   postalCode?: string | null
+  gstin?: string | null
+  invoicePrefix?: string | null
+  letterheadFileId?: string | null
   isActive?: boolean
+  deactivatedAt?: Date | string | null
+  deactivatedById?: string | null
+  deactivationReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   primaryUsers?: Prisma.UserUncheckedCreateNestedManyWithoutBranchInput
@@ -1831,8 +3098,12 @@ export type BranchUncheckedCreateWithoutRegistrationsInput = {
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutBranchInput
   expenses?: Prisma.ExpenseUncheckedCreateNestedManyWithoutBranchInput
   financialEntries?: Prisma.FinancialEntryUncheckedCreateNestedManyWithoutBranchInput
-  whatsappConversations?: Prisma.WhatsAppConversationUncheckedCreateNestedManyWithoutBranchInput
+  conversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutBranchInput
+  inboundEvents?: Prisma.InboundEventUncheckedCreateNestedManyWithoutBranchInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutBranchInput
   tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutBranchInput
+  officeReports?: Prisma.OfficeDailyReportUncheckedCreateNestedManyWithoutBranchInput
+  employeeCompensations?: Prisma.EmployeeCompensationUncheckedCreateNestedManyWithoutBranchInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutBranchInput
   employeeAttendance?: Prisma.EmployeeAttendanceUncheckedCreateNestedManyWithoutBranchInput
   payrollEntries?: Prisma.PayrollEntryUncheckedCreateNestedManyWithoutBranchInput
@@ -1867,9 +3138,15 @@ export type BranchUpdateWithoutRegistrationsInput = {
   city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gstin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  invoicePrefix?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deactivationReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  letterheadFile?: Prisma.StoredFileUpdateOneWithoutBranchLetterheadNestedInput
+  deactivatedBy?: Prisma.UserUpdateOneWithoutBranchesDeactivatedNestedInput
   primaryUsers?: Prisma.UserUpdateManyWithoutBranchNestedInput
   userAccess?: Prisma.UserBranchAccessUpdateManyWithoutBranchNestedInput
   leads?: Prisma.LeadUpdateManyWithoutBranchNestedInput
@@ -1877,8 +3154,12 @@ export type BranchUpdateWithoutRegistrationsInput = {
   invoices?: Prisma.InvoiceUpdateManyWithoutBranchNestedInput
   expenses?: Prisma.ExpenseUpdateManyWithoutBranchNestedInput
   financialEntries?: Prisma.FinancialEntryUpdateManyWithoutBranchNestedInput
-  whatsappConversations?: Prisma.WhatsAppConversationUpdateManyWithoutBranchNestedInput
+  conversations?: Prisma.ConversationUpdateManyWithoutBranchNestedInput
+  inboundEvents?: Prisma.InboundEventUpdateManyWithoutBranchNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutBranchNestedInput
   tasks?: Prisma.TaskUpdateManyWithoutBranchNestedInput
+  officeReports?: Prisma.OfficeDailyReportUpdateManyWithoutBranchNestedInput
+  employeeCompensations?: Prisma.EmployeeCompensationUpdateManyWithoutBranchNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUpdateManyWithoutBranchNestedInput
   employeeAttendance?: Prisma.EmployeeAttendanceUpdateManyWithoutBranchNestedInput
   payrollEntries?: Prisma.PayrollEntryUpdateManyWithoutBranchNestedInput
@@ -1897,7 +3178,13 @@ export type BranchUncheckedUpdateWithoutRegistrationsInput = {
   city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gstin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  invoicePrefix?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  letterheadFileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deactivatedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deactivationReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   primaryUsers?: Prisma.UserUncheckedUpdateManyWithoutBranchNestedInput
@@ -1907,8 +3194,12 @@ export type BranchUncheckedUpdateWithoutRegistrationsInput = {
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutBranchNestedInput
   expenses?: Prisma.ExpenseUncheckedUpdateManyWithoutBranchNestedInput
   financialEntries?: Prisma.FinancialEntryUncheckedUpdateManyWithoutBranchNestedInput
-  whatsappConversations?: Prisma.WhatsAppConversationUncheckedUpdateManyWithoutBranchNestedInput
+  conversations?: Prisma.ConversationUncheckedUpdateManyWithoutBranchNestedInput
+  inboundEvents?: Prisma.InboundEventUncheckedUpdateManyWithoutBranchNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutBranchNestedInput
   tasks?: Prisma.TaskUncheckedUpdateManyWithoutBranchNestedInput
+  officeReports?: Prisma.OfficeDailyReportUncheckedUpdateManyWithoutBranchNestedInput
+  employeeCompensations?: Prisma.EmployeeCompensationUncheckedUpdateManyWithoutBranchNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutBranchNestedInput
   employeeAttendance?: Prisma.EmployeeAttendanceUncheckedUpdateManyWithoutBranchNestedInput
   payrollEntries?: Prisma.PayrollEntryUncheckedUpdateManyWithoutBranchNestedInput
@@ -1927,9 +3218,15 @@ export type BranchCreateWithoutTasksInput = {
   city?: string | null
   state?: string | null
   postalCode?: string | null
+  gstin?: string | null
+  invoicePrefix?: string | null
   isActive?: boolean
+  deactivatedAt?: Date | string | null
+  deactivationReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  letterheadFile?: Prisma.StoredFileCreateNestedOneWithoutBranchLetterheadInput
+  deactivatedBy?: Prisma.UserCreateNestedOneWithoutBranchesDeactivatedInput
   primaryUsers?: Prisma.UserCreateNestedManyWithoutBranchInput
   userAccess?: Prisma.UserBranchAccessCreateNestedManyWithoutBranchInput
   leads?: Prisma.LeadCreateNestedManyWithoutBranchInput
@@ -1938,7 +3235,11 @@ export type BranchCreateWithoutTasksInput = {
   invoices?: Prisma.InvoiceCreateNestedManyWithoutBranchInput
   expenses?: Prisma.ExpenseCreateNestedManyWithoutBranchInput
   financialEntries?: Prisma.FinancialEntryCreateNestedManyWithoutBranchInput
-  whatsappConversations?: Prisma.WhatsAppConversationCreateNestedManyWithoutBranchInput
+  conversations?: Prisma.ConversationCreateNestedManyWithoutBranchInput
+  inboundEvents?: Prisma.InboundEventCreateNestedManyWithoutBranchInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutBranchInput
+  officeReports?: Prisma.OfficeDailyReportCreateNestedManyWithoutBranchInput
+  employeeCompensations?: Prisma.EmployeeCompensationCreateNestedManyWithoutBranchInput
   teachingEnrollments?: Prisma.TeachingEnrollmentCreateNestedManyWithoutBranchInput
   employeeAttendance?: Prisma.EmployeeAttendanceCreateNestedManyWithoutBranchInput
   payrollEntries?: Prisma.PayrollEntryCreateNestedManyWithoutBranchInput
@@ -1957,7 +3258,13 @@ export type BranchUncheckedCreateWithoutTasksInput = {
   city?: string | null
   state?: string | null
   postalCode?: string | null
+  gstin?: string | null
+  invoicePrefix?: string | null
+  letterheadFileId?: string | null
   isActive?: boolean
+  deactivatedAt?: Date | string | null
+  deactivatedById?: string | null
+  deactivationReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   primaryUsers?: Prisma.UserUncheckedCreateNestedManyWithoutBranchInput
@@ -1968,7 +3275,11 @@ export type BranchUncheckedCreateWithoutTasksInput = {
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutBranchInput
   expenses?: Prisma.ExpenseUncheckedCreateNestedManyWithoutBranchInput
   financialEntries?: Prisma.FinancialEntryUncheckedCreateNestedManyWithoutBranchInput
-  whatsappConversations?: Prisma.WhatsAppConversationUncheckedCreateNestedManyWithoutBranchInput
+  conversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutBranchInput
+  inboundEvents?: Prisma.InboundEventUncheckedCreateNestedManyWithoutBranchInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutBranchInput
+  officeReports?: Prisma.OfficeDailyReportUncheckedCreateNestedManyWithoutBranchInput
+  employeeCompensations?: Prisma.EmployeeCompensationUncheckedCreateNestedManyWithoutBranchInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutBranchInput
   employeeAttendance?: Prisma.EmployeeAttendanceUncheckedCreateNestedManyWithoutBranchInput
   payrollEntries?: Prisma.PayrollEntryUncheckedCreateNestedManyWithoutBranchInput
@@ -2003,9 +3314,15 @@ export type BranchUpdateWithoutTasksInput = {
   city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gstin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  invoicePrefix?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deactivationReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  letterheadFile?: Prisma.StoredFileUpdateOneWithoutBranchLetterheadNestedInput
+  deactivatedBy?: Prisma.UserUpdateOneWithoutBranchesDeactivatedNestedInput
   primaryUsers?: Prisma.UserUpdateManyWithoutBranchNestedInput
   userAccess?: Prisma.UserBranchAccessUpdateManyWithoutBranchNestedInput
   leads?: Prisma.LeadUpdateManyWithoutBranchNestedInput
@@ -2014,7 +3331,11 @@ export type BranchUpdateWithoutTasksInput = {
   invoices?: Prisma.InvoiceUpdateManyWithoutBranchNestedInput
   expenses?: Prisma.ExpenseUpdateManyWithoutBranchNestedInput
   financialEntries?: Prisma.FinancialEntryUpdateManyWithoutBranchNestedInput
-  whatsappConversations?: Prisma.WhatsAppConversationUpdateManyWithoutBranchNestedInput
+  conversations?: Prisma.ConversationUpdateManyWithoutBranchNestedInput
+  inboundEvents?: Prisma.InboundEventUpdateManyWithoutBranchNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutBranchNestedInput
+  officeReports?: Prisma.OfficeDailyReportUpdateManyWithoutBranchNestedInput
+  employeeCompensations?: Prisma.EmployeeCompensationUpdateManyWithoutBranchNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUpdateManyWithoutBranchNestedInput
   employeeAttendance?: Prisma.EmployeeAttendanceUpdateManyWithoutBranchNestedInput
   payrollEntries?: Prisma.PayrollEntryUpdateManyWithoutBranchNestedInput
@@ -2033,7 +3354,13 @@ export type BranchUncheckedUpdateWithoutTasksInput = {
   city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gstin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  invoicePrefix?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  letterheadFileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deactivatedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deactivationReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   primaryUsers?: Prisma.UserUncheckedUpdateManyWithoutBranchNestedInput
@@ -2044,7 +3371,187 @@ export type BranchUncheckedUpdateWithoutTasksInput = {
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutBranchNestedInput
   expenses?: Prisma.ExpenseUncheckedUpdateManyWithoutBranchNestedInput
   financialEntries?: Prisma.FinancialEntryUncheckedUpdateManyWithoutBranchNestedInput
-  whatsappConversations?: Prisma.WhatsAppConversationUncheckedUpdateManyWithoutBranchNestedInput
+  conversations?: Prisma.ConversationUncheckedUpdateManyWithoutBranchNestedInput
+  inboundEvents?: Prisma.InboundEventUncheckedUpdateManyWithoutBranchNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutBranchNestedInput
+  officeReports?: Prisma.OfficeDailyReportUncheckedUpdateManyWithoutBranchNestedInput
+  employeeCompensations?: Prisma.EmployeeCompensationUncheckedUpdateManyWithoutBranchNestedInput
+  teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutBranchNestedInput
+  employeeAttendance?: Prisma.EmployeeAttendanceUncheckedUpdateManyWithoutBranchNestedInput
+  payrollEntries?: Prisma.PayrollEntryUncheckedUpdateManyWithoutBranchNestedInput
+  clients?: Prisma.ClientUncheckedUpdateManyWithoutBranchNestedInput
+  integrationEndpoints?: Prisma.BranchIntegrationEndpointUncheckedUpdateManyWithoutBranchNestedInput
+}
+
+export type BranchCreateWithoutNotificationsInput = {
+  id?: string
+  branchCode: string
+  name: string
+  phone?: string | null
+  email?: string | null
+  addressLine1?: string | null
+  addressLine2?: string | null
+  city?: string | null
+  state?: string | null
+  postalCode?: string | null
+  gstin?: string | null
+  invoicePrefix?: string | null
+  isActive?: boolean
+  deactivatedAt?: Date | string | null
+  deactivationReason?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  letterheadFile?: Prisma.StoredFileCreateNestedOneWithoutBranchLetterheadInput
+  deactivatedBy?: Prisma.UserCreateNestedOneWithoutBranchesDeactivatedInput
+  primaryUsers?: Prisma.UserCreateNestedManyWithoutBranchInput
+  userAccess?: Prisma.UserBranchAccessCreateNestedManyWithoutBranchInput
+  leads?: Prisma.LeadCreateNestedManyWithoutBranchInput
+  registrations?: Prisma.RegistrationCreateNestedManyWithoutBranchInput
+  applications?: Prisma.ApplicationCreateNestedManyWithoutBranchInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutBranchInput
+  expenses?: Prisma.ExpenseCreateNestedManyWithoutBranchInput
+  financialEntries?: Prisma.FinancialEntryCreateNestedManyWithoutBranchInput
+  conversations?: Prisma.ConversationCreateNestedManyWithoutBranchInput
+  inboundEvents?: Prisma.InboundEventCreateNestedManyWithoutBranchInput
+  tasks?: Prisma.TaskCreateNestedManyWithoutBranchInput
+  officeReports?: Prisma.OfficeDailyReportCreateNestedManyWithoutBranchInput
+  employeeCompensations?: Prisma.EmployeeCompensationCreateNestedManyWithoutBranchInput
+  teachingEnrollments?: Prisma.TeachingEnrollmentCreateNestedManyWithoutBranchInput
+  employeeAttendance?: Prisma.EmployeeAttendanceCreateNestedManyWithoutBranchInput
+  payrollEntries?: Prisma.PayrollEntryCreateNestedManyWithoutBranchInput
+  clients?: Prisma.ClientCreateNestedManyWithoutBranchInput
+  integrationEndpoints?: Prisma.BranchIntegrationEndpointCreateNestedManyWithoutBranchInput
+}
+
+export type BranchUncheckedCreateWithoutNotificationsInput = {
+  id?: string
+  branchCode: string
+  name: string
+  phone?: string | null
+  email?: string | null
+  addressLine1?: string | null
+  addressLine2?: string | null
+  city?: string | null
+  state?: string | null
+  postalCode?: string | null
+  gstin?: string | null
+  invoicePrefix?: string | null
+  letterheadFileId?: string | null
+  isActive?: boolean
+  deactivatedAt?: Date | string | null
+  deactivatedById?: string | null
+  deactivationReason?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  primaryUsers?: Prisma.UserUncheckedCreateNestedManyWithoutBranchInput
+  userAccess?: Prisma.UserBranchAccessUncheckedCreateNestedManyWithoutBranchInput
+  leads?: Prisma.LeadUncheckedCreateNestedManyWithoutBranchInput
+  registrations?: Prisma.RegistrationUncheckedCreateNestedManyWithoutBranchInput
+  applications?: Prisma.ApplicationUncheckedCreateNestedManyWithoutBranchInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutBranchInput
+  expenses?: Prisma.ExpenseUncheckedCreateNestedManyWithoutBranchInput
+  financialEntries?: Prisma.FinancialEntryUncheckedCreateNestedManyWithoutBranchInput
+  conversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutBranchInput
+  inboundEvents?: Prisma.InboundEventUncheckedCreateNestedManyWithoutBranchInput
+  tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutBranchInput
+  officeReports?: Prisma.OfficeDailyReportUncheckedCreateNestedManyWithoutBranchInput
+  employeeCompensations?: Prisma.EmployeeCompensationUncheckedCreateNestedManyWithoutBranchInput
+  teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutBranchInput
+  employeeAttendance?: Prisma.EmployeeAttendanceUncheckedCreateNestedManyWithoutBranchInput
+  payrollEntries?: Prisma.PayrollEntryUncheckedCreateNestedManyWithoutBranchInput
+  clients?: Prisma.ClientUncheckedCreateNestedManyWithoutBranchInput
+  integrationEndpoints?: Prisma.BranchIntegrationEndpointUncheckedCreateNestedManyWithoutBranchInput
+}
+
+export type BranchCreateOrConnectWithoutNotificationsInput = {
+  where: Prisma.BranchWhereUniqueInput
+  create: Prisma.XOR<Prisma.BranchCreateWithoutNotificationsInput, Prisma.BranchUncheckedCreateWithoutNotificationsInput>
+}
+
+export type BranchUpsertWithoutNotificationsInput = {
+  update: Prisma.XOR<Prisma.BranchUpdateWithoutNotificationsInput, Prisma.BranchUncheckedUpdateWithoutNotificationsInput>
+  create: Prisma.XOR<Prisma.BranchCreateWithoutNotificationsInput, Prisma.BranchUncheckedCreateWithoutNotificationsInput>
+  where?: Prisma.BranchWhereInput
+}
+
+export type BranchUpdateToOneWithWhereWithoutNotificationsInput = {
+  where?: Prisma.BranchWhereInput
+  data: Prisma.XOR<Prisma.BranchUpdateWithoutNotificationsInput, Prisma.BranchUncheckedUpdateWithoutNotificationsInput>
+}
+
+export type BranchUpdateWithoutNotificationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  branchCode?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressLine1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressLine2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gstin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  invoicePrefix?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deactivationReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  letterheadFile?: Prisma.StoredFileUpdateOneWithoutBranchLetterheadNestedInput
+  deactivatedBy?: Prisma.UserUpdateOneWithoutBranchesDeactivatedNestedInput
+  primaryUsers?: Prisma.UserUpdateManyWithoutBranchNestedInput
+  userAccess?: Prisma.UserBranchAccessUpdateManyWithoutBranchNestedInput
+  leads?: Prisma.LeadUpdateManyWithoutBranchNestedInput
+  registrations?: Prisma.RegistrationUpdateManyWithoutBranchNestedInput
+  applications?: Prisma.ApplicationUpdateManyWithoutBranchNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutBranchNestedInput
+  expenses?: Prisma.ExpenseUpdateManyWithoutBranchNestedInput
+  financialEntries?: Prisma.FinancialEntryUpdateManyWithoutBranchNestedInput
+  conversations?: Prisma.ConversationUpdateManyWithoutBranchNestedInput
+  inboundEvents?: Prisma.InboundEventUpdateManyWithoutBranchNestedInput
+  tasks?: Prisma.TaskUpdateManyWithoutBranchNestedInput
+  officeReports?: Prisma.OfficeDailyReportUpdateManyWithoutBranchNestedInput
+  employeeCompensations?: Prisma.EmployeeCompensationUpdateManyWithoutBranchNestedInput
+  teachingEnrollments?: Prisma.TeachingEnrollmentUpdateManyWithoutBranchNestedInput
+  employeeAttendance?: Prisma.EmployeeAttendanceUpdateManyWithoutBranchNestedInput
+  payrollEntries?: Prisma.PayrollEntryUpdateManyWithoutBranchNestedInput
+  clients?: Prisma.ClientUpdateManyWithoutBranchNestedInput
+  integrationEndpoints?: Prisma.BranchIntegrationEndpointUpdateManyWithoutBranchNestedInput
+}
+
+export type BranchUncheckedUpdateWithoutNotificationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  branchCode?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressLine1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressLine2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gstin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  invoicePrefix?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  letterheadFileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deactivatedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deactivationReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  primaryUsers?: Prisma.UserUncheckedUpdateManyWithoutBranchNestedInput
+  userAccess?: Prisma.UserBranchAccessUncheckedUpdateManyWithoutBranchNestedInput
+  leads?: Prisma.LeadUncheckedUpdateManyWithoutBranchNestedInput
+  registrations?: Prisma.RegistrationUncheckedUpdateManyWithoutBranchNestedInput
+  applications?: Prisma.ApplicationUncheckedUpdateManyWithoutBranchNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutBranchNestedInput
+  expenses?: Prisma.ExpenseUncheckedUpdateManyWithoutBranchNestedInput
+  financialEntries?: Prisma.FinancialEntryUncheckedUpdateManyWithoutBranchNestedInput
+  conversations?: Prisma.ConversationUncheckedUpdateManyWithoutBranchNestedInput
+  inboundEvents?: Prisma.InboundEventUncheckedUpdateManyWithoutBranchNestedInput
+  tasks?: Prisma.TaskUncheckedUpdateManyWithoutBranchNestedInput
+  officeReports?: Prisma.OfficeDailyReportUncheckedUpdateManyWithoutBranchNestedInput
+  employeeCompensations?: Prisma.EmployeeCompensationUncheckedUpdateManyWithoutBranchNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutBranchNestedInput
   employeeAttendance?: Prisma.EmployeeAttendanceUncheckedUpdateManyWithoutBranchNestedInput
   payrollEntries?: Prisma.PayrollEntryUncheckedUpdateManyWithoutBranchNestedInput
@@ -2063,9 +3570,15 @@ export type BranchCreateWithoutInvoicesInput = {
   city?: string | null
   state?: string | null
   postalCode?: string | null
+  gstin?: string | null
+  invoicePrefix?: string | null
   isActive?: boolean
+  deactivatedAt?: Date | string | null
+  deactivationReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  letterheadFile?: Prisma.StoredFileCreateNestedOneWithoutBranchLetterheadInput
+  deactivatedBy?: Prisma.UserCreateNestedOneWithoutBranchesDeactivatedInput
   primaryUsers?: Prisma.UserCreateNestedManyWithoutBranchInput
   userAccess?: Prisma.UserBranchAccessCreateNestedManyWithoutBranchInput
   leads?: Prisma.LeadCreateNestedManyWithoutBranchInput
@@ -2073,8 +3586,12 @@ export type BranchCreateWithoutInvoicesInput = {
   applications?: Prisma.ApplicationCreateNestedManyWithoutBranchInput
   expenses?: Prisma.ExpenseCreateNestedManyWithoutBranchInput
   financialEntries?: Prisma.FinancialEntryCreateNestedManyWithoutBranchInput
-  whatsappConversations?: Prisma.WhatsAppConversationCreateNestedManyWithoutBranchInput
+  conversations?: Prisma.ConversationCreateNestedManyWithoutBranchInput
+  inboundEvents?: Prisma.InboundEventCreateNestedManyWithoutBranchInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutBranchInput
   tasks?: Prisma.TaskCreateNestedManyWithoutBranchInput
+  officeReports?: Prisma.OfficeDailyReportCreateNestedManyWithoutBranchInput
+  employeeCompensations?: Prisma.EmployeeCompensationCreateNestedManyWithoutBranchInput
   teachingEnrollments?: Prisma.TeachingEnrollmentCreateNestedManyWithoutBranchInput
   employeeAttendance?: Prisma.EmployeeAttendanceCreateNestedManyWithoutBranchInput
   payrollEntries?: Prisma.PayrollEntryCreateNestedManyWithoutBranchInput
@@ -2093,7 +3610,13 @@ export type BranchUncheckedCreateWithoutInvoicesInput = {
   city?: string | null
   state?: string | null
   postalCode?: string | null
+  gstin?: string | null
+  invoicePrefix?: string | null
+  letterheadFileId?: string | null
   isActive?: boolean
+  deactivatedAt?: Date | string | null
+  deactivatedById?: string | null
+  deactivationReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   primaryUsers?: Prisma.UserUncheckedCreateNestedManyWithoutBranchInput
@@ -2103,8 +3626,12 @@ export type BranchUncheckedCreateWithoutInvoicesInput = {
   applications?: Prisma.ApplicationUncheckedCreateNestedManyWithoutBranchInput
   expenses?: Prisma.ExpenseUncheckedCreateNestedManyWithoutBranchInput
   financialEntries?: Prisma.FinancialEntryUncheckedCreateNestedManyWithoutBranchInput
-  whatsappConversations?: Prisma.WhatsAppConversationUncheckedCreateNestedManyWithoutBranchInput
+  conversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutBranchInput
+  inboundEvents?: Prisma.InboundEventUncheckedCreateNestedManyWithoutBranchInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutBranchInput
   tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutBranchInput
+  officeReports?: Prisma.OfficeDailyReportUncheckedCreateNestedManyWithoutBranchInput
+  employeeCompensations?: Prisma.EmployeeCompensationUncheckedCreateNestedManyWithoutBranchInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutBranchInput
   employeeAttendance?: Prisma.EmployeeAttendanceUncheckedCreateNestedManyWithoutBranchInput
   payrollEntries?: Prisma.PayrollEntryUncheckedCreateNestedManyWithoutBranchInput
@@ -2139,9 +3666,15 @@ export type BranchUpdateWithoutInvoicesInput = {
   city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gstin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  invoicePrefix?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deactivationReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  letterheadFile?: Prisma.StoredFileUpdateOneWithoutBranchLetterheadNestedInput
+  deactivatedBy?: Prisma.UserUpdateOneWithoutBranchesDeactivatedNestedInput
   primaryUsers?: Prisma.UserUpdateManyWithoutBranchNestedInput
   userAccess?: Prisma.UserBranchAccessUpdateManyWithoutBranchNestedInput
   leads?: Prisma.LeadUpdateManyWithoutBranchNestedInput
@@ -2149,8 +3682,12 @@ export type BranchUpdateWithoutInvoicesInput = {
   applications?: Prisma.ApplicationUpdateManyWithoutBranchNestedInput
   expenses?: Prisma.ExpenseUpdateManyWithoutBranchNestedInput
   financialEntries?: Prisma.FinancialEntryUpdateManyWithoutBranchNestedInput
-  whatsappConversations?: Prisma.WhatsAppConversationUpdateManyWithoutBranchNestedInput
+  conversations?: Prisma.ConversationUpdateManyWithoutBranchNestedInput
+  inboundEvents?: Prisma.InboundEventUpdateManyWithoutBranchNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutBranchNestedInput
   tasks?: Prisma.TaskUpdateManyWithoutBranchNestedInput
+  officeReports?: Prisma.OfficeDailyReportUpdateManyWithoutBranchNestedInput
+  employeeCompensations?: Prisma.EmployeeCompensationUpdateManyWithoutBranchNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUpdateManyWithoutBranchNestedInput
   employeeAttendance?: Prisma.EmployeeAttendanceUpdateManyWithoutBranchNestedInput
   payrollEntries?: Prisma.PayrollEntryUpdateManyWithoutBranchNestedInput
@@ -2169,7 +3706,13 @@ export type BranchUncheckedUpdateWithoutInvoicesInput = {
   city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gstin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  invoicePrefix?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  letterheadFileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deactivatedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deactivationReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   primaryUsers?: Prisma.UserUncheckedUpdateManyWithoutBranchNestedInput
@@ -2179,8 +3722,12 @@ export type BranchUncheckedUpdateWithoutInvoicesInput = {
   applications?: Prisma.ApplicationUncheckedUpdateManyWithoutBranchNestedInput
   expenses?: Prisma.ExpenseUncheckedUpdateManyWithoutBranchNestedInput
   financialEntries?: Prisma.FinancialEntryUncheckedUpdateManyWithoutBranchNestedInput
-  whatsappConversations?: Prisma.WhatsAppConversationUncheckedUpdateManyWithoutBranchNestedInput
+  conversations?: Prisma.ConversationUncheckedUpdateManyWithoutBranchNestedInput
+  inboundEvents?: Prisma.InboundEventUncheckedUpdateManyWithoutBranchNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutBranchNestedInput
   tasks?: Prisma.TaskUncheckedUpdateManyWithoutBranchNestedInput
+  officeReports?: Prisma.OfficeDailyReportUncheckedUpdateManyWithoutBranchNestedInput
+  employeeCompensations?: Prisma.EmployeeCompensationUncheckedUpdateManyWithoutBranchNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutBranchNestedInput
   employeeAttendance?: Prisma.EmployeeAttendanceUncheckedUpdateManyWithoutBranchNestedInput
   payrollEntries?: Prisma.PayrollEntryUncheckedUpdateManyWithoutBranchNestedInput
@@ -2199,9 +3746,15 @@ export type BranchCreateWithoutExpensesInput = {
   city?: string | null
   state?: string | null
   postalCode?: string | null
+  gstin?: string | null
+  invoicePrefix?: string | null
   isActive?: boolean
+  deactivatedAt?: Date | string | null
+  deactivationReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  letterheadFile?: Prisma.StoredFileCreateNestedOneWithoutBranchLetterheadInput
+  deactivatedBy?: Prisma.UserCreateNestedOneWithoutBranchesDeactivatedInput
   primaryUsers?: Prisma.UserCreateNestedManyWithoutBranchInput
   userAccess?: Prisma.UserBranchAccessCreateNestedManyWithoutBranchInput
   leads?: Prisma.LeadCreateNestedManyWithoutBranchInput
@@ -2209,8 +3762,12 @@ export type BranchCreateWithoutExpensesInput = {
   applications?: Prisma.ApplicationCreateNestedManyWithoutBranchInput
   invoices?: Prisma.InvoiceCreateNestedManyWithoutBranchInput
   financialEntries?: Prisma.FinancialEntryCreateNestedManyWithoutBranchInput
-  whatsappConversations?: Prisma.WhatsAppConversationCreateNestedManyWithoutBranchInput
+  conversations?: Prisma.ConversationCreateNestedManyWithoutBranchInput
+  inboundEvents?: Prisma.InboundEventCreateNestedManyWithoutBranchInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutBranchInput
   tasks?: Prisma.TaskCreateNestedManyWithoutBranchInput
+  officeReports?: Prisma.OfficeDailyReportCreateNestedManyWithoutBranchInput
+  employeeCompensations?: Prisma.EmployeeCompensationCreateNestedManyWithoutBranchInput
   teachingEnrollments?: Prisma.TeachingEnrollmentCreateNestedManyWithoutBranchInput
   employeeAttendance?: Prisma.EmployeeAttendanceCreateNestedManyWithoutBranchInput
   payrollEntries?: Prisma.PayrollEntryCreateNestedManyWithoutBranchInput
@@ -2229,7 +3786,13 @@ export type BranchUncheckedCreateWithoutExpensesInput = {
   city?: string | null
   state?: string | null
   postalCode?: string | null
+  gstin?: string | null
+  invoicePrefix?: string | null
+  letterheadFileId?: string | null
   isActive?: boolean
+  deactivatedAt?: Date | string | null
+  deactivatedById?: string | null
+  deactivationReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   primaryUsers?: Prisma.UserUncheckedCreateNestedManyWithoutBranchInput
@@ -2239,8 +3802,12 @@ export type BranchUncheckedCreateWithoutExpensesInput = {
   applications?: Prisma.ApplicationUncheckedCreateNestedManyWithoutBranchInput
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutBranchInput
   financialEntries?: Prisma.FinancialEntryUncheckedCreateNestedManyWithoutBranchInput
-  whatsappConversations?: Prisma.WhatsAppConversationUncheckedCreateNestedManyWithoutBranchInput
+  conversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutBranchInput
+  inboundEvents?: Prisma.InboundEventUncheckedCreateNestedManyWithoutBranchInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutBranchInput
   tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutBranchInput
+  officeReports?: Prisma.OfficeDailyReportUncheckedCreateNestedManyWithoutBranchInput
+  employeeCompensations?: Prisma.EmployeeCompensationUncheckedCreateNestedManyWithoutBranchInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutBranchInput
   employeeAttendance?: Prisma.EmployeeAttendanceUncheckedCreateNestedManyWithoutBranchInput
   payrollEntries?: Prisma.PayrollEntryUncheckedCreateNestedManyWithoutBranchInput
@@ -2275,9 +3842,15 @@ export type BranchUpdateWithoutExpensesInput = {
   city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gstin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  invoicePrefix?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deactivationReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  letterheadFile?: Prisma.StoredFileUpdateOneWithoutBranchLetterheadNestedInput
+  deactivatedBy?: Prisma.UserUpdateOneWithoutBranchesDeactivatedNestedInput
   primaryUsers?: Prisma.UserUpdateManyWithoutBranchNestedInput
   userAccess?: Prisma.UserBranchAccessUpdateManyWithoutBranchNestedInput
   leads?: Prisma.LeadUpdateManyWithoutBranchNestedInput
@@ -2285,8 +3858,12 @@ export type BranchUpdateWithoutExpensesInput = {
   applications?: Prisma.ApplicationUpdateManyWithoutBranchNestedInput
   invoices?: Prisma.InvoiceUpdateManyWithoutBranchNestedInput
   financialEntries?: Prisma.FinancialEntryUpdateManyWithoutBranchNestedInput
-  whatsappConversations?: Prisma.WhatsAppConversationUpdateManyWithoutBranchNestedInput
+  conversations?: Prisma.ConversationUpdateManyWithoutBranchNestedInput
+  inboundEvents?: Prisma.InboundEventUpdateManyWithoutBranchNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutBranchNestedInput
   tasks?: Prisma.TaskUpdateManyWithoutBranchNestedInput
+  officeReports?: Prisma.OfficeDailyReportUpdateManyWithoutBranchNestedInput
+  employeeCompensations?: Prisma.EmployeeCompensationUpdateManyWithoutBranchNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUpdateManyWithoutBranchNestedInput
   employeeAttendance?: Prisma.EmployeeAttendanceUpdateManyWithoutBranchNestedInput
   payrollEntries?: Prisma.PayrollEntryUpdateManyWithoutBranchNestedInput
@@ -2305,7 +3882,13 @@ export type BranchUncheckedUpdateWithoutExpensesInput = {
   city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gstin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  invoicePrefix?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  letterheadFileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deactivatedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deactivationReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   primaryUsers?: Prisma.UserUncheckedUpdateManyWithoutBranchNestedInput
@@ -2315,8 +3898,12 @@ export type BranchUncheckedUpdateWithoutExpensesInput = {
   applications?: Prisma.ApplicationUncheckedUpdateManyWithoutBranchNestedInput
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutBranchNestedInput
   financialEntries?: Prisma.FinancialEntryUncheckedUpdateManyWithoutBranchNestedInput
-  whatsappConversations?: Prisma.WhatsAppConversationUncheckedUpdateManyWithoutBranchNestedInput
+  conversations?: Prisma.ConversationUncheckedUpdateManyWithoutBranchNestedInput
+  inboundEvents?: Prisma.InboundEventUncheckedUpdateManyWithoutBranchNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutBranchNestedInput
   tasks?: Prisma.TaskUncheckedUpdateManyWithoutBranchNestedInput
+  officeReports?: Prisma.OfficeDailyReportUncheckedUpdateManyWithoutBranchNestedInput
+  employeeCompensations?: Prisma.EmployeeCompensationUncheckedUpdateManyWithoutBranchNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutBranchNestedInput
   employeeAttendance?: Prisma.EmployeeAttendanceUncheckedUpdateManyWithoutBranchNestedInput
   payrollEntries?: Prisma.PayrollEntryUncheckedUpdateManyWithoutBranchNestedInput
@@ -2335,9 +3922,15 @@ export type BranchCreateWithoutFinancialEntriesInput = {
   city?: string | null
   state?: string | null
   postalCode?: string | null
+  gstin?: string | null
+  invoicePrefix?: string | null
   isActive?: boolean
+  deactivatedAt?: Date | string | null
+  deactivationReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  letterheadFile?: Prisma.StoredFileCreateNestedOneWithoutBranchLetterheadInput
+  deactivatedBy?: Prisma.UserCreateNestedOneWithoutBranchesDeactivatedInput
   primaryUsers?: Prisma.UserCreateNestedManyWithoutBranchInput
   userAccess?: Prisma.UserBranchAccessCreateNestedManyWithoutBranchInput
   leads?: Prisma.LeadCreateNestedManyWithoutBranchInput
@@ -2345,8 +3938,12 @@ export type BranchCreateWithoutFinancialEntriesInput = {
   applications?: Prisma.ApplicationCreateNestedManyWithoutBranchInput
   invoices?: Prisma.InvoiceCreateNestedManyWithoutBranchInput
   expenses?: Prisma.ExpenseCreateNestedManyWithoutBranchInput
-  whatsappConversations?: Prisma.WhatsAppConversationCreateNestedManyWithoutBranchInput
+  conversations?: Prisma.ConversationCreateNestedManyWithoutBranchInput
+  inboundEvents?: Prisma.InboundEventCreateNestedManyWithoutBranchInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutBranchInput
   tasks?: Prisma.TaskCreateNestedManyWithoutBranchInput
+  officeReports?: Prisma.OfficeDailyReportCreateNestedManyWithoutBranchInput
+  employeeCompensations?: Prisma.EmployeeCompensationCreateNestedManyWithoutBranchInput
   teachingEnrollments?: Prisma.TeachingEnrollmentCreateNestedManyWithoutBranchInput
   employeeAttendance?: Prisma.EmployeeAttendanceCreateNestedManyWithoutBranchInput
   payrollEntries?: Prisma.PayrollEntryCreateNestedManyWithoutBranchInput
@@ -2365,7 +3962,13 @@ export type BranchUncheckedCreateWithoutFinancialEntriesInput = {
   city?: string | null
   state?: string | null
   postalCode?: string | null
+  gstin?: string | null
+  invoicePrefix?: string | null
+  letterheadFileId?: string | null
   isActive?: boolean
+  deactivatedAt?: Date | string | null
+  deactivatedById?: string | null
+  deactivationReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   primaryUsers?: Prisma.UserUncheckedCreateNestedManyWithoutBranchInput
@@ -2375,8 +3978,12 @@ export type BranchUncheckedCreateWithoutFinancialEntriesInput = {
   applications?: Prisma.ApplicationUncheckedCreateNestedManyWithoutBranchInput
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutBranchInput
   expenses?: Prisma.ExpenseUncheckedCreateNestedManyWithoutBranchInput
-  whatsappConversations?: Prisma.WhatsAppConversationUncheckedCreateNestedManyWithoutBranchInput
+  conversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutBranchInput
+  inboundEvents?: Prisma.InboundEventUncheckedCreateNestedManyWithoutBranchInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutBranchInput
   tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutBranchInput
+  officeReports?: Prisma.OfficeDailyReportUncheckedCreateNestedManyWithoutBranchInput
+  employeeCompensations?: Prisma.EmployeeCompensationUncheckedCreateNestedManyWithoutBranchInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutBranchInput
   employeeAttendance?: Prisma.EmployeeAttendanceUncheckedCreateNestedManyWithoutBranchInput
   payrollEntries?: Prisma.PayrollEntryUncheckedCreateNestedManyWithoutBranchInput
@@ -2411,9 +4018,15 @@ export type BranchUpdateWithoutFinancialEntriesInput = {
   city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gstin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  invoicePrefix?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deactivationReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  letterheadFile?: Prisma.StoredFileUpdateOneWithoutBranchLetterheadNestedInput
+  deactivatedBy?: Prisma.UserUpdateOneWithoutBranchesDeactivatedNestedInput
   primaryUsers?: Prisma.UserUpdateManyWithoutBranchNestedInput
   userAccess?: Prisma.UserBranchAccessUpdateManyWithoutBranchNestedInput
   leads?: Prisma.LeadUpdateManyWithoutBranchNestedInput
@@ -2421,8 +4034,12 @@ export type BranchUpdateWithoutFinancialEntriesInput = {
   applications?: Prisma.ApplicationUpdateManyWithoutBranchNestedInput
   invoices?: Prisma.InvoiceUpdateManyWithoutBranchNestedInput
   expenses?: Prisma.ExpenseUpdateManyWithoutBranchNestedInput
-  whatsappConversations?: Prisma.WhatsAppConversationUpdateManyWithoutBranchNestedInput
+  conversations?: Prisma.ConversationUpdateManyWithoutBranchNestedInput
+  inboundEvents?: Prisma.InboundEventUpdateManyWithoutBranchNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutBranchNestedInput
   tasks?: Prisma.TaskUpdateManyWithoutBranchNestedInput
+  officeReports?: Prisma.OfficeDailyReportUpdateManyWithoutBranchNestedInput
+  employeeCompensations?: Prisma.EmployeeCompensationUpdateManyWithoutBranchNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUpdateManyWithoutBranchNestedInput
   employeeAttendance?: Prisma.EmployeeAttendanceUpdateManyWithoutBranchNestedInput
   payrollEntries?: Prisma.PayrollEntryUpdateManyWithoutBranchNestedInput
@@ -2441,7 +4058,13 @@ export type BranchUncheckedUpdateWithoutFinancialEntriesInput = {
   city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gstin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  invoicePrefix?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  letterheadFileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deactivatedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deactivationReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   primaryUsers?: Prisma.UserUncheckedUpdateManyWithoutBranchNestedInput
@@ -2451,8 +4074,12 @@ export type BranchUncheckedUpdateWithoutFinancialEntriesInput = {
   applications?: Prisma.ApplicationUncheckedUpdateManyWithoutBranchNestedInput
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutBranchNestedInput
   expenses?: Prisma.ExpenseUncheckedUpdateManyWithoutBranchNestedInput
-  whatsappConversations?: Prisma.WhatsAppConversationUncheckedUpdateManyWithoutBranchNestedInput
+  conversations?: Prisma.ConversationUncheckedUpdateManyWithoutBranchNestedInput
+  inboundEvents?: Prisma.InboundEventUncheckedUpdateManyWithoutBranchNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutBranchNestedInput
   tasks?: Prisma.TaskUncheckedUpdateManyWithoutBranchNestedInput
+  officeReports?: Prisma.OfficeDailyReportUncheckedUpdateManyWithoutBranchNestedInput
+  employeeCompensations?: Prisma.EmployeeCompensationUncheckedUpdateManyWithoutBranchNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutBranchNestedInput
   employeeAttendance?: Prisma.EmployeeAttendanceUncheckedUpdateManyWithoutBranchNestedInput
   payrollEntries?: Prisma.PayrollEntryUncheckedUpdateManyWithoutBranchNestedInput
@@ -2460,7 +4087,7 @@ export type BranchUncheckedUpdateWithoutFinancialEntriesInput = {
   integrationEndpoints?: Prisma.BranchIntegrationEndpointUncheckedUpdateManyWithoutBranchNestedInput
 }
 
-export type BranchCreateWithoutWhatsappConversationsInput = {
+export type BranchCreateWithoutConversationsInput = {
   id?: string
   branchCode: string
   name: string
@@ -2471,9 +4098,15 @@ export type BranchCreateWithoutWhatsappConversationsInput = {
   city?: string | null
   state?: string | null
   postalCode?: string | null
+  gstin?: string | null
+  invoicePrefix?: string | null
   isActive?: boolean
+  deactivatedAt?: Date | string | null
+  deactivationReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  letterheadFile?: Prisma.StoredFileCreateNestedOneWithoutBranchLetterheadInput
+  deactivatedBy?: Prisma.UserCreateNestedOneWithoutBranchesDeactivatedInput
   primaryUsers?: Prisma.UserCreateNestedManyWithoutBranchInput
   userAccess?: Prisma.UserBranchAccessCreateNestedManyWithoutBranchInput
   leads?: Prisma.LeadCreateNestedManyWithoutBranchInput
@@ -2482,7 +4115,11 @@ export type BranchCreateWithoutWhatsappConversationsInput = {
   invoices?: Prisma.InvoiceCreateNestedManyWithoutBranchInput
   expenses?: Prisma.ExpenseCreateNestedManyWithoutBranchInput
   financialEntries?: Prisma.FinancialEntryCreateNestedManyWithoutBranchInput
+  inboundEvents?: Prisma.InboundEventCreateNestedManyWithoutBranchInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutBranchInput
   tasks?: Prisma.TaskCreateNestedManyWithoutBranchInput
+  officeReports?: Prisma.OfficeDailyReportCreateNestedManyWithoutBranchInput
+  employeeCompensations?: Prisma.EmployeeCompensationCreateNestedManyWithoutBranchInput
   teachingEnrollments?: Prisma.TeachingEnrollmentCreateNestedManyWithoutBranchInput
   employeeAttendance?: Prisma.EmployeeAttendanceCreateNestedManyWithoutBranchInput
   payrollEntries?: Prisma.PayrollEntryCreateNestedManyWithoutBranchInput
@@ -2490,7 +4127,7 @@ export type BranchCreateWithoutWhatsappConversationsInput = {
   integrationEndpoints?: Prisma.BranchIntegrationEndpointCreateNestedManyWithoutBranchInput
 }
 
-export type BranchUncheckedCreateWithoutWhatsappConversationsInput = {
+export type BranchUncheckedCreateWithoutConversationsInput = {
   id?: string
   branchCode: string
   name: string
@@ -2501,7 +4138,13 @@ export type BranchUncheckedCreateWithoutWhatsappConversationsInput = {
   city?: string | null
   state?: string | null
   postalCode?: string | null
+  gstin?: string | null
+  invoicePrefix?: string | null
+  letterheadFileId?: string | null
   isActive?: boolean
+  deactivatedAt?: Date | string | null
+  deactivatedById?: string | null
+  deactivationReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   primaryUsers?: Prisma.UserUncheckedCreateNestedManyWithoutBranchInput
@@ -2512,7 +4155,11 @@ export type BranchUncheckedCreateWithoutWhatsappConversationsInput = {
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutBranchInput
   expenses?: Prisma.ExpenseUncheckedCreateNestedManyWithoutBranchInput
   financialEntries?: Prisma.FinancialEntryUncheckedCreateNestedManyWithoutBranchInput
+  inboundEvents?: Prisma.InboundEventUncheckedCreateNestedManyWithoutBranchInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutBranchInput
   tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutBranchInput
+  officeReports?: Prisma.OfficeDailyReportUncheckedCreateNestedManyWithoutBranchInput
+  employeeCompensations?: Prisma.EmployeeCompensationUncheckedCreateNestedManyWithoutBranchInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutBranchInput
   employeeAttendance?: Prisma.EmployeeAttendanceUncheckedCreateNestedManyWithoutBranchInput
   payrollEntries?: Prisma.PayrollEntryUncheckedCreateNestedManyWithoutBranchInput
@@ -2520,23 +4167,23 @@ export type BranchUncheckedCreateWithoutWhatsappConversationsInput = {
   integrationEndpoints?: Prisma.BranchIntegrationEndpointUncheckedCreateNestedManyWithoutBranchInput
 }
 
-export type BranchCreateOrConnectWithoutWhatsappConversationsInput = {
+export type BranchCreateOrConnectWithoutConversationsInput = {
   where: Prisma.BranchWhereUniqueInput
-  create: Prisma.XOR<Prisma.BranchCreateWithoutWhatsappConversationsInput, Prisma.BranchUncheckedCreateWithoutWhatsappConversationsInput>
+  create: Prisma.XOR<Prisma.BranchCreateWithoutConversationsInput, Prisma.BranchUncheckedCreateWithoutConversationsInput>
 }
 
-export type BranchUpsertWithoutWhatsappConversationsInput = {
-  update: Prisma.XOR<Prisma.BranchUpdateWithoutWhatsappConversationsInput, Prisma.BranchUncheckedUpdateWithoutWhatsappConversationsInput>
-  create: Prisma.XOR<Prisma.BranchCreateWithoutWhatsappConversationsInput, Prisma.BranchUncheckedCreateWithoutWhatsappConversationsInput>
+export type BranchUpsertWithoutConversationsInput = {
+  update: Prisma.XOR<Prisma.BranchUpdateWithoutConversationsInput, Prisma.BranchUncheckedUpdateWithoutConversationsInput>
+  create: Prisma.XOR<Prisma.BranchCreateWithoutConversationsInput, Prisma.BranchUncheckedCreateWithoutConversationsInput>
   where?: Prisma.BranchWhereInput
 }
 
-export type BranchUpdateToOneWithWhereWithoutWhatsappConversationsInput = {
+export type BranchUpdateToOneWithWhereWithoutConversationsInput = {
   where?: Prisma.BranchWhereInput
-  data: Prisma.XOR<Prisma.BranchUpdateWithoutWhatsappConversationsInput, Prisma.BranchUncheckedUpdateWithoutWhatsappConversationsInput>
+  data: Prisma.XOR<Prisma.BranchUpdateWithoutConversationsInput, Prisma.BranchUncheckedUpdateWithoutConversationsInput>
 }
 
-export type BranchUpdateWithoutWhatsappConversationsInput = {
+export type BranchUpdateWithoutConversationsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   branchCode?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
@@ -2547,9 +4194,15 @@ export type BranchUpdateWithoutWhatsappConversationsInput = {
   city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gstin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  invoicePrefix?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deactivationReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  letterheadFile?: Prisma.StoredFileUpdateOneWithoutBranchLetterheadNestedInput
+  deactivatedBy?: Prisma.UserUpdateOneWithoutBranchesDeactivatedNestedInput
   primaryUsers?: Prisma.UserUpdateManyWithoutBranchNestedInput
   userAccess?: Prisma.UserBranchAccessUpdateManyWithoutBranchNestedInput
   leads?: Prisma.LeadUpdateManyWithoutBranchNestedInput
@@ -2558,7 +4211,11 @@ export type BranchUpdateWithoutWhatsappConversationsInput = {
   invoices?: Prisma.InvoiceUpdateManyWithoutBranchNestedInput
   expenses?: Prisma.ExpenseUpdateManyWithoutBranchNestedInput
   financialEntries?: Prisma.FinancialEntryUpdateManyWithoutBranchNestedInput
+  inboundEvents?: Prisma.InboundEventUpdateManyWithoutBranchNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutBranchNestedInput
   tasks?: Prisma.TaskUpdateManyWithoutBranchNestedInput
+  officeReports?: Prisma.OfficeDailyReportUpdateManyWithoutBranchNestedInput
+  employeeCompensations?: Prisma.EmployeeCompensationUpdateManyWithoutBranchNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUpdateManyWithoutBranchNestedInput
   employeeAttendance?: Prisma.EmployeeAttendanceUpdateManyWithoutBranchNestedInput
   payrollEntries?: Prisma.PayrollEntryUpdateManyWithoutBranchNestedInput
@@ -2566,7 +4223,7 @@ export type BranchUpdateWithoutWhatsappConversationsInput = {
   integrationEndpoints?: Prisma.BranchIntegrationEndpointUpdateManyWithoutBranchNestedInput
 }
 
-export type BranchUncheckedUpdateWithoutWhatsappConversationsInput = {
+export type BranchUncheckedUpdateWithoutConversationsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   branchCode?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
@@ -2577,7 +4234,13 @@ export type BranchUncheckedUpdateWithoutWhatsappConversationsInput = {
   city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gstin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  invoicePrefix?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  letterheadFileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deactivatedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deactivationReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   primaryUsers?: Prisma.UserUncheckedUpdateManyWithoutBranchNestedInput
@@ -2588,7 +4251,11 @@ export type BranchUncheckedUpdateWithoutWhatsappConversationsInput = {
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutBranchNestedInput
   expenses?: Prisma.ExpenseUncheckedUpdateManyWithoutBranchNestedInput
   financialEntries?: Prisma.FinancialEntryUncheckedUpdateManyWithoutBranchNestedInput
+  inboundEvents?: Prisma.InboundEventUncheckedUpdateManyWithoutBranchNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutBranchNestedInput
   tasks?: Prisma.TaskUncheckedUpdateManyWithoutBranchNestedInput
+  officeReports?: Prisma.OfficeDailyReportUncheckedUpdateManyWithoutBranchNestedInput
+  employeeCompensations?: Prisma.EmployeeCompensationUncheckedUpdateManyWithoutBranchNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutBranchNestedInput
   employeeAttendance?: Prisma.EmployeeAttendanceUncheckedUpdateManyWithoutBranchNestedInput
   payrollEntries?: Prisma.PayrollEntryUncheckedUpdateManyWithoutBranchNestedInput
@@ -2607,9 +4274,15 @@ export type BranchCreateWithoutTeachingEnrollmentsInput = {
   city?: string | null
   state?: string | null
   postalCode?: string | null
+  gstin?: string | null
+  invoicePrefix?: string | null
   isActive?: boolean
+  deactivatedAt?: Date | string | null
+  deactivationReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  letterheadFile?: Prisma.StoredFileCreateNestedOneWithoutBranchLetterheadInput
+  deactivatedBy?: Prisma.UserCreateNestedOneWithoutBranchesDeactivatedInput
   primaryUsers?: Prisma.UserCreateNestedManyWithoutBranchInput
   userAccess?: Prisma.UserBranchAccessCreateNestedManyWithoutBranchInput
   leads?: Prisma.LeadCreateNestedManyWithoutBranchInput
@@ -2618,8 +4291,12 @@ export type BranchCreateWithoutTeachingEnrollmentsInput = {
   invoices?: Prisma.InvoiceCreateNestedManyWithoutBranchInput
   expenses?: Prisma.ExpenseCreateNestedManyWithoutBranchInput
   financialEntries?: Prisma.FinancialEntryCreateNestedManyWithoutBranchInput
-  whatsappConversations?: Prisma.WhatsAppConversationCreateNestedManyWithoutBranchInput
+  conversations?: Prisma.ConversationCreateNestedManyWithoutBranchInput
+  inboundEvents?: Prisma.InboundEventCreateNestedManyWithoutBranchInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutBranchInput
   tasks?: Prisma.TaskCreateNestedManyWithoutBranchInput
+  officeReports?: Prisma.OfficeDailyReportCreateNestedManyWithoutBranchInput
+  employeeCompensations?: Prisma.EmployeeCompensationCreateNestedManyWithoutBranchInput
   employeeAttendance?: Prisma.EmployeeAttendanceCreateNestedManyWithoutBranchInput
   payrollEntries?: Prisma.PayrollEntryCreateNestedManyWithoutBranchInput
   clients?: Prisma.ClientCreateNestedManyWithoutBranchInput
@@ -2637,7 +4314,13 @@ export type BranchUncheckedCreateWithoutTeachingEnrollmentsInput = {
   city?: string | null
   state?: string | null
   postalCode?: string | null
+  gstin?: string | null
+  invoicePrefix?: string | null
+  letterheadFileId?: string | null
   isActive?: boolean
+  deactivatedAt?: Date | string | null
+  deactivatedById?: string | null
+  deactivationReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   primaryUsers?: Prisma.UserUncheckedCreateNestedManyWithoutBranchInput
@@ -2648,8 +4331,12 @@ export type BranchUncheckedCreateWithoutTeachingEnrollmentsInput = {
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutBranchInput
   expenses?: Prisma.ExpenseUncheckedCreateNestedManyWithoutBranchInput
   financialEntries?: Prisma.FinancialEntryUncheckedCreateNestedManyWithoutBranchInput
-  whatsappConversations?: Prisma.WhatsAppConversationUncheckedCreateNestedManyWithoutBranchInput
+  conversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutBranchInput
+  inboundEvents?: Prisma.InboundEventUncheckedCreateNestedManyWithoutBranchInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutBranchInput
   tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutBranchInput
+  officeReports?: Prisma.OfficeDailyReportUncheckedCreateNestedManyWithoutBranchInput
+  employeeCompensations?: Prisma.EmployeeCompensationUncheckedCreateNestedManyWithoutBranchInput
   employeeAttendance?: Prisma.EmployeeAttendanceUncheckedCreateNestedManyWithoutBranchInput
   payrollEntries?: Prisma.PayrollEntryUncheckedCreateNestedManyWithoutBranchInput
   clients?: Prisma.ClientUncheckedCreateNestedManyWithoutBranchInput
@@ -2683,9 +4370,15 @@ export type BranchUpdateWithoutTeachingEnrollmentsInput = {
   city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gstin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  invoicePrefix?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deactivationReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  letterheadFile?: Prisma.StoredFileUpdateOneWithoutBranchLetterheadNestedInput
+  deactivatedBy?: Prisma.UserUpdateOneWithoutBranchesDeactivatedNestedInput
   primaryUsers?: Prisma.UserUpdateManyWithoutBranchNestedInput
   userAccess?: Prisma.UserBranchAccessUpdateManyWithoutBranchNestedInput
   leads?: Prisma.LeadUpdateManyWithoutBranchNestedInput
@@ -2694,8 +4387,12 @@ export type BranchUpdateWithoutTeachingEnrollmentsInput = {
   invoices?: Prisma.InvoiceUpdateManyWithoutBranchNestedInput
   expenses?: Prisma.ExpenseUpdateManyWithoutBranchNestedInput
   financialEntries?: Prisma.FinancialEntryUpdateManyWithoutBranchNestedInput
-  whatsappConversations?: Prisma.WhatsAppConversationUpdateManyWithoutBranchNestedInput
+  conversations?: Prisma.ConversationUpdateManyWithoutBranchNestedInput
+  inboundEvents?: Prisma.InboundEventUpdateManyWithoutBranchNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutBranchNestedInput
   tasks?: Prisma.TaskUpdateManyWithoutBranchNestedInput
+  officeReports?: Prisma.OfficeDailyReportUpdateManyWithoutBranchNestedInput
+  employeeCompensations?: Prisma.EmployeeCompensationUpdateManyWithoutBranchNestedInput
   employeeAttendance?: Prisma.EmployeeAttendanceUpdateManyWithoutBranchNestedInput
   payrollEntries?: Prisma.PayrollEntryUpdateManyWithoutBranchNestedInput
   clients?: Prisma.ClientUpdateManyWithoutBranchNestedInput
@@ -2713,7 +4410,13 @@ export type BranchUncheckedUpdateWithoutTeachingEnrollmentsInput = {
   city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gstin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  invoicePrefix?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  letterheadFileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deactivatedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deactivationReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   primaryUsers?: Prisma.UserUncheckedUpdateManyWithoutBranchNestedInput
@@ -2724,8 +4427,12 @@ export type BranchUncheckedUpdateWithoutTeachingEnrollmentsInput = {
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutBranchNestedInput
   expenses?: Prisma.ExpenseUncheckedUpdateManyWithoutBranchNestedInput
   financialEntries?: Prisma.FinancialEntryUncheckedUpdateManyWithoutBranchNestedInput
-  whatsappConversations?: Prisma.WhatsAppConversationUncheckedUpdateManyWithoutBranchNestedInput
+  conversations?: Prisma.ConversationUncheckedUpdateManyWithoutBranchNestedInput
+  inboundEvents?: Prisma.InboundEventUncheckedUpdateManyWithoutBranchNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutBranchNestedInput
   tasks?: Prisma.TaskUncheckedUpdateManyWithoutBranchNestedInput
+  officeReports?: Prisma.OfficeDailyReportUncheckedUpdateManyWithoutBranchNestedInput
+  employeeCompensations?: Prisma.EmployeeCompensationUncheckedUpdateManyWithoutBranchNestedInput
   employeeAttendance?: Prisma.EmployeeAttendanceUncheckedUpdateManyWithoutBranchNestedInput
   payrollEntries?: Prisma.PayrollEntryUncheckedUpdateManyWithoutBranchNestedInput
   clients?: Prisma.ClientUncheckedUpdateManyWithoutBranchNestedInput
@@ -2743,9 +4450,15 @@ export type BranchCreateWithoutIntegrationEndpointsInput = {
   city?: string | null
   state?: string | null
   postalCode?: string | null
+  gstin?: string | null
+  invoicePrefix?: string | null
   isActive?: boolean
+  deactivatedAt?: Date | string | null
+  deactivationReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  letterheadFile?: Prisma.StoredFileCreateNestedOneWithoutBranchLetterheadInput
+  deactivatedBy?: Prisma.UserCreateNestedOneWithoutBranchesDeactivatedInput
   primaryUsers?: Prisma.UserCreateNestedManyWithoutBranchInput
   userAccess?: Prisma.UserBranchAccessCreateNestedManyWithoutBranchInput
   leads?: Prisma.LeadCreateNestedManyWithoutBranchInput
@@ -2754,8 +4467,12 @@ export type BranchCreateWithoutIntegrationEndpointsInput = {
   invoices?: Prisma.InvoiceCreateNestedManyWithoutBranchInput
   expenses?: Prisma.ExpenseCreateNestedManyWithoutBranchInput
   financialEntries?: Prisma.FinancialEntryCreateNestedManyWithoutBranchInput
-  whatsappConversations?: Prisma.WhatsAppConversationCreateNestedManyWithoutBranchInput
+  conversations?: Prisma.ConversationCreateNestedManyWithoutBranchInput
+  inboundEvents?: Prisma.InboundEventCreateNestedManyWithoutBranchInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutBranchInput
   tasks?: Prisma.TaskCreateNestedManyWithoutBranchInput
+  officeReports?: Prisma.OfficeDailyReportCreateNestedManyWithoutBranchInput
+  employeeCompensations?: Prisma.EmployeeCompensationCreateNestedManyWithoutBranchInput
   teachingEnrollments?: Prisma.TeachingEnrollmentCreateNestedManyWithoutBranchInput
   employeeAttendance?: Prisma.EmployeeAttendanceCreateNestedManyWithoutBranchInput
   payrollEntries?: Prisma.PayrollEntryCreateNestedManyWithoutBranchInput
@@ -2773,7 +4490,13 @@ export type BranchUncheckedCreateWithoutIntegrationEndpointsInput = {
   city?: string | null
   state?: string | null
   postalCode?: string | null
+  gstin?: string | null
+  invoicePrefix?: string | null
+  letterheadFileId?: string | null
   isActive?: boolean
+  deactivatedAt?: Date | string | null
+  deactivatedById?: string | null
+  deactivationReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   primaryUsers?: Prisma.UserUncheckedCreateNestedManyWithoutBranchInput
@@ -2784,8 +4507,12 @@ export type BranchUncheckedCreateWithoutIntegrationEndpointsInput = {
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutBranchInput
   expenses?: Prisma.ExpenseUncheckedCreateNestedManyWithoutBranchInput
   financialEntries?: Prisma.FinancialEntryUncheckedCreateNestedManyWithoutBranchInput
-  whatsappConversations?: Prisma.WhatsAppConversationUncheckedCreateNestedManyWithoutBranchInput
+  conversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutBranchInput
+  inboundEvents?: Prisma.InboundEventUncheckedCreateNestedManyWithoutBranchInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutBranchInput
   tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutBranchInput
+  officeReports?: Prisma.OfficeDailyReportUncheckedCreateNestedManyWithoutBranchInput
+  employeeCompensations?: Prisma.EmployeeCompensationUncheckedCreateNestedManyWithoutBranchInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutBranchInput
   employeeAttendance?: Prisma.EmployeeAttendanceUncheckedCreateNestedManyWithoutBranchInput
   payrollEntries?: Prisma.PayrollEntryUncheckedCreateNestedManyWithoutBranchInput
@@ -2819,9 +4546,15 @@ export type BranchUpdateWithoutIntegrationEndpointsInput = {
   city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gstin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  invoicePrefix?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deactivationReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  letterheadFile?: Prisma.StoredFileUpdateOneWithoutBranchLetterheadNestedInput
+  deactivatedBy?: Prisma.UserUpdateOneWithoutBranchesDeactivatedNestedInput
   primaryUsers?: Prisma.UserUpdateManyWithoutBranchNestedInput
   userAccess?: Prisma.UserBranchAccessUpdateManyWithoutBranchNestedInput
   leads?: Prisma.LeadUpdateManyWithoutBranchNestedInput
@@ -2830,8 +4563,12 @@ export type BranchUpdateWithoutIntegrationEndpointsInput = {
   invoices?: Prisma.InvoiceUpdateManyWithoutBranchNestedInput
   expenses?: Prisma.ExpenseUpdateManyWithoutBranchNestedInput
   financialEntries?: Prisma.FinancialEntryUpdateManyWithoutBranchNestedInput
-  whatsappConversations?: Prisma.WhatsAppConversationUpdateManyWithoutBranchNestedInput
+  conversations?: Prisma.ConversationUpdateManyWithoutBranchNestedInput
+  inboundEvents?: Prisma.InboundEventUpdateManyWithoutBranchNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutBranchNestedInput
   tasks?: Prisma.TaskUpdateManyWithoutBranchNestedInput
+  officeReports?: Prisma.OfficeDailyReportUpdateManyWithoutBranchNestedInput
+  employeeCompensations?: Prisma.EmployeeCompensationUpdateManyWithoutBranchNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUpdateManyWithoutBranchNestedInput
   employeeAttendance?: Prisma.EmployeeAttendanceUpdateManyWithoutBranchNestedInput
   payrollEntries?: Prisma.PayrollEntryUpdateManyWithoutBranchNestedInput
@@ -2849,7 +4586,13 @@ export type BranchUncheckedUpdateWithoutIntegrationEndpointsInput = {
   city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gstin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  invoicePrefix?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  letterheadFileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deactivatedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deactivationReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   primaryUsers?: Prisma.UserUncheckedUpdateManyWithoutBranchNestedInput
@@ -2860,12 +4603,314 @@ export type BranchUncheckedUpdateWithoutIntegrationEndpointsInput = {
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutBranchNestedInput
   expenses?: Prisma.ExpenseUncheckedUpdateManyWithoutBranchNestedInput
   financialEntries?: Prisma.FinancialEntryUncheckedUpdateManyWithoutBranchNestedInput
-  whatsappConversations?: Prisma.WhatsAppConversationUncheckedUpdateManyWithoutBranchNestedInput
+  conversations?: Prisma.ConversationUncheckedUpdateManyWithoutBranchNestedInput
+  inboundEvents?: Prisma.InboundEventUncheckedUpdateManyWithoutBranchNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutBranchNestedInput
   tasks?: Prisma.TaskUncheckedUpdateManyWithoutBranchNestedInput
+  officeReports?: Prisma.OfficeDailyReportUncheckedUpdateManyWithoutBranchNestedInput
+  employeeCompensations?: Prisma.EmployeeCompensationUncheckedUpdateManyWithoutBranchNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutBranchNestedInput
   employeeAttendance?: Prisma.EmployeeAttendanceUncheckedUpdateManyWithoutBranchNestedInput
   payrollEntries?: Prisma.PayrollEntryUncheckedUpdateManyWithoutBranchNestedInput
   clients?: Prisma.ClientUncheckedUpdateManyWithoutBranchNestedInput
+}
+
+export type BranchCreateWithoutInboundEventsInput = {
+  id?: string
+  branchCode: string
+  name: string
+  phone?: string | null
+  email?: string | null
+  addressLine1?: string | null
+  addressLine2?: string | null
+  city?: string | null
+  state?: string | null
+  postalCode?: string | null
+  gstin?: string | null
+  invoicePrefix?: string | null
+  isActive?: boolean
+  deactivatedAt?: Date | string | null
+  deactivationReason?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  letterheadFile?: Prisma.StoredFileCreateNestedOneWithoutBranchLetterheadInput
+  deactivatedBy?: Prisma.UserCreateNestedOneWithoutBranchesDeactivatedInput
+  primaryUsers?: Prisma.UserCreateNestedManyWithoutBranchInput
+  userAccess?: Prisma.UserBranchAccessCreateNestedManyWithoutBranchInput
+  leads?: Prisma.LeadCreateNestedManyWithoutBranchInput
+  registrations?: Prisma.RegistrationCreateNestedManyWithoutBranchInput
+  applications?: Prisma.ApplicationCreateNestedManyWithoutBranchInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutBranchInput
+  expenses?: Prisma.ExpenseCreateNestedManyWithoutBranchInput
+  financialEntries?: Prisma.FinancialEntryCreateNestedManyWithoutBranchInput
+  conversations?: Prisma.ConversationCreateNestedManyWithoutBranchInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutBranchInput
+  tasks?: Prisma.TaskCreateNestedManyWithoutBranchInput
+  officeReports?: Prisma.OfficeDailyReportCreateNestedManyWithoutBranchInput
+  employeeCompensations?: Prisma.EmployeeCompensationCreateNestedManyWithoutBranchInput
+  teachingEnrollments?: Prisma.TeachingEnrollmentCreateNestedManyWithoutBranchInput
+  employeeAttendance?: Prisma.EmployeeAttendanceCreateNestedManyWithoutBranchInput
+  payrollEntries?: Prisma.PayrollEntryCreateNestedManyWithoutBranchInput
+  clients?: Prisma.ClientCreateNestedManyWithoutBranchInput
+  integrationEndpoints?: Prisma.BranchIntegrationEndpointCreateNestedManyWithoutBranchInput
+}
+
+export type BranchUncheckedCreateWithoutInboundEventsInput = {
+  id?: string
+  branchCode: string
+  name: string
+  phone?: string | null
+  email?: string | null
+  addressLine1?: string | null
+  addressLine2?: string | null
+  city?: string | null
+  state?: string | null
+  postalCode?: string | null
+  gstin?: string | null
+  invoicePrefix?: string | null
+  letterheadFileId?: string | null
+  isActive?: boolean
+  deactivatedAt?: Date | string | null
+  deactivatedById?: string | null
+  deactivationReason?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  primaryUsers?: Prisma.UserUncheckedCreateNestedManyWithoutBranchInput
+  userAccess?: Prisma.UserBranchAccessUncheckedCreateNestedManyWithoutBranchInput
+  leads?: Prisma.LeadUncheckedCreateNestedManyWithoutBranchInput
+  registrations?: Prisma.RegistrationUncheckedCreateNestedManyWithoutBranchInput
+  applications?: Prisma.ApplicationUncheckedCreateNestedManyWithoutBranchInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutBranchInput
+  expenses?: Prisma.ExpenseUncheckedCreateNestedManyWithoutBranchInput
+  financialEntries?: Prisma.FinancialEntryUncheckedCreateNestedManyWithoutBranchInput
+  conversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutBranchInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutBranchInput
+  tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutBranchInput
+  officeReports?: Prisma.OfficeDailyReportUncheckedCreateNestedManyWithoutBranchInput
+  employeeCompensations?: Prisma.EmployeeCompensationUncheckedCreateNestedManyWithoutBranchInput
+  teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutBranchInput
+  employeeAttendance?: Prisma.EmployeeAttendanceUncheckedCreateNestedManyWithoutBranchInput
+  payrollEntries?: Prisma.PayrollEntryUncheckedCreateNestedManyWithoutBranchInput
+  clients?: Prisma.ClientUncheckedCreateNestedManyWithoutBranchInput
+  integrationEndpoints?: Prisma.BranchIntegrationEndpointUncheckedCreateNestedManyWithoutBranchInput
+}
+
+export type BranchCreateOrConnectWithoutInboundEventsInput = {
+  where: Prisma.BranchWhereUniqueInput
+  create: Prisma.XOR<Prisma.BranchCreateWithoutInboundEventsInput, Prisma.BranchUncheckedCreateWithoutInboundEventsInput>
+}
+
+export type BranchUpsertWithoutInboundEventsInput = {
+  update: Prisma.XOR<Prisma.BranchUpdateWithoutInboundEventsInput, Prisma.BranchUncheckedUpdateWithoutInboundEventsInput>
+  create: Prisma.XOR<Prisma.BranchCreateWithoutInboundEventsInput, Prisma.BranchUncheckedCreateWithoutInboundEventsInput>
+  where?: Prisma.BranchWhereInput
+}
+
+export type BranchUpdateToOneWithWhereWithoutInboundEventsInput = {
+  where?: Prisma.BranchWhereInput
+  data: Prisma.XOR<Prisma.BranchUpdateWithoutInboundEventsInput, Prisma.BranchUncheckedUpdateWithoutInboundEventsInput>
+}
+
+export type BranchUpdateWithoutInboundEventsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  branchCode?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressLine1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressLine2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gstin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  invoicePrefix?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deactivationReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  letterheadFile?: Prisma.StoredFileUpdateOneWithoutBranchLetterheadNestedInput
+  deactivatedBy?: Prisma.UserUpdateOneWithoutBranchesDeactivatedNestedInput
+  primaryUsers?: Prisma.UserUpdateManyWithoutBranchNestedInput
+  userAccess?: Prisma.UserBranchAccessUpdateManyWithoutBranchNestedInput
+  leads?: Prisma.LeadUpdateManyWithoutBranchNestedInput
+  registrations?: Prisma.RegistrationUpdateManyWithoutBranchNestedInput
+  applications?: Prisma.ApplicationUpdateManyWithoutBranchNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutBranchNestedInput
+  expenses?: Prisma.ExpenseUpdateManyWithoutBranchNestedInput
+  financialEntries?: Prisma.FinancialEntryUpdateManyWithoutBranchNestedInput
+  conversations?: Prisma.ConversationUpdateManyWithoutBranchNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutBranchNestedInput
+  tasks?: Prisma.TaskUpdateManyWithoutBranchNestedInput
+  officeReports?: Prisma.OfficeDailyReportUpdateManyWithoutBranchNestedInput
+  employeeCompensations?: Prisma.EmployeeCompensationUpdateManyWithoutBranchNestedInput
+  teachingEnrollments?: Prisma.TeachingEnrollmentUpdateManyWithoutBranchNestedInput
+  employeeAttendance?: Prisma.EmployeeAttendanceUpdateManyWithoutBranchNestedInput
+  payrollEntries?: Prisma.PayrollEntryUpdateManyWithoutBranchNestedInput
+  clients?: Prisma.ClientUpdateManyWithoutBranchNestedInput
+  integrationEndpoints?: Prisma.BranchIntegrationEndpointUpdateManyWithoutBranchNestedInput
+}
+
+export type BranchUncheckedUpdateWithoutInboundEventsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  branchCode?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressLine1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressLine2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gstin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  invoicePrefix?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  letterheadFileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deactivatedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deactivationReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  primaryUsers?: Prisma.UserUncheckedUpdateManyWithoutBranchNestedInput
+  userAccess?: Prisma.UserBranchAccessUncheckedUpdateManyWithoutBranchNestedInput
+  leads?: Prisma.LeadUncheckedUpdateManyWithoutBranchNestedInput
+  registrations?: Prisma.RegistrationUncheckedUpdateManyWithoutBranchNestedInput
+  applications?: Prisma.ApplicationUncheckedUpdateManyWithoutBranchNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutBranchNestedInput
+  expenses?: Prisma.ExpenseUncheckedUpdateManyWithoutBranchNestedInput
+  financialEntries?: Prisma.FinancialEntryUncheckedUpdateManyWithoutBranchNestedInput
+  conversations?: Prisma.ConversationUncheckedUpdateManyWithoutBranchNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutBranchNestedInput
+  tasks?: Prisma.TaskUncheckedUpdateManyWithoutBranchNestedInput
+  officeReports?: Prisma.OfficeDailyReportUncheckedUpdateManyWithoutBranchNestedInput
+  employeeCompensations?: Prisma.EmployeeCompensationUncheckedUpdateManyWithoutBranchNestedInput
+  teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutBranchNestedInput
+  employeeAttendance?: Prisma.EmployeeAttendanceUncheckedUpdateManyWithoutBranchNestedInput
+  payrollEntries?: Prisma.PayrollEntryUncheckedUpdateManyWithoutBranchNestedInput
+  clients?: Prisma.ClientUncheckedUpdateManyWithoutBranchNestedInput
+  integrationEndpoints?: Prisma.BranchIntegrationEndpointUncheckedUpdateManyWithoutBranchNestedInput
+}
+
+export type BranchCreateManyDeactivatedByInput = {
+  id?: string
+  branchCode: string
+  name: string
+  phone?: string | null
+  email?: string | null
+  addressLine1?: string | null
+  addressLine2?: string | null
+  city?: string | null
+  state?: string | null
+  postalCode?: string | null
+  gstin?: string | null
+  invoicePrefix?: string | null
+  letterheadFileId?: string | null
+  isActive?: boolean
+  deactivatedAt?: Date | string | null
+  deactivationReason?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type BranchUpdateWithoutDeactivatedByInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  branchCode?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressLine1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressLine2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gstin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  invoicePrefix?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deactivationReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  letterheadFile?: Prisma.StoredFileUpdateOneWithoutBranchLetterheadNestedInput
+  primaryUsers?: Prisma.UserUpdateManyWithoutBranchNestedInput
+  userAccess?: Prisma.UserBranchAccessUpdateManyWithoutBranchNestedInput
+  leads?: Prisma.LeadUpdateManyWithoutBranchNestedInput
+  registrations?: Prisma.RegistrationUpdateManyWithoutBranchNestedInput
+  applications?: Prisma.ApplicationUpdateManyWithoutBranchNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutBranchNestedInput
+  expenses?: Prisma.ExpenseUpdateManyWithoutBranchNestedInput
+  financialEntries?: Prisma.FinancialEntryUpdateManyWithoutBranchNestedInput
+  conversations?: Prisma.ConversationUpdateManyWithoutBranchNestedInput
+  inboundEvents?: Prisma.InboundEventUpdateManyWithoutBranchNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutBranchNestedInput
+  tasks?: Prisma.TaskUpdateManyWithoutBranchNestedInput
+  officeReports?: Prisma.OfficeDailyReportUpdateManyWithoutBranchNestedInput
+  employeeCompensations?: Prisma.EmployeeCompensationUpdateManyWithoutBranchNestedInput
+  teachingEnrollments?: Prisma.TeachingEnrollmentUpdateManyWithoutBranchNestedInput
+  employeeAttendance?: Prisma.EmployeeAttendanceUpdateManyWithoutBranchNestedInput
+  payrollEntries?: Prisma.PayrollEntryUpdateManyWithoutBranchNestedInput
+  clients?: Prisma.ClientUpdateManyWithoutBranchNestedInput
+  integrationEndpoints?: Prisma.BranchIntegrationEndpointUpdateManyWithoutBranchNestedInput
+}
+
+export type BranchUncheckedUpdateWithoutDeactivatedByInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  branchCode?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressLine1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressLine2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gstin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  invoicePrefix?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  letterheadFileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deactivationReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  primaryUsers?: Prisma.UserUncheckedUpdateManyWithoutBranchNestedInput
+  userAccess?: Prisma.UserBranchAccessUncheckedUpdateManyWithoutBranchNestedInput
+  leads?: Prisma.LeadUncheckedUpdateManyWithoutBranchNestedInput
+  registrations?: Prisma.RegistrationUncheckedUpdateManyWithoutBranchNestedInput
+  applications?: Prisma.ApplicationUncheckedUpdateManyWithoutBranchNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutBranchNestedInput
+  expenses?: Prisma.ExpenseUncheckedUpdateManyWithoutBranchNestedInput
+  financialEntries?: Prisma.FinancialEntryUncheckedUpdateManyWithoutBranchNestedInput
+  conversations?: Prisma.ConversationUncheckedUpdateManyWithoutBranchNestedInput
+  inboundEvents?: Prisma.InboundEventUncheckedUpdateManyWithoutBranchNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutBranchNestedInput
+  tasks?: Prisma.TaskUncheckedUpdateManyWithoutBranchNestedInput
+  officeReports?: Prisma.OfficeDailyReportUncheckedUpdateManyWithoutBranchNestedInput
+  employeeCompensations?: Prisma.EmployeeCompensationUncheckedUpdateManyWithoutBranchNestedInput
+  teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutBranchNestedInput
+  employeeAttendance?: Prisma.EmployeeAttendanceUncheckedUpdateManyWithoutBranchNestedInput
+  payrollEntries?: Prisma.PayrollEntryUncheckedUpdateManyWithoutBranchNestedInput
+  clients?: Prisma.ClientUncheckedUpdateManyWithoutBranchNestedInput
+  integrationEndpoints?: Prisma.BranchIntegrationEndpointUncheckedUpdateManyWithoutBranchNestedInput
+}
+
+export type BranchUncheckedUpdateManyWithoutDeactivatedByInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  branchCode?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressLine1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressLine2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gstin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  invoicePrefix?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  letterheadFileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deactivationReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 
@@ -2882,8 +4927,12 @@ export type BranchCountOutputType = {
   invoices: number
   expenses: number
   financialEntries: number
-  whatsappConversations: number
+  conversations: number
+  inboundEvents: number
+  notifications: number
   tasks: number
+  officeReports: number
+  employeeCompensations: number
   teachingEnrollments: number
   employeeAttendance: number
   payrollEntries: number
@@ -2900,8 +4949,12 @@ export type BranchCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions
   invoices?: boolean | BranchCountOutputTypeCountInvoicesArgs
   expenses?: boolean | BranchCountOutputTypeCountExpensesArgs
   financialEntries?: boolean | BranchCountOutputTypeCountFinancialEntriesArgs
-  whatsappConversations?: boolean | BranchCountOutputTypeCountWhatsappConversationsArgs
+  conversations?: boolean | BranchCountOutputTypeCountConversationsArgs
+  inboundEvents?: boolean | BranchCountOutputTypeCountInboundEventsArgs
+  notifications?: boolean | BranchCountOutputTypeCountNotificationsArgs
   tasks?: boolean | BranchCountOutputTypeCountTasksArgs
+  officeReports?: boolean | BranchCountOutputTypeCountOfficeReportsArgs
+  employeeCompensations?: boolean | BranchCountOutputTypeCountEmployeeCompensationsArgs
   teachingEnrollments?: boolean | BranchCountOutputTypeCountTeachingEnrollmentsArgs
   employeeAttendance?: boolean | BranchCountOutputTypeCountEmployeeAttendanceArgs
   payrollEntries?: boolean | BranchCountOutputTypeCountPayrollEntriesArgs
@@ -2978,8 +5031,22 @@ export type BranchCountOutputTypeCountFinancialEntriesArgs<ExtArgs extends runti
 /**
  * BranchCountOutputType without action
  */
-export type BranchCountOutputTypeCountWhatsappConversationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.WhatsAppConversationWhereInput
+export type BranchCountOutputTypeCountConversationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ConversationWhereInput
+}
+
+/**
+ * BranchCountOutputType without action
+ */
+export type BranchCountOutputTypeCountInboundEventsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.InboundEventWhereInput
+}
+
+/**
+ * BranchCountOutputType without action
+ */
+export type BranchCountOutputTypeCountNotificationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.NotificationWhereInput
 }
 
 /**
@@ -2987,6 +5054,20 @@ export type BranchCountOutputTypeCountWhatsappConversationsArgs<ExtArgs extends 
  */
 export type BranchCountOutputTypeCountTasksArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.TaskWhereInput
+}
+
+/**
+ * BranchCountOutputType without action
+ */
+export type BranchCountOutputTypeCountOfficeReportsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.OfficeDailyReportWhereInput
+}
+
+/**
+ * BranchCountOutputType without action
+ */
+export type BranchCountOutputTypeCountEmployeeCompensationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.EmployeeCompensationWhereInput
 }
 
 /**
@@ -3036,9 +5117,17 @@ export type BranchSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   city?: boolean
   state?: boolean
   postalCode?: boolean
+  gstin?: boolean
+  invoicePrefix?: boolean
+  letterheadFileId?: boolean
   isActive?: boolean
+  deactivatedAt?: boolean
+  deactivatedById?: boolean
+  deactivationReason?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  letterheadFile?: boolean | Prisma.Branch$letterheadFileArgs<ExtArgs>
+  deactivatedBy?: boolean | Prisma.Branch$deactivatedByArgs<ExtArgs>
   primaryUsers?: boolean | Prisma.Branch$primaryUsersArgs<ExtArgs>
   userAccess?: boolean | Prisma.Branch$userAccessArgs<ExtArgs>
   leads?: boolean | Prisma.Branch$leadsArgs<ExtArgs>
@@ -3047,8 +5136,12 @@ export type BranchSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   invoices?: boolean | Prisma.Branch$invoicesArgs<ExtArgs>
   expenses?: boolean | Prisma.Branch$expensesArgs<ExtArgs>
   financialEntries?: boolean | Prisma.Branch$financialEntriesArgs<ExtArgs>
-  whatsappConversations?: boolean | Prisma.Branch$whatsappConversationsArgs<ExtArgs>
+  conversations?: boolean | Prisma.Branch$conversationsArgs<ExtArgs>
+  inboundEvents?: boolean | Prisma.Branch$inboundEventsArgs<ExtArgs>
+  notifications?: boolean | Prisma.Branch$notificationsArgs<ExtArgs>
   tasks?: boolean | Prisma.Branch$tasksArgs<ExtArgs>
+  officeReports?: boolean | Prisma.Branch$officeReportsArgs<ExtArgs>
+  employeeCompensations?: boolean | Prisma.Branch$employeeCompensationsArgs<ExtArgs>
   teachingEnrollments?: boolean | Prisma.Branch$teachingEnrollmentsArgs<ExtArgs>
   employeeAttendance?: boolean | Prisma.Branch$employeeAttendanceArgs<ExtArgs>
   payrollEntries?: boolean | Prisma.Branch$payrollEntriesArgs<ExtArgs>
@@ -3068,9 +5161,17 @@ export type BranchSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extens
   city?: boolean
   state?: boolean
   postalCode?: boolean
+  gstin?: boolean
+  invoicePrefix?: boolean
+  letterheadFileId?: boolean
   isActive?: boolean
+  deactivatedAt?: boolean
+  deactivatedById?: boolean
+  deactivationReason?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  letterheadFile?: boolean | Prisma.Branch$letterheadFileArgs<ExtArgs>
+  deactivatedBy?: boolean | Prisma.Branch$deactivatedByArgs<ExtArgs>
 }, ExtArgs["result"]["branch"]>
 
 export type BranchSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -3084,9 +5185,17 @@ export type BranchSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extens
   city?: boolean
   state?: boolean
   postalCode?: boolean
+  gstin?: boolean
+  invoicePrefix?: boolean
+  letterheadFileId?: boolean
   isActive?: boolean
+  deactivatedAt?: boolean
+  deactivatedById?: boolean
+  deactivationReason?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  letterheadFile?: boolean | Prisma.Branch$letterheadFileArgs<ExtArgs>
+  deactivatedBy?: boolean | Prisma.Branch$deactivatedByArgs<ExtArgs>
 }, ExtArgs["result"]["branch"]>
 
 export type BranchSelectScalar = {
@@ -3100,13 +5209,21 @@ export type BranchSelectScalar = {
   city?: boolean
   state?: boolean
   postalCode?: boolean
+  gstin?: boolean
+  invoicePrefix?: boolean
+  letterheadFileId?: boolean
   isActive?: boolean
+  deactivatedAt?: boolean
+  deactivatedById?: boolean
+  deactivationReason?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type BranchOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "branchCode" | "name" | "phone" | "email" | "addressLine1" | "addressLine2" | "city" | "state" | "postalCode" | "isActive" | "createdAt" | "updatedAt", ExtArgs["result"]["branch"]>
+export type BranchOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "branchCode" | "name" | "phone" | "email" | "addressLine1" | "addressLine2" | "city" | "state" | "postalCode" | "gstin" | "invoicePrefix" | "letterheadFileId" | "isActive" | "deactivatedAt" | "deactivatedById" | "deactivationReason" | "createdAt" | "updatedAt", ExtArgs["result"]["branch"]>
 export type BranchInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  letterheadFile?: boolean | Prisma.Branch$letterheadFileArgs<ExtArgs>
+  deactivatedBy?: boolean | Prisma.Branch$deactivatedByArgs<ExtArgs>
   primaryUsers?: boolean | Prisma.Branch$primaryUsersArgs<ExtArgs>
   userAccess?: boolean | Prisma.Branch$userAccessArgs<ExtArgs>
   leads?: boolean | Prisma.Branch$leadsArgs<ExtArgs>
@@ -3115,8 +5232,12 @@ export type BranchInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   invoices?: boolean | Prisma.Branch$invoicesArgs<ExtArgs>
   expenses?: boolean | Prisma.Branch$expensesArgs<ExtArgs>
   financialEntries?: boolean | Prisma.Branch$financialEntriesArgs<ExtArgs>
-  whatsappConversations?: boolean | Prisma.Branch$whatsappConversationsArgs<ExtArgs>
+  conversations?: boolean | Prisma.Branch$conversationsArgs<ExtArgs>
+  inboundEvents?: boolean | Prisma.Branch$inboundEventsArgs<ExtArgs>
+  notifications?: boolean | Prisma.Branch$notificationsArgs<ExtArgs>
   tasks?: boolean | Prisma.Branch$tasksArgs<ExtArgs>
+  officeReports?: boolean | Prisma.Branch$officeReportsArgs<ExtArgs>
+  employeeCompensations?: boolean | Prisma.Branch$employeeCompensationsArgs<ExtArgs>
   teachingEnrollments?: boolean | Prisma.Branch$teachingEnrollmentsArgs<ExtArgs>
   employeeAttendance?: boolean | Prisma.Branch$employeeAttendanceArgs<ExtArgs>
   payrollEntries?: boolean | Prisma.Branch$payrollEntriesArgs<ExtArgs>
@@ -3124,12 +5245,20 @@ export type BranchInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   integrationEndpoints?: boolean | Prisma.Branch$integrationEndpointsArgs<ExtArgs>
   _count?: boolean | Prisma.BranchCountOutputTypeDefaultArgs<ExtArgs>
 }
-export type BranchIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
-export type BranchIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
+export type BranchIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  letterheadFile?: boolean | Prisma.Branch$letterheadFileArgs<ExtArgs>
+  deactivatedBy?: boolean | Prisma.Branch$deactivatedByArgs<ExtArgs>
+}
+export type BranchIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  letterheadFile?: boolean | Prisma.Branch$letterheadFileArgs<ExtArgs>
+  deactivatedBy?: boolean | Prisma.Branch$deactivatedByArgs<ExtArgs>
+}
 
 export type $BranchPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Branch"
   objects: {
+    letterheadFile: Prisma.$StoredFilePayload<ExtArgs> | null
+    deactivatedBy: Prisma.$UserPayload<ExtArgs> | null
     primaryUsers: Prisma.$UserPayload<ExtArgs>[]
     userAccess: Prisma.$UserBranchAccessPayload<ExtArgs>[]
     leads: Prisma.$LeadPayload<ExtArgs>[]
@@ -3138,8 +5267,12 @@ export type $BranchPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
     invoices: Prisma.$InvoicePayload<ExtArgs>[]
     expenses: Prisma.$ExpensePayload<ExtArgs>[]
     financialEntries: Prisma.$FinancialEntryPayload<ExtArgs>[]
-    whatsappConversations: Prisma.$WhatsAppConversationPayload<ExtArgs>[]
+    conversations: Prisma.$ConversationPayload<ExtArgs>[]
+    inboundEvents: Prisma.$InboundEventPayload<ExtArgs>[]
+    notifications: Prisma.$NotificationPayload<ExtArgs>[]
     tasks: Prisma.$TaskPayload<ExtArgs>[]
+    officeReports: Prisma.$OfficeDailyReportPayload<ExtArgs>[]
+    employeeCompensations: Prisma.$EmployeeCompensationPayload<ExtArgs>[]
     teachingEnrollments: Prisma.$TeachingEnrollmentPayload<ExtArgs>[]
     employeeAttendance: Prisma.$EmployeeAttendancePayload<ExtArgs>[]
     payrollEntries: Prisma.$PayrollEntryPayload<ExtArgs>[]
@@ -3157,7 +5290,13 @@ export type $BranchPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
     city: string | null
     state: string | null
     postalCode: string | null
+    gstin: string | null
+    invoicePrefix: string | null
+    letterheadFileId: string | null
     isActive: boolean
+    deactivatedAt: Date | null
+    deactivatedById: string | null
+    deactivationReason: string | null
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["branch"]>
@@ -3554,6 +5693,8 @@ readonly fields: BranchFieldRefs;
  */
 export interface Prisma__BranchClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  letterheadFile<T extends Prisma.Branch$letterheadFileArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Branch$letterheadFileArgs<ExtArgs>>): Prisma.Prisma__StoredFileClient<runtime.Types.Result.GetResult<Prisma.$StoredFilePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  deactivatedBy<T extends Prisma.Branch$deactivatedByArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Branch$deactivatedByArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   primaryUsers<T extends Prisma.Branch$primaryUsersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Branch$primaryUsersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   userAccess<T extends Prisma.Branch$userAccessArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Branch$userAccessArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$UserBranchAccessPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   leads<T extends Prisma.Branch$leadsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Branch$leadsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LeadPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -3562,8 +5703,12 @@ export interface Prisma__BranchClient<T, Null = never, ExtArgs extends runtime.T
   invoices<T extends Prisma.Branch$invoicesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Branch$invoicesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InvoicePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   expenses<T extends Prisma.Branch$expensesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Branch$expensesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ExpensePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   financialEntries<T extends Prisma.Branch$financialEntriesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Branch$financialEntriesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FinancialEntryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  whatsappConversations<T extends Prisma.Branch$whatsappConversationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Branch$whatsappConversationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$WhatsAppConversationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  conversations<T extends Prisma.Branch$conversationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Branch$conversationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ConversationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  inboundEvents<T extends Prisma.Branch$inboundEventsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Branch$inboundEventsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InboundEventPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  notifications<T extends Prisma.Branch$notificationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Branch$notificationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$NotificationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   tasks<T extends Prisma.Branch$tasksArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Branch$tasksArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TaskPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  officeReports<T extends Prisma.Branch$officeReportsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Branch$officeReportsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OfficeDailyReportPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  employeeCompensations<T extends Prisma.Branch$employeeCompensationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Branch$employeeCompensationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$EmployeeCompensationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   teachingEnrollments<T extends Prisma.Branch$teachingEnrollmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Branch$teachingEnrollmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TeachingEnrollmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   employeeAttendance<T extends Prisma.Branch$employeeAttendanceArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Branch$employeeAttendanceArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$EmployeeAttendancePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   payrollEntries<T extends Prisma.Branch$payrollEntriesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Branch$payrollEntriesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PayrollEntryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -3608,7 +5753,13 @@ export interface BranchFieldRefs {
   readonly city: Prisma.FieldRef<"Branch", 'String'>
   readonly state: Prisma.FieldRef<"Branch", 'String'>
   readonly postalCode: Prisma.FieldRef<"Branch", 'String'>
+  readonly gstin: Prisma.FieldRef<"Branch", 'String'>
+  readonly invoicePrefix: Prisma.FieldRef<"Branch", 'String'>
+  readonly letterheadFileId: Prisma.FieldRef<"Branch", 'String'>
   readonly isActive: Prisma.FieldRef<"Branch", 'Boolean'>
+  readonly deactivatedAt: Prisma.FieldRef<"Branch", 'DateTime'>
+  readonly deactivatedById: Prisma.FieldRef<"Branch", 'String'>
+  readonly deactivationReason: Prisma.FieldRef<"Branch", 'String'>
   readonly createdAt: Prisma.FieldRef<"Branch", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Branch", 'DateTime'>
 }
@@ -3865,6 +6016,10 @@ export type BranchCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensio
    */
   data: Prisma.BranchCreateManyInput | Prisma.BranchCreateManyInput[]
   skipDuplicates?: boolean
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.BranchIncludeCreateManyAndReturn<ExtArgs> | null
 }
 
 /**
@@ -3935,6 +6090,10 @@ export type BranchUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensio
    * Limit how many Branches to update.
    */
   limit?: number
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.BranchIncludeUpdateManyAndReturn<ExtArgs> | null
 }
 
 /**
@@ -4001,6 +6160,44 @@ export type BranchDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Intern
    * Limit how many Branches to delete.
    */
   limit?: number
+}
+
+/**
+ * Branch.letterheadFile
+ */
+export type Branch$letterheadFileArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the StoredFile
+   */
+  select?: Prisma.StoredFileSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the StoredFile
+   */
+  omit?: Prisma.StoredFileOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.StoredFileInclude<ExtArgs> | null
+  where?: Prisma.StoredFileWhereInput
+}
+
+/**
+ * Branch.deactivatedBy
+ */
+export type Branch$deactivatedByArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the User
+   */
+  select?: Prisma.UserSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the User
+   */
+  omit?: Prisma.UserOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserInclude<ExtArgs> | null
+  where?: Prisma.UserWhereInput
 }
 
 /**
@@ -4196,27 +6393,75 @@ export type Branch$financialEntriesArgs<ExtArgs extends runtime.Types.Extensions
 }
 
 /**
- * Branch.whatsappConversations
+ * Branch.conversations
  */
-export type Branch$whatsappConversationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type Branch$conversationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Select specific fields to fetch from the WhatsAppConversation
+   * Select specific fields to fetch from the Conversation
    */
-  select?: Prisma.WhatsAppConversationSelect<ExtArgs> | null
+  select?: Prisma.ConversationSelect<ExtArgs> | null
   /**
-   * Omit specific fields from the WhatsAppConversation
+   * Omit specific fields from the Conversation
    */
-  omit?: Prisma.WhatsAppConversationOmit<ExtArgs> | null
+  omit?: Prisma.ConversationOmit<ExtArgs> | null
   /**
    * Choose, which related nodes to fetch as well
    */
-  include?: Prisma.WhatsAppConversationInclude<ExtArgs> | null
-  where?: Prisma.WhatsAppConversationWhereInput
-  orderBy?: Prisma.WhatsAppConversationOrderByWithRelationInput | Prisma.WhatsAppConversationOrderByWithRelationInput[]
-  cursor?: Prisma.WhatsAppConversationWhereUniqueInput
+  include?: Prisma.ConversationInclude<ExtArgs> | null
+  where?: Prisma.ConversationWhereInput
+  orderBy?: Prisma.ConversationOrderByWithRelationInput | Prisma.ConversationOrderByWithRelationInput[]
+  cursor?: Prisma.ConversationWhereUniqueInput
   take?: number
   skip?: number
-  distinct?: Prisma.WhatsAppConversationScalarFieldEnum | Prisma.WhatsAppConversationScalarFieldEnum[]
+  distinct?: Prisma.ConversationScalarFieldEnum | Prisma.ConversationScalarFieldEnum[]
+}
+
+/**
+ * Branch.inboundEvents
+ */
+export type Branch$inboundEventsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the InboundEvent
+   */
+  select?: Prisma.InboundEventSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the InboundEvent
+   */
+  omit?: Prisma.InboundEventOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.InboundEventInclude<ExtArgs> | null
+  where?: Prisma.InboundEventWhereInput
+  orderBy?: Prisma.InboundEventOrderByWithRelationInput | Prisma.InboundEventOrderByWithRelationInput[]
+  cursor?: Prisma.InboundEventWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.InboundEventScalarFieldEnum | Prisma.InboundEventScalarFieldEnum[]
+}
+
+/**
+ * Branch.notifications
+ */
+export type Branch$notificationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Notification
+   */
+  select?: Prisma.NotificationSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Notification
+   */
+  omit?: Prisma.NotificationOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.NotificationInclude<ExtArgs> | null
+  where?: Prisma.NotificationWhereInput
+  orderBy?: Prisma.NotificationOrderByWithRelationInput | Prisma.NotificationOrderByWithRelationInput[]
+  cursor?: Prisma.NotificationWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.NotificationScalarFieldEnum | Prisma.NotificationScalarFieldEnum[]
 }
 
 /**
@@ -4241,6 +6486,54 @@ export type Branch$tasksArgs<ExtArgs extends runtime.Types.Extensions.InternalAr
   take?: number
   skip?: number
   distinct?: Prisma.TaskScalarFieldEnum | Prisma.TaskScalarFieldEnum[]
+}
+
+/**
+ * Branch.officeReports
+ */
+export type Branch$officeReportsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the OfficeDailyReport
+   */
+  select?: Prisma.OfficeDailyReportSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the OfficeDailyReport
+   */
+  omit?: Prisma.OfficeDailyReportOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.OfficeDailyReportInclude<ExtArgs> | null
+  where?: Prisma.OfficeDailyReportWhereInput
+  orderBy?: Prisma.OfficeDailyReportOrderByWithRelationInput | Prisma.OfficeDailyReportOrderByWithRelationInput[]
+  cursor?: Prisma.OfficeDailyReportWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.OfficeDailyReportScalarFieldEnum | Prisma.OfficeDailyReportScalarFieldEnum[]
+}
+
+/**
+ * Branch.employeeCompensations
+ */
+export type Branch$employeeCompensationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the EmployeeCompensation
+   */
+  select?: Prisma.EmployeeCompensationSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the EmployeeCompensation
+   */
+  omit?: Prisma.EmployeeCompensationOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.EmployeeCompensationInclude<ExtArgs> | null
+  where?: Prisma.EmployeeCompensationWhereInput
+  orderBy?: Prisma.EmployeeCompensationOrderByWithRelationInput | Prisma.EmployeeCompensationOrderByWithRelationInput[]
+  cursor?: Prisma.EmployeeCompensationWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.EmployeeCompensationScalarFieldEnum | Prisma.EmployeeCompensationScalarFieldEnum[]
 }
 
 /**

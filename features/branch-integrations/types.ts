@@ -9,7 +9,8 @@ export type BranchIntegrationListItem = {
   };
   provider: IntegrationProvider;
   displayName: string;
-  phoneNumber: string;
+  // NULL for Lead Ads endpoints (identified by Form ID).
+  phoneNumber: string | null;
   providerEndpointId: string;
   providerAccountId: string | null;
   hasCredentials: boolean;
@@ -25,7 +26,8 @@ export type CreateBranchIntegrationPayload = {
   branchId: string;
   provider: IntegrationProvider;
   displayName: string;
-  phoneNumber: string;
+  // NULL for Lead Ads (identified by Form ID).
+  phoneNumber: string | null;
   providerEndpointId: string;
   providerAccountId?: string | null;
   credentials: Record<string, string>;
@@ -33,7 +35,7 @@ export type CreateBranchIntegrationPayload = {
 
 export type UpdateBranchIntegrationPayload = {
   displayName?: string;
-  phoneNumber?: string;
+  phoneNumber?: string | null;
   providerEndpointId?: string;
   providerAccountId?: string | null;
   credentials?: Record<string, string>;

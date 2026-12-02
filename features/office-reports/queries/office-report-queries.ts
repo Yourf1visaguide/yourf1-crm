@@ -34,7 +34,8 @@ function getOrderBy(
   }
 }
 
-export async function getOfficeReports(query: OfficeReportListQuery): Promise<{
+// branchId null = all branches (only reachable with BRANCH_ACCESS_ALL).
+export async function getOfficeReports(query: OfficeReportListQuery, branchId: string | null): Promise<{
   reports: OfficeReportListItem[];
   pagination: {
     page: number;
@@ -47,6 +48,7 @@ export async function getOfficeReports(query: OfficeReportListQuery): Promise<{
   const to = dateOnly(query.to);
 
   const where: Prisma.OfficeDailyReportWhereInput = {
+    ...(branchId ? { branchId } : {}),
     reportDate: {
       gte: from,
       lte: to,

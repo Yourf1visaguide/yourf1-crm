@@ -731,14 +731,6 @@ export type EnumEmployeeAttendanceSourceFieldUpdateOperationsInput = {
   set?: $Enums.EmployeeAttendanceSource
 }
 
-export type IntFieldUpdateOperationsInput = {
-  set?: number
-  increment?: number
-  decrement?: number
-  multiply?: number
-  divide?: number
-}
-
 export type EmployeeAttendanceCreateWithoutBranchInput = {
   id?: string
   attendanceDate: Date | string

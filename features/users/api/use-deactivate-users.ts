@@ -29,8 +29,9 @@ export function useDeactivateUsers() {
     },
 
     onSuccess: async (result) => {
+      // `all` also refreshes the summary cards (active/inactive counts).
       await queryClient.invalidateQueries({
-        queryKey: usersKeys.lists(),
+        queryKey: usersKeys.all,
       });
 
       toast.add({

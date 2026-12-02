@@ -29,6 +29,7 @@ export type LeadAssignmentMinAggregateOutputType = {
   leadId: string | null
   assignedToId: string | null
   assignedById: string | null
+  source: $Enums.LeadAssignmentSource | null
   assignedAt: Date | null
   endedAt: Date | null
   note: string | null
@@ -40,6 +41,7 @@ export type LeadAssignmentMaxAggregateOutputType = {
   leadId: string | null
   assignedToId: string | null
   assignedById: string | null
+  source: $Enums.LeadAssignmentSource | null
   assignedAt: Date | null
   endedAt: Date | null
   note: string | null
@@ -51,6 +53,7 @@ export type LeadAssignmentCountAggregateOutputType = {
   leadId: number
   assignedToId: number
   assignedById: number
+  source: number
   assignedAt: number
   endedAt: number
   note: number
@@ -64,6 +67,7 @@ export type LeadAssignmentMinAggregateInputType = {
   leadId?: true
   assignedToId?: true
   assignedById?: true
+  source?: true
   assignedAt?: true
   endedAt?: true
   note?: true
@@ -75,6 +79,7 @@ export type LeadAssignmentMaxAggregateInputType = {
   leadId?: true
   assignedToId?: true
   assignedById?: true
+  source?: true
   assignedAt?: true
   endedAt?: true
   note?: true
@@ -86,6 +91,7 @@ export type LeadAssignmentCountAggregateInputType = {
   leadId?: true
   assignedToId?: true
   assignedById?: true
+  source?: true
   assignedAt?: true
   endedAt?: true
   note?: true
@@ -169,7 +175,8 @@ export type LeadAssignmentGroupByOutputType = {
   id: string
   leadId: string
   assignedToId: string
-  assignedById: string
+  assignedById: string | null
+  source: $Enums.LeadAssignmentSource
   assignedAt: Date
   endedAt: Date | null
   note: string | null
@@ -201,21 +208,23 @@ export type LeadAssignmentWhereInput = {
   id?: Prisma.StringFilter<"LeadAssignment"> | string
   leadId?: Prisma.StringFilter<"LeadAssignment"> | string
   assignedToId?: Prisma.StringFilter<"LeadAssignment"> | string
-  assignedById?: Prisma.StringFilter<"LeadAssignment"> | string
+  assignedById?: Prisma.StringNullableFilter<"LeadAssignment"> | string | null
+  source?: Prisma.EnumLeadAssignmentSourceFilter<"LeadAssignment"> | $Enums.LeadAssignmentSource
   assignedAt?: Prisma.DateTimeFilter<"LeadAssignment"> | Date | string
   endedAt?: Prisma.DateTimeNullableFilter<"LeadAssignment"> | Date | string | null
   note?: Prisma.StringNullableFilter<"LeadAssignment"> | string | null
   type?: Prisma.EnumLeadAssignmentTypeFilter<"LeadAssignment"> | $Enums.LeadAssignmentType
   lead?: Prisma.XOR<Prisma.LeadScalarRelationFilter, Prisma.LeadWhereInput>
   assignedTo?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
-  assignedBy?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
+  assignedBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
 }
 
 export type LeadAssignmentOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   leadId?: Prisma.SortOrder
   assignedToId?: Prisma.SortOrder
-  assignedById?: Prisma.SortOrder
+  assignedById?: Prisma.SortOrderInput | Prisma.SortOrder
+  source?: Prisma.SortOrder
   assignedAt?: Prisma.SortOrder
   endedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   note?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -232,21 +241,23 @@ export type LeadAssignmentWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.LeadAssignmentWhereInput | Prisma.LeadAssignmentWhereInput[]
   leadId?: Prisma.StringFilter<"LeadAssignment"> | string
   assignedToId?: Prisma.StringFilter<"LeadAssignment"> | string
-  assignedById?: Prisma.StringFilter<"LeadAssignment"> | string
+  assignedById?: Prisma.StringNullableFilter<"LeadAssignment"> | string | null
+  source?: Prisma.EnumLeadAssignmentSourceFilter<"LeadAssignment"> | $Enums.LeadAssignmentSource
   assignedAt?: Prisma.DateTimeFilter<"LeadAssignment"> | Date | string
   endedAt?: Prisma.DateTimeNullableFilter<"LeadAssignment"> | Date | string | null
   note?: Prisma.StringNullableFilter<"LeadAssignment"> | string | null
   type?: Prisma.EnumLeadAssignmentTypeFilter<"LeadAssignment"> | $Enums.LeadAssignmentType
   lead?: Prisma.XOR<Prisma.LeadScalarRelationFilter, Prisma.LeadWhereInput>
   assignedTo?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
-  assignedBy?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
+  assignedBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
 }, "id">
 
 export type LeadAssignmentOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   leadId?: Prisma.SortOrder
   assignedToId?: Prisma.SortOrder
-  assignedById?: Prisma.SortOrder
+  assignedById?: Prisma.SortOrderInput | Prisma.SortOrder
+  source?: Prisma.SortOrder
   assignedAt?: Prisma.SortOrder
   endedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   note?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -263,7 +274,8 @@ export type LeadAssignmentScalarWhereWithAggregatesInput = {
   id?: Prisma.StringWithAggregatesFilter<"LeadAssignment"> | string
   leadId?: Prisma.StringWithAggregatesFilter<"LeadAssignment"> | string
   assignedToId?: Prisma.StringWithAggregatesFilter<"LeadAssignment"> | string
-  assignedById?: Prisma.StringWithAggregatesFilter<"LeadAssignment"> | string
+  assignedById?: Prisma.StringNullableWithAggregatesFilter<"LeadAssignment"> | string | null
+  source?: Prisma.EnumLeadAssignmentSourceWithAggregatesFilter<"LeadAssignment"> | $Enums.LeadAssignmentSource
   assignedAt?: Prisma.DateTimeWithAggregatesFilter<"LeadAssignment"> | Date | string
   endedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"LeadAssignment"> | Date | string | null
   note?: Prisma.StringNullableWithAggregatesFilter<"LeadAssignment"> | string | null
@@ -272,20 +284,22 @@ export type LeadAssignmentScalarWhereWithAggregatesInput = {
 
 export type LeadAssignmentCreateInput = {
   id?: string
+  source?: $Enums.LeadAssignmentSource
   assignedAt?: Date | string
   endedAt?: Date | string | null
   note?: string | null
   type: $Enums.LeadAssignmentType
   lead: Prisma.LeadCreateNestedOneWithoutAssignmentsInput
   assignedTo: Prisma.UserCreateNestedOneWithoutLeadAssignedToInput
-  assignedBy: Prisma.UserCreateNestedOneWithoutLeadAssignedByInput
+  assignedBy?: Prisma.UserCreateNestedOneWithoutLeadAssignedByInput
 }
 
 export type LeadAssignmentUncheckedCreateInput = {
   id?: string
   leadId: string
   assignedToId: string
-  assignedById: string
+  assignedById?: string | null
+  source?: $Enums.LeadAssignmentSource
   assignedAt?: Date | string
   endedAt?: Date | string | null
   note?: string | null
@@ -294,20 +308,22 @@ export type LeadAssignmentUncheckedCreateInput = {
 
 export type LeadAssignmentUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  source?: Prisma.EnumLeadAssignmentSourceFieldUpdateOperationsInput | $Enums.LeadAssignmentSource
   assignedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   type?: Prisma.EnumLeadAssignmentTypeFieldUpdateOperationsInput | $Enums.LeadAssignmentType
   lead?: Prisma.LeadUpdateOneRequiredWithoutAssignmentsNestedInput
   assignedTo?: Prisma.UserUpdateOneRequiredWithoutLeadAssignedToNestedInput
-  assignedBy?: Prisma.UserUpdateOneRequiredWithoutLeadAssignedByNestedInput
+  assignedBy?: Prisma.UserUpdateOneWithoutLeadAssignedByNestedInput
 }
 
 export type LeadAssignmentUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   leadId?: Prisma.StringFieldUpdateOperationsInput | string
   assignedToId?: Prisma.StringFieldUpdateOperationsInput | string
-  assignedById?: Prisma.StringFieldUpdateOperationsInput | string
+  assignedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  source?: Prisma.EnumLeadAssignmentSourceFieldUpdateOperationsInput | $Enums.LeadAssignmentSource
   assignedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -318,7 +334,8 @@ export type LeadAssignmentCreateManyInput = {
   id?: string
   leadId: string
   assignedToId: string
-  assignedById: string
+  assignedById?: string | null
+  source?: $Enums.LeadAssignmentSource
   assignedAt?: Date | string
   endedAt?: Date | string | null
   note?: string | null
@@ -327,6 +344,7 @@ export type LeadAssignmentCreateManyInput = {
 
 export type LeadAssignmentUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  source?: Prisma.EnumLeadAssignmentSourceFieldUpdateOperationsInput | $Enums.LeadAssignmentSource
   assignedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -337,7 +355,8 @@ export type LeadAssignmentUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   leadId?: Prisma.StringFieldUpdateOperationsInput | string
   assignedToId?: Prisma.StringFieldUpdateOperationsInput | string
-  assignedById?: Prisma.StringFieldUpdateOperationsInput | string
+  assignedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  source?: Prisma.EnumLeadAssignmentSourceFieldUpdateOperationsInput | $Enums.LeadAssignmentSource
   assignedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -359,6 +378,7 @@ export type LeadAssignmentCountOrderByAggregateInput = {
   leadId?: Prisma.SortOrder
   assignedToId?: Prisma.SortOrder
   assignedById?: Prisma.SortOrder
+  source?: Prisma.SortOrder
   assignedAt?: Prisma.SortOrder
   endedAt?: Prisma.SortOrder
   note?: Prisma.SortOrder
@@ -370,6 +390,7 @@ export type LeadAssignmentMaxOrderByAggregateInput = {
   leadId?: Prisma.SortOrder
   assignedToId?: Prisma.SortOrder
   assignedById?: Prisma.SortOrder
+  source?: Prisma.SortOrder
   assignedAt?: Prisma.SortOrder
   endedAt?: Prisma.SortOrder
   note?: Prisma.SortOrder
@@ -381,6 +402,7 @@ export type LeadAssignmentMinOrderByAggregateInput = {
   leadId?: Prisma.SortOrder
   assignedToId?: Prisma.SortOrder
   assignedById?: Prisma.SortOrder
+  source?: Prisma.SortOrder
   assignedAt?: Prisma.SortOrder
   endedAt?: Prisma.SortOrder
   note?: Prisma.SortOrder
@@ -513,24 +535,30 @@ export type LeadAssignmentUncheckedUpdateManyWithoutLeadNestedInput = {
   deleteMany?: Prisma.LeadAssignmentScalarWhereInput | Prisma.LeadAssignmentScalarWhereInput[]
 }
 
+export type EnumLeadAssignmentSourceFieldUpdateOperationsInput = {
+  set?: $Enums.LeadAssignmentSource
+}
+
 export type EnumLeadAssignmentTypeFieldUpdateOperationsInput = {
   set?: $Enums.LeadAssignmentType
 }
 
 export type LeadAssignmentCreateWithoutAssignedToInput = {
   id?: string
+  source?: $Enums.LeadAssignmentSource
   assignedAt?: Date | string
   endedAt?: Date | string | null
   note?: string | null
   type: $Enums.LeadAssignmentType
   lead: Prisma.LeadCreateNestedOneWithoutAssignmentsInput
-  assignedBy: Prisma.UserCreateNestedOneWithoutLeadAssignedByInput
+  assignedBy?: Prisma.UserCreateNestedOneWithoutLeadAssignedByInput
 }
 
 export type LeadAssignmentUncheckedCreateWithoutAssignedToInput = {
   id?: string
   leadId: string
-  assignedById: string
+  assignedById?: string | null
+  source?: $Enums.LeadAssignmentSource
   assignedAt?: Date | string
   endedAt?: Date | string | null
   note?: string | null
@@ -549,6 +577,7 @@ export type LeadAssignmentCreateManyAssignedToInputEnvelope = {
 
 export type LeadAssignmentCreateWithoutAssignedByInput = {
   id?: string
+  source?: $Enums.LeadAssignmentSource
   assignedAt?: Date | string
   endedAt?: Date | string | null
   note?: string | null
@@ -561,6 +590,7 @@ export type LeadAssignmentUncheckedCreateWithoutAssignedByInput = {
   id?: string
   leadId: string
   assignedToId: string
+  source?: $Enums.LeadAssignmentSource
   assignedAt?: Date | string
   endedAt?: Date | string | null
   note?: string | null
@@ -600,7 +630,8 @@ export type LeadAssignmentScalarWhereInput = {
   id?: Prisma.StringFilter<"LeadAssignment"> | string
   leadId?: Prisma.StringFilter<"LeadAssignment"> | string
   assignedToId?: Prisma.StringFilter<"LeadAssignment"> | string
-  assignedById?: Prisma.StringFilter<"LeadAssignment"> | string
+  assignedById?: Prisma.StringNullableFilter<"LeadAssignment"> | string | null
+  source?: Prisma.EnumLeadAssignmentSourceFilter<"LeadAssignment"> | $Enums.LeadAssignmentSource
   assignedAt?: Prisma.DateTimeFilter<"LeadAssignment"> | Date | string
   endedAt?: Prisma.DateTimeNullableFilter<"LeadAssignment"> | Date | string | null
   note?: Prisma.StringNullableFilter<"LeadAssignment"> | string | null
@@ -625,18 +656,20 @@ export type LeadAssignmentUpdateManyWithWhereWithoutAssignedByInput = {
 
 export type LeadAssignmentCreateWithoutLeadInput = {
   id?: string
+  source?: $Enums.LeadAssignmentSource
   assignedAt?: Date | string
   endedAt?: Date | string | null
   note?: string | null
   type: $Enums.LeadAssignmentType
   assignedTo: Prisma.UserCreateNestedOneWithoutLeadAssignedToInput
-  assignedBy: Prisma.UserCreateNestedOneWithoutLeadAssignedByInput
+  assignedBy?: Prisma.UserCreateNestedOneWithoutLeadAssignedByInput
 }
 
 export type LeadAssignmentUncheckedCreateWithoutLeadInput = {
   id?: string
   assignedToId: string
-  assignedById: string
+  assignedById?: string | null
+  source?: $Enums.LeadAssignmentSource
   assignedAt?: Date | string
   endedAt?: Date | string | null
   note?: string | null
@@ -672,7 +705,8 @@ export type LeadAssignmentUpdateManyWithWhereWithoutLeadInput = {
 export type LeadAssignmentCreateManyAssignedToInput = {
   id?: string
   leadId: string
-  assignedById: string
+  assignedById?: string | null
+  source?: $Enums.LeadAssignmentSource
   assignedAt?: Date | string
   endedAt?: Date | string | null
   note?: string | null
@@ -683,6 +717,7 @@ export type LeadAssignmentCreateManyAssignedByInput = {
   id?: string
   leadId: string
   assignedToId: string
+  source?: $Enums.LeadAssignmentSource
   assignedAt?: Date | string
   endedAt?: Date | string | null
   note?: string | null
@@ -691,18 +726,20 @@ export type LeadAssignmentCreateManyAssignedByInput = {
 
 export type LeadAssignmentUpdateWithoutAssignedToInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  source?: Prisma.EnumLeadAssignmentSourceFieldUpdateOperationsInput | $Enums.LeadAssignmentSource
   assignedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   type?: Prisma.EnumLeadAssignmentTypeFieldUpdateOperationsInput | $Enums.LeadAssignmentType
   lead?: Prisma.LeadUpdateOneRequiredWithoutAssignmentsNestedInput
-  assignedBy?: Prisma.UserUpdateOneRequiredWithoutLeadAssignedByNestedInput
+  assignedBy?: Prisma.UserUpdateOneWithoutLeadAssignedByNestedInput
 }
 
 export type LeadAssignmentUncheckedUpdateWithoutAssignedToInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   leadId?: Prisma.StringFieldUpdateOperationsInput | string
-  assignedById?: Prisma.StringFieldUpdateOperationsInput | string
+  assignedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  source?: Prisma.EnumLeadAssignmentSourceFieldUpdateOperationsInput | $Enums.LeadAssignmentSource
   assignedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -712,7 +749,8 @@ export type LeadAssignmentUncheckedUpdateWithoutAssignedToInput = {
 export type LeadAssignmentUncheckedUpdateManyWithoutAssignedToInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   leadId?: Prisma.StringFieldUpdateOperationsInput | string
-  assignedById?: Prisma.StringFieldUpdateOperationsInput | string
+  assignedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  source?: Prisma.EnumLeadAssignmentSourceFieldUpdateOperationsInput | $Enums.LeadAssignmentSource
   assignedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -721,6 +759,7 @@ export type LeadAssignmentUncheckedUpdateManyWithoutAssignedToInput = {
 
 export type LeadAssignmentUpdateWithoutAssignedByInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  source?: Prisma.EnumLeadAssignmentSourceFieldUpdateOperationsInput | $Enums.LeadAssignmentSource
   assignedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -733,6 +772,7 @@ export type LeadAssignmentUncheckedUpdateWithoutAssignedByInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   leadId?: Prisma.StringFieldUpdateOperationsInput | string
   assignedToId?: Prisma.StringFieldUpdateOperationsInput | string
+  source?: Prisma.EnumLeadAssignmentSourceFieldUpdateOperationsInput | $Enums.LeadAssignmentSource
   assignedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -743,6 +783,7 @@ export type LeadAssignmentUncheckedUpdateManyWithoutAssignedByInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   leadId?: Prisma.StringFieldUpdateOperationsInput | string
   assignedToId?: Prisma.StringFieldUpdateOperationsInput | string
+  source?: Prisma.EnumLeadAssignmentSourceFieldUpdateOperationsInput | $Enums.LeadAssignmentSource
   assignedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -752,7 +793,8 @@ export type LeadAssignmentUncheckedUpdateManyWithoutAssignedByInput = {
 export type LeadAssignmentCreateManyLeadInput = {
   id?: string
   assignedToId: string
-  assignedById: string
+  assignedById?: string | null
+  source?: $Enums.LeadAssignmentSource
   assignedAt?: Date | string
   endedAt?: Date | string | null
   note?: string | null
@@ -761,18 +803,20 @@ export type LeadAssignmentCreateManyLeadInput = {
 
 export type LeadAssignmentUpdateWithoutLeadInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  source?: Prisma.EnumLeadAssignmentSourceFieldUpdateOperationsInput | $Enums.LeadAssignmentSource
   assignedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   type?: Prisma.EnumLeadAssignmentTypeFieldUpdateOperationsInput | $Enums.LeadAssignmentType
   assignedTo?: Prisma.UserUpdateOneRequiredWithoutLeadAssignedToNestedInput
-  assignedBy?: Prisma.UserUpdateOneRequiredWithoutLeadAssignedByNestedInput
+  assignedBy?: Prisma.UserUpdateOneWithoutLeadAssignedByNestedInput
 }
 
 export type LeadAssignmentUncheckedUpdateWithoutLeadInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   assignedToId?: Prisma.StringFieldUpdateOperationsInput | string
-  assignedById?: Prisma.StringFieldUpdateOperationsInput | string
+  assignedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  source?: Prisma.EnumLeadAssignmentSourceFieldUpdateOperationsInput | $Enums.LeadAssignmentSource
   assignedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -782,7 +826,8 @@ export type LeadAssignmentUncheckedUpdateWithoutLeadInput = {
 export type LeadAssignmentUncheckedUpdateManyWithoutLeadInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   assignedToId?: Prisma.StringFieldUpdateOperationsInput | string
-  assignedById?: Prisma.StringFieldUpdateOperationsInput | string
+  assignedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  source?: Prisma.EnumLeadAssignmentSourceFieldUpdateOperationsInput | $Enums.LeadAssignmentSource
   assignedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -796,13 +841,14 @@ export type LeadAssignmentSelect<ExtArgs extends runtime.Types.Extensions.Intern
   leadId?: boolean
   assignedToId?: boolean
   assignedById?: boolean
+  source?: boolean
   assignedAt?: boolean
   endedAt?: boolean
   note?: boolean
   type?: boolean
   lead?: boolean | Prisma.LeadDefaultArgs<ExtArgs>
   assignedTo?: boolean | Prisma.UserDefaultArgs<ExtArgs>
-  assignedBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  assignedBy?: boolean | Prisma.LeadAssignment$assignedByArgs<ExtArgs>
 }, ExtArgs["result"]["leadAssignment"]>
 
 export type LeadAssignmentSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -810,13 +856,14 @@ export type LeadAssignmentSelectCreateManyAndReturn<ExtArgs extends runtime.Type
   leadId?: boolean
   assignedToId?: boolean
   assignedById?: boolean
+  source?: boolean
   assignedAt?: boolean
   endedAt?: boolean
   note?: boolean
   type?: boolean
   lead?: boolean | Prisma.LeadDefaultArgs<ExtArgs>
   assignedTo?: boolean | Prisma.UserDefaultArgs<ExtArgs>
-  assignedBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  assignedBy?: boolean | Prisma.LeadAssignment$assignedByArgs<ExtArgs>
 }, ExtArgs["result"]["leadAssignment"]>
 
 export type LeadAssignmentSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -824,13 +871,14 @@ export type LeadAssignmentSelectUpdateManyAndReturn<ExtArgs extends runtime.Type
   leadId?: boolean
   assignedToId?: boolean
   assignedById?: boolean
+  source?: boolean
   assignedAt?: boolean
   endedAt?: boolean
   note?: boolean
   type?: boolean
   lead?: boolean | Prisma.LeadDefaultArgs<ExtArgs>
   assignedTo?: boolean | Prisma.UserDefaultArgs<ExtArgs>
-  assignedBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  assignedBy?: boolean | Prisma.LeadAssignment$assignedByArgs<ExtArgs>
 }, ExtArgs["result"]["leadAssignment"]>
 
 export type LeadAssignmentSelectScalar = {
@@ -838,27 +886,28 @@ export type LeadAssignmentSelectScalar = {
   leadId?: boolean
   assignedToId?: boolean
   assignedById?: boolean
+  source?: boolean
   assignedAt?: boolean
   endedAt?: boolean
   note?: boolean
   type?: boolean
 }
 
-export type LeadAssignmentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "leadId" | "assignedToId" | "assignedById" | "assignedAt" | "endedAt" | "note" | "type", ExtArgs["result"]["leadAssignment"]>
+export type LeadAssignmentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "leadId" | "assignedToId" | "assignedById" | "source" | "assignedAt" | "endedAt" | "note" | "type", ExtArgs["result"]["leadAssignment"]>
 export type LeadAssignmentInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   lead?: boolean | Prisma.LeadDefaultArgs<ExtArgs>
   assignedTo?: boolean | Prisma.UserDefaultArgs<ExtArgs>
-  assignedBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  assignedBy?: boolean | Prisma.LeadAssignment$assignedByArgs<ExtArgs>
 }
 export type LeadAssignmentIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   lead?: boolean | Prisma.LeadDefaultArgs<ExtArgs>
   assignedTo?: boolean | Prisma.UserDefaultArgs<ExtArgs>
-  assignedBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  assignedBy?: boolean | Prisma.LeadAssignment$assignedByArgs<ExtArgs>
 }
 export type LeadAssignmentIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   lead?: boolean | Prisma.LeadDefaultArgs<ExtArgs>
   assignedTo?: boolean | Prisma.UserDefaultArgs<ExtArgs>
-  assignedBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  assignedBy?: boolean | Prisma.LeadAssignment$assignedByArgs<ExtArgs>
 }
 
 export type $LeadAssignmentPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -866,13 +915,14 @@ export type $LeadAssignmentPayload<ExtArgs extends runtime.Types.Extensions.Inte
   objects: {
     lead: Prisma.$LeadPayload<ExtArgs>
     assignedTo: Prisma.$UserPayload<ExtArgs>
-    assignedBy: Prisma.$UserPayload<ExtArgs>
+    assignedBy: Prisma.$UserPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     leadId: string
     assignedToId: string
-    assignedById: string
+    assignedById: string | null
+    source: $Enums.LeadAssignmentSource
     assignedAt: Date
     endedAt: Date | null
     note: string | null
@@ -1273,7 +1323,7 @@ export interface Prisma__LeadAssignmentClient<T, Null = never, ExtArgs extends r
   readonly [Symbol.toStringTag]: "PrismaPromise"
   lead<T extends Prisma.LeadDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.LeadDefaultArgs<ExtArgs>>): Prisma.Prisma__LeadClient<runtime.Types.Result.GetResult<Prisma.$LeadPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   assignedTo<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-  assignedBy<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  assignedBy<T extends Prisma.LeadAssignment$assignedByArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.LeadAssignment$assignedByArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1307,6 +1357,7 @@ export interface LeadAssignmentFieldRefs {
   readonly leadId: Prisma.FieldRef<"LeadAssignment", 'String'>
   readonly assignedToId: Prisma.FieldRef<"LeadAssignment", 'String'>
   readonly assignedById: Prisma.FieldRef<"LeadAssignment", 'String'>
+  readonly source: Prisma.FieldRef<"LeadAssignment", 'LeadAssignmentSource'>
   readonly assignedAt: Prisma.FieldRef<"LeadAssignment", 'DateTime'>
   readonly endedAt: Prisma.FieldRef<"LeadAssignment", 'DateTime'>
   readonly note: Prisma.FieldRef<"LeadAssignment", 'String'>
@@ -1709,6 +1760,25 @@ export type LeadAssignmentDeleteManyArgs<ExtArgs extends runtime.Types.Extension
    * Limit how many LeadAssignments to delete.
    */
   limit?: number
+}
+
+/**
+ * LeadAssignment.assignedBy
+ */
+export type LeadAssignment$assignedByArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the User
+   */
+  select?: Prisma.UserSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the User
+   */
+  omit?: Prisma.UserOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserInclude<ExtArgs> | null
+  where?: Prisma.UserWhereInput
 }
 
 /**

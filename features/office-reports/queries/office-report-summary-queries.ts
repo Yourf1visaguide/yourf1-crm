@@ -29,8 +29,10 @@ type ItemCount = {
   count: number;
 };
 
+// branchId null = all branches (only reachable with BRANCH_ACCESS_ALL).
 export async function getOfficeReportSummary(
   query: OfficeReportSummaryQuery,
+  branchId: string | null,
 ) {
   const from = dateOnly(query.from);
   const to = dateOnly(query.to);
@@ -38,6 +40,7 @@ export async function getOfficeReportSummary(
   const reports =
     await prisma.officeDailyReport.findMany({
       where: {
+        ...(branchId ? { branchId } : {}),
         reportDate: {
           gte: from,
           lte: to,

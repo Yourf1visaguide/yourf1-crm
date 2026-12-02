@@ -7,6 +7,7 @@ import Header from "@/components/header/Header";
 import AppSidebar from "@/components/app-sidebar/app-sidebar";
 import SliderbarTriggerButton from "../app-sidebar/SliderbarTriggerButton";
 import { ConfirmDialog } from "../resuable-components/confirm-dialog";
+import { ReadOnlyBranchBanner } from "../branch/read-only-branch-banner";
 import { getCurrentUser } from "@/lib/auth/get-current-user-server-side";
 
 type CurrentUser = NonNullable<
@@ -35,6 +36,7 @@ export default function DashboardShell({
 
         {/* Page content */}
         <main className="p-4 sm:p-6 lg:p-8 -mt-28 z-50  relative ">
+          <ReadOnlyBranchBanner />
           {children}
         </main>
       </SidebarInset>

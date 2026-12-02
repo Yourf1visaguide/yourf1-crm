@@ -36,6 +36,7 @@ import { todayLocalDate } from "@/lib/utils";
 import Field from "@/components/resuable-components/form-field";
 import FormSubHeading from "@/components/resuable-components/form-subheading";
 import z from "zod";
+import { useCurrentUser } from "@/hooks/use-current-user";
 
 const inputClassName = "w-full";
 
@@ -51,6 +52,13 @@ export default function UserForm({
   error,
 }: UserFormProps) {
   const today = todayLocalDate();
+
+  // Only administrators may grant the ADMIN role (also enforced on the server).
+  const { data: currentUser } = useCurrentUser();
+  const actorIsAdmin = currentUser?.roles.includes(ROLES.ADMIN) ?? false;
+  const roleOptions = Object.values(ROLES).filter(
+    (role) => actorIsAdmin || role !== ROLES.ADMIN,
+  );
 
   const {
     data: branches = [],
@@ -217,7 +225,7 @@ export default function UserForm({
                   <Combobox
                     multiple
                     autoHighlight
-                    items={Object.values(ROLES)}
+                    items={roleOptions}
                     value={field.value}
                     onValueChange={field.onChange}
                   >

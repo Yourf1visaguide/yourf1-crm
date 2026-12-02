@@ -23,7 +23,7 @@ function getEncryptionKey(): Buffer {
   }
 
   const key = Buffer.from(encodedKey, "base64");
-
+  
   if (key.length !== 32) {
     throw new Error(
       "INTEGRATION_ENCRYPTION_KEY must decode to exactly 32 bytes.",

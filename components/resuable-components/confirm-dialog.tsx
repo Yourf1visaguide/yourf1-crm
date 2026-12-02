@@ -41,6 +41,7 @@ export function ConfirmDialog() {
     confirmLabel = "Confirm",
     cancelLabel = "Cancel",
     variant = "default",
+    hideCancel = false,
     onConfirm,
   } = options;
 
@@ -178,17 +179,19 @@ export function ConfirmDialog() {
 
           {/* Actions */}
           <div className="mt-7 flex items-center justify-end gap-2">
-            <Dialog.Close
-              render={
-                <Button
-                  type="button"
-                  variant="outline"
-                  disabled={isPending}
-                />
-              }
-            >
-              {cancelLabel}
-            </Dialog.Close>
+            {!hideCancel && (
+              <Dialog.Close
+                render={
+                  <Button
+                    type="button"
+                    variant="outline"
+                    disabled={isPending}
+                  />
+                }
+              >
+                {cancelLabel}
+              </Dialog.Close>
+            )}
 
             <Button
               type="button"

@@ -9,8 +9,12 @@ import {
   LeadAssignmentType,
   LeadSource,
 } from "@/prisma/generated/prisma/enums";
+import { optionalPersonName, optionalPlainText, personName } from "@/lib/validation/text";
 
-const optionalText = (max: number) =>
+// Short fields (address, city, phone...): no < or >. Names use personName rules.
+const optionalText = optionalPlainText;
+// Long free text (notes) may contain "<" in normal writing ("score < 6"); React shows it as text.
+const freeText = (max: number) =>
   z.string().trim().max(max).optional().or(z.literal(""));
 
 const dateOnly = z
@@ -100,9 +104,9 @@ export const createLeadSchema = z
     assignmentType: z.enum(LeadAssignmentType),
     assignedToId: z.string().trim().min(1, "Assignee is required"),
 
-    givenName: z.string().trim().min(1, "Given name is required").max(100),
-    middleName: optionalText(100),
-    surname: optionalText(100),
+    givenName: personName(100, "Given name is required"),
+    middleName: optionalPersonName(100),
+    surname: optionalPersonName(100),
     phone,
     alternatePhone: optionalText(20),
     email: z
@@ -115,9 +119,9 @@ export const createLeadSchema = z
     dateOfBirth: optionalDate,
     gender: z.enum(ClientGender).optional(),
 
-    fatherName: optionalText(120),
+    fatherName: optionalPersonName(120),
     fatherPhone: optionalText(20),
-    motherName: optionalText(120),
+    motherName: optionalPersonName(120),
     motherPhone: optionalText(20),
 
     currentAddressLine1: optionalText(250),
@@ -141,8 +145,8 @@ export const createLeadSchema = z
     preferredCountry: z.enum(Country).optional(),
     otherCountry: optionalText(100),
     isPreviousVisaRefusal: z.boolean(),
-    previousVisaRefusalDetails: optionalText(1000),
-    notes: optionalText(2000),
+    previousVisaRefusalDetails: freeText(1000),
+    notes: freeText(2000),
   })
   .strict()
   .superRefine((data, ctx) => {

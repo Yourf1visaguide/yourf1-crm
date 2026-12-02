@@ -10,6 +10,7 @@ import {
 
 import { requirePermission } from "@/lib/auth/require-permission";
 import { resolveBranchContext } from "@/lib/auth/resolve-branch-context";
+import { assertBranchWritable } from "@/lib/auth/branch-access";
 
 import {
   updateBranchIntegrationSchema,
@@ -62,6 +63,9 @@ async function getAuthorizedIntegrationBranch(
     integration.branchId,
   );
 
+  // Only used by PATCH/DELETE: an inactive branch is read-only.
+  await assertBranchWritable(integration.branchId);
+
   return integration;
 }
 
@@ -92,7 +96,7 @@ export async function PATCH(
     }
 
     const integration =
-      await updateBranchIntegration(id, input);
+      await updateBranchIntegration(id, input, actor.id);
 
     return successResponse(integration, {
       message: "Integration updated successfully.",
@@ -116,7 +120,7 @@ export async function DELETE(
 
     await getAuthorizedIntegrationBranch(id, actor);
 
-    const result = await deleteBranchIntegration(id);
+    const result = await deleteBranchIntegration(id, actor.id);
 
     return successResponse(result, {
       message: "Integration deleted successfully.",

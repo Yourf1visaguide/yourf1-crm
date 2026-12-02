@@ -4,13 +4,14 @@ import {
   ROLES,
   EmploymentStatus,
 } from "@/prisma/generated/prisma/enums";
+import { isPersonName, PERSON_NAME_MESSAGE, personName } from "@/lib/validation/text";
 
 export const userAccountSchema = z.object({
   email: z.string().trim().email("Enter a valid email"),
 
   password: z.string().min(8, "Password must be at least 8 characters"),
   roles: z.array(z.enum(ROLES)),
-  name: z.string().trim().min(1, "Name is required"),
+  name: personName(120),
 });
 
 export type UserAccountInput = z.infer<typeof userAccountSchema>;
@@ -77,7 +78,9 @@ export const editEmployeeFormSchema = z
     name: z
       .string()
       .trim()
-      .min(1, "Name is required"),
+      .min(1, "Name is required")
+      .max(120)
+      .refine(isPersonName, PERSON_NAME_MESSAGE),
 
     department: z.enum(DEPARTMENT),
 
@@ -101,8 +104,19 @@ export const editEmployeeFormSchema = z
       .optional()
       .or(z.literal("")),
       branchId: z.string().trim().min(1, "Select a primary branch"),
+
+    // Extra branches (view/work access). The primary branch itself never changes.
+    additionalBranchIds: z.array(z.string().trim().min(1)).max(100),
   })
-  .strict();
+  .strict()
+  .superRefine((data, ctx) => {
+    if (new Set(data.additionalBranchIds).size !== data.additionalBranchIds.length) {
+      ctx.addIssue({ code: "custom", path: ["additionalBranchIds"], message: "A branch is selected twice." });
+    }
+    if (data.additionalBranchIds.includes(data.branchId)) {
+      ctx.addIssue({ code: "custom", path: ["additionalBranchIds"], message: "The primary branch cannot also be an extra branch." });
+    }
+  });
 
 export type EditEmployeeFormValues = z.infer<
   typeof editEmployeeFormSchema

@@ -1,6 +1,7 @@
 import { ROLE_PERMISSIONS } from "./role-permission-mapping";
 import { type Permission } from "./permissions";
-import { ROLES } from "@/prisma/generated/prisma/client";
+// Browser-safe enums, never the Prisma client (see role-permission-mapping.ts).
+import type { ROLES } from "@/prisma/generated/prisma/enums";
 
 export function hasPermission(
   roles: ROLES[],

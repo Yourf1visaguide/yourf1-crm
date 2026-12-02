@@ -6,6 +6,7 @@ import {
 } from "@/lib/api-response";
 
 import { requirePermission } from "@/lib/auth/require-permission";
+import { getAccessibleBranchIds } from "@/lib/auth/branch-access";
 
 import {
   getOfficeReportById,
@@ -22,14 +23,15 @@ export async function GET(
   { params }: RouteContext,
 ) {
   try {
-    await requirePermission(
+    const actor = await requirePermission(
       "OFFICE_REPORT_READ",
     );
 
     const { id } = await params;
 
+    // Another branch's report is reported as "not found".
     const report =
-      await getOfficeReportById(id);
+      await getOfficeReportById(id, getAccessibleBranchIds(actor));
 
     return successResponse(report, {
       message:

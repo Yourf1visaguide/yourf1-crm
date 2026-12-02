@@ -9,6 +9,7 @@ import {
 
 import { requirePermission } from "@/lib/auth/require-permission";
 import { resolveBranchContext } from "@/lib/auth/resolve-branch-context";
+import { assertBranchWritable } from "@/lib/auth/branch-access";
 
 import {
   createBranchIntegrationSchema,
@@ -16,7 +17,6 @@ import {
 
 import {
   createBranchIntegration,
-  listBranchIntegrations,
 } from "@/features/branch-integrations/services/branch-integration-service";
 
 async function getRequestBody(request: NextRequest) {
@@ -34,11 +34,12 @@ async function getRequestBody(request: NextRequest) {
 /**
  * GET /api/branch-integrations?branchId=...
  *
- * Requires BRANCH_READ and access to the requested branch.
+ * Requires BRANCH_UPDATE (admin) and access to the requested branch.
  */
 export async function GET(request: NextRequest) {
   try {
-    const actor = await requirePermission("BRANCH_READ");
+    // Admin-only like the Integrations page (names, numbers and provider ids are config data).
+    const actor = await requirePermission("BRANCH_UPDATE");
 
     const requestedBranchId =
       request.nextUrl.searchParams.get("branchId");
@@ -59,12 +60,10 @@ export async function GET(request: NextRequest) {
     const integrations =
       await prisma.branchIntegrationEndpoint.findMany({
         where: {
+          // Inactive branches stay visible (read-only).
           ...(context.branchId
             ? { branchId: context.branchId }
             : {}),
-          branch: {
-            isActive: true,
-          },
         },
         include: {
           branch: {
@@ -114,9 +113,10 @@ export async function POST(request: NextRequest) {
     const input = createBranchIntegrationSchema.parse(body);
 
     await resolveBranchContext(actor, input.branchId);
+    await assertBranchWritable(input.branchId);
 
     const integration =
-      await createBranchIntegration(input);
+      await createBranchIntegration(input, actor.id);
 
     return successResponse(integration, {
       message: "Integration configured successfully.",

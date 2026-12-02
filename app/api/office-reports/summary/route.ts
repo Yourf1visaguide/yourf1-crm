@@ -9,6 +9,8 @@ import {
   requirePermission,
 } from "@/lib/auth/require-permission";
 
+import { resolveRequestBranchContext } from "@/lib/auth/resolve-branch-context";
+
 import {
   officeReportSummaryQuerySchema,
 } from "@/features/office-reports/schemas/office-report-summary-query-schema";
@@ -21,9 +23,11 @@ export async function GET(
   request: NextRequest,
 ) {
   try {
-    await requirePermission(
+    const actor = await requirePermission(
       "OFFICE_REPORT_READ",
     );
+
+    const branchContext = await resolveRequestBranchContext(request, actor);
 
     const searchParams =
       request.nextUrl.searchParams;
@@ -39,6 +43,7 @@ export async function GET(
     const summary =
       await getOfficeReportSummary(
         query,
+        branchContext.branchId,
       );
 
     return successResponse(

@@ -24,6 +24,8 @@ export type EmployeeListItem = {
       name: string;
       branchCode: string;
     } | null;
+    /** Extra branches this employee can view and work in. */
+    additionalBranchIds: string[];
   };
 };
 

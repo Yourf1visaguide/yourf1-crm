@@ -7,6 +7,16 @@ import { getAccessibleBranchIds } from "@/lib/auth/branch-access";
 import type { EmployeeListQuery } from "@/features/users/schemas/employee-list-schema";
 
 
+function officeDateStart(value: string) {
+  return new Date(`${value}T00:00:00.000+05:30`);
+}
+
+function officeDateEndExclusive(value: string) {
+  const date = officeDateStart(value);
+  date.setUTCDate(date.getUTCDate() + 1);
+  return date;
+}
+
 function getOrderBy(
   sortBy: EmployeeListQuery["sortBy"],
   sortOrder: EmployeeListQuery["sortOrder"],
@@ -63,6 +73,8 @@ type EmployeeListActor = {
 export async function getEmployees(
   query: EmployeeListQuery,
   actor: EmployeeListActor,
+  /** Selected branch; null = all branches the actor can access. */
+  selectedBranchId: string | null = null,
 ) {
   const {
     page,
@@ -70,6 +82,8 @@ export async function getEmployees(
     search,
     sortBy,
     sortOrder,
+    from,
+    to,
   } = query;
 
   const normalizedSearch = search?.trim();
@@ -123,8 +137,30 @@ const searchWhere: Prisma.EmployeeWhereInput =
       }
     : {};
 
+// Employees working in the selected branch: primary or additional access.
+const selectedBranchWhere: Prisma.EmployeeWhereInput = selectedBranchId
+  ? {
+      user: {
+        is: {
+          OR: [
+            { branchId: selectedBranchId },
+            { branchAccesses: { some: { branchId: selectedBranchId } } },
+          ],
+        },
+      },
+    }
+  : {};
+
+// Account created date, office-day boundaries (IST): [from 00:00, day after `to` 00:00).
+const createdAtRange: Prisma.DateTimeFilter = {};
+if (from) createdAtRange.gte = officeDateStart(from);
+if (to) createdAtRange.lt = officeDateEndExclusive(to);
+
+const dateWhere: Prisma.EmployeeWhereInput =
+  from || to ? { user: { is: { createdAt: createdAtRange } } } : {};
+
 const where: Prisma.EmployeeWhereInput = {
-  AND: [branchWhere, searchWhere],
+  AND: [branchWhere, selectedBranchWhere, dateWhere, searchWhere],
 };
 
   const orderBy = getOrderBy(sortBy, sortOrder);
@@ -156,6 +192,7 @@ const where: Prisma.EmployeeWhereInput = {
                 branchCode: true,
               },
             },
+            branchAccesses: { select: { branchId: true } },
           },
         },
       },
@@ -193,6 +230,7 @@ const where: Prisma.EmployeeWhereInput = {
         roles: employee.user.roles,
         branchId: employee.user.branchId,
         branch: employee.user.branch,
+        additionalBranchIds: employee.user.branchAccesses.map((access) => access.branchId),
       },
     })),
 

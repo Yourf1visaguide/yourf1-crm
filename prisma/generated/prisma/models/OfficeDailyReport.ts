@@ -29,6 +29,7 @@ export type OfficeDailyReportMinAggregateOutputType = {
   reportDate: Date | null
   generalNotes: string | null
   createdById: string | null
+  branchId: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -38,6 +39,7 @@ export type OfficeDailyReportMaxAggregateOutputType = {
   reportDate: Date | null
   generalNotes: string | null
   createdById: string | null
+  branchId: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -47,6 +49,7 @@ export type OfficeDailyReportCountAggregateOutputType = {
   reportDate: number
   generalNotes: number
   createdById: number
+  branchId: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -58,6 +61,7 @@ export type OfficeDailyReportMinAggregateInputType = {
   reportDate?: true
   generalNotes?: true
   createdById?: true
+  branchId?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -67,6 +71,7 @@ export type OfficeDailyReportMaxAggregateInputType = {
   reportDate?: true
   generalNotes?: true
   createdById?: true
+  branchId?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -76,6 +81,7 @@ export type OfficeDailyReportCountAggregateInputType = {
   reportDate?: true
   generalNotes?: true
   createdById?: true
+  branchId?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -158,6 +164,7 @@ export type OfficeDailyReportGroupByOutputType = {
   reportDate: Date
   generalNotes: string | null
   createdById: string
+  branchId: string
   createdAt: Date
   updatedAt: Date
   _count: OfficeDailyReportCountAggregateOutputType | null
@@ -188,9 +195,11 @@ export type OfficeDailyReportWhereInput = {
   reportDate?: Prisma.DateTimeFilter<"OfficeDailyReport"> | Date | string
   generalNotes?: Prisma.StringNullableFilter<"OfficeDailyReport"> | string | null
   createdById?: Prisma.StringFilter<"OfficeDailyReport"> | string
+  branchId?: Prisma.StringFilter<"OfficeDailyReport"> | string
   createdAt?: Prisma.DateTimeFilter<"OfficeDailyReport"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"OfficeDailyReport"> | Date | string
   createdBy?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
+  branch?: Prisma.XOR<Prisma.BranchScalarRelationFilter, Prisma.BranchWhereInput>
   checks?: Prisma.OfficeDailyReportCheckListRelationFilter
 }
 
@@ -199,31 +208,37 @@ export type OfficeDailyReportOrderByWithRelationInput = {
   reportDate?: Prisma.SortOrder
   generalNotes?: Prisma.SortOrderInput | Prisma.SortOrder
   createdById?: Prisma.SortOrder
+  branchId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   createdBy?: Prisma.UserOrderByWithRelationInput
+  branch?: Prisma.BranchOrderByWithRelationInput
   checks?: Prisma.OfficeDailyReportCheckOrderByRelationAggregateInput
 }
 
 export type OfficeDailyReportWhereUniqueInput = Prisma.AtLeast<{
   id?: string
-  reportDate?: Date | string
+  branchId_reportDate?: Prisma.OfficeDailyReportBranchIdReportDateCompoundUniqueInput
   AND?: Prisma.OfficeDailyReportWhereInput | Prisma.OfficeDailyReportWhereInput[]
   OR?: Prisma.OfficeDailyReportWhereInput[]
   NOT?: Prisma.OfficeDailyReportWhereInput | Prisma.OfficeDailyReportWhereInput[]
+  reportDate?: Prisma.DateTimeFilter<"OfficeDailyReport"> | Date | string
   generalNotes?: Prisma.StringNullableFilter<"OfficeDailyReport"> | string | null
   createdById?: Prisma.StringFilter<"OfficeDailyReport"> | string
+  branchId?: Prisma.StringFilter<"OfficeDailyReport"> | string
   createdAt?: Prisma.DateTimeFilter<"OfficeDailyReport"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"OfficeDailyReport"> | Date | string
   createdBy?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
+  branch?: Prisma.XOR<Prisma.BranchScalarRelationFilter, Prisma.BranchWhereInput>
   checks?: Prisma.OfficeDailyReportCheckListRelationFilter
-}, "id" | "reportDate">
+}, "id" | "branchId_reportDate">
 
 export type OfficeDailyReportOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   reportDate?: Prisma.SortOrder
   generalNotes?: Prisma.SortOrderInput | Prisma.SortOrder
   createdById?: Prisma.SortOrder
+  branchId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.OfficeDailyReportCountOrderByAggregateInput
@@ -239,6 +254,7 @@ export type OfficeDailyReportScalarWhereWithAggregatesInput = {
   reportDate?: Prisma.DateTimeWithAggregatesFilter<"OfficeDailyReport"> | Date | string
   generalNotes?: Prisma.StringNullableWithAggregatesFilter<"OfficeDailyReport"> | string | null
   createdById?: Prisma.StringWithAggregatesFilter<"OfficeDailyReport"> | string
+  branchId?: Prisma.StringWithAggregatesFilter<"OfficeDailyReport"> | string
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"OfficeDailyReport"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"OfficeDailyReport"> | Date | string
 }
@@ -250,6 +266,7 @@ export type OfficeDailyReportCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   createdBy: Prisma.UserCreateNestedOneWithoutOfficeReportsCreatedInput
+  branch: Prisma.BranchCreateNestedOneWithoutOfficeReportsInput
   checks?: Prisma.OfficeDailyReportCheckCreateNestedManyWithoutReportInput
 }
 
@@ -258,6 +275,7 @@ export type OfficeDailyReportUncheckedCreateInput = {
   reportDate: Date | string
   generalNotes?: string | null
   createdById: string
+  branchId: string
   createdAt?: Date | string
   updatedAt?: Date | string
   checks?: Prisma.OfficeDailyReportCheckUncheckedCreateNestedManyWithoutReportInput
@@ -270,6 +288,7 @@ export type OfficeDailyReportUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdBy?: Prisma.UserUpdateOneRequiredWithoutOfficeReportsCreatedNestedInput
+  branch?: Prisma.BranchUpdateOneRequiredWithoutOfficeReportsNestedInput
   checks?: Prisma.OfficeDailyReportCheckUpdateManyWithoutReportNestedInput
 }
 
@@ -278,6 +297,7 @@ export type OfficeDailyReportUncheckedUpdateInput = {
   reportDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   generalNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdById?: Prisma.StringFieldUpdateOperationsInput | string
+  branchId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   checks?: Prisma.OfficeDailyReportCheckUncheckedUpdateManyWithoutReportNestedInput
@@ -288,6 +308,7 @@ export type OfficeDailyReportCreateManyInput = {
   reportDate: Date | string
   generalNotes?: string | null
   createdById: string
+  branchId: string
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -305,6 +326,7 @@ export type OfficeDailyReportUncheckedUpdateManyInput = {
   reportDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   generalNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdById?: Prisma.StringFieldUpdateOperationsInput | string
+  branchId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -319,11 +341,17 @@ export type OfficeDailyReportOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
 }
 
+export type OfficeDailyReportBranchIdReportDateCompoundUniqueInput = {
+  branchId: string
+  reportDate: Date | string
+}
+
 export type OfficeDailyReportCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   reportDate?: Prisma.SortOrder
   generalNotes?: Prisma.SortOrder
   createdById?: Prisma.SortOrder
+  branchId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -333,6 +361,7 @@ export type OfficeDailyReportMaxOrderByAggregateInput = {
   reportDate?: Prisma.SortOrder
   generalNotes?: Prisma.SortOrder
   createdById?: Prisma.SortOrder
+  branchId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -342,6 +371,7 @@ export type OfficeDailyReportMinOrderByAggregateInput = {
   reportDate?: Prisma.SortOrder
   generalNotes?: Prisma.SortOrder
   createdById?: Prisma.SortOrder
+  branchId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -349,6 +379,48 @@ export type OfficeDailyReportMinOrderByAggregateInput = {
 export type OfficeDailyReportScalarRelationFilter = {
   is?: Prisma.OfficeDailyReportWhereInput
   isNot?: Prisma.OfficeDailyReportWhereInput
+}
+
+export type OfficeDailyReportCreateNestedManyWithoutBranchInput = {
+  create?: Prisma.XOR<Prisma.OfficeDailyReportCreateWithoutBranchInput, Prisma.OfficeDailyReportUncheckedCreateWithoutBranchInput> | Prisma.OfficeDailyReportCreateWithoutBranchInput[] | Prisma.OfficeDailyReportUncheckedCreateWithoutBranchInput[]
+  connectOrCreate?: Prisma.OfficeDailyReportCreateOrConnectWithoutBranchInput | Prisma.OfficeDailyReportCreateOrConnectWithoutBranchInput[]
+  createMany?: Prisma.OfficeDailyReportCreateManyBranchInputEnvelope
+  connect?: Prisma.OfficeDailyReportWhereUniqueInput | Prisma.OfficeDailyReportWhereUniqueInput[]
+}
+
+export type OfficeDailyReportUncheckedCreateNestedManyWithoutBranchInput = {
+  create?: Prisma.XOR<Prisma.OfficeDailyReportCreateWithoutBranchInput, Prisma.OfficeDailyReportUncheckedCreateWithoutBranchInput> | Prisma.OfficeDailyReportCreateWithoutBranchInput[] | Prisma.OfficeDailyReportUncheckedCreateWithoutBranchInput[]
+  connectOrCreate?: Prisma.OfficeDailyReportCreateOrConnectWithoutBranchInput | Prisma.OfficeDailyReportCreateOrConnectWithoutBranchInput[]
+  createMany?: Prisma.OfficeDailyReportCreateManyBranchInputEnvelope
+  connect?: Prisma.OfficeDailyReportWhereUniqueInput | Prisma.OfficeDailyReportWhereUniqueInput[]
+}
+
+export type OfficeDailyReportUpdateManyWithoutBranchNestedInput = {
+  create?: Prisma.XOR<Prisma.OfficeDailyReportCreateWithoutBranchInput, Prisma.OfficeDailyReportUncheckedCreateWithoutBranchInput> | Prisma.OfficeDailyReportCreateWithoutBranchInput[] | Prisma.OfficeDailyReportUncheckedCreateWithoutBranchInput[]
+  connectOrCreate?: Prisma.OfficeDailyReportCreateOrConnectWithoutBranchInput | Prisma.OfficeDailyReportCreateOrConnectWithoutBranchInput[]
+  upsert?: Prisma.OfficeDailyReportUpsertWithWhereUniqueWithoutBranchInput | Prisma.OfficeDailyReportUpsertWithWhereUniqueWithoutBranchInput[]
+  createMany?: Prisma.OfficeDailyReportCreateManyBranchInputEnvelope
+  set?: Prisma.OfficeDailyReportWhereUniqueInput | Prisma.OfficeDailyReportWhereUniqueInput[]
+  disconnect?: Prisma.OfficeDailyReportWhereUniqueInput | Prisma.OfficeDailyReportWhereUniqueInput[]
+  delete?: Prisma.OfficeDailyReportWhereUniqueInput | Prisma.OfficeDailyReportWhereUniqueInput[]
+  connect?: Prisma.OfficeDailyReportWhereUniqueInput | Prisma.OfficeDailyReportWhereUniqueInput[]
+  update?: Prisma.OfficeDailyReportUpdateWithWhereUniqueWithoutBranchInput | Prisma.OfficeDailyReportUpdateWithWhereUniqueWithoutBranchInput[]
+  updateMany?: Prisma.OfficeDailyReportUpdateManyWithWhereWithoutBranchInput | Prisma.OfficeDailyReportUpdateManyWithWhereWithoutBranchInput[]
+  deleteMany?: Prisma.OfficeDailyReportScalarWhereInput | Prisma.OfficeDailyReportScalarWhereInput[]
+}
+
+export type OfficeDailyReportUncheckedUpdateManyWithoutBranchNestedInput = {
+  create?: Prisma.XOR<Prisma.OfficeDailyReportCreateWithoutBranchInput, Prisma.OfficeDailyReportUncheckedCreateWithoutBranchInput> | Prisma.OfficeDailyReportCreateWithoutBranchInput[] | Prisma.OfficeDailyReportUncheckedCreateWithoutBranchInput[]
+  connectOrCreate?: Prisma.OfficeDailyReportCreateOrConnectWithoutBranchInput | Prisma.OfficeDailyReportCreateOrConnectWithoutBranchInput[]
+  upsert?: Prisma.OfficeDailyReportUpsertWithWhereUniqueWithoutBranchInput | Prisma.OfficeDailyReportUpsertWithWhereUniqueWithoutBranchInput[]
+  createMany?: Prisma.OfficeDailyReportCreateManyBranchInputEnvelope
+  set?: Prisma.OfficeDailyReportWhereUniqueInput | Prisma.OfficeDailyReportWhereUniqueInput[]
+  disconnect?: Prisma.OfficeDailyReportWhereUniqueInput | Prisma.OfficeDailyReportWhereUniqueInput[]
+  delete?: Prisma.OfficeDailyReportWhereUniqueInput | Prisma.OfficeDailyReportWhereUniqueInput[]
+  connect?: Prisma.OfficeDailyReportWhereUniqueInput | Prisma.OfficeDailyReportWhereUniqueInput[]
+  update?: Prisma.OfficeDailyReportUpdateWithWhereUniqueWithoutBranchInput | Prisma.OfficeDailyReportUpdateWithWhereUniqueWithoutBranchInput[]
+  updateMany?: Prisma.OfficeDailyReportUpdateManyWithWhereWithoutBranchInput | Prisma.OfficeDailyReportUpdateManyWithWhereWithoutBranchInput[]
+  deleteMany?: Prisma.OfficeDailyReportScalarWhereInput | Prisma.OfficeDailyReportScalarWhereInput[]
 }
 
 export type OfficeDailyReportCreateNestedManyWithoutCreatedByInput = {
@@ -407,12 +479,72 @@ export type OfficeDailyReportUpdateOneRequiredWithoutChecksNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.OfficeDailyReportUpdateToOneWithWhereWithoutChecksInput, Prisma.OfficeDailyReportUpdateWithoutChecksInput>, Prisma.OfficeDailyReportUncheckedUpdateWithoutChecksInput>
 }
 
+export type OfficeDailyReportCreateWithoutBranchInput = {
+  id?: string
+  reportDate: Date | string
+  generalNotes?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  createdBy: Prisma.UserCreateNestedOneWithoutOfficeReportsCreatedInput
+  checks?: Prisma.OfficeDailyReportCheckCreateNestedManyWithoutReportInput
+}
+
+export type OfficeDailyReportUncheckedCreateWithoutBranchInput = {
+  id?: string
+  reportDate: Date | string
+  generalNotes?: string | null
+  createdById: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  checks?: Prisma.OfficeDailyReportCheckUncheckedCreateNestedManyWithoutReportInput
+}
+
+export type OfficeDailyReportCreateOrConnectWithoutBranchInput = {
+  where: Prisma.OfficeDailyReportWhereUniqueInput
+  create: Prisma.XOR<Prisma.OfficeDailyReportCreateWithoutBranchInput, Prisma.OfficeDailyReportUncheckedCreateWithoutBranchInput>
+}
+
+export type OfficeDailyReportCreateManyBranchInputEnvelope = {
+  data: Prisma.OfficeDailyReportCreateManyBranchInput | Prisma.OfficeDailyReportCreateManyBranchInput[]
+  skipDuplicates?: boolean
+}
+
+export type OfficeDailyReportUpsertWithWhereUniqueWithoutBranchInput = {
+  where: Prisma.OfficeDailyReportWhereUniqueInput
+  update: Prisma.XOR<Prisma.OfficeDailyReportUpdateWithoutBranchInput, Prisma.OfficeDailyReportUncheckedUpdateWithoutBranchInput>
+  create: Prisma.XOR<Prisma.OfficeDailyReportCreateWithoutBranchInput, Prisma.OfficeDailyReportUncheckedCreateWithoutBranchInput>
+}
+
+export type OfficeDailyReportUpdateWithWhereUniqueWithoutBranchInput = {
+  where: Prisma.OfficeDailyReportWhereUniqueInput
+  data: Prisma.XOR<Prisma.OfficeDailyReportUpdateWithoutBranchInput, Prisma.OfficeDailyReportUncheckedUpdateWithoutBranchInput>
+}
+
+export type OfficeDailyReportUpdateManyWithWhereWithoutBranchInput = {
+  where: Prisma.OfficeDailyReportScalarWhereInput
+  data: Prisma.XOR<Prisma.OfficeDailyReportUpdateManyMutationInput, Prisma.OfficeDailyReportUncheckedUpdateManyWithoutBranchInput>
+}
+
+export type OfficeDailyReportScalarWhereInput = {
+  AND?: Prisma.OfficeDailyReportScalarWhereInput | Prisma.OfficeDailyReportScalarWhereInput[]
+  OR?: Prisma.OfficeDailyReportScalarWhereInput[]
+  NOT?: Prisma.OfficeDailyReportScalarWhereInput | Prisma.OfficeDailyReportScalarWhereInput[]
+  id?: Prisma.StringFilter<"OfficeDailyReport"> | string
+  reportDate?: Prisma.DateTimeFilter<"OfficeDailyReport"> | Date | string
+  generalNotes?: Prisma.StringNullableFilter<"OfficeDailyReport"> | string | null
+  createdById?: Prisma.StringFilter<"OfficeDailyReport"> | string
+  branchId?: Prisma.StringFilter<"OfficeDailyReport"> | string
+  createdAt?: Prisma.DateTimeFilter<"OfficeDailyReport"> | Date | string
+  updatedAt?: Prisma.DateTimeFilter<"OfficeDailyReport"> | Date | string
+}
+
 export type OfficeDailyReportCreateWithoutCreatedByInput = {
   id?: string
   reportDate: Date | string
   generalNotes?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  branch: Prisma.BranchCreateNestedOneWithoutOfficeReportsInput
   checks?: Prisma.OfficeDailyReportCheckCreateNestedManyWithoutReportInput
 }
 
@@ -420,6 +552,7 @@ export type OfficeDailyReportUncheckedCreateWithoutCreatedByInput = {
   id?: string
   reportDate: Date | string
   generalNotes?: string | null
+  branchId: string
   createdAt?: Date | string
   updatedAt?: Date | string
   checks?: Prisma.OfficeDailyReportCheckUncheckedCreateNestedManyWithoutReportInput
@@ -451,18 +584,6 @@ export type OfficeDailyReportUpdateManyWithWhereWithoutCreatedByInput = {
   data: Prisma.XOR<Prisma.OfficeDailyReportUpdateManyMutationInput, Prisma.OfficeDailyReportUncheckedUpdateManyWithoutCreatedByInput>
 }
 
-export type OfficeDailyReportScalarWhereInput = {
-  AND?: Prisma.OfficeDailyReportScalarWhereInput | Prisma.OfficeDailyReportScalarWhereInput[]
-  OR?: Prisma.OfficeDailyReportScalarWhereInput[]
-  NOT?: Prisma.OfficeDailyReportScalarWhereInput | Prisma.OfficeDailyReportScalarWhereInput[]
-  id?: Prisma.StringFilter<"OfficeDailyReport"> | string
-  reportDate?: Prisma.DateTimeFilter<"OfficeDailyReport"> | Date | string
-  generalNotes?: Prisma.StringNullableFilter<"OfficeDailyReport"> | string | null
-  createdById?: Prisma.StringFilter<"OfficeDailyReport"> | string
-  createdAt?: Prisma.DateTimeFilter<"OfficeDailyReport"> | Date | string
-  updatedAt?: Prisma.DateTimeFilter<"OfficeDailyReport"> | Date | string
-}
-
 export type OfficeDailyReportCreateWithoutChecksInput = {
   id?: string
   reportDate: Date | string
@@ -470,6 +591,7 @@ export type OfficeDailyReportCreateWithoutChecksInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   createdBy: Prisma.UserCreateNestedOneWithoutOfficeReportsCreatedInput
+  branch: Prisma.BranchCreateNestedOneWithoutOfficeReportsInput
 }
 
 export type OfficeDailyReportUncheckedCreateWithoutChecksInput = {
@@ -477,6 +599,7 @@ export type OfficeDailyReportUncheckedCreateWithoutChecksInput = {
   reportDate: Date | string
   generalNotes?: string | null
   createdById: string
+  branchId: string
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -504,9 +627,49 @@ export type OfficeDailyReportUpdateWithoutChecksInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdBy?: Prisma.UserUpdateOneRequiredWithoutOfficeReportsCreatedNestedInput
+  branch?: Prisma.BranchUpdateOneRequiredWithoutOfficeReportsNestedInput
 }
 
 export type OfficeDailyReportUncheckedUpdateWithoutChecksInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  reportDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  generalNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdById?: Prisma.StringFieldUpdateOperationsInput | string
+  branchId?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type OfficeDailyReportCreateManyBranchInput = {
+  id?: string
+  reportDate: Date | string
+  generalNotes?: string | null
+  createdById: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type OfficeDailyReportUpdateWithoutBranchInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  reportDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  generalNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  createdBy?: Prisma.UserUpdateOneRequiredWithoutOfficeReportsCreatedNestedInput
+  checks?: Prisma.OfficeDailyReportCheckUpdateManyWithoutReportNestedInput
+}
+
+export type OfficeDailyReportUncheckedUpdateWithoutBranchInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  reportDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  generalNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdById?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  checks?: Prisma.OfficeDailyReportCheckUncheckedUpdateManyWithoutReportNestedInput
+}
+
+export type OfficeDailyReportUncheckedUpdateManyWithoutBranchInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   reportDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   generalNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -519,6 +682,7 @@ export type OfficeDailyReportCreateManyCreatedByInput = {
   id?: string
   reportDate: Date | string
   generalNotes?: string | null
+  branchId: string
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -529,6 +693,7 @@ export type OfficeDailyReportUpdateWithoutCreatedByInput = {
   generalNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  branch?: Prisma.BranchUpdateOneRequiredWithoutOfficeReportsNestedInput
   checks?: Prisma.OfficeDailyReportCheckUpdateManyWithoutReportNestedInput
 }
 
@@ -536,6 +701,7 @@ export type OfficeDailyReportUncheckedUpdateWithoutCreatedByInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   reportDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   generalNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  branchId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   checks?: Prisma.OfficeDailyReportCheckUncheckedUpdateManyWithoutReportNestedInput
@@ -545,6 +711,7 @@ export type OfficeDailyReportUncheckedUpdateManyWithoutCreatedByInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   reportDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   generalNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  branchId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -585,9 +752,11 @@ export type OfficeDailyReportSelect<ExtArgs extends runtime.Types.Extensions.Int
   reportDate?: boolean
   generalNotes?: boolean
   createdById?: boolean
+  branchId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   createdBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  branch?: boolean | Prisma.BranchDefaultArgs<ExtArgs>
   checks?: boolean | Prisma.OfficeDailyReport$checksArgs<ExtArgs>
   _count?: boolean | Prisma.OfficeDailyReportCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["officeDailyReport"]>
@@ -597,9 +766,11 @@ export type OfficeDailyReportSelectCreateManyAndReturn<ExtArgs extends runtime.T
   reportDate?: boolean
   generalNotes?: boolean
   createdById?: boolean
+  branchId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   createdBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  branch?: boolean | Prisma.BranchDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["officeDailyReport"]>
 
 export type OfficeDailyReportSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -607,9 +778,11 @@ export type OfficeDailyReportSelectUpdateManyAndReturn<ExtArgs extends runtime.T
   reportDate?: boolean
   generalNotes?: boolean
   createdById?: boolean
+  branchId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   createdBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  branch?: boolean | Prisma.BranchDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["officeDailyReport"]>
 
 export type OfficeDailyReportSelectScalar = {
@@ -617,27 +790,32 @@ export type OfficeDailyReportSelectScalar = {
   reportDate?: boolean
   generalNotes?: boolean
   createdById?: boolean
+  branchId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type OfficeDailyReportOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "reportDate" | "generalNotes" | "createdById" | "createdAt" | "updatedAt", ExtArgs["result"]["officeDailyReport"]>
+export type OfficeDailyReportOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "reportDate" | "generalNotes" | "createdById" | "branchId" | "createdAt" | "updatedAt", ExtArgs["result"]["officeDailyReport"]>
 export type OfficeDailyReportInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   createdBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  branch?: boolean | Prisma.BranchDefaultArgs<ExtArgs>
   checks?: boolean | Prisma.OfficeDailyReport$checksArgs<ExtArgs>
   _count?: boolean | Prisma.OfficeDailyReportCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type OfficeDailyReportIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   createdBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  branch?: boolean | Prisma.BranchDefaultArgs<ExtArgs>
 }
 export type OfficeDailyReportIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   createdBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  branch?: boolean | Prisma.BranchDefaultArgs<ExtArgs>
 }
 
 export type $OfficeDailyReportPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "OfficeDailyReport"
   objects: {
     createdBy: Prisma.$UserPayload<ExtArgs>
+    branch: Prisma.$BranchPayload<ExtArgs>
     checks: Prisma.$OfficeDailyReportCheckPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
@@ -645,6 +823,7 @@ export type $OfficeDailyReportPayload<ExtArgs extends runtime.Types.Extensions.I
     reportDate: Date
     generalNotes: string | null
     createdById: string
+    branchId: string
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["officeDailyReport"]>
@@ -1042,6 +1221,7 @@ readonly fields: OfficeDailyReportFieldRefs;
 export interface Prisma__OfficeDailyReportClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   createdBy<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  branch<T extends Prisma.BranchDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.BranchDefaultArgs<ExtArgs>>): Prisma.Prisma__BranchClient<runtime.Types.Result.GetResult<Prisma.$BranchPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   checks<T extends Prisma.OfficeDailyReport$checksArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.OfficeDailyReport$checksArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OfficeDailyReportCheckPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -1076,6 +1256,7 @@ export interface OfficeDailyReportFieldRefs {
   readonly reportDate: Prisma.FieldRef<"OfficeDailyReport", 'DateTime'>
   readonly generalNotes: Prisma.FieldRef<"OfficeDailyReport", 'String'>
   readonly createdById: Prisma.FieldRef<"OfficeDailyReport", 'String'>
+  readonly branchId: Prisma.FieldRef<"OfficeDailyReport", 'String'>
   readonly createdAt: Prisma.FieldRef<"OfficeDailyReport", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"OfficeDailyReport", 'DateTime'>
 }

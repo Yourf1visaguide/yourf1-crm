@@ -1,41 +1,10 @@
 "use client";
 
-import { useCurrentUser } from "./use-current-user";
-import {
-  hasPermission,
-} from "@/lib/auth/has-permission-client";
-import type { Permission } from "@/lib/auth/permissions";
-
-export function usePermission(permission: Permission) {
-  const { data: user } = useCurrentUser();
-
-  if (!user) {
-    return false;
-  }
-
-  return hasPermission(user.roles, permission);
-}
-
-// example how to use
-
-
-// "use client";
-
-// import { usePermission } from "@/features/auth/hooks/use-permission";
-// import { PERMISSIONS } from "@/lib/auth/permissions";
-
-// export function EmployeeActions() {
-//   const canCreateEmployee = usePermission(
-//     PERMISSIONS.EMPLOYEE_CREATE
-//   );
-
-//   return (
-//     <>
-//       {canCreateEmployee && (
-//         <button>
-//           Create Employee
-//         </button>
-//       )}
-//     </>
-//   );
-// }
+/**
+ * Permission checks for client components. Roles come from PermissionProvider (set by the
+ * (main) layout from the server session), so the answer is ready on the first render.
+ *
+ *   const canCreate = usePermission("EMPLOYEE_CREATE");
+ *   const canSeeLeads = useAnyPermission(["LEAD_READ_ALL", "TELECALLING_READ"]);
+ */
+export { usePermission, useAnyPermission } from "@/providers/permission-provider";

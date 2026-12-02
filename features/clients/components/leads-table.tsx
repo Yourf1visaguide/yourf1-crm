@@ -18,6 +18,8 @@ import {
 import { ApplicationType, Country, LeadAssignmentType, LeadStatus } from "@/prisma/generated/prisma/enums";
 
 import { useLeadSheet } from "../store/use-lead-sheet";
+import { useBranchWriteGuard } from "@/hooks/use-branch-write-guard";
+import { Can } from "@/components/auth/can";
 import { useLeads } from "../api/use-leads";
 import { leadsColumns } from "./leads-columns";
 import CountTab from "./count-tab";
@@ -50,8 +52,8 @@ function enumLabel(value: string) {
 }
 
 export default function LeadsTable({ from, to }: { from: string; to: string }) {
-  const router = useRouter();
   const onOpen = useLeadSheet((state) => state.onOpen);
+  const { guard } = useBranchWriteGuard();
   const [pagination, setPagination] = React.useState<PaginationState>({ pageIndex: 0, pageSize: 10 });
   const [sorting, setSorting] = React.useState<SortingState>([{ id: "createdAt", desc: true }]);
   const [search, setSearch] = React.useState("");
@@ -88,6 +90,7 @@ const sortBy: LeadSortBy = allowedSortFields.includes(
   : "createdAt";
 
 const sortOrder = sort?.desc ? "desc" : "asc";
+  const router = useRouter();
   const { data, isPending, isFetching, isError, refetch } = useLeads({
     from,
     to,
@@ -138,7 +141,10 @@ const sortOrder = sort?.desc ? "desc" : "asc";
           <h1 className="text-2xl font-semibold tracking-tight text-foreground">Leads</h1>
           <p className="text-sm text-muted-foreground">Manage leads, assignments, and follow-ups.</p>
         </div>
-        <Button size="default" onClick={() => onOpen("new")} className="w-full sm:w-auto">Add Lead</Button>
+        {/* Manual lead entry: Admin + Reception (LEAD_CREATE). */}
+        <Can anyOf="LEAD_CREATE">
+          <Button size="default" onClick={() => guard(() => onOpen("new"))} className="w-full sm:w-auto">Add Lead</Button>
+        </Can>
       </div>
 
       <div className="mb-5 space-y-2">
@@ -211,6 +217,8 @@ const sortOrder = sort?.desc ? "desc" : "asc";
       <DataTable
         columns={leadsColumns}
         data={data?.leads ?? []}
+        // Click a row = open the client profile (buttons and menus in the row keep their own action).
+        onRowClick={(lead) => router.push(`/clients/${lead.clientId}?lead=${lead.id}`)}
         emptyMessage="No leads found for the selected period."
         manualPagination
         rowCount={data?.pagination.total ?? 0}
@@ -227,7 +235,7 @@ const sortOrder = sort?.desc ? "desc" : "asc";
         isFetching={isFetching}
         showSearch
         showDeleteAction={false}
-        onRowClick={(lead) => router.push(`/leads/${lead.id}`)}
+        // Row click opens the lead profile once it is built (/leads/:id does not exist yet).
       />
     </div>
   );

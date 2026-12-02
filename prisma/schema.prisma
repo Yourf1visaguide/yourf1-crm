@@ -27,7 +27,21 @@ model Branch {
   state        String?
   postalCode   String?
 
+  // Printed on invoices issued by this branch.
+  gstin         String?
+  invoicePrefix String? @unique
+
+  // Letterhead image for printed invoices (served only to signed-in users).
+  letterheadFileId String?     @unique
+  letterheadFile   StoredFile? @relation("BranchLetterhead", fields: [letterheadFileId], references: [id], onDelete: SetNull)
+
   isActive Boolean @default(true)
+
+  // Who deactivated the branch, when and why (cleared on reactivation).
+  deactivatedAt      DateTime?
+  deactivatedById    String?
+  deactivatedBy      User?     @relation("BranchDeactivatedBy", fields: [deactivatedById], references: [id], onDelete: SetNull)
+  deactivationReason String?
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -40,9 +54,12 @@ model Branch {
   invoices              Invoice[]
   expenses              Expense[]
   financialEntries      FinancialEntry[]
-  whatsappConversations WhatsAppConversation[]
+  conversations         Conversation[]
+  inboundEvents         InboundEvent[]
+  notifications         Notification[]
   tasks                 Task[]
-  // officeReports      OfficeDailyReport[]
+  officeReports         OfficeDailyReport[]
+  employeeCompensations EmployeeCompensation[]
   teachingEnrollments   TeachingEnrollment[]
   employeeAttendance    EmployeeAttendance[]
   payrollEntries        PayrollEntry[]
@@ -50,6 +67,36 @@ model Branch {
   integrationEndpoints  BranchIntegrationEndpoint[]
 
   @@index([isActive])
+}
+
+// A file uploaded through /api/uploads. Stores the storage key, never a public URL.
+model StoredFile {
+  id String @id @default(cuid())
+
+  // Which storage driver holds the bytes ("local" now; e.g. "s3" later) and where.
+  driver     String
+  storageKey String @unique
+
+  // Upload purpose from lib/uploads/upload-purposes.ts (folder, rules, access).
+  purpose      String
+  originalName String
+  // Detected from the file content, not trusted from the browser.
+  mimeType     String
+  sizeBytes    Int
+  sha256       String
+
+  uploadedById String?
+  uploadedBy   User?   @relation("StoredFileUploadedBy", fields: [uploadedById], references: [id], onDelete: SetNull)
+
+  // Null until a record saves it; unattached files are cleaned up after 24h.
+  attachedAt DateTime?
+
+  createdAt DateTime @default(now())
+
+  branchLetterhead Branch? @relation("BranchLetterhead")
+
+  @@index([purpose])
+  @@index([attachedAt, createdAt])
 }
 
 model UserBranchAccess {
@@ -123,46 +170,33 @@ model User {
   accounts Account[]
   branchId String?
   branch   Branch?   @relation("UserPrimaryBranch", fields: [branchId], references: [id], onDelete: Restrict)
-
   branchAccesses UserBranchAccess[]
-
+  branchesDeactivated Branch[] @relation("BranchDeactivatedBy")
+  filesUploaded StoredFile[] @relation("StoredFileUploadedBy")
   officeReportsCreated OfficeDailyReport[] @relation("OfficeReportCreatedBy")
-
   leadAssignedTo LeadAssignment[] @relation("LeadAssignedTo")
-
   leadAssignedBy LeadAssignment[] @relation("LeadAssignedBy")
-
   registrations Registration[] @relation("RegistrationCreatedBy")
-
   registrationsCancelled Registration[] @relation("RegistrationCancelledBy")
-
   paymentsReceived Payment[] @relation("PaymentReceivedBy")
-
   refundsProcessed Refund[] @relation("RefundProcessedBy")
-
   tasksAssigned Task[] @relation("TaskAssignedTo")
-
   tasksCreated      Task[]            @relation("TaskCreatedBy")
   leadCallAttemptBy LeadCallAttempt[]
   notifications     Notification[]    @relation("NotificationUser")
-
   notificationsResolved Notification[] @relation("NotificationResolvedBy")
 
+  notificationRulesUpdated NotificationRule[] @relation("NotificationRuleUpdatedBy")
   auditLogs AuditLog[] @relation("AuditLogActor")
-
   applicationDocumentsUploaded ApplicationDocument[] @relation("ApplicationDocumentUploadedBy")
   expensesRecorded             Expense[]             @relation("ExpenseRecordedBy")
   expensesVoided               Expense[]             @relation("ExpenseVoidedBy")
   financialEntriesRecorded     FinancialEntry[]      @relation("FinancialEntryRecordedBy")
   financialEntriesVoided       FinancialEntry[]      @relation("FinancialEntryVoidedBy")
   postVisaTasksCompleted       PostVisaTask[]        @relation("PostVisaTaskCompletedBy")
-
-  whatsappConversationsAssigned WhatsAppConversation[] @relation("WhatsAppConversationAssignedTo")
-
-  whatsappConversationsClosed WhatsAppConversation[] @relation("WhatsAppConversationClosedBy")
-
-  whatsappMessagesSent WhatsAppMessage[] @relation("WhatsAppMessageSentBy")
-
+  conversationsAssigned Conversation[] @relation("ConversationAssignedTo")
+  conversationsClosed Conversation[] @relation("ConversationClosedBy")
+  conversationMessagesSent ConversationMessage[] @relation("ConversationMessageSentBy")
   teachingEnrollments TeachingEnrollment[] @relation("TeachingEnrollmentTeacher")
 
   teachingExamBookings TeachingEnrollment[] @relation("TeachingExamBookedBy")
@@ -181,6 +215,11 @@ model User {
   leadStatusHistoryChanged LeadStatusHistory[] @relation("LeadStatusHistoryChangedBy")
   leadVisitsCreated        LeadVisit[]         @relation("LeadVisitCreatedBy")
   leadVisitEvents          LeadVisitEvent[]    @relation("LeadVisitEventChangedBy")
+
+  clientNotesWritten   ClientNote[]            @relation("ClientNoteAuthor")
+  clientNoteMentions   ClientNoteMention[]     @relation("ClientNoteMentioned")
+  credentialsCreated   ApplicationCredential[] @relation("CredentialCreatedBy")
+  credentialsUpdated   ApplicationCredential[] @relation("CredentialUpdatedBy")
 
   @@unique([username])
   @@map("user")
@@ -262,7 +301,12 @@ model EmployeeCompensation {
 
   employee Employee @relation(fields: [employeeId], references: [id], onDelete: Restrict)
 
+  // Salary belongs to the branch the employee was paid from.
+  branchId String
+  branch   Branch @relation(fields: [branchId], references: [id], onDelete: Restrict)
+
   @@index([employeeId, effectiveFrom])
+  @@index([branchId])
 }
 
 model EmployeeWorkSchedule {
@@ -425,12 +469,16 @@ model OfficeDailyReport {
   createdById String
   createdBy   User   @relation("OfficeReportCreatedBy", fields: [createdById], references: [id], onDelete: Restrict)
 
+  // Always the creator's primary branch: one report per office per day.
+  branchId String
+  branch   Branch @relation(fields: [branchId], references: [id], onDelete: Restrict)
+
   checks OfficeDailyReportCheck[]
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  @@unique([reportDate])
+  @@unique([branchId, reportDate])
   @@index([reportDate])
 }
 
@@ -580,9 +628,17 @@ model Client {
   email              String?
   communicationEmail String?
 
-  phone           String
-  normalizedPhone String
+  // Primary (calling) number. Optional: a WhatsApp username-only contact has no number
+  // until it is shared. normalizedPhone is E.164 (lib/phone/normalize-phone.ts).
+  phone           String?
+  normalizedPhone String?
   alternatePhone  String?
+
+  // WhatsApp identity. whatsappPhone is E.164; whatsappUserId is Meta's business-scoped
+  // user id (e.g. "IN.1349..."), the only id for a username-only contact.
+  whatsappPhone    String?
+  whatsappUserId   String?
+  whatsappUsername String?
 
   dateOfBirth   DateTime?      @db.Date
   gender        ClientGender?
@@ -609,11 +665,16 @@ model Client {
   invoices              Invoice[]
   registrations         Registration[]
   financialEntries      FinancialEntry[]       @relation("FinancialEntryClient")
-  whatsappConversations WhatsAppConversation[]
+  // One conversation per client (WhatsApp messages + form submissions).
+  conversation          Conversation?
+  notes                 ClientNote[]
   createdAt             DateTime               @default(now())
   updatedAt             DateTime               @updatedAt
 
+  // NULLs are distinct, so contacts without a number do not collide.
   @@unique([branchId, normalizedPhone])
+  @@unique([branchId, whatsappPhone])
+  @@unique([branchId, whatsappUserId])
   @@index([normalizedPhone])
 }
 
@@ -638,12 +699,24 @@ model Lead {
   assignments           LeadAssignment[]
   statusHistory         LeadStatusHistory[]
   registration          Registration?
-  whatsappConversations WhatsAppConversation[]
+  conversations         Conversation[]
   leadCallAttempts      LeadCallAttempt[]
   leadVisits            LeadVisit[]
 
+  // Set when the lead came in automatically (WhatsApp / Lead Ads / IVR).
+  sourceRef     LeadSourceRef?
+  inboundEvents InboundEvent[]
+
   // Existing fields and relations
   originatedApplication Application? @relation("LeadOriginatingApplication")
+
+  // Re-enquiry: a new lead for the same client after the previous one closed (rejected, cold,
+  // or converted with a finished application). The previous lead is never reopened or changed.
+  previousLeadId String? @unique
+  previousLead   Lead?   @relation("LeadReEnquiry", fields: [previousLeadId], references: [id], onDelete: Restrict)
+  nextLead       Lead?   @relation("LeadReEnquiry")
+
+  notes ClientNote[]
 
   @@index([source])
   @@index([status])
@@ -679,7 +752,11 @@ model LeadAssignment {
 
   leadId       String
   assignedToId String
-  assignedById String
+  // NULL only when source = SYSTEM (enforced by a DB CHECK constraint in the migration).
+  assignedById String?
+
+  // USER = assigned by a person; SYSTEM = auto-assigned (channel leads).
+  source LeadAssignmentSource @default(USER)
 
   assignedAt DateTime  @default(now())
   endedAt    DateTime?
@@ -692,11 +769,18 @@ model LeadAssignment {
 
   assignedTo User @relation("LeadAssignedTo", fields: [assignedToId], references: [id], onDelete: Restrict)
 
-  assignedBy User @relation("LeadAssignedBy", fields: [assignedById], references: [id], onDelete: Restrict)
+  assignedBy User? @relation("LeadAssignedBy", fields: [assignedById], references: [id], onDelete: Restrict)
 
   @@index([leadId, type])
   @@index([assignedToId, type])
   @@index([leadId, endedAt])
+  // Least-loaded telecaller: count assignments per person per day/week.
+  @@index([assignedToId, type, assignedAt])
+}
+
+enum LeadAssignmentSource {
+  USER
+  SYSTEM
 }
 
 enum LeadCallOutcome {
@@ -1072,20 +1156,76 @@ enum ApplicationCredentialType {
   OTHER
 }
 
+// Credentials vault (Filing + Admin only): logins created for the client (university portal, VFS,
+// DS-160...). Several per application. Secrets are AES-256-GCM encrypted with their own key
+// (keyVersion allows rotation); revealing a value is audited, the value never is.
 model ApplicationCredential {
   id            String @id @default(cuid())
   applicationId String
 
-  type           ApplicationCredentialType
-  valueEncrypted String
+  type  ApplicationCredentialType @default(OTHER)
+  label String                    @default("") // e.g. "University of Toronto portal"
+  url   String?
+
+  usernameEncrypted String? // username or e-mail of the account
+  valueEncrypted    String // password / secret
+  notesEncrypted    String? // security answers, PINs...
+  keyVersion        Int     @default(1)
+
+  createdById String?
+  updatedById String?
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
   application Application @relation(fields: [applicationId], references: [id], onDelete: Cascade)
+  createdBy   User?       @relation("CredentialCreatedBy", fields: [createdById], references: [id], onDelete: SetNull)
+  updatedBy   User?       @relation("CredentialUpdatedBy", fields: [updatedById], references: [id], onDelete: SetNull)
 
-  @@unique([applicationId, type])
   @@index([applicationId])
+}
+
+// Notes & follow-ups thread on the client profile (the team's conversation point).
+// Admin sees every note; others see notes they wrote, were mentioned in (@email-handle) or were
+// assigned as a follow-up. Notes are not deleted, only hidden (deletedAt), to keep history.
+model ClientNote {
+  id       String  @id @default(cuid())
+  clientId String
+  leadId   String? // the lead being worked when the note was written
+  authorId String
+
+  body String
+
+  // Follow-up: the note becomes a task for someone, with a due date.
+  followUpTaskId String? @unique
+
+  editedAt  DateTime?
+  deletedAt DateTime?
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+
+  client   Client              @relation(fields: [clientId], references: [id], onDelete: Restrict)
+  lead     Lead?               @relation(fields: [leadId], references: [id], onDelete: SetNull)
+  author   User                @relation("ClientNoteAuthor", fields: [authorId], references: [id], onDelete: Restrict)
+  followUp Task?               @relation("ClientNoteFollowUp", fields: [followUpTaskId], references: [id], onDelete: SetNull)
+  mentions ClientNoteMention[]
+
+  @@index([clientId, createdAt])
+  @@index([authorId])
+}
+
+model ClientNoteMention {
+  id     String @id @default(cuid())
+  noteId String
+  userId String
+
+  createdAt DateTime @default(now())
+
+  note ClientNote @relation(fields: [noteId], references: [id], onDelete: Cascade)
+  user User       @relation("ClientNoteMentioned", fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([noteId, userId])
+  @@index([userId])
 }
 
 enum RegistrationStatus {
@@ -1212,6 +1352,7 @@ model Task {
   branchId      String
   branch        Branch         @relation(fields: [branchId], references: [id], onDelete: Restrict)
   notifications Notification[]
+  note          ClientNote?    @relation("ClientNoteFollowUp")
 
   @@index([assigneeId, status])
   @@index([assigneeId, dueAt])
@@ -1232,6 +1373,17 @@ enum NotificationSurface {
   DEPARTMENTPAGE
 }
 
+// Filter chips in the notification centre.
+enum NotificationCategory {
+  LEADS
+  APPLICATIONS
+  FINANCE
+  TASKS
+  SYSTEM
+}
+
+// One row PER RECIPIENT: read / archived state is personal (a manager reading theirs does not
+// change the telecaller's copy). Created by lib/notifications (notify()) from NotificationRule.
 model Notification {
   id String @id @default(cuid())
 
@@ -1242,17 +1394,36 @@ model Notification {
   // Where this notification should appear.
   surfaces NotificationSurface[] @default([BELL])
 
-  type String
+  // Event type from the catalogue, e.g. "LEAD_NEW" (lib/notifications/catalogue.ts).
+  type     String
+  category NotificationCategory @default(SYSTEM)
+  // Sidebar badge it counts towards, e.g. "CLIENTS", "TELECALLING" (null = bell only).
+  section  String?
 
   title   String
   message String
 
+  // Context line: student name, lead code, branch name, amount (no secrets).
+  context Json?
+  // Where clicking takes the user (app-relative path).
+  link    String?
+  // Deadline shown as "Due in 2 hours" / "Overdue by 1 day".
+  dueAt   DateTime?
+
+  branchId String?
+  branch   Branch? @relation(fields: [branchId], references: [id], onDelete: SetNull)
+
   entityType String?
   entityId   String?
+
+  // One open notification per user for repeating problems (e.g. "integration failing").
+  dedupeKey String?
 
   taskId String?
 
   readAt         DateTime?
+  // "Cleared": moved out of the inbox into Archived.
+  archivedAt     DateTime?
   acknowledgedAt DateTime?
   resolvedAt     DateTime?
 
@@ -1266,10 +1437,36 @@ model Notification {
 
   resolvedBy User? @relation("NotificationResolvedBy", fields: [resolvedById], references: [id], onDelete: Restrict)
 
+  @@unique([userId, dedupeKey])
+  @@index([userId, archivedAt, readAt, createdAt])
+  @@index([userId, section, readAt])
   @@index([userId, readAt])
   @@index([userId, resolvedAt])
   @@index([userId, priority])
   @@index([createdAt])
+}
+
+// Who receives each event type. Editable by admins (Settings → Notifications) so the owner can
+// change who gets what without code. Seeded with defaults by the migration.
+model NotificationRule {
+  eventType String @id
+
+  enabled  Boolean              @default(true)
+  priority NotificationPriority @default(NORMAL)
+  category NotificationCategory
+
+  // Roles that receive it (limited to people with access to the event's branch).
+  recipientRoles ROLES[] @default([])
+  // The person the lead/task is assigned to.
+  includeAssignee Boolean @default(false)
+  // Administrators (all branches).
+  includeAdmins   Boolean @default(true)
+
+  surfaces NotificationSurface[] @default([BELL, SIDEBAR])
+
+  updatedAt   DateTime @updatedAt
+  updatedById String?
+  updatedBy   User?    @relation("NotificationRuleUpdatedBy", fields: [updatedById], references: [id], onDelete: SetNull)
 }
 
 model AuditLog {
@@ -1657,24 +1854,41 @@ enum WhatsAppChannelProvider {
 
 // }
 
-enum WhatsAppConversationStatus {
+enum ConversationStatus {
   OPEN
   PENDING
   CLOSED
 }
 
-model WhatsAppConversation {
+// Which channel a conversation entry came through. Add a value for a new channel.
+enum ConversationChannel {
+  WHATSAPP
+  FACEBOOK_LEAD
+  INSTAGRAM_LEAD
+}
+
+// One conversation per client (a client belongs to one branch), not per WhatsApp number.
+// Holds WhatsApp messages and Facebook/Instagram form submissions, tagged by channel.
+model Conversation {
   id String @id @default(cuid())
 
-  // WhatsApp contact information
-  contactWaId  String
-  contactPhone String
-  contactName  String?
+  // Customer phone in E.164 (e.g. +919876543210). NULL for a username-only WhatsApp contact.
+  contactPhone    String?
+  // WhatsApp id (digits only), known once the customer has messaged from a number.
+  contactWaId     String?
+  // Business-scoped user id + @username, for contacts WhatsApp identifies without a number.
+  contactWaUserId String?
+  contactUsername String?
+  contactName     String?
 
-  status WhatsAppConversationStatus @default(OPEN)
+  status ConversationStatus @default(OPEN)
 
-  // CRM links
-  clientId String?
+  // Replies go out through the WhatsApp number the customer used last.
+  lastInboundEndpointId String?
+  lastInboundEndpoint   BranchIntegrationEndpoint? @relation("ConversationLastInboundEndpoint", fields: [lastInboundEndpointId], references: [id], onDelete: SetNull)
+
+  // CRM links. One conversation per client.
+  clientId String @unique
   leadId   String?
 
   // Current routing
@@ -1699,32 +1913,31 @@ model WhatsAppConversation {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  client Client? @relation(fields: [clientId], references: [id], onDelete: SetNull)
+  client Client @relation(fields: [clientId], references: [id], onDelete: Restrict)
 
   lead Lead? @relation(fields: [leadId], references: [id], onDelete: SetNull)
 
-  assignedTo User? @relation("WhatsAppConversationAssignedTo", fields: [assignedToId], references: [id], onDelete: SetNull)
+  assignedTo User? @relation("ConversationAssignedTo", fields: [assignedToId], references: [id], onDelete: SetNull)
 
-  closedBy User?             @relation("WhatsAppConversationClosedBy", fields: [closedById], references: [id], onDelete: SetNull)
+  closedBy User?                @relation("ConversationClosedBy", fields: [closedById], references: [id], onDelete: SetNull)
   branchId String
-  branch   Branch            @relation(fields: [branchId], references: [id], onDelete: Restrict)
-  messages WhatsAppMessage[]
+  branch   Branch               @relation(fields: [branchId], references: [id], onDelete: Restrict)
+  messages ConversationMessage[]
 
-  @@unique([contactWaId])
+  @@index([branchId, lastMessageAt])
   @@index([status, lastMessageAt])
   @@index([assignedToId, status])
   @@index([assignedDepartment, status])
-  @@index([clientId])
   @@index([leadId])
   @@index([slaDueAt])
 }
 
-enum WhatsAppMessageDirection {
+enum MessageDirection {
   INBOUND
   OUTBOUND
 }
 
-enum WhatsAppMessageType {
+enum MessageType {
   TEXT
   IMAGE
   DOCUMENT
@@ -1733,10 +1946,12 @@ enum WhatsAppMessageType {
   LOCATION
   INTERACTIVE
   TEMPLATE
+  // Facebook/Instagram lead form answers (stored in `details`).
+  FORM_SUBMISSION
   OTHER
 }
 
-enum WhatsAppMessageStatus {
+enum MessageStatus {
   RECEIVED
   PENDING
   SENT
@@ -1745,19 +1960,31 @@ enum WhatsAppMessageStatus {
   FAILED
 }
 
-model WhatsAppMessage {
+model ConversationMessage {
   id String @id @default(cuid())
 
   conversationId String
 
-  // ID supplied by WhatsApp/AiSensy
+  channel ConversationChannel
+
+  // Integration it came through / was sent from (WhatsApp number or Lead Ads form).
+  endpointId String?
+  endpoint   BranchIntegrationEndpoint? @relation("ConversationMessageEndpoint", fields: [endpointId], references: [id], onDelete: SetNull)
+
+  // Provider id: WhatsApp message id (wamid) or Lead Ads leadgen id. Unique per channel.
   externalMessageId String?
 
-  direction WhatsAppMessageDirection
-  type      WhatsAppMessageType
-  status    WhatsAppMessageStatus    @default(PENDING)
+  direction MessageDirection
+  type      MessageType
+  status    MessageStatus    @default(PENDING)
 
   body String?
+
+  // Channel-specific extras: form answers, ad/campaign ids, WhatsApp context. No secrets.
+  details Json?
+
+  // Provider media id (WhatsApp); the file is downloaded to storage later.
+  providerMediaId String?
 
   // Current media reference
   storageKey String?
@@ -1786,15 +2013,19 @@ model WhatsAppMessage {
   readAt      DateTime?
   failedAt    DateTime?
 
+  // Meta error code (e.g. 131047 = outside the 24-hour window) + plain-English reason.
+  failureCode   Int?
   failureReason String?
 
   createdAt DateTime @default(now())
 
-  conversation WhatsAppConversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  conversation Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
 
-  sentBy User? @relation("WhatsAppMessageSentBy", fields: [sentById], references: [id], onDelete: SetNull)
+  sentBy User? @relation("ConversationMessageSentBy", fields: [sentById], references: [id], onDelete: SetNull)
 
-  @@unique([externalMessageId])
+  inboundEvents InboundEvent[]
+
+  @@unique([channel, externalMessageId])
   @@index([conversationId, messageAt])
   @@index([conversationId, direction])
   @@index([status])
@@ -1964,6 +2195,8 @@ model TouristPrep {
 enum IntegrationProvider {
   SUKAM_IVR
   META_WHATSAPP
+  // Facebook/Instagram Lead Ads form (providerEndpointId = Form ID, providerAccountId = Page ID).
+  META_LEAD_ADS
 }
 
 model BranchIntegrationEndpoint {
@@ -1977,13 +2210,13 @@ model BranchIntegrationEndpoint {
   // User-friendly name, e.g. "Ludhiana Main IVR"
   displayName String
 
-  // Public/business number associated with this endpoint
-  phoneNumber String
+  // Business number (WhatsApp / IVR). NULL for Lead Ads, which are identified by Form ID.
+  phoneNumber String?
 
-  // Sukam application GUID or Meta Phone Number ID
+  // Sukam application GUID, Meta Phone Number ID, or Lead Ads Form ID
   providerEndpointId String
 
-  // Optional provider account ID, e.g. Meta WABA ID
+  // Optional provider account ID, e.g. Meta WABA ID or Facebook Page ID
   providerAccountId String?
 
   // Provider credentials encrypted using AES-256-GCM.
@@ -1991,10 +2224,111 @@ model BranchIntegrationEndpoint {
 
   isActive Boolean @default(true)
 
+  // Health, shown on the integrations page.
+  lastEventAt DateTime?
+  lastError   String?
+  lastErrorAt DateTime?
+  // Sukam poller cursor: calls after this time are fetched on the next poll.
+  lastSyncAt  DateTime?
+
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
+  conversationsLastInbound Conversation[]        @relation("ConversationLastInboundEndpoint")
+  messages                 ConversationMessage[] @relation("ConversationMessageEndpoint")
+  inboundEvents            InboundEvent[]
+  leadSourceRefs           LeadSourceRef[]
+
+  // NULLs are distinct in Postgres, so several Lead Ads forms (no phone) can share a branch.
   @@unique([branchId, provider, phoneNumber])
-  @@unique([branchId, provider, providerEndpointId])
+  // Globally unique so an incoming webhook resolves to exactly one branch.
+  @@unique([provider, providerEndpointId])
   @@index([branchId, provider, isActive])
+}
+
+// Which webhook an event arrived on (one Meta URL serves WhatsApp + Lead Ads).
+enum InboundEventSource {
+  META
+  SUKAM
+  // Dev-only signed test adapter; rejected in production.
+  DEV_TEST
+}
+
+enum InboundEventStatus {
+  RECEIVED // stored, waiting to be processed
+  PROCESSED // new client + lead created
+  KNOWN_CONTACT // number already known: added to conversation (WhatsApp/Facebook), no lead
+  IGNORED // nothing to do (e.g. IVR call from a known number)
+  UNROUTED // no active integration matches (unknown WhatsApp number / form)
+  BRANCH_INACTIVE // branch is inactive (read-only): nothing created
+  FAILED // gave up after retries; visible on the admin page for reprocessing
+}
+
+// Technical log of provider webhook events. Not a call log or chat history:
+// payload is purged after 90 days and IVR events for known numbers are not stored.
+model InboundEvent {
+  id String @id @default(cuid())
+
+  source InboundEventSource
+
+  // Per-event identity, e.g. "msg:<wamid>", "leadgen:<id>", "call:<uniqueid>".
+  dedupeKey String
+  // What the event is about (call id / message id / leadgen id), for grouping and lookups.
+  subjectId String
+  eventType String
+
+  // Resolved during processing.
+  provider   IntegrationProvider?
+  endpointId String?
+  endpoint   BranchIntegrationEndpoint? @relation(fields: [endpointId], references: [id], onDelete: SetNull)
+  branchId   String?
+  branch     Branch?                    @relation(fields: [branchId], references: [id], onDelete: SetNull)
+
+  // Verified provider payload (trimmed). Set to NULL after 90 days.
+  payload         Json?
+  payloadPurgedAt DateTime?
+
+  status        InboundEventStatus @default(RECEIVED)
+  attempts      Int                @default(0)
+  nextAttemptAt DateTime?
+  lastError     String?
+
+  // What processing produced.
+  leadId    String?
+  lead      Lead?                @relation(fields: [leadId], references: [id], onDelete: SetNull)
+  messageId String?
+  message   ConversationMessage? @relation(fields: [messageId], references: [id], onDelete: SetNull)
+
+  receivedAt  DateTime  @default(now())
+  processedAt DateTime?
+
+  @@unique([source, dedupeKey])
+  @@index([status, nextAttemptAt])
+  @@index([source, subjectId])
+  @@index([receivedAt])
+  @@index([endpointId, receivedAt])
+}
+
+// Where an automatically created lead came from. One row per lead, never per call or message.
+// subjectId lets us fetch more later (e.g. the Sukam call recording for AI analysis).
+model LeadSourceRef {
+  id String @id @default(cuid())
+
+  leadId String @unique
+  lead   Lead   @relation(fields: [leadId], references: [id], onDelete: Cascade)
+
+  provider   IntegrationProvider
+  endpointId String?
+  endpoint   BranchIntegrationEndpoint? @relation(fields: [endpointId], references: [id], onDelete: SetNull)
+
+  // Sukam call id / WhatsApp message id / Lead Ads leadgen id.
+  subjectId String
+
+  // Non-PII attribution: form/ad/campaign ids, call answered/missed.
+  details Json?
+
+  createdAt DateTime @default(now())
+
+  @@index([provider, subjectId])
+  @@index([endpointId])
 }

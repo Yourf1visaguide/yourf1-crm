@@ -1,6 +1,7 @@
 import { NextRequest } from "next/server";
 
 import { prisma } from "@/lib/prisma";
+import { writeAudit } from "@/lib/audit/audit";
 import { ApiError } from "@/lib/api-error";
 import { requirePermission } from "@/lib/auth/require-permission";
 import {
@@ -10,6 +11,7 @@ import {
 
 import {
   assertActiveBranch,
+  assertBranchWritable,
 } from "@/lib/auth/branch-access";
 
 import { z } from "zod";
@@ -158,10 +160,22 @@ export async function PUT(
           );
         }
 
-        await assertActiveBranch(
-          tx,
-          data.primaryBranchId,
-        );
+        // Primary branch is fixed once set; only extra branches can change.
+        const currentPrimary = employee.user.branchId;
+
+        if (currentPrimary !== null && data.primaryBranchId !== currentPrimary) {
+          throw new ApiError(
+            "BAD_REQUEST",
+            "An employee's primary branch cannot be changed.",
+            400,
+          );
+        }
+
+        if (currentPrimary !== null) {
+          await assertBranchWritable(currentPrimary, tx);
+        } else {
+          await assertActiveBranch(tx, data.primaryBranchId);
+        }
 
         const allAdditionalIds = [
           ...new Set(data.additionalBranchIds),
@@ -255,21 +269,19 @@ export async function PUT(
           added.length > 0 ||
           removed.length > 0
         ) {
-          await tx.auditLog.create({
-            data: {
-              actorId: actor.id,
-              action: "EMPLOYEE_BRANCH_ACCESS_UPDATED",
-              entityType: "User",
-              entityId: employee.userId,
-              metadata: {
-                employeeId,
-                previousPrimaryBranchId:
-                  previousPrimary,
-                primaryBranchId:
-                  data.primaryBranchId,
-                addedBranchIds: added,
-                removedBranchIds: removed,
-              },
+          await writeAudit(tx, {
+            actorId: actor.id,
+            action: "EMPLOYEE_BRANCH_ACCESS_UPDATED",
+            entityType: "User",
+            entityId: employee.userId,
+            metadata: {
+              employeeId,
+              previousPrimaryBranchId:
+                previousPrimary,
+              primaryBranchId:
+                data.primaryBranchId,
+              addedBranchIds: added,
+              removedBranchIds: removed,
             },
           });
         }

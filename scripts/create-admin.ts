@@ -28,11 +28,16 @@ async function main() {
     throw new Error(`A user with ${email} already exists.`);
   }
 
+  // Username = part of the e-mail before "@" (used for @mentions and on the Activity page).
+  const { pickUsername } = await import("../lib/auth/username");
+  const username = await pickUsername(prisma, email);
+
   const result = await auth.api.signUpEmail({
     body: {
       name,
       email,
       password,
+      username,
     },
   });
 

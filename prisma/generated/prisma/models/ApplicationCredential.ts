@@ -20,15 +20,32 @@ export type ApplicationCredentialModel = runtime.Types.Result.DefaultSelection<P
 
 export type AggregateApplicationCredential = {
   _count: ApplicationCredentialCountAggregateOutputType | null
+  _avg: ApplicationCredentialAvgAggregateOutputType | null
+  _sum: ApplicationCredentialSumAggregateOutputType | null
   _min: ApplicationCredentialMinAggregateOutputType | null
   _max: ApplicationCredentialMaxAggregateOutputType | null
+}
+
+export type ApplicationCredentialAvgAggregateOutputType = {
+  keyVersion: number | null
+}
+
+export type ApplicationCredentialSumAggregateOutputType = {
+  keyVersion: number | null
 }
 
 export type ApplicationCredentialMinAggregateOutputType = {
   id: string | null
   applicationId: string | null
   type: $Enums.ApplicationCredentialType | null
+  label: string | null
+  url: string | null
+  usernameEncrypted: string | null
   valueEncrypted: string | null
+  notesEncrypted: string | null
+  keyVersion: number | null
+  createdById: string | null
+  updatedById: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -37,7 +54,14 @@ export type ApplicationCredentialMaxAggregateOutputType = {
   id: string | null
   applicationId: string | null
   type: $Enums.ApplicationCredentialType | null
+  label: string | null
+  url: string | null
+  usernameEncrypted: string | null
   valueEncrypted: string | null
+  notesEncrypted: string | null
+  keyVersion: number | null
+  createdById: string | null
+  updatedById: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -46,18 +70,40 @@ export type ApplicationCredentialCountAggregateOutputType = {
   id: number
   applicationId: number
   type: number
+  label: number
+  url: number
+  usernameEncrypted: number
   valueEncrypted: number
+  notesEncrypted: number
+  keyVersion: number
+  createdById: number
+  updatedById: number
   createdAt: number
   updatedAt: number
   _all: number
 }
 
 
+export type ApplicationCredentialAvgAggregateInputType = {
+  keyVersion?: true
+}
+
+export type ApplicationCredentialSumAggregateInputType = {
+  keyVersion?: true
+}
+
 export type ApplicationCredentialMinAggregateInputType = {
   id?: true
   applicationId?: true
   type?: true
+  label?: true
+  url?: true
+  usernameEncrypted?: true
   valueEncrypted?: true
+  notesEncrypted?: true
+  keyVersion?: true
+  createdById?: true
+  updatedById?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -66,7 +112,14 @@ export type ApplicationCredentialMaxAggregateInputType = {
   id?: true
   applicationId?: true
   type?: true
+  label?: true
+  url?: true
+  usernameEncrypted?: true
   valueEncrypted?: true
+  notesEncrypted?: true
+  keyVersion?: true
+  createdById?: true
+  updatedById?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -75,7 +128,14 @@ export type ApplicationCredentialCountAggregateInputType = {
   id?: true
   applicationId?: true
   type?: true
+  label?: true
+  url?: true
+  usernameEncrypted?: true
   valueEncrypted?: true
+  notesEncrypted?: true
+  keyVersion?: true
+  createdById?: true
+  updatedById?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -119,6 +179,18 @@ export type ApplicationCredentialAggregateArgs<ExtArgs extends runtime.Types.Ext
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
    * 
+   * Select which fields to average
+  **/
+  _avg?: ApplicationCredentialAvgAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to sum
+  **/
+  _sum?: ApplicationCredentialSumAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
    * Select which fields to find the minimum value
   **/
   _min?: ApplicationCredentialMinAggregateInputType
@@ -149,6 +221,8 @@ export type ApplicationCredentialGroupByArgs<ExtArgs extends runtime.Types.Exten
   take?: number
   skip?: number
   _count?: ApplicationCredentialCountAggregateInputType | true
+  _avg?: ApplicationCredentialAvgAggregateInputType
+  _sum?: ApplicationCredentialSumAggregateInputType
   _min?: ApplicationCredentialMinAggregateInputType
   _max?: ApplicationCredentialMaxAggregateInputType
 }
@@ -157,10 +231,19 @@ export type ApplicationCredentialGroupByOutputType = {
   id: string
   applicationId: string
   type: $Enums.ApplicationCredentialType
+  label: string
+  url: string | null
+  usernameEncrypted: string | null
   valueEncrypted: string
+  notesEncrypted: string | null
+  keyVersion: number
+  createdById: string | null
+  updatedById: string | null
   createdAt: Date
   updatedAt: Date
   _count: ApplicationCredentialCountAggregateOutputType | null
+  _avg: ApplicationCredentialAvgAggregateOutputType | null
+  _sum: ApplicationCredentialSumAggregateOutputType | null
   _min: ApplicationCredentialMinAggregateOutputType | null
   _max: ApplicationCredentialMaxAggregateOutputType | null
 }
@@ -187,46 +270,81 @@ export type ApplicationCredentialWhereInput = {
   id?: Prisma.StringFilter<"ApplicationCredential"> | string
   applicationId?: Prisma.StringFilter<"ApplicationCredential"> | string
   type?: Prisma.EnumApplicationCredentialTypeFilter<"ApplicationCredential"> | $Enums.ApplicationCredentialType
+  label?: Prisma.StringFilter<"ApplicationCredential"> | string
+  url?: Prisma.StringNullableFilter<"ApplicationCredential"> | string | null
+  usernameEncrypted?: Prisma.StringNullableFilter<"ApplicationCredential"> | string | null
   valueEncrypted?: Prisma.StringFilter<"ApplicationCredential"> | string
+  notesEncrypted?: Prisma.StringNullableFilter<"ApplicationCredential"> | string | null
+  keyVersion?: Prisma.IntFilter<"ApplicationCredential"> | number
+  createdById?: Prisma.StringNullableFilter<"ApplicationCredential"> | string | null
+  updatedById?: Prisma.StringNullableFilter<"ApplicationCredential"> | string | null
   createdAt?: Prisma.DateTimeFilter<"ApplicationCredential"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"ApplicationCredential"> | Date | string
   application?: Prisma.XOR<Prisma.ApplicationScalarRelationFilter, Prisma.ApplicationWhereInput>
+  createdBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
+  updatedBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
 }
 
 export type ApplicationCredentialOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   applicationId?: Prisma.SortOrder
   type?: Prisma.SortOrder
+  label?: Prisma.SortOrder
+  url?: Prisma.SortOrderInput | Prisma.SortOrder
+  usernameEncrypted?: Prisma.SortOrderInput | Prisma.SortOrder
   valueEncrypted?: Prisma.SortOrder
+  notesEncrypted?: Prisma.SortOrderInput | Prisma.SortOrder
+  keyVersion?: Prisma.SortOrder
+  createdById?: Prisma.SortOrderInput | Prisma.SortOrder
+  updatedById?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   application?: Prisma.ApplicationOrderByWithRelationInput
+  createdBy?: Prisma.UserOrderByWithRelationInput
+  updatedBy?: Prisma.UserOrderByWithRelationInput
 }
 
 export type ApplicationCredentialWhereUniqueInput = Prisma.AtLeast<{
   id?: string
-  applicationId_type?: Prisma.ApplicationCredentialApplicationIdTypeCompoundUniqueInput
   AND?: Prisma.ApplicationCredentialWhereInput | Prisma.ApplicationCredentialWhereInput[]
   OR?: Prisma.ApplicationCredentialWhereInput[]
   NOT?: Prisma.ApplicationCredentialWhereInput | Prisma.ApplicationCredentialWhereInput[]
   applicationId?: Prisma.StringFilter<"ApplicationCredential"> | string
   type?: Prisma.EnumApplicationCredentialTypeFilter<"ApplicationCredential"> | $Enums.ApplicationCredentialType
+  label?: Prisma.StringFilter<"ApplicationCredential"> | string
+  url?: Prisma.StringNullableFilter<"ApplicationCredential"> | string | null
+  usernameEncrypted?: Prisma.StringNullableFilter<"ApplicationCredential"> | string | null
   valueEncrypted?: Prisma.StringFilter<"ApplicationCredential"> | string
+  notesEncrypted?: Prisma.StringNullableFilter<"ApplicationCredential"> | string | null
+  keyVersion?: Prisma.IntFilter<"ApplicationCredential"> | number
+  createdById?: Prisma.StringNullableFilter<"ApplicationCredential"> | string | null
+  updatedById?: Prisma.StringNullableFilter<"ApplicationCredential"> | string | null
   createdAt?: Prisma.DateTimeFilter<"ApplicationCredential"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"ApplicationCredential"> | Date | string
   application?: Prisma.XOR<Prisma.ApplicationScalarRelationFilter, Prisma.ApplicationWhereInput>
-}, "id" | "applicationId_type">
+  createdBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
+  updatedBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
+}, "id">
 
 export type ApplicationCredentialOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   applicationId?: Prisma.SortOrder
   type?: Prisma.SortOrder
+  label?: Prisma.SortOrder
+  url?: Prisma.SortOrderInput | Prisma.SortOrder
+  usernameEncrypted?: Prisma.SortOrderInput | Prisma.SortOrder
   valueEncrypted?: Prisma.SortOrder
+  notesEncrypted?: Prisma.SortOrderInput | Prisma.SortOrder
+  keyVersion?: Prisma.SortOrder
+  createdById?: Prisma.SortOrderInput | Prisma.SortOrder
+  updatedById?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.ApplicationCredentialCountOrderByAggregateInput
+  _avg?: Prisma.ApplicationCredentialAvgOrderByAggregateInput
   _max?: Prisma.ApplicationCredentialMaxOrderByAggregateInput
   _min?: Prisma.ApplicationCredentialMinOrderByAggregateInput
+  _sum?: Prisma.ApplicationCredentialSumOrderByAggregateInput
 }
 
 export type ApplicationCredentialScalarWhereWithAggregatesInput = {
@@ -236,25 +354,46 @@ export type ApplicationCredentialScalarWhereWithAggregatesInput = {
   id?: Prisma.StringWithAggregatesFilter<"ApplicationCredential"> | string
   applicationId?: Prisma.StringWithAggregatesFilter<"ApplicationCredential"> | string
   type?: Prisma.EnumApplicationCredentialTypeWithAggregatesFilter<"ApplicationCredential"> | $Enums.ApplicationCredentialType
+  label?: Prisma.StringWithAggregatesFilter<"ApplicationCredential"> | string
+  url?: Prisma.StringNullableWithAggregatesFilter<"ApplicationCredential"> | string | null
+  usernameEncrypted?: Prisma.StringNullableWithAggregatesFilter<"ApplicationCredential"> | string | null
   valueEncrypted?: Prisma.StringWithAggregatesFilter<"ApplicationCredential"> | string
+  notesEncrypted?: Prisma.StringNullableWithAggregatesFilter<"ApplicationCredential"> | string | null
+  keyVersion?: Prisma.IntWithAggregatesFilter<"ApplicationCredential"> | number
+  createdById?: Prisma.StringNullableWithAggregatesFilter<"ApplicationCredential"> | string | null
+  updatedById?: Prisma.StringNullableWithAggregatesFilter<"ApplicationCredential"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"ApplicationCredential"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"ApplicationCredential"> | Date | string
 }
 
 export type ApplicationCredentialCreateInput = {
   id?: string
-  type: $Enums.ApplicationCredentialType
+  type?: $Enums.ApplicationCredentialType
+  label?: string
+  url?: string | null
+  usernameEncrypted?: string | null
   valueEncrypted: string
+  notesEncrypted?: string | null
+  keyVersion?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   application: Prisma.ApplicationCreateNestedOneWithoutApplicationCredentialsInput
+  createdBy?: Prisma.UserCreateNestedOneWithoutCredentialsCreatedInput
+  updatedBy?: Prisma.UserCreateNestedOneWithoutCredentialsUpdatedInput
 }
 
 export type ApplicationCredentialUncheckedCreateInput = {
   id?: string
   applicationId: string
-  type: $Enums.ApplicationCredentialType
+  type?: $Enums.ApplicationCredentialType
+  label?: string
+  url?: string | null
+  usernameEncrypted?: string | null
   valueEncrypted: string
+  notesEncrypted?: string | null
+  keyVersion?: number
+  createdById?: string | null
+  updatedById?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -262,17 +401,31 @@ export type ApplicationCredentialUncheckedCreateInput = {
 export type ApplicationCredentialUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumApplicationCredentialTypeFieldUpdateOperationsInput | $Enums.ApplicationCredentialType
+  label?: Prisma.StringFieldUpdateOperationsInput | string
+  url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  usernameEncrypted?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   valueEncrypted?: Prisma.StringFieldUpdateOperationsInput | string
+  notesEncrypted?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  keyVersion?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   application?: Prisma.ApplicationUpdateOneRequiredWithoutApplicationCredentialsNestedInput
+  createdBy?: Prisma.UserUpdateOneWithoutCredentialsCreatedNestedInput
+  updatedBy?: Prisma.UserUpdateOneWithoutCredentialsUpdatedNestedInput
 }
 
 export type ApplicationCredentialUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   applicationId?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumApplicationCredentialTypeFieldUpdateOperationsInput | $Enums.ApplicationCredentialType
+  label?: Prisma.StringFieldUpdateOperationsInput | string
+  url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  usernameEncrypted?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   valueEncrypted?: Prisma.StringFieldUpdateOperationsInput | string
+  notesEncrypted?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  keyVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  updatedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -280,8 +433,15 @@ export type ApplicationCredentialUncheckedUpdateInput = {
 export type ApplicationCredentialCreateManyInput = {
   id?: string
   applicationId: string
-  type: $Enums.ApplicationCredentialType
+  type?: $Enums.ApplicationCredentialType
+  label?: string
+  url?: string | null
+  usernameEncrypted?: string | null
   valueEncrypted: string
+  notesEncrypted?: string | null
+  keyVersion?: number
+  createdById?: string | null
+  updatedById?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -289,7 +449,12 @@ export type ApplicationCredentialCreateManyInput = {
 export type ApplicationCredentialUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumApplicationCredentialTypeFieldUpdateOperationsInput | $Enums.ApplicationCredentialType
+  label?: Prisma.StringFieldUpdateOperationsInput | string
+  url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  usernameEncrypted?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   valueEncrypted?: Prisma.StringFieldUpdateOperationsInput | string
+  notesEncrypted?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  keyVersion?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -298,7 +463,14 @@ export type ApplicationCredentialUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   applicationId?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumApplicationCredentialTypeFieldUpdateOperationsInput | $Enums.ApplicationCredentialType
+  label?: Prisma.StringFieldUpdateOperationsInput | string
+  url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  usernameEncrypted?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   valueEncrypted?: Prisma.StringFieldUpdateOperationsInput | string
+  notesEncrypted?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  keyVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  updatedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -313,25 +485,38 @@ export type ApplicationCredentialOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
 }
 
-export type ApplicationCredentialApplicationIdTypeCompoundUniqueInput = {
-  applicationId: string
-  type: $Enums.ApplicationCredentialType
-}
-
 export type ApplicationCredentialCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   applicationId?: Prisma.SortOrder
   type?: Prisma.SortOrder
+  label?: Prisma.SortOrder
+  url?: Prisma.SortOrder
+  usernameEncrypted?: Prisma.SortOrder
   valueEncrypted?: Prisma.SortOrder
+  notesEncrypted?: Prisma.SortOrder
+  keyVersion?: Prisma.SortOrder
+  createdById?: Prisma.SortOrder
+  updatedById?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+}
+
+export type ApplicationCredentialAvgOrderByAggregateInput = {
+  keyVersion?: Prisma.SortOrder
 }
 
 export type ApplicationCredentialMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   applicationId?: Prisma.SortOrder
   type?: Prisma.SortOrder
+  label?: Prisma.SortOrder
+  url?: Prisma.SortOrder
+  usernameEncrypted?: Prisma.SortOrder
   valueEncrypted?: Prisma.SortOrder
+  notesEncrypted?: Prisma.SortOrder
+  keyVersion?: Prisma.SortOrder
+  createdById?: Prisma.SortOrder
+  updatedById?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -340,9 +525,104 @@ export type ApplicationCredentialMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   applicationId?: Prisma.SortOrder
   type?: Prisma.SortOrder
+  label?: Prisma.SortOrder
+  url?: Prisma.SortOrder
+  usernameEncrypted?: Prisma.SortOrder
   valueEncrypted?: Prisma.SortOrder
+  notesEncrypted?: Prisma.SortOrder
+  keyVersion?: Prisma.SortOrder
+  createdById?: Prisma.SortOrder
+  updatedById?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+}
+
+export type ApplicationCredentialSumOrderByAggregateInput = {
+  keyVersion?: Prisma.SortOrder
+}
+
+export type ApplicationCredentialCreateNestedManyWithoutCreatedByInput = {
+  create?: Prisma.XOR<Prisma.ApplicationCredentialCreateWithoutCreatedByInput, Prisma.ApplicationCredentialUncheckedCreateWithoutCreatedByInput> | Prisma.ApplicationCredentialCreateWithoutCreatedByInput[] | Prisma.ApplicationCredentialUncheckedCreateWithoutCreatedByInput[]
+  connectOrCreate?: Prisma.ApplicationCredentialCreateOrConnectWithoutCreatedByInput | Prisma.ApplicationCredentialCreateOrConnectWithoutCreatedByInput[]
+  createMany?: Prisma.ApplicationCredentialCreateManyCreatedByInputEnvelope
+  connect?: Prisma.ApplicationCredentialWhereUniqueInput | Prisma.ApplicationCredentialWhereUniqueInput[]
+}
+
+export type ApplicationCredentialCreateNestedManyWithoutUpdatedByInput = {
+  create?: Prisma.XOR<Prisma.ApplicationCredentialCreateWithoutUpdatedByInput, Prisma.ApplicationCredentialUncheckedCreateWithoutUpdatedByInput> | Prisma.ApplicationCredentialCreateWithoutUpdatedByInput[] | Prisma.ApplicationCredentialUncheckedCreateWithoutUpdatedByInput[]
+  connectOrCreate?: Prisma.ApplicationCredentialCreateOrConnectWithoutUpdatedByInput | Prisma.ApplicationCredentialCreateOrConnectWithoutUpdatedByInput[]
+  createMany?: Prisma.ApplicationCredentialCreateManyUpdatedByInputEnvelope
+  connect?: Prisma.ApplicationCredentialWhereUniqueInput | Prisma.ApplicationCredentialWhereUniqueInput[]
+}
+
+export type ApplicationCredentialUncheckedCreateNestedManyWithoutCreatedByInput = {
+  create?: Prisma.XOR<Prisma.ApplicationCredentialCreateWithoutCreatedByInput, Prisma.ApplicationCredentialUncheckedCreateWithoutCreatedByInput> | Prisma.ApplicationCredentialCreateWithoutCreatedByInput[] | Prisma.ApplicationCredentialUncheckedCreateWithoutCreatedByInput[]
+  connectOrCreate?: Prisma.ApplicationCredentialCreateOrConnectWithoutCreatedByInput | Prisma.ApplicationCredentialCreateOrConnectWithoutCreatedByInput[]
+  createMany?: Prisma.ApplicationCredentialCreateManyCreatedByInputEnvelope
+  connect?: Prisma.ApplicationCredentialWhereUniqueInput | Prisma.ApplicationCredentialWhereUniqueInput[]
+}
+
+export type ApplicationCredentialUncheckedCreateNestedManyWithoutUpdatedByInput = {
+  create?: Prisma.XOR<Prisma.ApplicationCredentialCreateWithoutUpdatedByInput, Prisma.ApplicationCredentialUncheckedCreateWithoutUpdatedByInput> | Prisma.ApplicationCredentialCreateWithoutUpdatedByInput[] | Prisma.ApplicationCredentialUncheckedCreateWithoutUpdatedByInput[]
+  connectOrCreate?: Prisma.ApplicationCredentialCreateOrConnectWithoutUpdatedByInput | Prisma.ApplicationCredentialCreateOrConnectWithoutUpdatedByInput[]
+  createMany?: Prisma.ApplicationCredentialCreateManyUpdatedByInputEnvelope
+  connect?: Prisma.ApplicationCredentialWhereUniqueInput | Prisma.ApplicationCredentialWhereUniqueInput[]
+}
+
+export type ApplicationCredentialUpdateManyWithoutCreatedByNestedInput = {
+  create?: Prisma.XOR<Prisma.ApplicationCredentialCreateWithoutCreatedByInput, Prisma.ApplicationCredentialUncheckedCreateWithoutCreatedByInput> | Prisma.ApplicationCredentialCreateWithoutCreatedByInput[] | Prisma.ApplicationCredentialUncheckedCreateWithoutCreatedByInput[]
+  connectOrCreate?: Prisma.ApplicationCredentialCreateOrConnectWithoutCreatedByInput | Prisma.ApplicationCredentialCreateOrConnectWithoutCreatedByInput[]
+  upsert?: Prisma.ApplicationCredentialUpsertWithWhereUniqueWithoutCreatedByInput | Prisma.ApplicationCredentialUpsertWithWhereUniqueWithoutCreatedByInput[]
+  createMany?: Prisma.ApplicationCredentialCreateManyCreatedByInputEnvelope
+  set?: Prisma.ApplicationCredentialWhereUniqueInput | Prisma.ApplicationCredentialWhereUniqueInput[]
+  disconnect?: Prisma.ApplicationCredentialWhereUniqueInput | Prisma.ApplicationCredentialWhereUniqueInput[]
+  delete?: Prisma.ApplicationCredentialWhereUniqueInput | Prisma.ApplicationCredentialWhereUniqueInput[]
+  connect?: Prisma.ApplicationCredentialWhereUniqueInput | Prisma.ApplicationCredentialWhereUniqueInput[]
+  update?: Prisma.ApplicationCredentialUpdateWithWhereUniqueWithoutCreatedByInput | Prisma.ApplicationCredentialUpdateWithWhereUniqueWithoutCreatedByInput[]
+  updateMany?: Prisma.ApplicationCredentialUpdateManyWithWhereWithoutCreatedByInput | Prisma.ApplicationCredentialUpdateManyWithWhereWithoutCreatedByInput[]
+  deleteMany?: Prisma.ApplicationCredentialScalarWhereInput | Prisma.ApplicationCredentialScalarWhereInput[]
+}
+
+export type ApplicationCredentialUpdateManyWithoutUpdatedByNestedInput = {
+  create?: Prisma.XOR<Prisma.ApplicationCredentialCreateWithoutUpdatedByInput, Prisma.ApplicationCredentialUncheckedCreateWithoutUpdatedByInput> | Prisma.ApplicationCredentialCreateWithoutUpdatedByInput[] | Prisma.ApplicationCredentialUncheckedCreateWithoutUpdatedByInput[]
+  connectOrCreate?: Prisma.ApplicationCredentialCreateOrConnectWithoutUpdatedByInput | Prisma.ApplicationCredentialCreateOrConnectWithoutUpdatedByInput[]
+  upsert?: Prisma.ApplicationCredentialUpsertWithWhereUniqueWithoutUpdatedByInput | Prisma.ApplicationCredentialUpsertWithWhereUniqueWithoutUpdatedByInput[]
+  createMany?: Prisma.ApplicationCredentialCreateManyUpdatedByInputEnvelope
+  set?: Prisma.ApplicationCredentialWhereUniqueInput | Prisma.ApplicationCredentialWhereUniqueInput[]
+  disconnect?: Prisma.ApplicationCredentialWhereUniqueInput | Prisma.ApplicationCredentialWhereUniqueInput[]
+  delete?: Prisma.ApplicationCredentialWhereUniqueInput | Prisma.ApplicationCredentialWhereUniqueInput[]
+  connect?: Prisma.ApplicationCredentialWhereUniqueInput | Prisma.ApplicationCredentialWhereUniqueInput[]
+  update?: Prisma.ApplicationCredentialUpdateWithWhereUniqueWithoutUpdatedByInput | Prisma.ApplicationCredentialUpdateWithWhereUniqueWithoutUpdatedByInput[]
+  updateMany?: Prisma.ApplicationCredentialUpdateManyWithWhereWithoutUpdatedByInput | Prisma.ApplicationCredentialUpdateManyWithWhereWithoutUpdatedByInput[]
+  deleteMany?: Prisma.ApplicationCredentialScalarWhereInput | Prisma.ApplicationCredentialScalarWhereInput[]
+}
+
+export type ApplicationCredentialUncheckedUpdateManyWithoutCreatedByNestedInput = {
+  create?: Prisma.XOR<Prisma.ApplicationCredentialCreateWithoutCreatedByInput, Prisma.ApplicationCredentialUncheckedCreateWithoutCreatedByInput> | Prisma.ApplicationCredentialCreateWithoutCreatedByInput[] | Prisma.ApplicationCredentialUncheckedCreateWithoutCreatedByInput[]
+  connectOrCreate?: Prisma.ApplicationCredentialCreateOrConnectWithoutCreatedByInput | Prisma.ApplicationCredentialCreateOrConnectWithoutCreatedByInput[]
+  upsert?: Prisma.ApplicationCredentialUpsertWithWhereUniqueWithoutCreatedByInput | Prisma.ApplicationCredentialUpsertWithWhereUniqueWithoutCreatedByInput[]
+  createMany?: Prisma.ApplicationCredentialCreateManyCreatedByInputEnvelope
+  set?: Prisma.ApplicationCredentialWhereUniqueInput | Prisma.ApplicationCredentialWhereUniqueInput[]
+  disconnect?: Prisma.ApplicationCredentialWhereUniqueInput | Prisma.ApplicationCredentialWhereUniqueInput[]
+  delete?: Prisma.ApplicationCredentialWhereUniqueInput | Prisma.ApplicationCredentialWhereUniqueInput[]
+  connect?: Prisma.ApplicationCredentialWhereUniqueInput | Prisma.ApplicationCredentialWhereUniqueInput[]
+  update?: Prisma.ApplicationCredentialUpdateWithWhereUniqueWithoutCreatedByInput | Prisma.ApplicationCredentialUpdateWithWhereUniqueWithoutCreatedByInput[]
+  updateMany?: Prisma.ApplicationCredentialUpdateManyWithWhereWithoutCreatedByInput | Prisma.ApplicationCredentialUpdateManyWithWhereWithoutCreatedByInput[]
+  deleteMany?: Prisma.ApplicationCredentialScalarWhereInput | Prisma.ApplicationCredentialScalarWhereInput[]
+}
+
+export type ApplicationCredentialUncheckedUpdateManyWithoutUpdatedByNestedInput = {
+  create?: Prisma.XOR<Prisma.ApplicationCredentialCreateWithoutUpdatedByInput, Prisma.ApplicationCredentialUncheckedCreateWithoutUpdatedByInput> | Prisma.ApplicationCredentialCreateWithoutUpdatedByInput[] | Prisma.ApplicationCredentialUncheckedCreateWithoutUpdatedByInput[]
+  connectOrCreate?: Prisma.ApplicationCredentialCreateOrConnectWithoutUpdatedByInput | Prisma.ApplicationCredentialCreateOrConnectWithoutUpdatedByInput[]
+  upsert?: Prisma.ApplicationCredentialUpsertWithWhereUniqueWithoutUpdatedByInput | Prisma.ApplicationCredentialUpsertWithWhereUniqueWithoutUpdatedByInput[]
+  createMany?: Prisma.ApplicationCredentialCreateManyUpdatedByInputEnvelope
+  set?: Prisma.ApplicationCredentialWhereUniqueInput | Prisma.ApplicationCredentialWhereUniqueInput[]
+  disconnect?: Prisma.ApplicationCredentialWhereUniqueInput | Prisma.ApplicationCredentialWhereUniqueInput[]
+  delete?: Prisma.ApplicationCredentialWhereUniqueInput | Prisma.ApplicationCredentialWhereUniqueInput[]
+  connect?: Prisma.ApplicationCredentialWhereUniqueInput | Prisma.ApplicationCredentialWhereUniqueInput[]
+  update?: Prisma.ApplicationCredentialUpdateWithWhereUniqueWithoutUpdatedByInput | Prisma.ApplicationCredentialUpdateWithWhereUniqueWithoutUpdatedByInput[]
+  updateMany?: Prisma.ApplicationCredentialUpdateManyWithWhereWithoutUpdatedByInput | Prisma.ApplicationCredentialUpdateManyWithWhereWithoutUpdatedByInput[]
+  deleteMany?: Prisma.ApplicationCredentialScalarWhereInput | Prisma.ApplicationCredentialScalarWhereInput[]
 }
 
 export type ApplicationCredentialCreateNestedManyWithoutApplicationInput = {
@@ -391,18 +671,163 @@ export type EnumApplicationCredentialTypeFieldUpdateOperationsInput = {
   set?: $Enums.ApplicationCredentialType
 }
 
-export type ApplicationCredentialCreateWithoutApplicationInput = {
+export type ApplicationCredentialCreateWithoutCreatedByInput = {
   id?: string
-  type: $Enums.ApplicationCredentialType
+  type?: $Enums.ApplicationCredentialType
+  label?: string
+  url?: string | null
+  usernameEncrypted?: string | null
   valueEncrypted: string
+  notesEncrypted?: string | null
+  keyVersion?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  application: Prisma.ApplicationCreateNestedOneWithoutApplicationCredentialsInput
+  updatedBy?: Prisma.UserCreateNestedOneWithoutCredentialsUpdatedInput
+}
+
+export type ApplicationCredentialUncheckedCreateWithoutCreatedByInput = {
+  id?: string
+  applicationId: string
+  type?: $Enums.ApplicationCredentialType
+  label?: string
+  url?: string | null
+  usernameEncrypted?: string | null
+  valueEncrypted: string
+  notesEncrypted?: string | null
+  keyVersion?: number
+  updatedById?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
 
+export type ApplicationCredentialCreateOrConnectWithoutCreatedByInput = {
+  where: Prisma.ApplicationCredentialWhereUniqueInput
+  create: Prisma.XOR<Prisma.ApplicationCredentialCreateWithoutCreatedByInput, Prisma.ApplicationCredentialUncheckedCreateWithoutCreatedByInput>
+}
+
+export type ApplicationCredentialCreateManyCreatedByInputEnvelope = {
+  data: Prisma.ApplicationCredentialCreateManyCreatedByInput | Prisma.ApplicationCredentialCreateManyCreatedByInput[]
+  skipDuplicates?: boolean
+}
+
+export type ApplicationCredentialCreateWithoutUpdatedByInput = {
+  id?: string
+  type?: $Enums.ApplicationCredentialType
+  label?: string
+  url?: string | null
+  usernameEncrypted?: string | null
+  valueEncrypted: string
+  notesEncrypted?: string | null
+  keyVersion?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  application: Prisma.ApplicationCreateNestedOneWithoutApplicationCredentialsInput
+  createdBy?: Prisma.UserCreateNestedOneWithoutCredentialsCreatedInput
+}
+
+export type ApplicationCredentialUncheckedCreateWithoutUpdatedByInput = {
+  id?: string
+  applicationId: string
+  type?: $Enums.ApplicationCredentialType
+  label?: string
+  url?: string | null
+  usernameEncrypted?: string | null
+  valueEncrypted: string
+  notesEncrypted?: string | null
+  keyVersion?: number
+  createdById?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type ApplicationCredentialCreateOrConnectWithoutUpdatedByInput = {
+  where: Prisma.ApplicationCredentialWhereUniqueInput
+  create: Prisma.XOR<Prisma.ApplicationCredentialCreateWithoutUpdatedByInput, Prisma.ApplicationCredentialUncheckedCreateWithoutUpdatedByInput>
+}
+
+export type ApplicationCredentialCreateManyUpdatedByInputEnvelope = {
+  data: Prisma.ApplicationCredentialCreateManyUpdatedByInput | Prisma.ApplicationCredentialCreateManyUpdatedByInput[]
+  skipDuplicates?: boolean
+}
+
+export type ApplicationCredentialUpsertWithWhereUniqueWithoutCreatedByInput = {
+  where: Prisma.ApplicationCredentialWhereUniqueInput
+  update: Prisma.XOR<Prisma.ApplicationCredentialUpdateWithoutCreatedByInput, Prisma.ApplicationCredentialUncheckedUpdateWithoutCreatedByInput>
+  create: Prisma.XOR<Prisma.ApplicationCredentialCreateWithoutCreatedByInput, Prisma.ApplicationCredentialUncheckedCreateWithoutCreatedByInput>
+}
+
+export type ApplicationCredentialUpdateWithWhereUniqueWithoutCreatedByInput = {
+  where: Prisma.ApplicationCredentialWhereUniqueInput
+  data: Prisma.XOR<Prisma.ApplicationCredentialUpdateWithoutCreatedByInput, Prisma.ApplicationCredentialUncheckedUpdateWithoutCreatedByInput>
+}
+
+export type ApplicationCredentialUpdateManyWithWhereWithoutCreatedByInput = {
+  where: Prisma.ApplicationCredentialScalarWhereInput
+  data: Prisma.XOR<Prisma.ApplicationCredentialUpdateManyMutationInput, Prisma.ApplicationCredentialUncheckedUpdateManyWithoutCreatedByInput>
+}
+
+export type ApplicationCredentialScalarWhereInput = {
+  AND?: Prisma.ApplicationCredentialScalarWhereInput | Prisma.ApplicationCredentialScalarWhereInput[]
+  OR?: Prisma.ApplicationCredentialScalarWhereInput[]
+  NOT?: Prisma.ApplicationCredentialScalarWhereInput | Prisma.ApplicationCredentialScalarWhereInput[]
+  id?: Prisma.StringFilter<"ApplicationCredential"> | string
+  applicationId?: Prisma.StringFilter<"ApplicationCredential"> | string
+  type?: Prisma.EnumApplicationCredentialTypeFilter<"ApplicationCredential"> | $Enums.ApplicationCredentialType
+  label?: Prisma.StringFilter<"ApplicationCredential"> | string
+  url?: Prisma.StringNullableFilter<"ApplicationCredential"> | string | null
+  usernameEncrypted?: Prisma.StringNullableFilter<"ApplicationCredential"> | string | null
+  valueEncrypted?: Prisma.StringFilter<"ApplicationCredential"> | string
+  notesEncrypted?: Prisma.StringNullableFilter<"ApplicationCredential"> | string | null
+  keyVersion?: Prisma.IntFilter<"ApplicationCredential"> | number
+  createdById?: Prisma.StringNullableFilter<"ApplicationCredential"> | string | null
+  updatedById?: Prisma.StringNullableFilter<"ApplicationCredential"> | string | null
+  createdAt?: Prisma.DateTimeFilter<"ApplicationCredential"> | Date | string
+  updatedAt?: Prisma.DateTimeFilter<"ApplicationCredential"> | Date | string
+}
+
+export type ApplicationCredentialUpsertWithWhereUniqueWithoutUpdatedByInput = {
+  where: Prisma.ApplicationCredentialWhereUniqueInput
+  update: Prisma.XOR<Prisma.ApplicationCredentialUpdateWithoutUpdatedByInput, Prisma.ApplicationCredentialUncheckedUpdateWithoutUpdatedByInput>
+  create: Prisma.XOR<Prisma.ApplicationCredentialCreateWithoutUpdatedByInput, Prisma.ApplicationCredentialUncheckedCreateWithoutUpdatedByInput>
+}
+
+export type ApplicationCredentialUpdateWithWhereUniqueWithoutUpdatedByInput = {
+  where: Prisma.ApplicationCredentialWhereUniqueInput
+  data: Prisma.XOR<Prisma.ApplicationCredentialUpdateWithoutUpdatedByInput, Prisma.ApplicationCredentialUncheckedUpdateWithoutUpdatedByInput>
+}
+
+export type ApplicationCredentialUpdateManyWithWhereWithoutUpdatedByInput = {
+  where: Prisma.ApplicationCredentialScalarWhereInput
+  data: Prisma.XOR<Prisma.ApplicationCredentialUpdateManyMutationInput, Prisma.ApplicationCredentialUncheckedUpdateManyWithoutUpdatedByInput>
+}
+
+export type ApplicationCredentialCreateWithoutApplicationInput = {
+  id?: string
+  type?: $Enums.ApplicationCredentialType
+  label?: string
+  url?: string | null
+  usernameEncrypted?: string | null
+  valueEncrypted: string
+  notesEncrypted?: string | null
+  keyVersion?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  createdBy?: Prisma.UserCreateNestedOneWithoutCredentialsCreatedInput
+  updatedBy?: Prisma.UserCreateNestedOneWithoutCredentialsUpdatedInput
+}
+
 export type ApplicationCredentialUncheckedCreateWithoutApplicationInput = {
   id?: string
-  type: $Enums.ApplicationCredentialType
+  type?: $Enums.ApplicationCredentialType
+  label?: string
+  url?: string | null
+  usernameEncrypted?: string | null
   valueEncrypted: string
+  notesEncrypted?: string | null
+  keyVersion?: number
+  createdById?: string | null
+  updatedById?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -433,22 +858,137 @@ export type ApplicationCredentialUpdateManyWithWhereWithoutApplicationInput = {
   data: Prisma.XOR<Prisma.ApplicationCredentialUpdateManyMutationInput, Prisma.ApplicationCredentialUncheckedUpdateManyWithoutApplicationInput>
 }
 
-export type ApplicationCredentialScalarWhereInput = {
-  AND?: Prisma.ApplicationCredentialScalarWhereInput | Prisma.ApplicationCredentialScalarWhereInput[]
-  OR?: Prisma.ApplicationCredentialScalarWhereInput[]
-  NOT?: Prisma.ApplicationCredentialScalarWhereInput | Prisma.ApplicationCredentialScalarWhereInput[]
-  id?: Prisma.StringFilter<"ApplicationCredential"> | string
-  applicationId?: Prisma.StringFilter<"ApplicationCredential"> | string
-  type?: Prisma.EnumApplicationCredentialTypeFilter<"ApplicationCredential"> | $Enums.ApplicationCredentialType
-  valueEncrypted?: Prisma.StringFilter<"ApplicationCredential"> | string
-  createdAt?: Prisma.DateTimeFilter<"ApplicationCredential"> | Date | string
-  updatedAt?: Prisma.DateTimeFilter<"ApplicationCredential"> | Date | string
+export type ApplicationCredentialCreateManyCreatedByInput = {
+  id?: string
+  applicationId: string
+  type?: $Enums.ApplicationCredentialType
+  label?: string
+  url?: string | null
+  usernameEncrypted?: string | null
+  valueEncrypted: string
+  notesEncrypted?: string | null
+  keyVersion?: number
+  updatedById?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type ApplicationCredentialCreateManyUpdatedByInput = {
+  id?: string
+  applicationId: string
+  type?: $Enums.ApplicationCredentialType
+  label?: string
+  url?: string | null
+  usernameEncrypted?: string | null
+  valueEncrypted: string
+  notesEncrypted?: string | null
+  keyVersion?: number
+  createdById?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type ApplicationCredentialUpdateWithoutCreatedByInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumApplicationCredentialTypeFieldUpdateOperationsInput | $Enums.ApplicationCredentialType
+  label?: Prisma.StringFieldUpdateOperationsInput | string
+  url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  usernameEncrypted?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  valueEncrypted?: Prisma.StringFieldUpdateOperationsInput | string
+  notesEncrypted?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  keyVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  application?: Prisma.ApplicationUpdateOneRequiredWithoutApplicationCredentialsNestedInput
+  updatedBy?: Prisma.UserUpdateOneWithoutCredentialsUpdatedNestedInput
+}
+
+export type ApplicationCredentialUncheckedUpdateWithoutCreatedByInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  applicationId?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumApplicationCredentialTypeFieldUpdateOperationsInput | $Enums.ApplicationCredentialType
+  label?: Prisma.StringFieldUpdateOperationsInput | string
+  url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  usernameEncrypted?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  valueEncrypted?: Prisma.StringFieldUpdateOperationsInput | string
+  notesEncrypted?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  keyVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  updatedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type ApplicationCredentialUncheckedUpdateManyWithoutCreatedByInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  applicationId?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumApplicationCredentialTypeFieldUpdateOperationsInput | $Enums.ApplicationCredentialType
+  label?: Prisma.StringFieldUpdateOperationsInput | string
+  url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  usernameEncrypted?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  valueEncrypted?: Prisma.StringFieldUpdateOperationsInput | string
+  notesEncrypted?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  keyVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  updatedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type ApplicationCredentialUpdateWithoutUpdatedByInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumApplicationCredentialTypeFieldUpdateOperationsInput | $Enums.ApplicationCredentialType
+  label?: Prisma.StringFieldUpdateOperationsInput | string
+  url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  usernameEncrypted?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  valueEncrypted?: Prisma.StringFieldUpdateOperationsInput | string
+  notesEncrypted?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  keyVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  application?: Prisma.ApplicationUpdateOneRequiredWithoutApplicationCredentialsNestedInput
+  createdBy?: Prisma.UserUpdateOneWithoutCredentialsCreatedNestedInput
+}
+
+export type ApplicationCredentialUncheckedUpdateWithoutUpdatedByInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  applicationId?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumApplicationCredentialTypeFieldUpdateOperationsInput | $Enums.ApplicationCredentialType
+  label?: Prisma.StringFieldUpdateOperationsInput | string
+  url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  usernameEncrypted?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  valueEncrypted?: Prisma.StringFieldUpdateOperationsInput | string
+  notesEncrypted?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  keyVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type ApplicationCredentialUncheckedUpdateManyWithoutUpdatedByInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  applicationId?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumApplicationCredentialTypeFieldUpdateOperationsInput | $Enums.ApplicationCredentialType
+  label?: Prisma.StringFieldUpdateOperationsInput | string
+  url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  usernameEncrypted?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  valueEncrypted?: Prisma.StringFieldUpdateOperationsInput | string
+  notesEncrypted?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  keyVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type ApplicationCredentialCreateManyApplicationInput = {
   id?: string
-  type: $Enums.ApplicationCredentialType
+  type?: $Enums.ApplicationCredentialType
+  label?: string
+  url?: string | null
+  usernameEncrypted?: string | null
   valueEncrypted: string
+  notesEncrypted?: string | null
+  keyVersion?: number
+  createdById?: string | null
+  updatedById?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -456,15 +996,29 @@ export type ApplicationCredentialCreateManyApplicationInput = {
 export type ApplicationCredentialUpdateWithoutApplicationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumApplicationCredentialTypeFieldUpdateOperationsInput | $Enums.ApplicationCredentialType
+  label?: Prisma.StringFieldUpdateOperationsInput | string
+  url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  usernameEncrypted?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   valueEncrypted?: Prisma.StringFieldUpdateOperationsInput | string
+  notesEncrypted?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  keyVersion?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  createdBy?: Prisma.UserUpdateOneWithoutCredentialsCreatedNestedInput
+  updatedBy?: Prisma.UserUpdateOneWithoutCredentialsUpdatedNestedInput
 }
 
 export type ApplicationCredentialUncheckedUpdateWithoutApplicationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumApplicationCredentialTypeFieldUpdateOperationsInput | $Enums.ApplicationCredentialType
+  label?: Prisma.StringFieldUpdateOperationsInput | string
+  url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  usernameEncrypted?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   valueEncrypted?: Prisma.StringFieldUpdateOperationsInput | string
+  notesEncrypted?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  keyVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  updatedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -472,7 +1026,14 @@ export type ApplicationCredentialUncheckedUpdateWithoutApplicationInput = {
 export type ApplicationCredentialUncheckedUpdateManyWithoutApplicationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumApplicationCredentialTypeFieldUpdateOperationsInput | $Enums.ApplicationCredentialType
+  label?: Prisma.StringFieldUpdateOperationsInput | string
+  url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  usernameEncrypted?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   valueEncrypted?: Prisma.StringFieldUpdateOperationsInput | string
+  notesEncrypted?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  keyVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  updatedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -483,62 +1044,111 @@ export type ApplicationCredentialSelect<ExtArgs extends runtime.Types.Extensions
   id?: boolean
   applicationId?: boolean
   type?: boolean
+  label?: boolean
+  url?: boolean
+  usernameEncrypted?: boolean
   valueEncrypted?: boolean
+  notesEncrypted?: boolean
+  keyVersion?: boolean
+  createdById?: boolean
+  updatedById?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   application?: boolean | Prisma.ApplicationDefaultArgs<ExtArgs>
+  createdBy?: boolean | Prisma.ApplicationCredential$createdByArgs<ExtArgs>
+  updatedBy?: boolean | Prisma.ApplicationCredential$updatedByArgs<ExtArgs>
 }, ExtArgs["result"]["applicationCredential"]>
 
 export type ApplicationCredentialSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   applicationId?: boolean
   type?: boolean
+  label?: boolean
+  url?: boolean
+  usernameEncrypted?: boolean
   valueEncrypted?: boolean
+  notesEncrypted?: boolean
+  keyVersion?: boolean
+  createdById?: boolean
+  updatedById?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   application?: boolean | Prisma.ApplicationDefaultArgs<ExtArgs>
+  createdBy?: boolean | Prisma.ApplicationCredential$createdByArgs<ExtArgs>
+  updatedBy?: boolean | Prisma.ApplicationCredential$updatedByArgs<ExtArgs>
 }, ExtArgs["result"]["applicationCredential"]>
 
 export type ApplicationCredentialSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   applicationId?: boolean
   type?: boolean
+  label?: boolean
+  url?: boolean
+  usernameEncrypted?: boolean
   valueEncrypted?: boolean
+  notesEncrypted?: boolean
+  keyVersion?: boolean
+  createdById?: boolean
+  updatedById?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   application?: boolean | Prisma.ApplicationDefaultArgs<ExtArgs>
+  createdBy?: boolean | Prisma.ApplicationCredential$createdByArgs<ExtArgs>
+  updatedBy?: boolean | Prisma.ApplicationCredential$updatedByArgs<ExtArgs>
 }, ExtArgs["result"]["applicationCredential"]>
 
 export type ApplicationCredentialSelectScalar = {
   id?: boolean
   applicationId?: boolean
   type?: boolean
+  label?: boolean
+  url?: boolean
+  usernameEncrypted?: boolean
   valueEncrypted?: boolean
+  notesEncrypted?: boolean
+  keyVersion?: boolean
+  createdById?: boolean
+  updatedById?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type ApplicationCredentialOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "applicationId" | "type" | "valueEncrypted" | "createdAt" | "updatedAt", ExtArgs["result"]["applicationCredential"]>
+export type ApplicationCredentialOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "applicationId" | "type" | "label" | "url" | "usernameEncrypted" | "valueEncrypted" | "notesEncrypted" | "keyVersion" | "createdById" | "updatedById" | "createdAt" | "updatedAt", ExtArgs["result"]["applicationCredential"]>
 export type ApplicationCredentialInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   application?: boolean | Prisma.ApplicationDefaultArgs<ExtArgs>
+  createdBy?: boolean | Prisma.ApplicationCredential$createdByArgs<ExtArgs>
+  updatedBy?: boolean | Prisma.ApplicationCredential$updatedByArgs<ExtArgs>
 }
 export type ApplicationCredentialIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   application?: boolean | Prisma.ApplicationDefaultArgs<ExtArgs>
+  createdBy?: boolean | Prisma.ApplicationCredential$createdByArgs<ExtArgs>
+  updatedBy?: boolean | Prisma.ApplicationCredential$updatedByArgs<ExtArgs>
 }
 export type ApplicationCredentialIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   application?: boolean | Prisma.ApplicationDefaultArgs<ExtArgs>
+  createdBy?: boolean | Prisma.ApplicationCredential$createdByArgs<ExtArgs>
+  updatedBy?: boolean | Prisma.ApplicationCredential$updatedByArgs<ExtArgs>
 }
 
 export type $ApplicationCredentialPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "ApplicationCredential"
   objects: {
     application: Prisma.$ApplicationPayload<ExtArgs>
+    createdBy: Prisma.$UserPayload<ExtArgs> | null
+    updatedBy: Prisma.$UserPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     applicationId: string
     type: $Enums.ApplicationCredentialType
+    label: string
+    url: string | null
+    usernameEncrypted: string | null
     valueEncrypted: string
+    notesEncrypted: string | null
+    keyVersion: number
+    createdById: string | null
+    updatedById: string | null
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["applicationCredential"]>
@@ -936,6 +1546,8 @@ readonly fields: ApplicationCredentialFieldRefs;
 export interface Prisma__ApplicationCredentialClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   application<T extends Prisma.ApplicationDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ApplicationDefaultArgs<ExtArgs>>): Prisma.Prisma__ApplicationClient<runtime.Types.Result.GetResult<Prisma.$ApplicationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  createdBy<T extends Prisma.ApplicationCredential$createdByArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ApplicationCredential$createdByArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  updatedBy<T extends Prisma.ApplicationCredential$updatedByArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ApplicationCredential$updatedByArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -968,7 +1580,14 @@ export interface ApplicationCredentialFieldRefs {
   readonly id: Prisma.FieldRef<"ApplicationCredential", 'String'>
   readonly applicationId: Prisma.FieldRef<"ApplicationCredential", 'String'>
   readonly type: Prisma.FieldRef<"ApplicationCredential", 'ApplicationCredentialType'>
+  readonly label: Prisma.FieldRef<"ApplicationCredential", 'String'>
+  readonly url: Prisma.FieldRef<"ApplicationCredential", 'String'>
+  readonly usernameEncrypted: Prisma.FieldRef<"ApplicationCredential", 'String'>
   readonly valueEncrypted: Prisma.FieldRef<"ApplicationCredential", 'String'>
+  readonly notesEncrypted: Prisma.FieldRef<"ApplicationCredential", 'String'>
+  readonly keyVersion: Prisma.FieldRef<"ApplicationCredential", 'Int'>
+  readonly createdById: Prisma.FieldRef<"ApplicationCredential", 'String'>
+  readonly updatedById: Prisma.FieldRef<"ApplicationCredential", 'String'>
   readonly createdAt: Prisma.FieldRef<"ApplicationCredential", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"ApplicationCredential", 'DateTime'>
 }
@@ -1369,6 +1988,44 @@ export type ApplicationCredentialDeleteManyArgs<ExtArgs extends runtime.Types.Ex
    * Limit how many ApplicationCredentials to delete.
    */
   limit?: number
+}
+
+/**
+ * ApplicationCredential.createdBy
+ */
+export type ApplicationCredential$createdByArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the User
+   */
+  select?: Prisma.UserSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the User
+   */
+  omit?: Prisma.UserOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserInclude<ExtArgs> | null
+  where?: Prisma.UserWhereInput
+}
+
+/**
+ * ApplicationCredential.updatedBy
+ */
+export type ApplicationCredential$updatedByArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the User
+   */
+  select?: Prisma.UserSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the User
+   */
+  omit?: Prisma.UserOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserInclude<ExtArgs> | null
+  where?: Prisma.UserWhereInput
 }
 
 /**

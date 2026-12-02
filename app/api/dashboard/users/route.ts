@@ -6,6 +6,9 @@ import {
 } from "@/lib/api-response";
 
 import { requirePermission } from "@/lib/auth/require-permission";
+import { getAccessibleBranchIds } from "@/lib/auth/branch-access";
+import { resolveRequestBranchContext } from "@/lib/auth/resolve-branch-context";
+import { resolveDateRange } from "@/lib/date-range";
 
 import {
   userDashboardQuerySchema,
@@ -15,57 +18,34 @@ import {
   getUserDashboard,
 } from "@/features/dashboard/queries/user-dashboard-queries";
 
-const DEFAULT_PERIOD_DAYS = 30;
-
-function getDefaultFrom() {
-  const now = new Date();
-
-  const from = new Date(now);
-
-  from.setUTCDate(from.getUTCDate() - DEFAULT_PERIOD_DAYS);
-
-  from.setUTCHours(0, 0, 0, 0);
-
-  return from;
+// Office-day boundaries (IST), same as the lead queries.
+function officeDateStart(value: string) {
+  return new Date(`${value}T00:00:00.000+05:30`);
 }
 
-function getDefaultToExclusive() {
-  const now = new Date();
-
-  const to = new Date(now);
-
-  to.setUTCDate(to.getUTCDate() + 1);
-
-  to.setUTCHours(0, 0, 0, 0);
-
-  return to;
+function officeDateEndExclusive(value: string) {
+  const date = officeDateStart(value);
+  date.setUTCDate(date.getUTCDate() + 1);
+  return date;
 }
 
 export async function GET(request: NextRequest) {
   try {
-    await requirePermission("EMPLOYEE_READ");
+    const actor = await requirePermission("EMPLOYEE_READ");
+    const branchContext = await resolveRequestBranchContext(request, actor);
 
-    const searchParams = Object.fromEntries(
-      request.nextUrl.searchParams.entries(),
+    const query = userDashboardQuerySchema.parse(
+      Object.fromEntries(request.nextUrl.searchParams.entries()),
     );
 
-    const query =
-      userDashboardQuerySchema.parse(searchParams);
-
-    const from = query.from
-      ? new Date(`${query.from}T00:00:00.000Z`)
-      : getDefaultFrom();
-
-    const toExclusive = query.to
-      ? new Date(
-          new Date(`${query.to}T00:00:00.000Z`).getTime() +
-            24 * 60 * 60 * 1000,
-        )
-      : getDefaultToExclusive();
+    // Missing dates fall back to the app's default office date range.
+    const range = resolveDateRange({ from: query.from, to: query.to });
 
     const data = await getUserDashboard({
-      from,
-      toExclusive,
+      from: officeDateStart(range.from),
+      toExclusive: officeDateEndExclusive(range.to),
+      branchId: branchContext.branchId,
+      accessibleBranchIds: getAccessibleBranchIds(actor),
     });
 
     return successResponse(data, {

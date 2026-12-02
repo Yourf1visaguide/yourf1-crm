@@ -6,6 +6,10 @@ import { prisma } from "@/lib/prisma";
 import { ApiError } from "@/lib/api-error";
 import { auth } from "@/lib/auth";
 import { assertActiveBranch, hasPermission } from "@/lib/auth/branch-access";
+import {
+  assertCanAssignRoles,
+  assertCanManageAccount,
+} from "@/lib/auth/admin-guard";
 
 import type {
   CompensationInput,
@@ -16,6 +20,8 @@ import { hashPassword } from "better-auth/crypto";
 
 import type { EditEmployeeFormValues } from "@/features/users/schemas/user-schema";
 import { ROLE_PERMISSIONS } from "@/lib/auth/role-permission-mapping";
+import { writeAudit } from "@/lib/audit/audit";
+import { pickUsername } from "@/lib/auth/username";
 
 function dateOnly(value: string) {
   return new Date(`${value}T00:00:00.000Z`);
@@ -46,7 +52,19 @@ async function cleanupAuthUser(userId: string) {
   }
 }
 
-export async function createEmployee(data: CreateEmployeeFormValues) {
+type CreateEmployeeActor = {
+  id: string;
+  roles: ROLES[];
+};
+
+export async function createEmployee(
+  data: CreateEmployeeFormValues,
+  actor: CreateEmployeeActor,
+) {
+  // Only an ADMIN can create another ADMIN. Checked before any account
+  // is created so no auth user has to be cleaned up.
+  assertCanAssignRoles(actor.roles, data.roles);
+
   const normalizedEmail = data.email.trim().toLowerCase();
   const normalizedEmployeeCode = data.employeeCode.trim().toUpperCase();
   const normalizedName = data.name.trim();
@@ -111,11 +129,14 @@ export async function createEmployee(data: CreateEmployeeFormValues) {
   let authUserId: string;
 
   try {
+    // Username = part of the e-mail before "@" (unique; used for @mentions and on Activity).
+    const username = await pickUsername(prisma, normalizedEmail);
     const result = await auth.api.signUpEmail({
       body: {
         name: normalizedName,
         email: normalizedEmail,
         password: data.password,
+        username,
       },
     });
 
@@ -225,7 +246,7 @@ export async function createEmployee(data: CreateEmployeeFormValues) {
         });
       }
 
-      return tx.employee.create({
+      const created = await tx.employee.create({
         data: {
           employeeCode: normalizedEmployeeCode,
           department: data.department,
@@ -243,6 +264,7 @@ export async function createEmployee(data: CreateEmployeeFormValues) {
             create: {
               monthlySalary: new Prisma.Decimal(data.monthlySalary),
               effectiveFrom: dateOnly(data.salaryEffectiveFrom),
+              branch: { connect: { id: data.branchId } },
             },
           },
 
@@ -293,6 +315,25 @@ export async function createEmployee(data: CreateEmployeeFormValues) {
           },
         },
       });
+
+      // Audit: who created which account (no password; salary amount is in the salary history).
+      await writeAudit(tx, {
+        actorId: actor.id,
+        action: "EMPLOYEE_CREATED",
+        entityType: "User",
+        entityId: authUserId,
+        metadata: {
+          employeeId: created.id,
+          employeeCode: created.employeeCode,
+          name: normalizedName,
+          email: normalizedEmail,
+          roles: data.roles,
+          branchId: data.branchId,
+          additionalBranchIds,
+        },
+      });
+
+      return created;
     });
 
     return employee;
@@ -371,9 +412,15 @@ export async function updateEmployee(
         id: true,
         userId: true,
         employmentStatus: true,
+        // Previous values, for the audit "from → to".
+        employeeCode: true,
+        department: true,
+        designation: true,
+        joiningDate: true,
 
         user: {
           select: {
+            name: true,
             email: true,
             isActive: true,
             roles: true,
@@ -387,17 +434,35 @@ export async function updateEmployee(
       throw new ApiError("NOT_FOUND", "Employee not found.", 404);
     }
 
-    const branchChanged = employee.user.branchId !== data.branchId;
+    /*
+     * Admin protection: a non-admin cannot edit an existing ADMIN account
+     * (details, roles, status or password) and cannot grant ADMIN to anyone,
+     * including themselves.
+     */
+    assertCanManageAccount(actor.roles, employee.user.roles);
+    assertCanAssignRoles(actor.roles, data.roles);
 
-    if (branchChanged && !hasPermission(actor.roles, "BRANCH_ACCESS_MANAGE")) {
+    // The primary branch is fixed once set: records stay with the branch they were created in.
+    const currentBranchId = employee.user.branchId;
+
+    if (currentBranchId !== null && data.branchId !== currentBranchId) {
       throw new ApiError(
-        "FORBIDDEN",
-        "You do not have permission to reassign an employee's primary branch.",
-        403,
+        "BAD_REQUEST",
+        "An employee's primary branch cannot be changed.",
+        400,
       );
     }
 
-    if (branchChanged) {
+    // Only an account without a branch may get one assigned (once).
+    if (currentBranchId === null) {
+      if (!hasPermission(actor.roles, "BRANCH_ACCESS_MANAGE")) {
+        throw new ApiError(
+          "FORBIDDEN",
+          "You do not have permission to assign an employee's primary branch.",
+          403,
+        );
+      }
+
       await assertActiveBranch(tx, data.branchId);
     }
 
@@ -485,12 +550,72 @@ export async function updateEmployee(
       data: {
         name,
         email,
-        branchId: data.branchId,
+        ...(currentBranchId === null ? { branchId: data.branchId } : {}),
         roles: {
           set: data.roles,
         },
       },
     });
+
+    /*
+     * Extra branches (view/work access). Saved in this same transaction.
+     * Only BRANCH_ACCESS_MANAGE (admin) may change them; newly added ones must be active.
+     */
+    const primaryBranchId = currentBranchId ?? data.branchId;
+    const nextExtraIds = [...new Set(data.additionalBranchIds)].filter(
+      (id) => id !== primaryBranchId,
+    );
+
+    const currentExtra = await tx.userBranchAccess.findMany({
+      where: { userId: employee.userId },
+      select: { branchId: true },
+    });
+    const currentExtraIds = new Set(currentExtra.map((access) => access.branchId));
+
+    const addedBranchIds = nextExtraIds.filter((id) => !currentExtraIds.has(id));
+    const removedBranchIds = [...currentExtraIds].filter((id) => !nextExtraIds.includes(id));
+
+    if (addedBranchIds.length > 0 || removedBranchIds.length > 0) {
+      if (!hasPermission(actor.roles, "BRANCH_ACCESS_MANAGE")) {
+        throw new ApiError(
+          "FORBIDDEN",
+          "You do not have permission to change an employee's branch access.",
+          403,
+        );
+      }
+
+      if (addedBranchIds.length > 0) {
+        const activeAdded = await tx.branch.count({
+          where: { id: { in: addedBranchIds }, isActive: true },
+        });
+
+        if (activeAdded !== addedBranchIds.length) {
+          throw new ApiError(
+            "BAD_REQUEST",
+            "One or more selected branches do not exist or are inactive.",
+            400,
+          );
+        }
+
+        await tx.userBranchAccess.createMany({
+          data: addedBranchIds.map((branchId) => ({ userId: employee.userId, branchId })),
+        });
+      }
+
+      if (removedBranchIds.length > 0) {
+        await tx.userBranchAccess.deleteMany({
+          where: { userId: employee.userId, branchId: { in: removedBranchIds } },
+        });
+      }
+
+      await writeAudit(tx, {
+        actorId: actor.id,
+        action: "EMPLOYEE_BRANCH_ACCESS_UPDATED",
+        entityType: "User",
+        entityId: employee.userId,
+        metadata: { employeeId, addedBranchIds, removedBranchIds },
+      });
+    }
 
     await tx.employee.update({
       where: {
@@ -551,6 +676,55 @@ export async function updateEmployee(
       });
     }
 
+    // Audit: only the fields that changed (from → to). Passwords are recorded as a fact only.
+    const before = {
+      name: employee.user.name,
+      email: employee.user.email,
+      employeeCode: employee.employeeCode,
+      department: employee.department,
+      designation: employee.designation,
+      joiningDate: employee.joiningDate?.toISOString().slice(0, 10) ?? null,
+      employmentStatus: employee.employmentStatus,
+      roles: [...employee.user.roles].sort().join(", "),
+      branchId: currentBranchId,
+    };
+    const after = {
+      name,
+      email,
+      employeeCode,
+      department: data.department,
+      designation: data.designation.trim() || null,
+      joiningDate: data.joiningDate || null,
+      employmentStatus: data.employmentStatus,
+      roles: [...data.roles].sort().join(", "),
+      branchId: currentBranchId ?? data.branchId,
+    };
+    const changes = Object.fromEntries(
+      (Object.keys(before) as (keyof typeof before)[])
+        .filter((key) => String(before[key] ?? "") !== String(after[key] ?? ""))
+        .map((key) => [key, { from: before[key], to: after[key] }]),
+    );
+
+    if (Object.keys(changes).length > 0) {
+      await writeAudit(tx, {
+        actorId: actor.id,
+        action: rolesChanged ? "EMPLOYEE_ROLES_CHANGED" : "EMPLOYEE_UPDATED",
+        entityType: "User",
+        entityId: employee.userId,
+        metadata: { employeeId, changes },
+      });
+    }
+
+    if (data.password) {
+      await writeAudit(tx, {
+        actorId: actor.id,
+        action: "EMPLOYEE_PASSWORD_RESET",
+        entityType: "User",
+        entityId: employee.userId,
+        metadata: { employeeId, sessionsRevoked: true },
+      });
+    }
+
     return tx.employee.findUniqueOrThrow({
       where: {
         id: employeeId,
@@ -581,6 +755,7 @@ export async function updateEmployee(
 export async function changeEmployeeSalary(
   employeeId: string,
   data: CompensationInput,
+  actorId: string,
 ) {
   const effectiveFrom = dateOnly(data.salaryEffectiveFrom);
 
@@ -591,11 +766,24 @@ export async function changeEmployeeSalary(
       },
       select: {
         id: true,
+        userId: true,
+        user: { select: { branchId: true } },
       },
     });
 
     if (!employee) {
       throw new ApiError("NOT_FOUND", "Employee not found.", 404);
+    }
+
+    // Salary is recorded against the employee's (fixed) primary branch.
+    const branchId = employee.user.branchId;
+
+    if (!branchId) {
+      throw new ApiError(
+        "BAD_REQUEST",
+        "This employee has no primary branch, so a salary cannot be recorded.",
+        400,
+      );
     }
 
     const latest = await tx.employeeCompensation.findFirst({
@@ -632,9 +820,10 @@ export async function changeEmployeeSalary(
       });
     }
 
-    return tx.employeeCompensation.create({
+    const compensation = await tx.employeeCompensation.create({
       data: {
         employeeId,
+        branchId,
 
         monthlySalary: new Prisma.Decimal(data.monthlySalary),
 
@@ -648,12 +837,29 @@ export async function changeEmployeeSalary(
         effectiveTo: true,
       },
     });
+
+    // Audit (Activity page is admin-only, so the amounts may be shown there).
+    await writeAudit(tx, {
+      actorId,
+      action: "EMPLOYEE_SALARY_CHANGED",
+      entityType: "User",
+      entityId: employee.userId,
+      metadata: {
+        employeeId,
+        from: latest?.monthlySalary.toString() ?? null,
+        to: compensation.monthlySalary.toString(),
+        effectiveFrom: data.salaryEffectiveFrom,
+      },
+    });
+
+    return compensation;
   });
 }
 
 export async function changeEmployeeSchedule(
   employeeId: string,
   data: WorkScheduleInput,
+  actorId: string,
 ) {
   const effectiveFrom = dateOnly(data.scheduleEffectiveFrom);
 
@@ -665,6 +871,7 @@ export async function changeEmployeeSchedule(
 
       select: {
         id: true,
+        userId: true,
       },
     });
 
@@ -705,6 +912,19 @@ export async function changeEmployeeSchedule(
         },
       });
     }
+
+    await writeAudit(tx, {
+      actorId,
+      action: "EMPLOYEE_SCHEDULE_CHANGED",
+      entityType: "User",
+      entityId: employee.userId,
+      metadata: {
+        employeeId,
+        from: latest ? `${latest.startTime}-${latest.endTime}` : null,
+        to: `${data.startTime}-${data.endTime}`,
+        effectiveFrom: data.scheduleEffectiveFrom,
+      },
+    });
 
     return tx.employeeWorkSchedule.create({
       data: {

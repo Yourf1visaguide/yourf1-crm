@@ -52,6 +52,7 @@ export const AnyNull = runtime.AnyNull
 
 export const ModelName = {
   Branch: 'Branch',
+  StoredFile: 'StoredFile',
   UserBranchAccess: 'UserBranchAccess',
   User: 'User',
   Session: 'Session',
@@ -80,10 +81,13 @@ export const ModelName = {
   ClientPassport: 'ClientPassport',
   Application: 'Application',
   ApplicationCredential: 'ApplicationCredential',
+  ClientNote: 'ClientNote',
+  ClientNoteMention: 'ClientNoteMention',
   Registration: 'Registration',
   CommissionEntry: 'CommissionEntry',
   Task: 'Task',
   Notification: 'Notification',
+  NotificationRule: 'NotificationRule',
   AuditLog: 'AuditLog',
   DocumentRequirement: 'DocumentRequirement',
   ApplicationDocument: 'ApplicationDocument',
@@ -93,13 +97,15 @@ export const ModelName = {
   Expense: 'Expense',
   FinancialEntry: 'FinancialEntry',
   PostVisaTask: 'PostVisaTask',
-  WhatsAppConversation: 'WhatsAppConversation',
-  WhatsAppMessage: 'WhatsAppMessage',
+  Conversation: 'Conversation',
+  ConversationMessage: 'ConversationMessage',
   TeachingEnrollment: 'TeachingEnrollment',
   TeachingDailyRecord: 'TeachingDailyRecord',
   TeacherDailyProgress: 'TeacherDailyProgress',
   TouristPrep: 'TouristPrep',
-  BranchIntegrationEndpoint: 'BranchIntegrationEndpoint'
+  BranchIntegrationEndpoint: 'BranchIntegrationEndpoint',
+  InboundEvent: 'InboundEvent',
+  LeadSourceRef: 'LeadSourceRef'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -129,12 +135,35 @@ export const BranchScalarFieldEnum = {
   city: 'city',
   state: 'state',
   postalCode: 'postalCode',
+  gstin: 'gstin',
+  invoicePrefix: 'invoicePrefix',
+  letterheadFileId: 'letterheadFileId',
   isActive: 'isActive',
+  deactivatedAt: 'deactivatedAt',
+  deactivatedById: 'deactivatedById',
+  deactivationReason: 'deactivationReason',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
 
 export type BranchScalarFieldEnum = (typeof BranchScalarFieldEnum)[keyof typeof BranchScalarFieldEnum]
+
+
+export const StoredFileScalarFieldEnum = {
+  id: 'id',
+  driver: 'driver',
+  storageKey: 'storageKey',
+  purpose: 'purpose',
+  originalName: 'originalName',
+  mimeType: 'mimeType',
+  sizeBytes: 'sizeBytes',
+  sha256: 'sha256',
+  uploadedById: 'uploadedById',
+  attachedAt: 'attachedAt',
+  createdAt: 'createdAt'
+} as const
+
+export type StoredFileScalarFieldEnum = (typeof StoredFileScalarFieldEnum)[keyof typeof StoredFileScalarFieldEnum]
 
 
 export const UserBranchAccessScalarFieldEnum = {
@@ -227,7 +256,8 @@ export const EmployeeCompensationScalarFieldEnum = {
   employeeId: 'employeeId',
   monthlySalary: 'monthlySalary',
   effectiveFrom: 'effectiveFrom',
-  effectiveTo: 'effectiveTo'
+  effectiveTo: 'effectiveTo',
+  branchId: 'branchId'
 } as const
 
 export type EmployeeCompensationScalarFieldEnum = (typeof EmployeeCompensationScalarFieldEnum)[keyof typeof EmployeeCompensationScalarFieldEnum]
@@ -307,6 +337,7 @@ export const OfficeDailyReportScalarFieldEnum = {
   reportDate: 'reportDate',
   generalNotes: 'generalNotes',
   createdById: 'createdById',
+  branchId: 'branchId',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -340,6 +371,9 @@ export const ClientScalarFieldEnum = {
   phone: 'phone',
   normalizedPhone: 'normalizedPhone',
   alternatePhone: 'alternatePhone',
+  whatsappPhone: 'whatsappPhone',
+  whatsappUserId: 'whatsappUserId',
+  whatsappUsername: 'whatsappUsername',
   dateOfBirth: 'dateOfBirth',
   gender: 'gender',
   maritalStatus: 'maritalStatus',
@@ -364,7 +398,8 @@ export const LeadScalarFieldEnum = {
   branchId: 'branchId',
   clientId: 'clientId',
   createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
+  updatedAt: 'updatedAt',
+  previousLeadId: 'previousLeadId'
 } as const
 
 export type LeadScalarFieldEnum = (typeof LeadScalarFieldEnum)[keyof typeof LeadScalarFieldEnum]
@@ -389,6 +424,7 @@ export const LeadAssignmentScalarFieldEnum = {
   leadId: 'leadId',
   assignedToId: 'assignedToId',
   assignedById: 'assignedById',
+  source: 'source',
   assignedAt: 'assignedAt',
   endedAt: 'endedAt',
   note: 'note',
@@ -588,12 +624,45 @@ export const ApplicationCredentialScalarFieldEnum = {
   id: 'id',
   applicationId: 'applicationId',
   type: 'type',
+  label: 'label',
+  url: 'url',
+  usernameEncrypted: 'usernameEncrypted',
   valueEncrypted: 'valueEncrypted',
+  notesEncrypted: 'notesEncrypted',
+  keyVersion: 'keyVersion',
+  createdById: 'createdById',
+  updatedById: 'updatedById',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
 
 export type ApplicationCredentialScalarFieldEnum = (typeof ApplicationCredentialScalarFieldEnum)[keyof typeof ApplicationCredentialScalarFieldEnum]
+
+
+export const ClientNoteScalarFieldEnum = {
+  id: 'id',
+  clientId: 'clientId',
+  leadId: 'leadId',
+  authorId: 'authorId',
+  body: 'body',
+  followUpTaskId: 'followUpTaskId',
+  editedAt: 'editedAt',
+  deletedAt: 'deletedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ClientNoteScalarFieldEnum = (typeof ClientNoteScalarFieldEnum)[keyof typeof ClientNoteScalarFieldEnum]
+
+
+export const ClientNoteMentionScalarFieldEnum = {
+  id: 'id',
+  noteId: 'noteId',
+  userId: 'userId',
+  createdAt: 'createdAt'
+} as const
+
+export type ClientNoteMentionScalarFieldEnum = (typeof ClientNoteMentionScalarFieldEnum)[keyof typeof ClientNoteMentionScalarFieldEnum]
 
 
 export const RegistrationScalarFieldEnum = {
@@ -656,12 +725,20 @@ export const NotificationScalarFieldEnum = {
   priority: 'priority',
   surfaces: 'surfaces',
   type: 'type',
+  category: 'category',
+  section: 'section',
   title: 'title',
   message: 'message',
+  context: 'context',
+  link: 'link',
+  dueAt: 'dueAt',
+  branchId: 'branchId',
   entityType: 'entityType',
   entityId: 'entityId',
+  dedupeKey: 'dedupeKey',
   taskId: 'taskId',
   readAt: 'readAt',
+  archivedAt: 'archivedAt',
   acknowledgedAt: 'acknowledgedAt',
   resolvedAt: 'resolvedAt',
   resolvedById: 'resolvedById',
@@ -669,6 +746,22 @@ export const NotificationScalarFieldEnum = {
 } as const
 
 export type NotificationScalarFieldEnum = (typeof NotificationScalarFieldEnum)[keyof typeof NotificationScalarFieldEnum]
+
+
+export const NotificationRuleScalarFieldEnum = {
+  eventType: 'eventType',
+  enabled: 'enabled',
+  priority: 'priority',
+  category: 'category',
+  recipientRoles: 'recipientRoles',
+  includeAssignee: 'includeAssignee',
+  includeAdmins: 'includeAdmins',
+  surfaces: 'surfaces',
+  updatedAt: 'updatedAt',
+  updatedById: 'updatedById'
+} as const
+
+export type NotificationRuleScalarFieldEnum = (typeof NotificationRuleScalarFieldEnum)[keyof typeof NotificationRuleScalarFieldEnum]
 
 
 export const AuditLogScalarFieldEnum = {
@@ -835,12 +928,15 @@ export const PostVisaTaskScalarFieldEnum = {
 export type PostVisaTaskScalarFieldEnum = (typeof PostVisaTaskScalarFieldEnum)[keyof typeof PostVisaTaskScalarFieldEnum]
 
 
-export const WhatsAppConversationScalarFieldEnum = {
+export const ConversationScalarFieldEnum = {
   id: 'id',
-  contactWaId: 'contactWaId',
   contactPhone: 'contactPhone',
+  contactWaId: 'contactWaId',
+  contactWaUserId: 'contactWaUserId',
+  contactUsername: 'contactUsername',
   contactName: 'contactName',
   status: 'status',
+  lastInboundEndpointId: 'lastInboundEndpointId',
   clientId: 'clientId',
   leadId: 'leadId',
   assignedDepartment: 'assignedDepartment',
@@ -860,17 +956,21 @@ export const WhatsAppConversationScalarFieldEnum = {
   branchId: 'branchId'
 } as const
 
-export type WhatsAppConversationScalarFieldEnum = (typeof WhatsAppConversationScalarFieldEnum)[keyof typeof WhatsAppConversationScalarFieldEnum]
+export type ConversationScalarFieldEnum = (typeof ConversationScalarFieldEnum)[keyof typeof ConversationScalarFieldEnum]
 
 
-export const WhatsAppMessageScalarFieldEnum = {
+export const ConversationMessageScalarFieldEnum = {
   id: 'id',
   conversationId: 'conversationId',
+  channel: 'channel',
+  endpointId: 'endpointId',
   externalMessageId: 'externalMessageId',
   direction: 'direction',
   type: 'type',
   status: 'status',
   body: 'body',
+  details: 'details',
+  providerMediaId: 'providerMediaId',
   storageKey: 'storageKey',
   fileName: 'fileName',
   mimeType: 'mimeType',
@@ -885,11 +985,12 @@ export const WhatsAppMessageScalarFieldEnum = {
   deliveredAt: 'deliveredAt',
   readAt: 'readAt',
   failedAt: 'failedAt',
+  failureCode: 'failureCode',
   failureReason: 'failureReason',
   createdAt: 'createdAt'
 } as const
 
-export type WhatsAppMessageScalarFieldEnum = (typeof WhatsAppMessageScalarFieldEnum)[keyof typeof WhatsAppMessageScalarFieldEnum]
+export type ConversationMessageScalarFieldEnum = (typeof ConversationMessageScalarFieldEnum)[keyof typeof ConversationMessageScalarFieldEnum]
 
 
 export const TeachingEnrollmentScalarFieldEnum = {
@@ -974,11 +1075,52 @@ export const BranchIntegrationEndpointScalarFieldEnum = {
   providerAccountId: 'providerAccountId',
   credentialsEncrypted: 'credentialsEncrypted',
   isActive: 'isActive',
+  lastEventAt: 'lastEventAt',
+  lastError: 'lastError',
+  lastErrorAt: 'lastErrorAt',
+  lastSyncAt: 'lastSyncAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
 
 export type BranchIntegrationEndpointScalarFieldEnum = (typeof BranchIntegrationEndpointScalarFieldEnum)[keyof typeof BranchIntegrationEndpointScalarFieldEnum]
+
+
+export const InboundEventScalarFieldEnum = {
+  id: 'id',
+  source: 'source',
+  dedupeKey: 'dedupeKey',
+  subjectId: 'subjectId',
+  eventType: 'eventType',
+  provider: 'provider',
+  endpointId: 'endpointId',
+  branchId: 'branchId',
+  payload: 'payload',
+  payloadPurgedAt: 'payloadPurgedAt',
+  status: 'status',
+  attempts: 'attempts',
+  nextAttemptAt: 'nextAttemptAt',
+  lastError: 'lastError',
+  leadId: 'leadId',
+  messageId: 'messageId',
+  receivedAt: 'receivedAt',
+  processedAt: 'processedAt'
+} as const
+
+export type InboundEventScalarFieldEnum = (typeof InboundEventScalarFieldEnum)[keyof typeof InboundEventScalarFieldEnum]
+
+
+export const LeadSourceRefScalarFieldEnum = {
+  id: 'id',
+  leadId: 'leadId',
+  provider: 'provider',
+  endpointId: 'endpointId',
+  subjectId: 'subjectId',
+  details: 'details',
+  createdAt: 'createdAt'
+} as const
+
+export type LeadSourceRefScalarFieldEnum = (typeof LeadSourceRefScalarFieldEnum)[keyof typeof LeadSourceRefScalarFieldEnum]
 
 
 export const SortOrder = {

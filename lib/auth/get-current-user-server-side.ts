@@ -27,6 +27,7 @@ export async function getCurrentUser() {
       isActive: true,
       roles: true,
       branchId: true,
+      branch: { select: { name: true, isActive: true } },
       branchAccesses: { select: { branchId: true } },
 
       employee: {
@@ -46,5 +47,9 @@ export async function getCurrentUser() {
     return null;
   }
 
-  return user;
+  // Non-admins cannot use the app while their primary branch is inactive.
+  const branchLocked =
+    Boolean(user.branch && !user.branch.isActive) && !user.roles.includes("ADMIN");
+
+  return { ...user, branchLocked };
 }

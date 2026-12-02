@@ -7,6 +7,7 @@ import {
 import { PERMISSIONS, type Permission } from "./permissions";
 import { ROLE_PERMISSIONS } from "./role-permission-mapping";
 import { ApiError } from "@/lib/api-error";
+import { prisma } from "@/lib/prisma";
 
 export type BranchAccessActor = {
   branchId: string | null;
@@ -55,6 +56,51 @@ export function getAccessibleBranchIds(
   }
 
   return [...branchIds];
+}
+
+/**
+ * Throws unless the actor can see the branch
+ * (primary branch, extra access, or all-branch permission).
+ */
+export function assertCanAccessBranch(
+  actor: BranchAccessActor,
+  branchId: string,
+): void {
+  const accessibleIds = getAccessibleBranchIds(actor);
+
+  if (accessibleIds !== null && !accessibleIds.includes(branchId)) {
+    throw new ApiError(
+      "FORBIDDEN",
+      "You do not have access to this branch.",
+      403,
+    );
+  }
+}
+
+/**
+ * Inactive branches are read-only for everyone, admins included.
+ * Call before any create/update/delete of branch-owned data.
+ */
+export async function assertBranchWritable(
+  branchId: string,
+  db: Prisma.TransactionClient = prisma,
+): Promise<void> {
+  const branch = await db.branch.findUnique({
+    where: { id: branchId },
+    select: { isActive: true },
+  });
+
+  if (!branch) {
+    throw new ApiError("NOT_FOUND", "Branch not found.", 404);
+  }
+
+  if (!branch.isActive) {
+    throw new ApiError(
+      "BRANCH_READ_ONLY",
+      "This branch is inactive. Its data is read-only.",
+      403,
+    );
+  }
 }
 
 /**

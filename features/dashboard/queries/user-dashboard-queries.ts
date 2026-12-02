@@ -1,10 +1,15 @@
 import "server-only";
 
 import { prisma } from "@/lib/prisma";
+import type { Prisma } from "@/prisma/generated/prisma/client";
 
 type GetUserDashboardParams = {
   from: Date;
   toExclusive: Date;
+  /** Selected branch; null = all branches. */
+  branchId?: string | null;
+  /** Branches the viewer may see (null = all). Same restriction as the employee table. */
+  accessibleBranchIds?: string[] | null;
 };
 
 function calculatePercentageChange(
@@ -23,6 +28,8 @@ function calculatePercentageChange(
 export async function getUserDashboard({
   from,
   toExclusive,
+  branchId = null,
+  accessibleBranchIds = null,
 }: GetUserDashboardParams) {
   const periodDurationMs =
     toExclusive.getTime() - from.getTime();
@@ -33,6 +40,16 @@ export async function getUserDashboard({
 
   const previousToExclusive = from;
 
+  // Same rules as the employee table (employee-queries.ts), so cards and table agree:
+  // works in the selected branch (primary or additional access) AND the person's primary
+  // branch is one the viewer may see.
+  const branchWhere: Prisma.UserWhereInput = {
+    AND: [
+      branchId ? { OR: [{ branchId }, { branchAccesses: { some: { branchId } } }] } : {},
+      accessibleBranchIds === null ? {} : { branchId: { in: accessibleBranchIds } },
+    ],
+  };
+
   const [
     totalUsers,
     activeUsers,
@@ -40,22 +57,27 @@ export async function getUserDashboard({
     newUsers,
     previousPeriodNewUsers,
   ] = await prisma.$transaction([
-    prisma.user.count(),
+    prisma.user.count({
+      where: branchWhere,
+    }),
 
     prisma.user.count({
       where: {
+        ...branchWhere,
         isActive: true,
       },
     }),
 
     prisma.user.count({
       where: {
+        ...branchWhere,
         isActive: false,
       },
     }),
 
     prisma.user.count({
       where: {
+        ...branchWhere,
         createdAt: {
           gte: from,
           lt: toExclusive,
@@ -65,6 +87,7 @@ export async function getUserDashboard({
 
     prisma.user.count({
       where: {
+        ...branchWhere,
         createdAt: {
           gte: previousFrom,
           lt: previousToExclusive,

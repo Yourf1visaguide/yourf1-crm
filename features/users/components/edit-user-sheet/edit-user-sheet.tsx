@@ -35,6 +35,7 @@ export default function EditUserSheet() {
     employmentStatus: employee.employmentStatus,
     password: "",
     branchId: employee.user.branchId ?? "",
+    additionalBranchIds: employee.user.additionalBranchIds,
   };
 
   async function handleSubmit(

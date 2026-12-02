@@ -23,6 +23,11 @@ export * from './enums';
  */
 export type Branch = Prisma.BranchModel
 /**
+ * Model StoredFile
+ * 
+ */
+export type StoredFile = Prisma.StoredFileModel
+/**
  * Model UserBranchAccess
  * 
  */
@@ -163,6 +168,16 @@ export type Application = Prisma.ApplicationModel
  */
 export type ApplicationCredential = Prisma.ApplicationCredentialModel
 /**
+ * Model ClientNote
+ * 
+ */
+export type ClientNote = Prisma.ClientNoteModel
+/**
+ * Model ClientNoteMention
+ * 
+ */
+export type ClientNoteMention = Prisma.ClientNoteMentionModel
+/**
  * Model Registration
  * 
  */
@@ -182,6 +197,11 @@ export type Task = Prisma.TaskModel
  * 
  */
 export type Notification = Prisma.NotificationModel
+/**
+ * Model NotificationRule
+ * 
+ */
+export type NotificationRule = Prisma.NotificationRuleModel
 /**
  * Model AuditLog
  * 
@@ -228,15 +248,15 @@ export type FinancialEntry = Prisma.FinancialEntryModel
  */
 export type PostVisaTask = Prisma.PostVisaTaskModel
 /**
- * Model WhatsAppConversation
+ * Model Conversation
  * 
  */
-export type WhatsAppConversation = Prisma.WhatsAppConversationModel
+export type Conversation = Prisma.ConversationModel
 /**
- * Model WhatsAppMessage
+ * Model ConversationMessage
  * 
  */
-export type WhatsAppMessage = Prisma.WhatsAppMessageModel
+export type ConversationMessage = Prisma.ConversationMessageModel
 /**
  * Model TeachingEnrollment
  * 
@@ -262,3 +282,13 @@ export type TouristPrep = Prisma.TouristPrepModel
  * 
  */
 export type BranchIntegrationEndpoint = Prisma.BranchIntegrationEndpointModel
+/**
+ * Model InboundEvent
+ * 
+ */
+export type InboundEvent = Prisma.InboundEventModel
+/**
+ * Model LeadSourceRef
+ * 
+ */
+export type LeadSourceRef = Prisma.LeadSourceRefModel

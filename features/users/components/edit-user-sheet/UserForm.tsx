@@ -33,6 +33,12 @@ import {
 import { todayLocalDate } from "@/lib/utils";
 import Field from "@/components/resuable-components/form-field";
 import FormSubHeading from "@/components/resuable-components/form-subheading";
+import { useCurrentUser } from "@/hooks/use-current-user";
+import { useQuery } from "@tanstack/react-query";
+import { Lock } from "lucide-react";
+import { getAllBranches } from "@/features/branches/api/get-branches";
+import { hasPermission } from "@/lib/auth/has-permission-client";
+import { usePermission } from "@/hooks/use-permission";
 
 const inputClassName = "w-full";
 
@@ -50,7 +56,47 @@ export default function UserForm({
   error,
 }: UserFormProps) {
   const today = todayLocalDate();
-  
+
+  // Only administrators may grant the ADMIN role (also enforced on the server).
+  const { data: currentUser } = useCurrentUser();
+  const actorIsAdmin = currentUser?.roles.includes(ROLES.ADMIN) ?? false;
+  const roleOptions = Object.values(ROLES).filter(
+    (role) => actorIsAdmin || role !== ROLES.ADMIN,
+  );
+
+  // Changing roles needs EMPLOYEE_ROLE_MANAGE (the API refuses it otherwise); others see them read-only.
+  const canManageRoles = usePermission("EMPLOYEE_ROLE_MANAGE");
+
+  // Extra branch access is admin-only (BRANCH_ACCESS_MANAGE); others see it read-only.
+  const canManageAccess = currentUser
+    ? hasPermission(currentUser.roles, "BRANCH_ACCESS_MANAGE")
+    : false;
+
+  // All branches, so existing access to an inactive branch still shows.
+  const {
+    data: allBranches = [],
+    isLoading: isBranchesLoading,
+    isError: isBranchesError,
+  } = useQuery({
+    queryKey: ["branches", "all"],
+    queryFn: getAllBranches,
+    staleTime: 60 * 1000,
+    retry: false,
+  });
+
+  const primaryBranch = allBranches.find((branch) => branch.id === employee.branchId);
+
+  // New picks must be active; an inactive branch stays listed only if already assigned.
+  const extraBranchOptions = allBranches
+    .filter(
+      (branch) =>
+        branch.id !== employee.branchId &&
+        (branch.isActive || employee.additionalBranchIds.includes(branch.id)),
+    )
+    .map((branch) => ({
+      value: branch.id,
+      label: `${branch.name} (${branch.branchCode})${branch.isActive ? "" : " · inactive"}`,
+    }));
 
   const form = useForm<EditEmployeeFormValues>({
     resolver: zodResolver(editEmployeeFormSchema),
@@ -64,6 +110,7 @@ export default function UserForm({
       joiningDate: employee.joiningDate,
       employmentStatus: employee.employmentStatus,
       branchId: employee.branchId,
+      additionalBranchIds: employee.additionalBranchIds,
     },
   });
 
@@ -79,6 +126,7 @@ export default function UserForm({
     return errors[name]?.message;
   }
   const anchor = useComboboxAnchor();
+  const branchAnchor = useComboboxAnchor();
 
   return (
     <form
@@ -171,9 +219,10 @@ export default function UserForm({
                   <Combobox
                     multiple
                     autoHighlight
-                    items={Object.values(ROLES)}
+                    items={roleOptions}
                     value={field.value}
                     onValueChange={field.onChange}
+                    disabled={isDisabled || !canManageRoles}
                   >
                     <ComboboxChips ref={anchor} className="w-full">
                       <ComboboxValue>
@@ -244,6 +293,93 @@ export default function UserForm({
               </select>
             </Field>
           </div>
+        </section>
+
+        <Separator />
+
+        {/* Branch access */}
+        <section className="space-y-4">
+          <FormSubHeading
+            title="Branch access"
+            description="The primary branch is fixed. Extra branches let this employee view and work there too."
+          />
+
+          <div className="grid gap-4 sm:grid-cols-2">
+            <Field label="Primary branch">
+              <div className="flex h-9 items-center gap-2 rounded-md border bg-muted/40 px-3 text-sm text-muted-foreground">
+                <Lock className="size-3.5 shrink-0" />
+                <span className="truncate">
+                  {primaryBranch
+                    ? `${primaryBranch.name} (${primaryBranch.branchCode})`
+                    : isBranchesLoading
+                      ? "Loading..."
+                      : "Not assigned"}
+                </span>
+              </div>
+            </Field>
+
+            <Controller
+              name="additionalBranchIds"
+              control={form.control}
+              render={({ field }) => {
+                const selected = allBranches.filter((branch) =>
+                  field.value?.includes(branch.id),
+                );
+                const fieldDisabled =
+                  isDisabled || !canManageAccess || isBranchesLoading || isBranchesError;
+
+                return (
+                  <Field label="Extra branches" error={fieldError("additionalBranchIds")}>
+                    <Combobox
+                      multiple
+                      autoHighlight
+                      items={extraBranchOptions}
+                      value={field.value ?? []}
+                      onValueChange={field.onChange}
+                      disabled={fieldDisabled}
+                    >
+                      <ComboboxChips ref={branchAnchor} className="w-full">
+                        <ComboboxValue>
+                          {() => (
+                            <>
+                              {selected.map((branch) => (
+                                <ComboboxChip key={branch.id}>{branch.name}</ComboboxChip>
+                              ))}
+                              <ComboboxChipsInput
+                                placeholder={selected.length ? "" : "No extra branches"}
+                                disabled={fieldDisabled}
+                              />
+                            </>
+                          )}
+                        </ComboboxValue>
+                      </ComboboxChips>
+
+                      <ComboboxContent anchor={branchAnchor}>
+                        <ComboboxEmpty>No other branches.</ComboboxEmpty>
+                        <ComboboxList>
+                          {(item) => (
+                            <ComboboxItem key={item.value} value={item.value}>
+                              {item.label}
+                            </ComboboxItem>
+                          )}
+                        </ComboboxList>
+                      </ComboboxContent>
+                    </Combobox>
+
+                    <p className="text-xs text-muted-foreground">
+                      {canManageAccess
+                        ? "Records they create stay in the branch where they were created."
+                        : "Only an administrator can change branch access."}
+                    </p>
+                  </Field>
+                );
+              }}
+            />
+          </div>
+
+          {isBranchesError && (
+            <p className="text-sm text-destructive">Unable to load branches. Please refresh and try again.</p>
+          )}
         </section>
 
         <Separator />

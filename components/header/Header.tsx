@@ -1,5 +1,6 @@
 import React, { Suspense } from "react";
-import { Bell, Search } from "lucide-react";
+import { Search } from "lucide-react";
+import { NotificationBell } from "@/features/notifications/components/notification-bell";
 
 import DateFilter from "./DateFilter";
 import BranchSelector from "./BranchSelector";
@@ -43,13 +44,8 @@ function Header({ user }: HeaderProps) {
             <Search className="size-5" />
           </Button>
 
-          <Button
-            variant="outline"
-            size="icon-lg"
-            aria-label="Notifications"
-          >
-            <Bell className="size-5" />
-          </Button>
+          {/* Unread count, "new" dot and the notification dropdown. */}
+          <NotificationBell />
 
           <ModeToggle />
 
