@@ -8,6 +8,7 @@ import { format, isPast } from "date-fns";
 import { type DataTableFeatures } from "@/components/table/data-table-features";
 import { Badge } from "@/components/ui/badge";
 import { enumLabel, statusVariant } from "@/features/clients/components/leads-columns";
+import { LeadSourceBadge } from "@/features/clients/components/lead-source-badge";
 
 import type { LeadWorkItem, PersonRef } from "../types";
 import { APPLICATION_STATUS_LABEL, CALL_OUTCOMES, leadStatusLabel, type LeadWorkView } from "../views";
@@ -89,7 +90,7 @@ export function leadWorkColumns(view: LeadWorkView, seesAll: boolean, onAction: 
   });
   const source = columnHelper.accessor("source", {
     header: ({ column }) => <SortHeader label="Source" column={column} />,
-    cell: ({ row }) => <span className="whitespace-nowrap text-sm">{enumLabel(row.original.source)}</span>,
+    cell: ({ row }) => <LeadSourceBadge source={row.original.source} />,
   });
   const created = columnHelper.accessor("createdAt", {
     header: ({ column }) => <SortHeader label="Created" column={column} />,

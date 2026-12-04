@@ -9,6 +9,7 @@ import { type DataTableFeatures } from "@/components/table/data-table-features";
 import { Badge } from "@/components/ui/badge";
 import { ClientAssignActions } from "@/features/lead-work/components/client-assign-actions";
 import { leadStatusLabel } from "@/features/lead-work/views";
+import { LeadSourceBadge } from "./lead-source-badge";
 import type { LeadListItem } from "../schemas/lead-list-schema";
 
 const columnHelper = createColumnHelper<DataTableFeatures, LeadListItem>();
@@ -100,7 +101,7 @@ export const leadsColumns = columnHelper.columns([
         Source <ArrowUpDown className="ml-2 size-4" />
       </button>
     ),
-    cell: ({ row }) => <span className="whitespace-nowrap text-sm">{enumLabel(row.original.source)}</span>,
+    cell: ({ row }) => <LeadSourceBadge source={row.original.source} />,
   }),
   columnHelper.accessor("createdAt", {
     header: ({ column }) => (

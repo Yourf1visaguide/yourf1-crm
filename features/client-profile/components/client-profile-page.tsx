@@ -27,6 +27,7 @@ import type { ProfileLead } from "../types";
 import { Eyebrow } from "./field-controls";
 import { NotesPanel } from "./notes-panel";
 import { ProfileHeader, currentStatus } from "./profile-header";
+import { leadSourceLabel } from "@/features/clients/components/lead-source-badge";
 import { LockedSection, ProfileSection, SectionCard } from "./profile-section";
 import { TimelinePanel } from "./timeline-panel";
 
@@ -261,7 +262,7 @@ function Overview({ data, lead }: { data: ProfileResponse; lead: ProfileLead }) 
                 <span className="min-w-0">
                   <span className="block truncate font-mono text-xs">{item.leadCode}</span>
                   <span className="text-xs text-muted-foreground">
-                    {enumLabel(item.source)} · {new Date(item.createdAt).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}
+                    {leadSourceLabel(item.source)} · {new Date(item.createdAt).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}
                   </span>
                 </span>
                 <span className="shrink-0 text-xs">{index === 0 ? <span className="font-medium">{currentStatus(item).label}</span> : currentStatus(item).label}</span>
