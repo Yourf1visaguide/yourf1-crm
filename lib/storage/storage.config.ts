@@ -27,7 +27,13 @@ export const storageConfig = {
   driver: readDriver(),
 
   local: {
-    /** Outside public/: files are only reachable through /api/files/[id]. */
-    rootDir: path.resolve(process.env.STORAGE_LOCAL_DIR ?? path.join(process.cwd(), "storage", "uploads")),
+    /**
+     * Outside public/: files are only reachable through /api/files/[id].
+     * turbopackIgnore: this is a runtime folder, not source code. Without it the build traces
+     * (and ships) the whole project into the server bundle.
+     */
+    rootDir: path.resolve(
+      /*turbopackIgnore: true*/ process.env.STORAGE_LOCAL_DIR ?? path.join(/*turbopackIgnore: true*/ process.cwd(), "storage", "uploads"),
+    ),
   },
 } as const;
