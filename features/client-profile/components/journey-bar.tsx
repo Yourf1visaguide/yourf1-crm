@@ -15,15 +15,14 @@ const STAGES = ["Enquiry", "Telecalling", "Counselling", "Converted", "Filing", 
 
 const TELECALLING = ["TELECALLERASSIGNED", "NOT_PICKED", "INTERESTED", "JUST_INFO", "NOT_INTERESTED"];
 const COUNSELLING = ["COUNSELORASSIGNED", "COUNSELLING"];
-const FILING = ["IN_PROGRESS", "READY_FOR_SUBMISSION", "SUBMITTED"];
 const DECIDED = ["VISA_STAMPED", "DENIED", "CANCELLED"];
 
 export function journeyStage(lead: ProfileLead): { index: number; closed: string | null } {
   const app = lead.application?.status ?? null;
   if (lead.status === "CONVERTED") {
     if (app && DECIDED.includes(app)) return { index: 5, closed: null };
-    if (app && FILING.includes(app)) return { index: 4, closed: null };
-    return { index: 3, closed: null };
+    // Converting is a finished step: the file is now with Filing (from Intake onwards).
+    return { index: 4, closed: null };
   }
   if (lead.status === "REJECTED" || lead.status === "COLD") {
     // Stopped after counselling started, or during calling.

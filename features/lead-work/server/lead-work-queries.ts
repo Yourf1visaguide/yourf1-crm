@@ -41,6 +41,12 @@ export async function listLeadWork(query: LeadWorkListQuery, scope: LeadWorkScop
           take: 1,
           select: { id: true, promisedAt: true, status: true },
         },
+        callTasks: {
+          where: { type: "LEAD_CALLBACK", status: { in: ["OPEN", "IN_PROGRESS"] } },
+          orderBy: { dueAt: "asc" },
+          take: 1,
+          select: { dueAt: true },
+        },
       },
       orderBy: [getOrderBy(query.sortBy, query.sortOrder), { id: "asc" }],
       skip: (query.page - 1) * query.limit,
@@ -70,6 +76,7 @@ export async function listLeadWork(query: LeadWorkListQuery, scope: LeadWorkScop
       counsellor: person("COUNSELLING"),
       lastCall: call ? { outcome: call.outcome, at: call.attemptedAt.toISOString() } : null,
       openVisit: visit ? { id: visit.id, promisedAt: visit.promisedAt.toISOString(), status: visit.status } : null,
+      callbackAt: lead.callTasks[0]?.dueAt?.toISOString() ?? null,
       convertedAt: lead.registration?.registeredAt.toISOString() ?? null,
     };
   });

@@ -64,6 +64,7 @@ export async function getOfficeReports(query: OfficeReportListQuery, branchId: s
       select: {
         id: true,
         reportDate: true,
+        session: true,
         generalNotes: true,
         createdAt: true,
 
@@ -83,8 +84,10 @@ export async function getOfficeReports(query: OfficeReportListQuery, branchId: s
       },
       },
 
+      // Same day: evening after morning.
       orderBy: [
         orderBy,
+        { session: "desc" },
         {
           id: "asc",
         },
@@ -106,6 +109,8 @@ export async function getOfficeReports(query: OfficeReportListQuery, branchId: s
     reportDate: dateToInputValue(
       report.reportDate,
     ),
+
+    session: report.session,
 
     generalNotes: report.generalNotes,
 

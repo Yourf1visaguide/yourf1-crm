@@ -1,5 +1,6 @@
 "use client";
 
+import * as React from "react";
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import {
@@ -15,9 +16,11 @@ import {
 } from "@/prisma/generated/prisma/enums";
 
 import {
+  SESSION_LABEL,
   createOfficeReportSchema,
   type CreateOfficeReportInput,
 } from "@/features/office-reports/schemas/office-reports-schema";
+import type { OfficeIssueItem } from "@/features/office-reports/types";
 
 import {
   OFFICE_REPORT_CHECKLIST,
@@ -36,7 +39,28 @@ type OfficeReportFormProps = {
   onCancel?: () => void;
   disabled?: boolean;
   error?: string;
+  // Start values (evening: the morning answers; correction: the report itself).
+  defaultValues: CreateOfficeReportInput;
+  // Problems still open from earlier reports, by checklist item.
+  carriedIssues?: Map<string, OfficeIssueItem>;
+  submitLabel?: string;
+  footerText?: string;
 };
+
+/** Empty checklist (every item "not checked") for the given session. */
+export function emptyOfficeReport(session: CreateOfficeReportInput["session"]): CreateOfficeReportInput {
+  return {
+    session,
+    generalNotes: "",
+    checks: OFFICE_REPORT_CHECKLIST.map((item) => ({
+      itemKey: item.key,
+      status: OFFICEREPORTCHECKSTATUS.NOT_CHECKED,
+      issueNote: "",
+      actionTaken: "",
+      followUpRequired: false,
+    })),
+  };
+}
 
 const STATUS_OPTIONS = [
   {
@@ -76,28 +100,26 @@ export default function OfficeReportForm({
   onCancel,
   disabled = false,
   error,
+  defaultValues,
+  carriedIssues,
+  submitLabel = "Submit report",
+  footerText = "You can correct this report until the end of today.",
 }: OfficeReportFormProps) {
   const form = useForm<CreateOfficeReportInput>({
     resolver: zodResolver(createOfficeReportSchema),
-    defaultValues: {
-      generalNotes: "",
-      checks: OFFICE_REPORT_CHECKLIST.map((item) => ({
-        itemKey: item.key,
-        status: OFFICEREPORTCHECKSTATUS.NOT_CHECKED,
-        issueNote: "",
-        actionTaken: "",
-        followUpRequired: false,
-      })),
-    },
+    defaultValues,
   });
+  // Scroll back to the message at the top when something is missing.
+  const scrollRef = React.useRef<HTMLDivElement>(null);
 
   const {
     control,
     register,
     handleSubmit,
     watch,
-    formState: { errors, isSubmitting },
+    formState: { errors, isSubmitting, isSubmitted },
   } = form;
+  const checksError = errors.checks?.message ?? errors.checks?.root?.message;
 
   const isDisabled = disabled || isSubmitting;
   const checks = watch("checks");
@@ -124,10 +146,10 @@ export default function OfficeReportForm({
       : 0;
   return (
     <form
-      onSubmit={handleSubmit(onSubmit)}
+      onSubmit={handleSubmit(onSubmit, () => scrollRef.current?.scrollTo({ top: 0, behavior: "smooth" }))}
       className="flex min-h-0 flex-1 flex-col overflow-hidden"
     >
-      <div className="flex-1 space-y-7 overflow-y-auto px-6 py-6">
+      <div ref={scrollRef} className="flex-1 space-y-7 overflow-y-auto px-6 py-6">
         {/* Header summary */}
         <section className="space-y-4">
           
@@ -162,12 +184,19 @@ export default function OfficeReportForm({
           </div>
         </section>
 
-        {errors.checks?.message && (
+        {checksError && (
           <p
             role="alert"
-            className="text-sm text-destructive"
+            className="rounded-md border border-destructive/30 bg-destructive/5 p-3 text-sm text-destructive"
           >
-            {errors.checks.message}
+            {checksError}
+          </p>
+        )}
+
+        {carriedIssues && carriedIssues.size > 0 && (
+          <p className="rounded-md border border-amber-500/30 bg-amber-500/5 p-3 text-sm text-amber-800 dark:text-amber-300">
+            {carriedIssues.size} problem{carriedIssues.size === 1 ? " is" : "s are"} still open from earlier reports. Mark each one
+            OK if it is fixed now, or keep it as an Issue.
           </p>
         )}
 
@@ -205,11 +234,14 @@ export default function OfficeReportForm({
 
                     const checkErrors =
                       errors.checks?.[index];
+                    // After a submit attempt, point at the items that still need an answer.
+                    const missing = isSubmitted && status === OFFICEREPORTCHECKSTATUS.NOT_CHECKED;
+                    const carried = carriedIssues?.get(item.key);
 
                     return (
                       <div
                         key={item.key}
-                        className="p-4"
+                        className={missing ? "bg-destructive/5 p-4" : "p-4"}
                       >
                         {/* Main row */}
                         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
@@ -218,9 +250,14 @@ export default function OfficeReportForm({
                               {item.label}
                             </p>
 
-                            <p className="mt-1 text-xs text-muted-foreground">
-                              Item {index + 1}
+                            <p className={missing ? "mt-1 text-xs font-medium text-destructive" : "mt-1 text-xs text-muted-foreground"}>
+                              {missing ? "Not checked yet" : `Item ${index + 1}`}
                             </p>
+                            {carried && (
+                              <p className="mt-1 text-xs text-amber-700 dark:text-amber-400">
+                                Open since {carried.openedOn.reportDate} ({SESSION_LABEL[carried.openedOn.session].toLowerCase()}): {carried.note}
+                              </p>
+                            )}
                           </div>
 
                           <Controller
@@ -404,7 +441,7 @@ export default function OfficeReportForm({
       {/* Footer */}
       <div className="flex items-center justify-between gap-3 border-t bg-background px-6 py-4">
         <p className="hidden text-xs text-muted-foreground sm:block">
-          Once created, this report is recorded as final.
+          {footerText}
         </p>
 
         <div className="ml-auto flex items-center gap-3">
@@ -422,8 +459,8 @@ export default function OfficeReportForm({
             disabled={isDisabled}
           >
             {isDisabled
-              ? "Creating report..."
-              : "Create report"}
+              ? "Saving..."
+              : submitLabel}
           </Button>
         </div>
       </div>

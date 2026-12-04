@@ -10,7 +10,7 @@ import { Badge } from "@/components/ui/badge";
 import { enumLabel, statusVariant } from "@/features/clients/components/leads-columns";
 
 import type { LeadWorkItem, PersonRef } from "../types";
-import { APPLICATION_STATUS_LABEL, CALL_OUTCOMES, type LeadWorkView } from "../views";
+import { APPLICATION_STATUS_LABEL, CALL_OUTCOMES, leadStatusLabel, type LeadWorkView } from "../views";
 import type { ActionKind } from "./lead-action-dialogs";
 import { LeadRowActions } from "./lead-row-actions";
 
@@ -73,7 +73,7 @@ export function leadWorkColumns(view: LeadWorkView, seesAll: boolean, onAction: 
   });
   const status = columnHelper.accessor("status", {
     header: ({ column }) => <SortHeader label="Status" column={column} />,
-    cell: ({ row }) => <Badge variant={statusVariant(row.original.status)}>{enumLabel(row.original.status)}</Badge>,
+    cell: ({ row }) => <Badge variant={statusVariant(row.original.status)}>{leadStatusLabel(row.original.status)}</Badge>,
   });
   const telecaller = columnHelper.accessor((row) => row.telecaller?.name ?? "", {
     id: "telecaller",
@@ -99,15 +99,30 @@ export function leadWorkColumns(view: LeadWorkView, seesAll: boolean, onAction: 
     id: "lastCall",
     header: "Last call",
     enableSorting: false,
-    cell: ({ row }) =>
-      row.original.lastCall ? (
+    cell: ({ row }) => {
+      const callback = row.original.callbackAt;
+      // A promised call back is what matters next: shown in place of the last call's time.
+      if (callback) {
+        const overdue = isPast(new Date(callback));
+        return (
+          <div className="space-y-0.5 whitespace-nowrap">
+            <p className="text-sm">Call back</p>
+            <p className={overdue ? "text-xs font-medium text-red-600 dark:text-red-400" : "text-xs text-muted-foreground"}>
+              {overdue ? "Overdue · " : ""}
+              {format(new Date(callback), "dd MMM, hh:mm a")}
+            </p>
+          </div>
+        );
+      }
+      return row.original.lastCall ? (
         <div className="space-y-0.5 whitespace-nowrap">
           <p className="text-sm">{callLabel(row.original.lastCall.outcome)}</p>
           <p className="text-xs text-muted-foreground">{format(new Date(row.original.lastCall.at), "dd MMM, hh:mm a")}</p>
         </div>
       ) : (
         <span className="text-sm text-muted-foreground">No calls yet</span>
-      ),
+      );
+    },
   });
   const visit = columnHelper.accessor((row) => row.openVisit?.promisedAt ?? "", {
     id: "visit",

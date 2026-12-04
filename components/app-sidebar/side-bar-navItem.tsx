@@ -5,6 +5,7 @@ import { cn } from "cn";
 import { SidebarMenuBadge, SidebarMenuButton, SidebarMenuItem } from "@/components/ui/sidebar";
 
 import { isRouteActive, type NavItem } from "./nav-config";
+import { NavLinkIcon } from "./nav-link-icon";
 
 export default function SidebarNavItem({ item, count = 0 }: { item: NavItem; count?: number }) {
   const pathname = usePathname();
@@ -36,7 +37,7 @@ export default function SidebarNavItem({ item, count = 0 }: { item: NavItem; cou
         className={cn("mt-1 h-10 rounded-lg font-semibold hover:bg-accent", active && "bg-secondary")}
       >
         {active && <span className="absolute bottom-2 left-0 top-2.5 w-[3px] rounded-r-full bg-primary" />}
-        <Icon className="size-[18px]" strokeWidth={1.8} />
+        <NavLinkIcon icon={Icon} className="size-[18px]" />
         <span>{item.title}</span>
       </SidebarMenuButton>
 
@@ -48,7 +49,11 @@ export default function SidebarNavItem({ item, count = 0 }: { item: NavItem; cou
 
 export function CountBadge({ count }: { count: number }) {
   return (
-    <SidebarMenuBadge className="mt-1 rounded-md bg-primary text-primary-foreground" aria-label={`${count} new`}>
+    // The base badge switches its text colour on hover / active; keep it readable on the primary fill.
+    <SidebarMenuBadge
+      className="mt-1 rounded-md bg-primary text-primary-foreground peer-hover/menu-button:text-primary-foreground peer-data-active/menu-button:text-primary-foreground"
+      aria-label={`${count} new`}
+    >
       {count > 99 ? "99+" : count}
     </SidebarMenuBadge>
   );

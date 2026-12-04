@@ -23,7 +23,13 @@ const visitTime = z.iso.datetime({ offset: true });
 
 /** Every action on a lead goes through one endpoint; the server checks who may do which. */
 export const leadActionSchema = z.discriminatedUnion("type", [
-  z.object({ type: z.literal("log_call"), outcome: callOutcome, note }),
+  // callbackAt: required for "Call back later", optional "try again at" for "Not picked".
+  z
+    .object({ type: z.literal("log_call"), outcome: callOutcome, note, callbackAt: visitTime.optional() })
+    .refine((value) => value.outcome !== "CALLBACK_REQUESTED" || Boolean(value.callbackAt), {
+      message: "Pick when to call back.",
+      path: ["callbackAt"],
+    }),
   z.object({ type: z.literal("schedule_visit"), promisedAt: visitTime, note }),
   z.object({
     type: z.literal("update_visit"),

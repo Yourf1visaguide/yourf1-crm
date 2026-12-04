@@ -15,7 +15,8 @@ type UsersPageProps = {
 export default async function UsersPage({ searchParams }: UsersPageProps) {
   const params = await searchParams;
 
-  const { from, to } = resolveDateRange(params);
+  // The staff list opens on "All time" (cards and table use the same range).
+  const { from, to } = resolveDateRange(params, "all");
 
   return (
     <div>

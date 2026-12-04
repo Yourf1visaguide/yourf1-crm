@@ -22,36 +22,30 @@ export async function GET(request: NextRequest) {
         ? ROLES.TELECALLER
         : ROLES.COUNSELOR;
 
-    const eligibleRoleWhere = {
-      OR: [
-        { roles: { has: ROLES.ADMIN } },
-        {
-          roles: { has: role },
-          employee: { is: { employmentStatus: "ACTIVE" as const } },
-        },
-      ],
-    };
+    // Same rule as createLead(): an active telecaller/counsellor who works in the branch, or any
+    // administrator (administrators work in every branch).
+    const worksInBranch = branchContext.branchId
+      ? {
+          OR: [
+            { branchId: branchContext.branchId },
+            { branchAccesses: { some: { branchId: branchContext.branchId } } },
+          ],
+        }
+      : {};
 
     const users = await prisma.user.findMany({
       where: {
         isActive: true,
-        ...(branchContext.branchId
-          ? {
-              AND: [
-                {
-                  OR: [
-                    { branchId: branchContext.branchId },
-                    {
-                      branchAccesses: {
-                        some: { branchId: branchContext.branchId },
-                      },
-                    },
-                  ],
-                },
-                eligibleRoleWhere,
-              ],
-            }
-          : eligibleRoleWhere),
+        OR: [
+          { roles: { has: ROLES.ADMIN } },
+          {
+            AND: [
+              { roles: { has: role } },
+              { employee: { is: { employmentStatus: "ACTIVE" as const } } },
+              worksInBranch,
+            ],
+          },
+        ],
       },
       select: {
         id: true,

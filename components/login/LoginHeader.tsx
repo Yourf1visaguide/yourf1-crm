@@ -5,7 +5,7 @@ function LoginHeader() {
   return (
     <header className=" pb-36  z-50 relative">
        <div className=" aspect-square relative h-[37.5px] w-[150px]">
-        <Image src="/images/crm/logo.png" alt="Your F1 Visa Guide Logo" fill/>
+        <Image src="/images/crm/logo.png" alt="Your F1 Visa Guide Logo" fill sizes="150px" priority />
        </div>
       <div className="flex items-center pt-12 justify-center flex-col max-w-3xl mx-auto ">
         <h1 className="md:text-5xl/tight text-4xl/tight pb-6 text-center font-semibold  tracking-wide ">

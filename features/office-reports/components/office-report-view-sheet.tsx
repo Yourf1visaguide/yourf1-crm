@@ -45,8 +45,10 @@ import {
   OFFICEREPORTCHECKSTATUS,
 } from "@/prisma/generated/prisma/enums";
 
-import type {
-  OfficeReportCheck,
+import {
+  SESSION_LABEL,
+  type OfficeReport,
+  type OfficeReportCheck,
 } from "../schemas/office-reports-schema";
 
 import {
@@ -137,6 +139,27 @@ function DetailRow({
   );
 }
 
+/** Fixed (how, by whom, when) or still open, for a problem in this report. */
+function IssueOutcome({ outcome }: { outcome: NonNullable<OfficeReport["issues"]>[string] | undefined }) {
+  if (!outcome) return null;
+  if (outcome.status === "OPEN") {
+    return (
+      <div className="rounded-lg border border-amber-500/30 bg-amber-500/5 p-3 text-sm text-amber-800 dark:text-amber-300">
+        Still open: it carries into the next reports until it is fixed.
+      </div>
+    );
+  }
+  return (
+    <div className="rounded-lg border border-emerald-500/30 bg-emerald-500/5 p-3">
+      <p className="text-xs font-semibold uppercase tracking-wide text-emerald-700 dark:text-emerald-400">Fixed</p>
+      <p className="mt-1.5 text-sm leading-6">{outcome.resolvedNote ?? "Marked OK in a later report."}</p>
+      <p className="mt-1 text-xs text-muted-foreground">
+        {[outcome.resolvedBy, outcome.resolvedAt ? format(new Date(outcome.resolvedAt), "d MMM yyyy, h:mm a") : null].filter(Boolean).join(" · ")}
+      </p>
+    </div>
+  );
+}
+
 export default function OfficeReportViewSheet() {
   const {
     isOpen,
@@ -188,17 +211,17 @@ export default function OfficeReportViewSheet() {
 
             <div className="min-w-0">
               <SheetTitle className="text-lg">
-                Office Report
+                {officeReport ? `${SESSION_LABEL[officeReport.session]} office report` : "Office Report"}
               </SheetTitle>
 
               <SheetDescription className="mt-1">
                 {officeReport
-                  ? format(
+                  ? `${format(
                       dateStringToLocalDate(
                         officeReport.reportDate,
                       ),
                       "EEEE, dd MMMM yyyy",
-                    )
+                    )}${officeReport.editedAt ? ` · corrected by ${officeReport.editedBy?.name ?? "someone"} at ${format(new Date(officeReport.editedAt), "h:mm a")}` : ""}`
                   : "Viewing report details"}
               </SheetDescription>
             </div>
@@ -226,7 +249,7 @@ export default function OfficeReportViewSheet() {
                 </h3>
 
                 <p className="mt-1.5 text-sm leading-6 text-muted-foreground">
-                  We couldn't retrieve this office report.
+                  We couldn&apos;t retrieve this office report.
                   Please close the panel and try again.
                 </p>
               </div>
@@ -491,6 +514,9 @@ export default function OfficeReportViewSheet() {
                                         Follow-up required
                                       </div>
                                     )}
+
+                                    {/* What happened to this problem afterwards. */}
+                                    <IssueOutcome outcome={officeReport.issues?.[check.itemKey]} />
                                   </div>
                                 )}
                               </div>

@@ -103,6 +103,22 @@ export const OFFICEREPORTCHECKSTATUS = {
 export type OFFICEREPORTCHECKSTATUS = (typeof OFFICEREPORTCHECKSTATUS)[keyof typeof OFFICEREPORTCHECKSTATUS]
 
 
+export const OfficeReportSession = {
+  MORNING: 'MORNING',
+  EVENING: 'EVENING'
+} as const
+
+export type OfficeReportSession = (typeof OfficeReportSession)[keyof typeof OfficeReportSession]
+
+
+export const OfficeIssueStatus = {
+  OPEN: 'OPEN',
+  RESOLVED: 'RESOLVED'
+} as const
+
+export type OfficeIssueStatus = (typeof OfficeIssueStatus)[keyof typeof OfficeIssueStatus]
+
+
 export const Country = {
   INDIA: 'INDIA',
   UNITED_STATES: 'UNITED_STATES',
@@ -404,7 +420,9 @@ export const TaskType = {
   TEACHING_URGENT_PREP: 'TEACHING_URGENT_PREP',
   PAYMENT_COLLECTION: 'PAYMENT_COLLECTION',
   TEACHING_PARENT_CONTACT: 'TEACHING_PARENT_CONTACT',
-  OTHER: 'OTHER'
+  OTHER: 'OTHER',
+  LEAD_CALLBACK: 'LEAD_CALLBACK',
+  VISIT_CONFIRMATION: 'VISIT_CONFIRMATION'
 } as const
 
 export type TaskType = (typeof TaskType)[keyof typeof TaskType]

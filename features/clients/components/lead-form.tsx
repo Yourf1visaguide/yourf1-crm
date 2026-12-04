@@ -51,7 +51,8 @@ type LeadFormProps = {
   onSubmit: (values: CreateLeadInput) => void;
   onCancel?: () => void;
   disabled?: boolean;
-  error?: string;
+  // Text, or text with a link (e.g. "open the existing client").
+  error?: React.ReactNode;
 };
 
 const applicationOptions = [
@@ -334,6 +335,13 @@ export default function LeadForm({
   const lookupError =
     assigneesError || (branchesReady && branches.length === 0);
 
+  // Who can take the lead in the chosen branch (empty state instead of a silent empty list).
+  const assigneeWord = assignmentType === LeadAssignmentType.TELECALLING ? "telecaller" : "counsellor";
+  const assigneeTitle = assigneeWord === "telecaller" ? "Telecaller" : "Counsellor";
+  const noAssignees =
+    Boolean(branchId) && !assigneesLoading && !assigneesError && (assignees?.length ?? 0) === 0;
+  const pending = disabled || isSubmitting;
+
   return (
     <form
       onSubmit={handleSubmit(onSubmit)}
@@ -471,10 +479,18 @@ export default function LeadForm({
                     <Select
                       value={field.value}
                       onValueChange={field.onChange}
-                      disabled={isDisabled}
+                      disabled={isDisabled || !branchId || noAssignees}
                     >
                       <SelectTrigger className="w-full">
-                        <SelectValue placeholder="Select counselor or admin">
+                        <SelectValue
+                          placeholder={
+                            !branchId
+                              ? "Choose a branch first"
+                              : noAssignees
+                                ? `No ${assigneeWord}s in this branch`
+                                : `Select ${assigneeWord} or admin`
+                          }
+                        >
                           {
                             assignees?.find(
                               (person) => person.id === field.value,
@@ -491,7 +507,7 @@ export default function LeadForm({
                               ? " — Admin"
                               : person.employee?.designation
                                 ? ` — ${person.employee.designation}`
-                                : " — Counselor";
+                                : ` — ${assigneeTitle}`;
                           })()}
                         </SelectValue>
                       </SelectTrigger>
@@ -505,13 +521,18 @@ export default function LeadForm({
                               ? " — Admin"
                               : person.employee?.designation
                                 ? ` — ${person.employee.designation}`
-                                : " — Counselor"}
+                                : ` — ${assigneeTitle}`}
                           </SelectItem>
                         ))}
                       </SelectContent>
                     </Select>
                   )}
                 />
+                {noAssignees && (
+                  <p className="mt-1.5 text-xs text-muted-foreground">
+                    Nobody in this branch can take the lead yet. Add a {assigneeWord} to this branch in Users, or choose another branch.
+                  </p>
+                )}
               </Field>
 
               <div className="sm:col-span-2">
@@ -1232,9 +1253,10 @@ export default function LeadForm({
       </div>
 
       <div className="flex items-center justify-between gap-3 border-t bg-background px-5 py-3 sm:px-6">
-        <p className="hidden max-w-sm text-xs leading-5 text-muted-foreground sm:block">
-          Only essential intake information is required. The same client profile
-          can be completed later.
+        <p className={noAssignees ? "max-w-sm text-xs leading-5 text-amber-700 dark:text-amber-400" : "hidden max-w-sm text-xs leading-5 text-muted-foreground sm:block"}>
+          {noAssignees
+            ? `This branch has no ${assigneeWord} to assign the lead to.`
+            : "Only essential intake information is required. The same client profile can be completed later."}
         </p>
 
         <div className="ml-auto flex items-center gap-3">
@@ -1247,8 +1269,8 @@ export default function LeadForm({
             Cancel
           </Button>
 
-          <Button type="submit" disabled={isDisabled}>
-            {isDisabled ? "Creating lead..." : "Create lead"}
+          <Button type="submit" disabled={isDisabled || noAssignees}>
+            {pending ? "Creating lead..." : "Create lead"}
           </Button>
         </div>
       </div>

@@ -59,6 +59,7 @@ model Branch {
   notifications         Notification[]
   tasks                 Task[]
   officeReports         OfficeDailyReport[]
+  officeIssues          OfficeIssue[]
   employeeCompensations EmployeeCompensation[]
   teachingEnrollments   TeachingEnrollment[]
   employeeAttendance    EmployeeAttendance[]
@@ -174,6 +175,8 @@ model User {
   branchesDeactivated Branch[] @relation("BranchDeactivatedBy")
   filesUploaded StoredFile[] @relation("StoredFileUploadedBy")
   officeReportsCreated OfficeDailyReport[] @relation("OfficeReportCreatedBy")
+  officeReportsEdited  OfficeDailyReport[] @relation("OfficeReportEditedBy")
+  officeIssuesResolved OfficeIssue[]       @relation("OfficeIssueResolvedBy")
   leadAssignedTo LeadAssignment[] @relation("LeadAssignedTo")
   leadAssignedBy LeadAssignment[] @relation("LeadAssignedBy")
   registrations Registration[] @relation("RegistrationCreatedBy")
@@ -220,6 +223,8 @@ model User {
   clientNoteMentions   ClientNoteMention[]     @relation("ClientNoteMentioned")
   credentialsCreated   ApplicationCredential[] @relation("CredentialCreatedBy")
   credentialsUpdated   ApplicationCredential[] @relation("CredentialUpdatedBy")
+
+  appSettingsUpdated AppSetting[] @relation("AppSettingUpdatedBy")
 
   @@unique([username])
   @@map("user")
@@ -461,25 +466,80 @@ enum OFFICEREPORTCHECKSTATUS {
   NOT_CHECKED
 }
 
+// Two reports a day: opening (morning) and closing (evening) checklist.
+enum OfficeReportSession {
+  MORNING
+  EVENING
+}
+
 model OfficeDailyReport {
   id           String   @id @default(cuid())
   reportDate   DateTime @db.Date
+  session      OfficeReportSession @default(MORNING)
   generalNotes String?
 
   createdById String
   createdBy   User   @relation("OfficeReportCreatedBy", fields: [createdById], references: [id], onDelete: Restrict)
 
-  // Always the creator's primary branch: one report per office per day.
+  // Same-day correction (audited); after the day it is locked.
+  editedAt   DateTime?
+  editedById String?
+  editedBy   User?     @relation("OfficeReportEditedBy", fields: [editedById], references: [id], onDelete: SetNull)
+
+  // Always the creator's primary branch: one morning + one evening report per office per day.
   branchId String
   branch   Branch @relation(fields: [branchId], references: [id], onDelete: Restrict)
 
   checks OfficeDailyReportCheck[]
 
+  issuesOpened   OfficeIssue[] @relation("OfficeIssueOpenedIn")
+  issuesLastSeen OfficeIssue[] @relation("OfficeIssueLastSeenIn")
+
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  @@unique([branchId, reportDate])
+  @@unique([branchId, reportDate, session])
   @@index([reportDate])
+}
+
+enum OfficeIssueStatus {
+  OPEN
+  RESOLVED
+}
+
+// A problem found in an office report. It stays open (and shows in every next report and as a
+// number on "Office reports" in the sidebar) until a later report marks the item OK, or
+// Reception / Admin resolves it with a note. One open issue per item per branch (kept in code).
+model OfficeIssue {
+  id String @id @default(cuid())
+
+  branchId String
+  branch   Branch @relation(fields: [branchId], references: [id], onDelete: Restrict)
+
+  itemKey  String
+  category String
+  label    String
+
+  note             String
+  actionTaken      String?
+  followUpRequired Boolean           @default(false)
+  status           OfficeIssueStatus @default(OPEN)
+
+  openedReportId String
+  openedReport   OfficeDailyReport @relation("OfficeIssueOpenedIn", fields: [openedReportId], references: [id], onDelete: Restrict)
+  lastReportId   String
+  lastReport     OfficeDailyReport @relation("OfficeIssueLastSeenIn", fields: [lastReportId], references: [id], onDelete: Restrict)
+
+  resolvedAt   DateTime?
+  resolvedById String?
+  resolvedBy   User?     @relation("OfficeIssueResolvedBy", fields: [resolvedById], references: [id], onDelete: SetNull)
+  resolvedNote String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([branchId, status])
+  @@index([branchId, itemKey, status])
 }
 
 model OfficeDailyReportCheck {
@@ -718,6 +778,9 @@ model Lead {
 
   notes ClientNote[]
 
+  // Call tasks (call back, confirm visit) for this lead.
+  callTasks Task[] @relation("TaskLead")
+
   @@index([source])
   @@index([status])
   @@index([clientId])
@@ -852,6 +915,9 @@ model LeadVisit {
   createdBy   User   @relation("LeadVisitCreatedBy", fields: [createdById], references: [id], onDelete: Restrict)
 
   events LeadVisitEvent[]
+
+  // "Confirm visit" / "visit missed: call to reschedule" tasks for this visit.
+  tasks Task[] @relation("TaskVisit")
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -1306,6 +1372,9 @@ enum TaskType {
   PAYMENT_COLLECTION
   TEACHING_PARENT_CONTACT
   OTHER
+  // Telecalling call tasks: shown in the due-call bar until the call is logged.
+  LEAD_CALLBACK
+  VISIT_CONFIRMATION
 }
 
 enum TaskStatus {
@@ -1343,6 +1412,17 @@ model Task {
   entityType String?
   entityId   String?
 
+  // Call tasks: the lead (and visit) they are about.
+  leadId  String?
+  lead    Lead?      @relation("TaskLead", fields: [leadId], references: [id], onDelete: SetNull)
+  visitId String?
+  visit   LeadVisit? @relation("TaskVisit", fields: [visitId], references: [id], onDelete: SetNull)
+
+  // Call tasks: snooze (limited) and escalation to Reception/Admin when not handled in time.
+  snoozedUntil DateTime?
+  snoozeCount  Int       @default(0)
+  escalatedAt  DateTime?
+
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
@@ -1357,6 +1437,26 @@ model Task {
   @@index([assigneeId, status])
   @@index([assigneeId, dueAt])
   @@index([entityType, entityId])
+  @@index([type, status, dueAt])
+  @@index([leadId, type, status])
+  @@index([visitId])
+}
+
+// Company settings (GST, commissions, default shift, alert timings...). Each key is defined in
+// code (lib/settings/registry.ts) with its type and default, so a new setting needs no migration.
+// scope "" = company-wide; a branch id = that branch only (for later per-branch values).
+model AppSetting {
+  key   String
+  scope String @default("")
+  value Json
+
+  updatedById String?
+  updatedBy   User?   @relation("AppSettingUpdatedBy", fields: [updatedById], references: [id], onDelete: SetNull)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@id([key, scope])
 }
 
 enum NotificationPriority {

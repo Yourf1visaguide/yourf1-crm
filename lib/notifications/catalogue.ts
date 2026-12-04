@@ -10,8 +10,9 @@ import type { ROLES } from "@/prisma/generated/prisma/enums";
 
 export type NotificationCategoryKey = "LEADS" | "APPLICATIONS" | "FINANCE" | "TASKS" | "SYSTEM";
 export type NotificationPriorityKey = "LOW" | "NORMAL" | "HIGH" | "URGENT";
-// Sidebar badge keys (must match nav-config `badge` values).
-export type NotificationSection = "CLIENTS" | "TELECALLING" | "COUNSELLING" | "FILING" | "INBOX";
+// Sidebar badge keys (must match nav-config `badge` values). INBOX (conversations waiting for a
+// reply) and OFFICE_REPORTS (open office issues) are counts of work, not of notifications.
+export type NotificationSection = "CLIENTS" | "TELECALLING" | "COUNSELLING" | "FILING" | "INBOX" | "OFFICE_REPORTS";
 
 export type NotificationEventDefinition = {
   label: string;
@@ -72,11 +73,23 @@ export const NOTIFICATION_EVENTS = {
     includeAdmins: true,
     available: true,
   },
+  LEAD_HANDED_TO_COUNSELLOR: {
+    label: "Your lead went to a counsellor",
+    description: "A counsellor was assigned to a lead you are calling (e.g. the student walked in).",
+    category: "LEADS",
+    section: null,
+    priority: "NORMAL",
+    recipientRoles: [],
+    includeAssignee: true, // the lead's telecaller
+    includeAdmins: false,
+    available: true,
+  },
   APPLICATION_STATUS_CHANGED: {
     label: "Application status changed",
     description: "Filing moved an application forward (submitted, visa stamped, denied...).",
     category: "APPLICATIONS",
-    section: "COUNSELLING",
+    // Bell only: the counsellor is informed, but it is not Counselling work (no sidebar badge).
+    section: null,
     priority: "NORMAL",
     recipientRoles: [],
     includeAssignee: true, // the lead's counsellor
@@ -84,14 +97,36 @@ export const NOTIFICATION_EVENTS = {
     available: true,
   },
   VISIT_REMINDER: {
-    label: "Visit reminder",
-    description: "A scheduled visit is tomorrow or today: call to confirm.",
+    label: "Confirm visit",
+    description: "A scheduled visit needs a confirmation call (the day before, or on the day).",
     category: "TASKS",
     section: "TELECALLING",
     priority: "HIGH",
     recipientRoles: [],
     includeAssignee: true,
     includeAdmins: false,
+    available: true,
+  },
+  CALL_DUE: {
+    label: "Call back due",
+    description: "A call back the telecaller promised is due, or a missed visit needs a call to reschedule.",
+    category: "TASKS",
+    section: "TELECALLING",
+    priority: "HIGH",
+    recipientRoles: [],
+    includeAssignee: true,
+    includeAdmins: false,
+    available: true,
+  },
+  CALL_ESCALATED: {
+    label: "Call not handled (escalation)",
+    description: "A call back or visit confirmation was not handled in time, or the telecaller is absent.",
+    category: "TASKS",
+    section: null,
+    priority: "URGENT",
+    recipientRoles: ["RECEPTION"],
+    includeAssignee: false,
+    includeAdmins: true,
     available: true,
   },
   CONVERSATION_NEW_MESSAGE: {
@@ -116,16 +151,18 @@ export const NOTIFICATION_EVENTS = {
     includeAdmins: true,
     available: true,
   },
+  // Not sent any more (owner's choice): open office issues show as a number on "Reports" in the
+  // sidebar instead. Kept so older notifications of this type still display.
   OFFICE_REPORT_SUBMITTED: {
     label: "Office report submitted",
-    description: "A branch submitted its daily office report.",
+    description: "Not sent: office problems show as a number on Reports in the sidebar.",
     category: "TASKS",
     section: null,
     priority: "LOW",
     recipientRoles: [],
     includeAssignee: false,
     includeAdmins: true,
-    available: true,
+    available: false,
   },
 
   // Reserved for modules that are not built yet (emitted once they exist).

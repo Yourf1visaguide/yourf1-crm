@@ -81,9 +81,16 @@ export type OfficeReportCheckInput = z.infer<
 /* Create report                                                              */
 /* -------------------------------------------------------------------------- */
 
+export const OFFICE_REPORT_SESSIONS = ["MORNING", "EVENING"] as const;
+export type OfficeReportSessionKey = (typeof OFFICE_REPORT_SESSIONS)[number];
+export const SESSION_LABEL: Record<OfficeReportSessionKey, string> = { MORNING: "Morning", EVENING: "Evening" };
+
 export const createOfficeReportSchema = z
   .object({
     // reportDate: dateOnlySchema,
+
+    // Morning (opening) or evening (closing) report of today.
+    session: z.enum(OFFICE_REPORT_SESSIONS),
 
     generalNotes: optionalText(2000),
 
@@ -128,12 +135,20 @@ export const createOfficeReportSchema = z
       ctx.addIssue({
         code: "custom",
         path: ["checks"],
-        message: "All checklist items must be completed.",
+        message: `${notCheckedItems.length} checklist item${notCheckedItems.length === 1 ? " is" : "s are"} not checked yet. Mark each one OK, Issue or N/A.`,
       });
     }
   });
 
 export type CreateOfficeReportInput = z.infer<typeof createOfficeReportSchema>;
+
+/** Same-day correction: same content, the session cannot change. */
+export type UpdateOfficeReportInput = Omit<CreateOfficeReportInput, "session">;
+
+/** Resolve an open office issue (Reception / Admin), with what was done. */
+export const resolveOfficeIssueSchema = z
+  .object({ note: z.string().trim().min(3, "Say briefly how it was fixed.").max(1000) })
+  .strict();
 
 /* -------------------------------------------------------------------------- */
 /* API response: actor                                                        */
@@ -185,13 +200,32 @@ export const officeReportSchema = z
 
     reportDate: z.string(),
 
+    session: z.enum(OFFICE_REPORT_SESSIONS),
+
     generalNotes: z.string().nullable(),
 
     createdAt: z.string(),
 
     createdBy: officeReportActorSchema,
 
+    // Same-day correction, if any.
+    editedAt: z.string().nullable(),
+    editedBy: officeReportActorSchema.nullable(),
+
     checks: z.array(officeReportCheckResponseSchema),
+
+    // What happened to the problems in this report (detail view only), by checklist item.
+    issues: z
+      .record(
+        z.string(),
+        z.object({
+          status: z.enum(["OPEN", "RESOLVED"]),
+          resolvedNote: z.string().nullable(),
+          resolvedAt: z.string().nullable(),
+          resolvedBy: z.string().nullable(),
+        }),
+      )
+      .optional(),
   })
   .strict();
 
@@ -206,6 +240,8 @@ export const officeReportListItemSchema = z
     id: z.string(),
 
     reportDate: z.string(),
+
+    session: z.enum(OFFICE_REPORT_SESSIONS),
 
     generalNotes: z.string().nullable(),
 

@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { ArrowRight, Bell, BellOff, CheckCheck, Inbox, Loader2, MoreHorizontal, Trash2 } from "lucide-react";
+import { Archive, ArrowRight, Bell, BellOff, CheckCheck, Inbox, Loader2, MoreHorizontal } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -99,7 +99,7 @@ function BellPanel({ onNavigate }: { onNavigate: () => void }) {
                 <CheckCheck className="size-4" /> Mark all read
               </DropdownMenuItem>
               <DropdownMenuItem onClick={() => action.mutate({ action: "clear", all: true })} disabled={!counts?.total}>
-                <Trash2 className="size-4" /> Clear all
+                <Archive className="size-4" /> Clear all (to Archived)
               </DropdownMenuItem>
               <DropdownMenuSeparator />
               <DropdownMenuItem render={<Link href="/notifications" onClick={onNavigate} />}>

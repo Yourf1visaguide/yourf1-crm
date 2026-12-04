@@ -225,6 +225,7 @@ export type LeadVisitWhereInput = {
   lead?: Prisma.XOR<Prisma.LeadScalarRelationFilter, Prisma.LeadWhereInput>
   createdBy?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   events?: Prisma.LeadVisitEventListRelationFilter
+  tasks?: Prisma.TaskListRelationFilter
 }
 
 export type LeadVisitOrderByWithRelationInput = {
@@ -241,6 +242,7 @@ export type LeadVisitOrderByWithRelationInput = {
   lead?: Prisma.LeadOrderByWithRelationInput
   createdBy?: Prisma.UserOrderByWithRelationInput
   events?: Prisma.LeadVisitEventOrderByRelationAggregateInput
+  tasks?: Prisma.TaskOrderByRelationAggregateInput
 }
 
 export type LeadVisitWhereUniqueInput = Prisma.AtLeast<{
@@ -260,6 +262,7 @@ export type LeadVisitWhereUniqueInput = Prisma.AtLeast<{
   lead?: Prisma.XOR<Prisma.LeadScalarRelationFilter, Prisma.LeadWhereInput>
   createdBy?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   events?: Prisma.LeadVisitEventListRelationFilter
+  tasks?: Prisma.TaskListRelationFilter
 }, "id">
 
 export type LeadVisitOrderByWithAggregationInput = {
@@ -306,6 +309,7 @@ export type LeadVisitCreateInput = {
   lead: Prisma.LeadCreateNestedOneWithoutLeadVisitsInput
   createdBy: Prisma.UserCreateNestedOneWithoutLeadVisitsCreatedInput
   events?: Prisma.LeadVisitEventCreateNestedManyWithoutVisitInput
+  tasks?: Prisma.TaskCreateNestedManyWithoutVisitInput
 }
 
 export type LeadVisitUncheckedCreateInput = {
@@ -320,6 +324,7 @@ export type LeadVisitUncheckedCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   events?: Prisma.LeadVisitEventUncheckedCreateNestedManyWithoutVisitInput
+  tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutVisitInput
 }
 
 export type LeadVisitUpdateInput = {
@@ -334,6 +339,7 @@ export type LeadVisitUpdateInput = {
   lead?: Prisma.LeadUpdateOneRequiredWithoutLeadVisitsNestedInput
   createdBy?: Prisma.UserUpdateOneRequiredWithoutLeadVisitsCreatedNestedInput
   events?: Prisma.LeadVisitEventUpdateManyWithoutVisitNestedInput
+  tasks?: Prisma.TaskUpdateManyWithoutVisitNestedInput
 }
 
 export type LeadVisitUncheckedUpdateInput = {
@@ -348,6 +354,7 @@ export type LeadVisitUncheckedUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   events?: Prisma.LeadVisitEventUncheckedUpdateManyWithoutVisitNestedInput
+  tasks?: Prisma.TaskUncheckedUpdateManyWithoutVisitNestedInput
 }
 
 export type LeadVisitCreateManyInput = {
@@ -439,6 +446,11 @@ export type LeadVisitMinOrderByAggregateInput = {
 export type LeadVisitScalarRelationFilter = {
   is?: Prisma.LeadVisitWhereInput
   isNot?: Prisma.LeadVisitWhereInput
+}
+
+export type LeadVisitNullableScalarRelationFilter = {
+  is?: Prisma.LeadVisitWhereInput | null
+  isNot?: Prisma.LeadVisitWhereInput | null
 }
 
 export type LeadVisitCreateNestedManyWithoutCreatedByInput = {
@@ -543,6 +555,22 @@ export type LeadVisitUpdateOneRequiredWithoutEventsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.LeadVisitUpdateToOneWithWhereWithoutEventsInput, Prisma.LeadVisitUpdateWithoutEventsInput>, Prisma.LeadVisitUncheckedUpdateWithoutEventsInput>
 }
 
+export type LeadVisitCreateNestedOneWithoutTasksInput = {
+  create?: Prisma.XOR<Prisma.LeadVisitCreateWithoutTasksInput, Prisma.LeadVisitUncheckedCreateWithoutTasksInput>
+  connectOrCreate?: Prisma.LeadVisitCreateOrConnectWithoutTasksInput
+  connect?: Prisma.LeadVisitWhereUniqueInput
+}
+
+export type LeadVisitUpdateOneWithoutTasksNestedInput = {
+  create?: Prisma.XOR<Prisma.LeadVisitCreateWithoutTasksInput, Prisma.LeadVisitUncheckedCreateWithoutTasksInput>
+  connectOrCreate?: Prisma.LeadVisitCreateOrConnectWithoutTasksInput
+  upsert?: Prisma.LeadVisitUpsertWithoutTasksInput
+  disconnect?: Prisma.LeadVisitWhereInput | boolean
+  delete?: Prisma.LeadVisitWhereInput | boolean
+  connect?: Prisma.LeadVisitWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.LeadVisitUpdateToOneWithWhereWithoutTasksInput, Prisma.LeadVisitUpdateWithoutTasksInput>, Prisma.LeadVisitUncheckedUpdateWithoutTasksInput>
+}
+
 export type LeadVisitCreateWithoutCreatedByInput = {
   id?: string
   promisedAt: Date | string
@@ -554,6 +582,7 @@ export type LeadVisitCreateWithoutCreatedByInput = {
   updatedAt?: Date | string
   lead: Prisma.LeadCreateNestedOneWithoutLeadVisitsInput
   events?: Prisma.LeadVisitEventCreateNestedManyWithoutVisitInput
+  tasks?: Prisma.TaskCreateNestedManyWithoutVisitInput
 }
 
 export type LeadVisitUncheckedCreateWithoutCreatedByInput = {
@@ -567,6 +596,7 @@ export type LeadVisitUncheckedCreateWithoutCreatedByInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   events?: Prisma.LeadVisitEventUncheckedCreateNestedManyWithoutVisitInput
+  tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutVisitInput
 }
 
 export type LeadVisitCreateOrConnectWithoutCreatedByInput = {
@@ -622,6 +652,7 @@ export type LeadVisitCreateWithoutLeadInput = {
   updatedAt?: Date | string
   createdBy: Prisma.UserCreateNestedOneWithoutLeadVisitsCreatedInput
   events?: Prisma.LeadVisitEventCreateNestedManyWithoutVisitInput
+  tasks?: Prisma.TaskCreateNestedManyWithoutVisitInput
 }
 
 export type LeadVisitUncheckedCreateWithoutLeadInput = {
@@ -635,6 +666,7 @@ export type LeadVisitUncheckedCreateWithoutLeadInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   events?: Prisma.LeadVisitEventUncheckedCreateNestedManyWithoutVisitInput
+  tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutVisitInput
 }
 
 export type LeadVisitCreateOrConnectWithoutLeadInput = {
@@ -674,6 +706,7 @@ export type LeadVisitCreateWithoutEventsInput = {
   updatedAt?: Date | string
   lead: Prisma.LeadCreateNestedOneWithoutLeadVisitsInput
   createdBy: Prisma.UserCreateNestedOneWithoutLeadVisitsCreatedInput
+  tasks?: Prisma.TaskCreateNestedManyWithoutVisitInput
 }
 
 export type LeadVisitUncheckedCreateWithoutEventsInput = {
@@ -687,6 +720,7 @@ export type LeadVisitUncheckedCreateWithoutEventsInput = {
   createdById: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutVisitInput
 }
 
 export type LeadVisitCreateOrConnectWithoutEventsInput = {
@@ -716,6 +750,7 @@ export type LeadVisitUpdateWithoutEventsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lead?: Prisma.LeadUpdateOneRequiredWithoutLeadVisitsNestedInput
   createdBy?: Prisma.UserUpdateOneRequiredWithoutLeadVisitsCreatedNestedInput
+  tasks?: Prisma.TaskUpdateManyWithoutVisitNestedInput
 }
 
 export type LeadVisitUncheckedUpdateWithoutEventsInput = {
@@ -729,6 +764,79 @@ export type LeadVisitUncheckedUpdateWithoutEventsInput = {
   createdById?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  tasks?: Prisma.TaskUncheckedUpdateManyWithoutVisitNestedInput
+}
+
+export type LeadVisitCreateWithoutTasksInput = {
+  id?: string
+  promisedAt: Date | string
+  status?: $Enums.LeadVisitStatus
+  confirmationAt?: Date | string | null
+  actualVisitAt?: Date | string | null
+  notes?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  lead: Prisma.LeadCreateNestedOneWithoutLeadVisitsInput
+  createdBy: Prisma.UserCreateNestedOneWithoutLeadVisitsCreatedInput
+  events?: Prisma.LeadVisitEventCreateNestedManyWithoutVisitInput
+}
+
+export type LeadVisitUncheckedCreateWithoutTasksInput = {
+  id?: string
+  leadId: string
+  promisedAt: Date | string
+  status?: $Enums.LeadVisitStatus
+  confirmationAt?: Date | string | null
+  actualVisitAt?: Date | string | null
+  notes?: string | null
+  createdById: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  events?: Prisma.LeadVisitEventUncheckedCreateNestedManyWithoutVisitInput
+}
+
+export type LeadVisitCreateOrConnectWithoutTasksInput = {
+  where: Prisma.LeadVisitWhereUniqueInput
+  create: Prisma.XOR<Prisma.LeadVisitCreateWithoutTasksInput, Prisma.LeadVisitUncheckedCreateWithoutTasksInput>
+}
+
+export type LeadVisitUpsertWithoutTasksInput = {
+  update: Prisma.XOR<Prisma.LeadVisitUpdateWithoutTasksInput, Prisma.LeadVisitUncheckedUpdateWithoutTasksInput>
+  create: Prisma.XOR<Prisma.LeadVisitCreateWithoutTasksInput, Prisma.LeadVisitUncheckedCreateWithoutTasksInput>
+  where?: Prisma.LeadVisitWhereInput
+}
+
+export type LeadVisitUpdateToOneWithWhereWithoutTasksInput = {
+  where?: Prisma.LeadVisitWhereInput
+  data: Prisma.XOR<Prisma.LeadVisitUpdateWithoutTasksInput, Prisma.LeadVisitUncheckedUpdateWithoutTasksInput>
+}
+
+export type LeadVisitUpdateWithoutTasksInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  promisedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  status?: Prisma.EnumLeadVisitStatusFieldUpdateOperationsInput | $Enums.LeadVisitStatus
+  confirmationAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  actualVisitAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  lead?: Prisma.LeadUpdateOneRequiredWithoutLeadVisitsNestedInput
+  createdBy?: Prisma.UserUpdateOneRequiredWithoutLeadVisitsCreatedNestedInput
+  events?: Prisma.LeadVisitEventUpdateManyWithoutVisitNestedInput
+}
+
+export type LeadVisitUncheckedUpdateWithoutTasksInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  leadId?: Prisma.StringFieldUpdateOperationsInput | string
+  promisedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  status?: Prisma.EnumLeadVisitStatusFieldUpdateOperationsInput | $Enums.LeadVisitStatus
+  confirmationAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  actualVisitAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdById?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  events?: Prisma.LeadVisitEventUncheckedUpdateManyWithoutVisitNestedInput
 }
 
 export type LeadVisitCreateManyCreatedByInput = {
@@ -754,6 +862,7 @@ export type LeadVisitUpdateWithoutCreatedByInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lead?: Prisma.LeadUpdateOneRequiredWithoutLeadVisitsNestedInput
   events?: Prisma.LeadVisitEventUpdateManyWithoutVisitNestedInput
+  tasks?: Prisma.TaskUpdateManyWithoutVisitNestedInput
 }
 
 export type LeadVisitUncheckedUpdateWithoutCreatedByInput = {
@@ -767,6 +876,7 @@ export type LeadVisitUncheckedUpdateWithoutCreatedByInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   events?: Prisma.LeadVisitEventUncheckedUpdateManyWithoutVisitNestedInput
+  tasks?: Prisma.TaskUncheckedUpdateManyWithoutVisitNestedInput
 }
 
 export type LeadVisitUncheckedUpdateManyWithoutCreatedByInput = {
@@ -804,6 +914,7 @@ export type LeadVisitUpdateWithoutLeadInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdBy?: Prisma.UserUpdateOneRequiredWithoutLeadVisitsCreatedNestedInput
   events?: Prisma.LeadVisitEventUpdateManyWithoutVisitNestedInput
+  tasks?: Prisma.TaskUpdateManyWithoutVisitNestedInput
 }
 
 export type LeadVisitUncheckedUpdateWithoutLeadInput = {
@@ -817,6 +928,7 @@ export type LeadVisitUncheckedUpdateWithoutLeadInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   events?: Prisma.LeadVisitEventUncheckedUpdateManyWithoutVisitNestedInput
+  tasks?: Prisma.TaskUncheckedUpdateManyWithoutVisitNestedInput
 }
 
 export type LeadVisitUncheckedUpdateManyWithoutLeadInput = {
@@ -838,10 +950,12 @@ export type LeadVisitUncheckedUpdateManyWithoutLeadInput = {
 
 export type LeadVisitCountOutputType = {
   events: number
+  tasks: number
 }
 
 export type LeadVisitCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   events?: boolean | LeadVisitCountOutputTypeCountEventsArgs
+  tasks?: boolean | LeadVisitCountOutputTypeCountTasksArgs
 }
 
 /**
@@ -861,6 +975,13 @@ export type LeadVisitCountOutputTypeCountEventsArgs<ExtArgs extends runtime.Type
   where?: Prisma.LeadVisitEventWhereInput
 }
 
+/**
+ * LeadVisitCountOutputType without action
+ */
+export type LeadVisitCountOutputTypeCountTasksArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.TaskWhereInput
+}
+
 
 export type LeadVisitSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -876,6 +997,7 @@ export type LeadVisitSelect<ExtArgs extends runtime.Types.Extensions.InternalArg
   lead?: boolean | Prisma.LeadDefaultArgs<ExtArgs>
   createdBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   events?: boolean | Prisma.LeadVisit$eventsArgs<ExtArgs>
+  tasks?: boolean | Prisma.LeadVisit$tasksArgs<ExtArgs>
   _count?: boolean | Prisma.LeadVisitCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["leadVisit"]>
 
@@ -927,6 +1049,7 @@ export type LeadVisitInclude<ExtArgs extends runtime.Types.Extensions.InternalAr
   lead?: boolean | Prisma.LeadDefaultArgs<ExtArgs>
   createdBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   events?: boolean | Prisma.LeadVisit$eventsArgs<ExtArgs>
+  tasks?: boolean | Prisma.LeadVisit$tasksArgs<ExtArgs>
   _count?: boolean | Prisma.LeadVisitCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type LeadVisitIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -944,6 +1067,7 @@ export type $LeadVisitPayload<ExtArgs extends runtime.Types.Extensions.InternalA
     lead: Prisma.$LeadPayload<ExtArgs>
     createdBy: Prisma.$UserPayload<ExtArgs>
     events: Prisma.$LeadVisitEventPayload<ExtArgs>[]
+    tasks: Prisma.$TaskPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1353,6 +1477,7 @@ export interface Prisma__LeadVisitClient<T, Null = never, ExtArgs extends runtim
   lead<T extends Prisma.LeadDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.LeadDefaultArgs<ExtArgs>>): Prisma.Prisma__LeadClient<runtime.Types.Result.GetResult<Prisma.$LeadPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   createdBy<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   events<T extends Prisma.LeadVisit$eventsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.LeadVisit$eventsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LeadVisitEventPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  tasks<T extends Prisma.LeadVisit$tasksArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.LeadVisit$tasksArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TaskPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1814,6 +1939,30 @@ export type LeadVisit$eventsArgs<ExtArgs extends runtime.Types.Extensions.Intern
   take?: number
   skip?: number
   distinct?: Prisma.LeadVisitEventScalarFieldEnum | Prisma.LeadVisitEventScalarFieldEnum[]
+}
+
+/**
+ * LeadVisit.tasks
+ */
+export type LeadVisit$tasksArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Task
+   */
+  select?: Prisma.TaskSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Task
+   */
+  omit?: Prisma.TaskOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TaskInclude<ExtArgs> | null
+  where?: Prisma.TaskWhereInput
+  orderBy?: Prisma.TaskOrderByWithRelationInput | Prisma.TaskOrderByWithRelationInput[]
+  cursor?: Prisma.TaskWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.TaskScalarFieldEnum | Prisma.TaskScalarFieldEnum[]
 }
 
 /**

@@ -37,8 +37,10 @@ import Field from "@/components/resuable-components/form-field";
 import FormSubHeading from "@/components/resuable-components/form-subheading";
 import z from "zod";
 import { useCurrentUser } from "@/hooks/use-current-user";
+import { SETTINGS } from "@/lib/settings/registry";
 
 const inputClassName = "w-full";
+const DEFAULT_SHIFT = SETTINGS["office.defaultShift"].default;
 
 type UserFormProps = {
   onSubmit: (values: CreateEmployeeFormValues) => Promise<void>;
@@ -89,8 +91,9 @@ export default function UserForm({
       employmentStatus: "ACTIVE",
       monthlySalary: "",
       salaryEffectiveFrom: today,
-      startTime: "09:30",
-      endTime: "05:30",
+      // Default shift from the settings registry (09:30–18:30).
+      startTime: DEFAULT_SHIFT.start,
+      endTime: DEFAULT_SHIFT.end,
       scheduleEffectiveFrom: today,
       branchId: "",
       additionalBranchIds: [],

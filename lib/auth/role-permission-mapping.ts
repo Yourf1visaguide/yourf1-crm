@@ -21,10 +21,10 @@ export const ROLE_PERMISSIONS: Record<ROLES, readonly Permission[]> = {
     // Walk-in visit: Reception assigns (or reassigns) the counsellor / telecaller.
     PERMISSIONS.LEAD_ASSIGN,
 
+    // Office reports: morning + evening, same-day correction, resolve issues. Never delete.
     PERMISSIONS.OFFICE_REPORT_READ,
     PERMISSIONS.OFFICE_REPORT_CREATE,
     PERMISSIONS.OFFICE_REPORT_UPDATE,
-    PERMISSIONS.OFFICE_REPORT_DELETE,
     PERMISSIONS.OFFICE_REPORT_SUBMIT,
 
     PERMISSIONS.BRANCH_READ,

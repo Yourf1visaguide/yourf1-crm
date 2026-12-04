@@ -16,7 +16,8 @@ import { LeadActionDialogs, type ActionRequest } from "./lead-action-dialogs";
 export function ClientAssignActions({ lead }: { lead: LeadListItem }) {
   const canAssign = usePermission("LEAD_ASSIGN");
   const [request, setRequest] = React.useState<ActionRequest | null>(null);
-  if (!canAssign || lead.status === "CONVERTED") return null;
+  // Closed (converted / rejected) leads keep their people; a returning client gets a new lead.
+  if (!canAssign || lead.status === "CONVERTED" || lead.status === "REJECTED") return null;
 
   const base = {
     id: lead.id,

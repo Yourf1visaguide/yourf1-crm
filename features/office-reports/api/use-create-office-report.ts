@@ -37,16 +37,17 @@ export function useCreateOfficeReport() {
       return response.data;
     },
 
-    onSuccess: async () => {
-      await queryClient.invalidateQueries({
-        queryKey: officeReportKeys.all,
-      });
+    onSuccess: async (report) => {
+      // Lists, today's status, open issues and the sidebar number all change.
+      await Promise.all([
+        queryClient.invalidateQueries({ queryKey: officeReportKeys.all }),
+        queryClient.invalidateQueries({ queryKey: ["notifications"] }),
+      ]);
 
       toast.add({
         type: "info",
-        title: "Report created",
-        description:
-          "Today's office report has been created successfully.",
+        title: "Report submitted",
+        description: `Today's ${report.session === "EVENING" ? "evening" : "morning"} report has been submitted.`,
       });
     },
 

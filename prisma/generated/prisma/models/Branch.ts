@@ -309,6 +309,7 @@ export type BranchWhereInput = {
   notifications?: Prisma.NotificationListRelationFilter
   tasks?: Prisma.TaskListRelationFilter
   officeReports?: Prisma.OfficeDailyReportListRelationFilter
+  officeIssues?: Prisma.OfficeIssueListRelationFilter
   employeeCompensations?: Prisma.EmployeeCompensationListRelationFilter
   teachingEnrollments?: Prisma.TeachingEnrollmentListRelationFilter
   employeeAttendance?: Prisma.EmployeeAttendanceListRelationFilter
@@ -352,6 +353,7 @@ export type BranchOrderByWithRelationInput = {
   notifications?: Prisma.NotificationOrderByRelationAggregateInput
   tasks?: Prisma.TaskOrderByRelationAggregateInput
   officeReports?: Prisma.OfficeDailyReportOrderByRelationAggregateInput
+  officeIssues?: Prisma.OfficeIssueOrderByRelationAggregateInput
   employeeCompensations?: Prisma.EmployeeCompensationOrderByRelationAggregateInput
   teachingEnrollments?: Prisma.TeachingEnrollmentOrderByRelationAggregateInput
   employeeAttendance?: Prisma.EmployeeAttendanceOrderByRelationAggregateInput
@@ -398,6 +400,7 @@ export type BranchWhereUniqueInput = Prisma.AtLeast<{
   notifications?: Prisma.NotificationListRelationFilter
   tasks?: Prisma.TaskListRelationFilter
   officeReports?: Prisma.OfficeDailyReportListRelationFilter
+  officeIssues?: Prisma.OfficeIssueListRelationFilter
   employeeCompensations?: Prisma.EmployeeCompensationListRelationFilter
   teachingEnrollments?: Prisma.TeachingEnrollmentListRelationFilter
   employeeAttendance?: Prisma.EmployeeAttendanceListRelationFilter
@@ -489,6 +492,7 @@ export type BranchCreateInput = {
   notifications?: Prisma.NotificationCreateNestedManyWithoutBranchInput
   tasks?: Prisma.TaskCreateNestedManyWithoutBranchInput
   officeReports?: Prisma.OfficeDailyReportCreateNestedManyWithoutBranchInput
+  officeIssues?: Prisma.OfficeIssueCreateNestedManyWithoutBranchInput
   employeeCompensations?: Prisma.EmployeeCompensationCreateNestedManyWithoutBranchInput
   teachingEnrollments?: Prisma.TeachingEnrollmentCreateNestedManyWithoutBranchInput
   employeeAttendance?: Prisma.EmployeeAttendanceCreateNestedManyWithoutBranchInput
@@ -530,6 +534,7 @@ export type BranchUncheckedCreateInput = {
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutBranchInput
   tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutBranchInput
   officeReports?: Prisma.OfficeDailyReportUncheckedCreateNestedManyWithoutBranchInput
+  officeIssues?: Prisma.OfficeIssueUncheckedCreateNestedManyWithoutBranchInput
   employeeCompensations?: Prisma.EmployeeCompensationUncheckedCreateNestedManyWithoutBranchInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutBranchInput
   employeeAttendance?: Prisma.EmployeeAttendanceUncheckedCreateNestedManyWithoutBranchInput
@@ -571,6 +576,7 @@ export type BranchUpdateInput = {
   notifications?: Prisma.NotificationUpdateManyWithoutBranchNestedInput
   tasks?: Prisma.TaskUpdateManyWithoutBranchNestedInput
   officeReports?: Prisma.OfficeDailyReportUpdateManyWithoutBranchNestedInput
+  officeIssues?: Prisma.OfficeIssueUpdateManyWithoutBranchNestedInput
   employeeCompensations?: Prisma.EmployeeCompensationUpdateManyWithoutBranchNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUpdateManyWithoutBranchNestedInput
   employeeAttendance?: Prisma.EmployeeAttendanceUpdateManyWithoutBranchNestedInput
@@ -612,6 +618,7 @@ export type BranchUncheckedUpdateInput = {
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutBranchNestedInput
   tasks?: Prisma.TaskUncheckedUpdateManyWithoutBranchNestedInput
   officeReports?: Prisma.OfficeDailyReportUncheckedUpdateManyWithoutBranchNestedInput
+  officeIssues?: Prisma.OfficeIssueUncheckedUpdateManyWithoutBranchNestedInput
   employeeCompensations?: Prisma.EmployeeCompensationUncheckedUpdateManyWithoutBranchNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutBranchNestedInput
   employeeAttendance?: Prisma.EmployeeAttendanceUncheckedUpdateManyWithoutBranchNestedInput
@@ -950,6 +957,20 @@ export type BranchUpdateOneRequiredWithoutOfficeReportsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.BranchUpdateToOneWithWhereWithoutOfficeReportsInput, Prisma.BranchUpdateWithoutOfficeReportsInput>, Prisma.BranchUncheckedUpdateWithoutOfficeReportsInput>
 }
 
+export type BranchCreateNestedOneWithoutOfficeIssuesInput = {
+  create?: Prisma.XOR<Prisma.BranchCreateWithoutOfficeIssuesInput, Prisma.BranchUncheckedCreateWithoutOfficeIssuesInput>
+  connectOrCreate?: Prisma.BranchCreateOrConnectWithoutOfficeIssuesInput
+  connect?: Prisma.BranchWhereUniqueInput
+}
+
+export type BranchUpdateOneRequiredWithoutOfficeIssuesNestedInput = {
+  create?: Prisma.XOR<Prisma.BranchCreateWithoutOfficeIssuesInput, Prisma.BranchUncheckedCreateWithoutOfficeIssuesInput>
+  connectOrCreate?: Prisma.BranchCreateOrConnectWithoutOfficeIssuesInput
+  upsert?: Prisma.BranchUpsertWithoutOfficeIssuesInput
+  connect?: Prisma.BranchWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.BranchUpdateToOneWithWhereWithoutOfficeIssuesInput, Prisma.BranchUpdateWithoutOfficeIssuesInput>, Prisma.BranchUncheckedUpdateWithoutOfficeIssuesInput>
+}
+
 export type BranchCreateNestedOneWithoutClientsInput = {
   create?: Prisma.XOR<Prisma.BranchCreateWithoutClientsInput, Prisma.BranchUncheckedCreateWithoutClientsInput>
   connectOrCreate?: Prisma.BranchCreateOrConnectWithoutClientsInput
@@ -1172,6 +1193,7 @@ export type BranchCreateWithoutLetterheadFileInput = {
   notifications?: Prisma.NotificationCreateNestedManyWithoutBranchInput
   tasks?: Prisma.TaskCreateNestedManyWithoutBranchInput
   officeReports?: Prisma.OfficeDailyReportCreateNestedManyWithoutBranchInput
+  officeIssues?: Prisma.OfficeIssueCreateNestedManyWithoutBranchInput
   employeeCompensations?: Prisma.EmployeeCompensationCreateNestedManyWithoutBranchInput
   teachingEnrollments?: Prisma.TeachingEnrollmentCreateNestedManyWithoutBranchInput
   employeeAttendance?: Prisma.EmployeeAttendanceCreateNestedManyWithoutBranchInput
@@ -1212,6 +1234,7 @@ export type BranchUncheckedCreateWithoutLetterheadFileInput = {
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutBranchInput
   tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutBranchInput
   officeReports?: Prisma.OfficeDailyReportUncheckedCreateNestedManyWithoutBranchInput
+  officeIssues?: Prisma.OfficeIssueUncheckedCreateNestedManyWithoutBranchInput
   employeeCompensations?: Prisma.EmployeeCompensationUncheckedCreateNestedManyWithoutBranchInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutBranchInput
   employeeAttendance?: Prisma.EmployeeAttendanceUncheckedCreateNestedManyWithoutBranchInput
@@ -1268,6 +1291,7 @@ export type BranchUpdateWithoutLetterheadFileInput = {
   notifications?: Prisma.NotificationUpdateManyWithoutBranchNestedInput
   tasks?: Prisma.TaskUpdateManyWithoutBranchNestedInput
   officeReports?: Prisma.OfficeDailyReportUpdateManyWithoutBranchNestedInput
+  officeIssues?: Prisma.OfficeIssueUpdateManyWithoutBranchNestedInput
   employeeCompensations?: Prisma.EmployeeCompensationUpdateManyWithoutBranchNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUpdateManyWithoutBranchNestedInput
   employeeAttendance?: Prisma.EmployeeAttendanceUpdateManyWithoutBranchNestedInput
@@ -1308,6 +1332,7 @@ export type BranchUncheckedUpdateWithoutLetterheadFileInput = {
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutBranchNestedInput
   tasks?: Prisma.TaskUncheckedUpdateManyWithoutBranchNestedInput
   officeReports?: Prisma.OfficeDailyReportUncheckedUpdateManyWithoutBranchNestedInput
+  officeIssues?: Prisma.OfficeIssueUncheckedUpdateManyWithoutBranchNestedInput
   employeeCompensations?: Prisma.EmployeeCompensationUncheckedUpdateManyWithoutBranchNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutBranchNestedInput
   employeeAttendance?: Prisma.EmployeeAttendanceUncheckedUpdateManyWithoutBranchNestedInput
@@ -1348,6 +1373,7 @@ export type BranchCreateWithoutUserAccessInput = {
   notifications?: Prisma.NotificationCreateNestedManyWithoutBranchInput
   tasks?: Prisma.TaskCreateNestedManyWithoutBranchInput
   officeReports?: Prisma.OfficeDailyReportCreateNestedManyWithoutBranchInput
+  officeIssues?: Prisma.OfficeIssueCreateNestedManyWithoutBranchInput
   employeeCompensations?: Prisma.EmployeeCompensationCreateNestedManyWithoutBranchInput
   teachingEnrollments?: Prisma.TeachingEnrollmentCreateNestedManyWithoutBranchInput
   employeeAttendance?: Prisma.EmployeeAttendanceCreateNestedManyWithoutBranchInput
@@ -1388,6 +1414,7 @@ export type BranchUncheckedCreateWithoutUserAccessInput = {
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutBranchInput
   tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutBranchInput
   officeReports?: Prisma.OfficeDailyReportUncheckedCreateNestedManyWithoutBranchInput
+  officeIssues?: Prisma.OfficeIssueUncheckedCreateNestedManyWithoutBranchInput
   employeeCompensations?: Prisma.EmployeeCompensationUncheckedCreateNestedManyWithoutBranchInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutBranchInput
   employeeAttendance?: Prisma.EmployeeAttendanceUncheckedCreateNestedManyWithoutBranchInput
@@ -1444,6 +1471,7 @@ export type BranchUpdateWithoutUserAccessInput = {
   notifications?: Prisma.NotificationUpdateManyWithoutBranchNestedInput
   tasks?: Prisma.TaskUpdateManyWithoutBranchNestedInput
   officeReports?: Prisma.OfficeDailyReportUpdateManyWithoutBranchNestedInput
+  officeIssues?: Prisma.OfficeIssueUpdateManyWithoutBranchNestedInput
   employeeCompensations?: Prisma.EmployeeCompensationUpdateManyWithoutBranchNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUpdateManyWithoutBranchNestedInput
   employeeAttendance?: Prisma.EmployeeAttendanceUpdateManyWithoutBranchNestedInput
@@ -1484,6 +1512,7 @@ export type BranchUncheckedUpdateWithoutUserAccessInput = {
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutBranchNestedInput
   tasks?: Prisma.TaskUncheckedUpdateManyWithoutBranchNestedInput
   officeReports?: Prisma.OfficeDailyReportUncheckedUpdateManyWithoutBranchNestedInput
+  officeIssues?: Prisma.OfficeIssueUncheckedUpdateManyWithoutBranchNestedInput
   employeeCompensations?: Prisma.EmployeeCompensationUncheckedUpdateManyWithoutBranchNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutBranchNestedInput
   employeeAttendance?: Prisma.EmployeeAttendanceUncheckedUpdateManyWithoutBranchNestedInput
@@ -1524,6 +1553,7 @@ export type BranchCreateWithoutPrimaryUsersInput = {
   notifications?: Prisma.NotificationCreateNestedManyWithoutBranchInput
   tasks?: Prisma.TaskCreateNestedManyWithoutBranchInput
   officeReports?: Prisma.OfficeDailyReportCreateNestedManyWithoutBranchInput
+  officeIssues?: Prisma.OfficeIssueCreateNestedManyWithoutBranchInput
   employeeCompensations?: Prisma.EmployeeCompensationCreateNestedManyWithoutBranchInput
   teachingEnrollments?: Prisma.TeachingEnrollmentCreateNestedManyWithoutBranchInput
   employeeAttendance?: Prisma.EmployeeAttendanceCreateNestedManyWithoutBranchInput
@@ -1564,6 +1594,7 @@ export type BranchUncheckedCreateWithoutPrimaryUsersInput = {
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutBranchInput
   tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutBranchInput
   officeReports?: Prisma.OfficeDailyReportUncheckedCreateNestedManyWithoutBranchInput
+  officeIssues?: Prisma.OfficeIssueUncheckedCreateNestedManyWithoutBranchInput
   employeeCompensations?: Prisma.EmployeeCompensationUncheckedCreateNestedManyWithoutBranchInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutBranchInput
   employeeAttendance?: Prisma.EmployeeAttendanceUncheckedCreateNestedManyWithoutBranchInput
@@ -1609,6 +1640,7 @@ export type BranchCreateWithoutDeactivatedByInput = {
   notifications?: Prisma.NotificationCreateNestedManyWithoutBranchInput
   tasks?: Prisma.TaskCreateNestedManyWithoutBranchInput
   officeReports?: Prisma.OfficeDailyReportCreateNestedManyWithoutBranchInput
+  officeIssues?: Prisma.OfficeIssueCreateNestedManyWithoutBranchInput
   employeeCompensations?: Prisma.EmployeeCompensationCreateNestedManyWithoutBranchInput
   teachingEnrollments?: Prisma.TeachingEnrollmentCreateNestedManyWithoutBranchInput
   employeeAttendance?: Prisma.EmployeeAttendanceCreateNestedManyWithoutBranchInput
@@ -1649,6 +1681,7 @@ export type BranchUncheckedCreateWithoutDeactivatedByInput = {
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutBranchInput
   tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutBranchInput
   officeReports?: Prisma.OfficeDailyReportUncheckedCreateNestedManyWithoutBranchInput
+  officeIssues?: Prisma.OfficeIssueUncheckedCreateNestedManyWithoutBranchInput
   employeeCompensations?: Prisma.EmployeeCompensationUncheckedCreateNestedManyWithoutBranchInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutBranchInput
   employeeAttendance?: Prisma.EmployeeAttendanceUncheckedCreateNestedManyWithoutBranchInput
@@ -1710,6 +1743,7 @@ export type BranchUpdateWithoutPrimaryUsersInput = {
   notifications?: Prisma.NotificationUpdateManyWithoutBranchNestedInput
   tasks?: Prisma.TaskUpdateManyWithoutBranchNestedInput
   officeReports?: Prisma.OfficeDailyReportUpdateManyWithoutBranchNestedInput
+  officeIssues?: Prisma.OfficeIssueUpdateManyWithoutBranchNestedInput
   employeeCompensations?: Prisma.EmployeeCompensationUpdateManyWithoutBranchNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUpdateManyWithoutBranchNestedInput
   employeeAttendance?: Prisma.EmployeeAttendanceUpdateManyWithoutBranchNestedInput
@@ -1750,6 +1784,7 @@ export type BranchUncheckedUpdateWithoutPrimaryUsersInput = {
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutBranchNestedInput
   tasks?: Prisma.TaskUncheckedUpdateManyWithoutBranchNestedInput
   officeReports?: Prisma.OfficeDailyReportUncheckedUpdateManyWithoutBranchNestedInput
+  officeIssues?: Prisma.OfficeIssueUncheckedUpdateManyWithoutBranchNestedInput
   employeeCompensations?: Prisma.EmployeeCompensationUncheckedUpdateManyWithoutBranchNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutBranchNestedInput
   employeeAttendance?: Prisma.EmployeeAttendanceUncheckedUpdateManyWithoutBranchNestedInput
@@ -1832,6 +1867,7 @@ export type BranchCreateWithoutEmployeeCompensationsInput = {
   notifications?: Prisma.NotificationCreateNestedManyWithoutBranchInput
   tasks?: Prisma.TaskCreateNestedManyWithoutBranchInput
   officeReports?: Prisma.OfficeDailyReportCreateNestedManyWithoutBranchInput
+  officeIssues?: Prisma.OfficeIssueCreateNestedManyWithoutBranchInput
   teachingEnrollments?: Prisma.TeachingEnrollmentCreateNestedManyWithoutBranchInput
   employeeAttendance?: Prisma.EmployeeAttendanceCreateNestedManyWithoutBranchInput
   payrollEntries?: Prisma.PayrollEntryCreateNestedManyWithoutBranchInput
@@ -1872,6 +1908,7 @@ export type BranchUncheckedCreateWithoutEmployeeCompensationsInput = {
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutBranchInput
   tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutBranchInput
   officeReports?: Prisma.OfficeDailyReportUncheckedCreateNestedManyWithoutBranchInput
+  officeIssues?: Prisma.OfficeIssueUncheckedCreateNestedManyWithoutBranchInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutBranchInput
   employeeAttendance?: Prisma.EmployeeAttendanceUncheckedCreateNestedManyWithoutBranchInput
   payrollEntries?: Prisma.PayrollEntryUncheckedCreateNestedManyWithoutBranchInput
@@ -1928,6 +1965,7 @@ export type BranchUpdateWithoutEmployeeCompensationsInput = {
   notifications?: Prisma.NotificationUpdateManyWithoutBranchNestedInput
   tasks?: Prisma.TaskUpdateManyWithoutBranchNestedInput
   officeReports?: Prisma.OfficeDailyReportUpdateManyWithoutBranchNestedInput
+  officeIssues?: Prisma.OfficeIssueUpdateManyWithoutBranchNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUpdateManyWithoutBranchNestedInput
   employeeAttendance?: Prisma.EmployeeAttendanceUpdateManyWithoutBranchNestedInput
   payrollEntries?: Prisma.PayrollEntryUpdateManyWithoutBranchNestedInput
@@ -1968,6 +2006,7 @@ export type BranchUncheckedUpdateWithoutEmployeeCompensationsInput = {
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutBranchNestedInput
   tasks?: Prisma.TaskUncheckedUpdateManyWithoutBranchNestedInput
   officeReports?: Prisma.OfficeDailyReportUncheckedUpdateManyWithoutBranchNestedInput
+  officeIssues?: Prisma.OfficeIssueUncheckedUpdateManyWithoutBranchNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutBranchNestedInput
   employeeAttendance?: Prisma.EmployeeAttendanceUncheckedUpdateManyWithoutBranchNestedInput
   payrollEntries?: Prisma.PayrollEntryUncheckedUpdateManyWithoutBranchNestedInput
@@ -2008,6 +2047,7 @@ export type BranchCreateWithoutPayrollEntriesInput = {
   notifications?: Prisma.NotificationCreateNestedManyWithoutBranchInput
   tasks?: Prisma.TaskCreateNestedManyWithoutBranchInput
   officeReports?: Prisma.OfficeDailyReportCreateNestedManyWithoutBranchInput
+  officeIssues?: Prisma.OfficeIssueCreateNestedManyWithoutBranchInput
   employeeCompensations?: Prisma.EmployeeCompensationCreateNestedManyWithoutBranchInput
   teachingEnrollments?: Prisma.TeachingEnrollmentCreateNestedManyWithoutBranchInput
   employeeAttendance?: Prisma.EmployeeAttendanceCreateNestedManyWithoutBranchInput
@@ -2048,6 +2088,7 @@ export type BranchUncheckedCreateWithoutPayrollEntriesInput = {
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutBranchInput
   tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutBranchInput
   officeReports?: Prisma.OfficeDailyReportUncheckedCreateNestedManyWithoutBranchInput
+  officeIssues?: Prisma.OfficeIssueUncheckedCreateNestedManyWithoutBranchInput
   employeeCompensations?: Prisma.EmployeeCompensationUncheckedCreateNestedManyWithoutBranchInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutBranchInput
   employeeAttendance?: Prisma.EmployeeAttendanceUncheckedCreateNestedManyWithoutBranchInput
@@ -2104,6 +2145,7 @@ export type BranchUpdateWithoutPayrollEntriesInput = {
   notifications?: Prisma.NotificationUpdateManyWithoutBranchNestedInput
   tasks?: Prisma.TaskUpdateManyWithoutBranchNestedInput
   officeReports?: Prisma.OfficeDailyReportUpdateManyWithoutBranchNestedInput
+  officeIssues?: Prisma.OfficeIssueUpdateManyWithoutBranchNestedInput
   employeeCompensations?: Prisma.EmployeeCompensationUpdateManyWithoutBranchNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUpdateManyWithoutBranchNestedInput
   employeeAttendance?: Prisma.EmployeeAttendanceUpdateManyWithoutBranchNestedInput
@@ -2144,6 +2186,7 @@ export type BranchUncheckedUpdateWithoutPayrollEntriesInput = {
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutBranchNestedInput
   tasks?: Prisma.TaskUncheckedUpdateManyWithoutBranchNestedInput
   officeReports?: Prisma.OfficeDailyReportUncheckedUpdateManyWithoutBranchNestedInput
+  officeIssues?: Prisma.OfficeIssueUncheckedUpdateManyWithoutBranchNestedInput
   employeeCompensations?: Prisma.EmployeeCompensationUncheckedUpdateManyWithoutBranchNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutBranchNestedInput
   employeeAttendance?: Prisma.EmployeeAttendanceUncheckedUpdateManyWithoutBranchNestedInput
@@ -2184,6 +2227,7 @@ export type BranchCreateWithoutEmployeeAttendanceInput = {
   notifications?: Prisma.NotificationCreateNestedManyWithoutBranchInput
   tasks?: Prisma.TaskCreateNestedManyWithoutBranchInput
   officeReports?: Prisma.OfficeDailyReportCreateNestedManyWithoutBranchInput
+  officeIssues?: Prisma.OfficeIssueCreateNestedManyWithoutBranchInput
   employeeCompensations?: Prisma.EmployeeCompensationCreateNestedManyWithoutBranchInput
   teachingEnrollments?: Prisma.TeachingEnrollmentCreateNestedManyWithoutBranchInput
   payrollEntries?: Prisma.PayrollEntryCreateNestedManyWithoutBranchInput
@@ -2224,6 +2268,7 @@ export type BranchUncheckedCreateWithoutEmployeeAttendanceInput = {
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutBranchInput
   tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutBranchInput
   officeReports?: Prisma.OfficeDailyReportUncheckedCreateNestedManyWithoutBranchInput
+  officeIssues?: Prisma.OfficeIssueUncheckedCreateNestedManyWithoutBranchInput
   employeeCompensations?: Prisma.EmployeeCompensationUncheckedCreateNestedManyWithoutBranchInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutBranchInput
   payrollEntries?: Prisma.PayrollEntryUncheckedCreateNestedManyWithoutBranchInput
@@ -2280,6 +2325,7 @@ export type BranchUpdateWithoutEmployeeAttendanceInput = {
   notifications?: Prisma.NotificationUpdateManyWithoutBranchNestedInput
   tasks?: Prisma.TaskUpdateManyWithoutBranchNestedInput
   officeReports?: Prisma.OfficeDailyReportUpdateManyWithoutBranchNestedInput
+  officeIssues?: Prisma.OfficeIssueUpdateManyWithoutBranchNestedInput
   employeeCompensations?: Prisma.EmployeeCompensationUpdateManyWithoutBranchNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUpdateManyWithoutBranchNestedInput
   payrollEntries?: Prisma.PayrollEntryUpdateManyWithoutBranchNestedInput
@@ -2320,6 +2366,7 @@ export type BranchUncheckedUpdateWithoutEmployeeAttendanceInput = {
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutBranchNestedInput
   tasks?: Prisma.TaskUncheckedUpdateManyWithoutBranchNestedInput
   officeReports?: Prisma.OfficeDailyReportUncheckedUpdateManyWithoutBranchNestedInput
+  officeIssues?: Prisma.OfficeIssueUncheckedUpdateManyWithoutBranchNestedInput
   employeeCompensations?: Prisma.EmployeeCompensationUncheckedUpdateManyWithoutBranchNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutBranchNestedInput
   payrollEntries?: Prisma.PayrollEntryUncheckedUpdateManyWithoutBranchNestedInput
@@ -2359,6 +2406,7 @@ export type BranchCreateWithoutOfficeReportsInput = {
   inboundEvents?: Prisma.InboundEventCreateNestedManyWithoutBranchInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutBranchInput
   tasks?: Prisma.TaskCreateNestedManyWithoutBranchInput
+  officeIssues?: Prisma.OfficeIssueCreateNestedManyWithoutBranchInput
   employeeCompensations?: Prisma.EmployeeCompensationCreateNestedManyWithoutBranchInput
   teachingEnrollments?: Prisma.TeachingEnrollmentCreateNestedManyWithoutBranchInput
   employeeAttendance?: Prisma.EmployeeAttendanceCreateNestedManyWithoutBranchInput
@@ -2399,6 +2447,7 @@ export type BranchUncheckedCreateWithoutOfficeReportsInput = {
   inboundEvents?: Prisma.InboundEventUncheckedCreateNestedManyWithoutBranchInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutBranchInput
   tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutBranchInput
+  officeIssues?: Prisma.OfficeIssueUncheckedCreateNestedManyWithoutBranchInput
   employeeCompensations?: Prisma.EmployeeCompensationUncheckedCreateNestedManyWithoutBranchInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutBranchInput
   employeeAttendance?: Prisma.EmployeeAttendanceUncheckedCreateNestedManyWithoutBranchInput
@@ -2455,6 +2504,7 @@ export type BranchUpdateWithoutOfficeReportsInput = {
   inboundEvents?: Prisma.InboundEventUpdateManyWithoutBranchNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutBranchNestedInput
   tasks?: Prisma.TaskUpdateManyWithoutBranchNestedInput
+  officeIssues?: Prisma.OfficeIssueUpdateManyWithoutBranchNestedInput
   employeeCompensations?: Prisma.EmployeeCompensationUpdateManyWithoutBranchNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUpdateManyWithoutBranchNestedInput
   employeeAttendance?: Prisma.EmployeeAttendanceUpdateManyWithoutBranchNestedInput
@@ -2495,6 +2545,187 @@ export type BranchUncheckedUpdateWithoutOfficeReportsInput = {
   inboundEvents?: Prisma.InboundEventUncheckedUpdateManyWithoutBranchNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutBranchNestedInput
   tasks?: Prisma.TaskUncheckedUpdateManyWithoutBranchNestedInput
+  officeIssues?: Prisma.OfficeIssueUncheckedUpdateManyWithoutBranchNestedInput
+  employeeCompensations?: Prisma.EmployeeCompensationUncheckedUpdateManyWithoutBranchNestedInput
+  teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutBranchNestedInput
+  employeeAttendance?: Prisma.EmployeeAttendanceUncheckedUpdateManyWithoutBranchNestedInput
+  payrollEntries?: Prisma.PayrollEntryUncheckedUpdateManyWithoutBranchNestedInput
+  clients?: Prisma.ClientUncheckedUpdateManyWithoutBranchNestedInput
+  integrationEndpoints?: Prisma.BranchIntegrationEndpointUncheckedUpdateManyWithoutBranchNestedInput
+}
+
+export type BranchCreateWithoutOfficeIssuesInput = {
+  id?: string
+  branchCode: string
+  name: string
+  phone?: string | null
+  email?: string | null
+  addressLine1?: string | null
+  addressLine2?: string | null
+  city?: string | null
+  state?: string | null
+  postalCode?: string | null
+  gstin?: string | null
+  invoicePrefix?: string | null
+  isActive?: boolean
+  deactivatedAt?: Date | string | null
+  deactivationReason?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  letterheadFile?: Prisma.StoredFileCreateNestedOneWithoutBranchLetterheadInput
+  deactivatedBy?: Prisma.UserCreateNestedOneWithoutBranchesDeactivatedInput
+  primaryUsers?: Prisma.UserCreateNestedManyWithoutBranchInput
+  userAccess?: Prisma.UserBranchAccessCreateNestedManyWithoutBranchInput
+  leads?: Prisma.LeadCreateNestedManyWithoutBranchInput
+  registrations?: Prisma.RegistrationCreateNestedManyWithoutBranchInput
+  applications?: Prisma.ApplicationCreateNestedManyWithoutBranchInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutBranchInput
+  expenses?: Prisma.ExpenseCreateNestedManyWithoutBranchInput
+  financialEntries?: Prisma.FinancialEntryCreateNestedManyWithoutBranchInput
+  conversations?: Prisma.ConversationCreateNestedManyWithoutBranchInput
+  inboundEvents?: Prisma.InboundEventCreateNestedManyWithoutBranchInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutBranchInput
+  tasks?: Prisma.TaskCreateNestedManyWithoutBranchInput
+  officeReports?: Prisma.OfficeDailyReportCreateNestedManyWithoutBranchInput
+  employeeCompensations?: Prisma.EmployeeCompensationCreateNestedManyWithoutBranchInput
+  teachingEnrollments?: Prisma.TeachingEnrollmentCreateNestedManyWithoutBranchInput
+  employeeAttendance?: Prisma.EmployeeAttendanceCreateNestedManyWithoutBranchInput
+  payrollEntries?: Prisma.PayrollEntryCreateNestedManyWithoutBranchInput
+  clients?: Prisma.ClientCreateNestedManyWithoutBranchInput
+  integrationEndpoints?: Prisma.BranchIntegrationEndpointCreateNestedManyWithoutBranchInput
+}
+
+export type BranchUncheckedCreateWithoutOfficeIssuesInput = {
+  id?: string
+  branchCode: string
+  name: string
+  phone?: string | null
+  email?: string | null
+  addressLine1?: string | null
+  addressLine2?: string | null
+  city?: string | null
+  state?: string | null
+  postalCode?: string | null
+  gstin?: string | null
+  invoicePrefix?: string | null
+  letterheadFileId?: string | null
+  isActive?: boolean
+  deactivatedAt?: Date | string | null
+  deactivatedById?: string | null
+  deactivationReason?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  primaryUsers?: Prisma.UserUncheckedCreateNestedManyWithoutBranchInput
+  userAccess?: Prisma.UserBranchAccessUncheckedCreateNestedManyWithoutBranchInput
+  leads?: Prisma.LeadUncheckedCreateNestedManyWithoutBranchInput
+  registrations?: Prisma.RegistrationUncheckedCreateNestedManyWithoutBranchInput
+  applications?: Prisma.ApplicationUncheckedCreateNestedManyWithoutBranchInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutBranchInput
+  expenses?: Prisma.ExpenseUncheckedCreateNestedManyWithoutBranchInput
+  financialEntries?: Prisma.FinancialEntryUncheckedCreateNestedManyWithoutBranchInput
+  conversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutBranchInput
+  inboundEvents?: Prisma.InboundEventUncheckedCreateNestedManyWithoutBranchInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutBranchInput
+  tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutBranchInput
+  officeReports?: Prisma.OfficeDailyReportUncheckedCreateNestedManyWithoutBranchInput
+  employeeCompensations?: Prisma.EmployeeCompensationUncheckedCreateNestedManyWithoutBranchInput
+  teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutBranchInput
+  employeeAttendance?: Prisma.EmployeeAttendanceUncheckedCreateNestedManyWithoutBranchInput
+  payrollEntries?: Prisma.PayrollEntryUncheckedCreateNestedManyWithoutBranchInput
+  clients?: Prisma.ClientUncheckedCreateNestedManyWithoutBranchInput
+  integrationEndpoints?: Prisma.BranchIntegrationEndpointUncheckedCreateNestedManyWithoutBranchInput
+}
+
+export type BranchCreateOrConnectWithoutOfficeIssuesInput = {
+  where: Prisma.BranchWhereUniqueInput
+  create: Prisma.XOR<Prisma.BranchCreateWithoutOfficeIssuesInput, Prisma.BranchUncheckedCreateWithoutOfficeIssuesInput>
+}
+
+export type BranchUpsertWithoutOfficeIssuesInput = {
+  update: Prisma.XOR<Prisma.BranchUpdateWithoutOfficeIssuesInput, Prisma.BranchUncheckedUpdateWithoutOfficeIssuesInput>
+  create: Prisma.XOR<Prisma.BranchCreateWithoutOfficeIssuesInput, Prisma.BranchUncheckedCreateWithoutOfficeIssuesInput>
+  where?: Prisma.BranchWhereInput
+}
+
+export type BranchUpdateToOneWithWhereWithoutOfficeIssuesInput = {
+  where?: Prisma.BranchWhereInput
+  data: Prisma.XOR<Prisma.BranchUpdateWithoutOfficeIssuesInput, Prisma.BranchUncheckedUpdateWithoutOfficeIssuesInput>
+}
+
+export type BranchUpdateWithoutOfficeIssuesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  branchCode?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressLine1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressLine2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gstin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  invoicePrefix?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deactivationReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  letterheadFile?: Prisma.StoredFileUpdateOneWithoutBranchLetterheadNestedInput
+  deactivatedBy?: Prisma.UserUpdateOneWithoutBranchesDeactivatedNestedInput
+  primaryUsers?: Prisma.UserUpdateManyWithoutBranchNestedInput
+  userAccess?: Prisma.UserBranchAccessUpdateManyWithoutBranchNestedInput
+  leads?: Prisma.LeadUpdateManyWithoutBranchNestedInput
+  registrations?: Prisma.RegistrationUpdateManyWithoutBranchNestedInput
+  applications?: Prisma.ApplicationUpdateManyWithoutBranchNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutBranchNestedInput
+  expenses?: Prisma.ExpenseUpdateManyWithoutBranchNestedInput
+  financialEntries?: Prisma.FinancialEntryUpdateManyWithoutBranchNestedInput
+  conversations?: Prisma.ConversationUpdateManyWithoutBranchNestedInput
+  inboundEvents?: Prisma.InboundEventUpdateManyWithoutBranchNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutBranchNestedInput
+  tasks?: Prisma.TaskUpdateManyWithoutBranchNestedInput
+  officeReports?: Prisma.OfficeDailyReportUpdateManyWithoutBranchNestedInput
+  employeeCompensations?: Prisma.EmployeeCompensationUpdateManyWithoutBranchNestedInput
+  teachingEnrollments?: Prisma.TeachingEnrollmentUpdateManyWithoutBranchNestedInput
+  employeeAttendance?: Prisma.EmployeeAttendanceUpdateManyWithoutBranchNestedInput
+  payrollEntries?: Prisma.PayrollEntryUpdateManyWithoutBranchNestedInput
+  clients?: Prisma.ClientUpdateManyWithoutBranchNestedInput
+  integrationEndpoints?: Prisma.BranchIntegrationEndpointUpdateManyWithoutBranchNestedInput
+}
+
+export type BranchUncheckedUpdateWithoutOfficeIssuesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  branchCode?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressLine1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressLine2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gstin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  invoicePrefix?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  letterheadFileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deactivatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deactivatedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deactivationReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  primaryUsers?: Prisma.UserUncheckedUpdateManyWithoutBranchNestedInput
+  userAccess?: Prisma.UserBranchAccessUncheckedUpdateManyWithoutBranchNestedInput
+  leads?: Prisma.LeadUncheckedUpdateManyWithoutBranchNestedInput
+  registrations?: Prisma.RegistrationUncheckedUpdateManyWithoutBranchNestedInput
+  applications?: Prisma.ApplicationUncheckedUpdateManyWithoutBranchNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutBranchNestedInput
+  expenses?: Prisma.ExpenseUncheckedUpdateManyWithoutBranchNestedInput
+  financialEntries?: Prisma.FinancialEntryUncheckedUpdateManyWithoutBranchNestedInput
+  conversations?: Prisma.ConversationUncheckedUpdateManyWithoutBranchNestedInput
+  inboundEvents?: Prisma.InboundEventUncheckedUpdateManyWithoutBranchNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutBranchNestedInput
+  tasks?: Prisma.TaskUncheckedUpdateManyWithoutBranchNestedInput
+  officeReports?: Prisma.OfficeDailyReportUncheckedUpdateManyWithoutBranchNestedInput
   employeeCompensations?: Prisma.EmployeeCompensationUncheckedUpdateManyWithoutBranchNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutBranchNestedInput
   employeeAttendance?: Prisma.EmployeeAttendanceUncheckedUpdateManyWithoutBranchNestedInput
@@ -2536,6 +2767,7 @@ export type BranchCreateWithoutClientsInput = {
   notifications?: Prisma.NotificationCreateNestedManyWithoutBranchInput
   tasks?: Prisma.TaskCreateNestedManyWithoutBranchInput
   officeReports?: Prisma.OfficeDailyReportCreateNestedManyWithoutBranchInput
+  officeIssues?: Prisma.OfficeIssueCreateNestedManyWithoutBranchInput
   employeeCompensations?: Prisma.EmployeeCompensationCreateNestedManyWithoutBranchInput
   teachingEnrollments?: Prisma.TeachingEnrollmentCreateNestedManyWithoutBranchInput
   employeeAttendance?: Prisma.EmployeeAttendanceCreateNestedManyWithoutBranchInput
@@ -2576,6 +2808,7 @@ export type BranchUncheckedCreateWithoutClientsInput = {
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutBranchInput
   tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutBranchInput
   officeReports?: Prisma.OfficeDailyReportUncheckedCreateNestedManyWithoutBranchInput
+  officeIssues?: Prisma.OfficeIssueUncheckedCreateNestedManyWithoutBranchInput
   employeeCompensations?: Prisma.EmployeeCompensationUncheckedCreateNestedManyWithoutBranchInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutBranchInput
   employeeAttendance?: Prisma.EmployeeAttendanceUncheckedCreateNestedManyWithoutBranchInput
@@ -2632,6 +2865,7 @@ export type BranchUpdateWithoutClientsInput = {
   notifications?: Prisma.NotificationUpdateManyWithoutBranchNestedInput
   tasks?: Prisma.TaskUpdateManyWithoutBranchNestedInput
   officeReports?: Prisma.OfficeDailyReportUpdateManyWithoutBranchNestedInput
+  officeIssues?: Prisma.OfficeIssueUpdateManyWithoutBranchNestedInput
   employeeCompensations?: Prisma.EmployeeCompensationUpdateManyWithoutBranchNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUpdateManyWithoutBranchNestedInput
   employeeAttendance?: Prisma.EmployeeAttendanceUpdateManyWithoutBranchNestedInput
@@ -2672,6 +2906,7 @@ export type BranchUncheckedUpdateWithoutClientsInput = {
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutBranchNestedInput
   tasks?: Prisma.TaskUncheckedUpdateManyWithoutBranchNestedInput
   officeReports?: Prisma.OfficeDailyReportUncheckedUpdateManyWithoutBranchNestedInput
+  officeIssues?: Prisma.OfficeIssueUncheckedUpdateManyWithoutBranchNestedInput
   employeeCompensations?: Prisma.EmployeeCompensationUncheckedUpdateManyWithoutBranchNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutBranchNestedInput
   employeeAttendance?: Prisma.EmployeeAttendanceUncheckedUpdateManyWithoutBranchNestedInput
@@ -2711,6 +2946,7 @@ export type BranchCreateWithoutLeadsInput = {
   notifications?: Prisma.NotificationCreateNestedManyWithoutBranchInput
   tasks?: Prisma.TaskCreateNestedManyWithoutBranchInput
   officeReports?: Prisma.OfficeDailyReportCreateNestedManyWithoutBranchInput
+  officeIssues?: Prisma.OfficeIssueCreateNestedManyWithoutBranchInput
   employeeCompensations?: Prisma.EmployeeCompensationCreateNestedManyWithoutBranchInput
   teachingEnrollments?: Prisma.TeachingEnrollmentCreateNestedManyWithoutBranchInput
   employeeAttendance?: Prisma.EmployeeAttendanceCreateNestedManyWithoutBranchInput
@@ -2751,6 +2987,7 @@ export type BranchUncheckedCreateWithoutLeadsInput = {
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutBranchInput
   tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutBranchInput
   officeReports?: Prisma.OfficeDailyReportUncheckedCreateNestedManyWithoutBranchInput
+  officeIssues?: Prisma.OfficeIssueUncheckedCreateNestedManyWithoutBranchInput
   employeeCompensations?: Prisma.EmployeeCompensationUncheckedCreateNestedManyWithoutBranchInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutBranchInput
   employeeAttendance?: Prisma.EmployeeAttendanceUncheckedCreateNestedManyWithoutBranchInput
@@ -2807,6 +3044,7 @@ export type BranchUpdateWithoutLeadsInput = {
   notifications?: Prisma.NotificationUpdateManyWithoutBranchNestedInput
   tasks?: Prisma.TaskUpdateManyWithoutBranchNestedInput
   officeReports?: Prisma.OfficeDailyReportUpdateManyWithoutBranchNestedInput
+  officeIssues?: Prisma.OfficeIssueUpdateManyWithoutBranchNestedInput
   employeeCompensations?: Prisma.EmployeeCompensationUpdateManyWithoutBranchNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUpdateManyWithoutBranchNestedInput
   employeeAttendance?: Prisma.EmployeeAttendanceUpdateManyWithoutBranchNestedInput
@@ -2847,6 +3085,7 @@ export type BranchUncheckedUpdateWithoutLeadsInput = {
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutBranchNestedInput
   tasks?: Prisma.TaskUncheckedUpdateManyWithoutBranchNestedInput
   officeReports?: Prisma.OfficeDailyReportUncheckedUpdateManyWithoutBranchNestedInput
+  officeIssues?: Prisma.OfficeIssueUncheckedUpdateManyWithoutBranchNestedInput
   employeeCompensations?: Prisma.EmployeeCompensationUncheckedUpdateManyWithoutBranchNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutBranchNestedInput
   employeeAttendance?: Prisma.EmployeeAttendanceUncheckedUpdateManyWithoutBranchNestedInput
@@ -2887,6 +3126,7 @@ export type BranchCreateWithoutApplicationsInput = {
   notifications?: Prisma.NotificationCreateNestedManyWithoutBranchInput
   tasks?: Prisma.TaskCreateNestedManyWithoutBranchInput
   officeReports?: Prisma.OfficeDailyReportCreateNestedManyWithoutBranchInput
+  officeIssues?: Prisma.OfficeIssueCreateNestedManyWithoutBranchInput
   employeeCompensations?: Prisma.EmployeeCompensationCreateNestedManyWithoutBranchInput
   teachingEnrollments?: Prisma.TeachingEnrollmentCreateNestedManyWithoutBranchInput
   employeeAttendance?: Prisma.EmployeeAttendanceCreateNestedManyWithoutBranchInput
@@ -2927,6 +3167,7 @@ export type BranchUncheckedCreateWithoutApplicationsInput = {
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutBranchInput
   tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutBranchInput
   officeReports?: Prisma.OfficeDailyReportUncheckedCreateNestedManyWithoutBranchInput
+  officeIssues?: Prisma.OfficeIssueUncheckedCreateNestedManyWithoutBranchInput
   employeeCompensations?: Prisma.EmployeeCompensationUncheckedCreateNestedManyWithoutBranchInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutBranchInput
   employeeAttendance?: Prisma.EmployeeAttendanceUncheckedCreateNestedManyWithoutBranchInput
@@ -2983,6 +3224,7 @@ export type BranchUpdateWithoutApplicationsInput = {
   notifications?: Prisma.NotificationUpdateManyWithoutBranchNestedInput
   tasks?: Prisma.TaskUpdateManyWithoutBranchNestedInput
   officeReports?: Prisma.OfficeDailyReportUpdateManyWithoutBranchNestedInput
+  officeIssues?: Prisma.OfficeIssueUpdateManyWithoutBranchNestedInput
   employeeCompensations?: Prisma.EmployeeCompensationUpdateManyWithoutBranchNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUpdateManyWithoutBranchNestedInput
   employeeAttendance?: Prisma.EmployeeAttendanceUpdateManyWithoutBranchNestedInput
@@ -3023,6 +3265,7 @@ export type BranchUncheckedUpdateWithoutApplicationsInput = {
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutBranchNestedInput
   tasks?: Prisma.TaskUncheckedUpdateManyWithoutBranchNestedInput
   officeReports?: Prisma.OfficeDailyReportUncheckedUpdateManyWithoutBranchNestedInput
+  officeIssues?: Prisma.OfficeIssueUncheckedUpdateManyWithoutBranchNestedInput
   employeeCompensations?: Prisma.EmployeeCompensationUncheckedUpdateManyWithoutBranchNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutBranchNestedInput
   employeeAttendance?: Prisma.EmployeeAttendanceUncheckedUpdateManyWithoutBranchNestedInput
@@ -3063,6 +3306,7 @@ export type BranchCreateWithoutRegistrationsInput = {
   notifications?: Prisma.NotificationCreateNestedManyWithoutBranchInput
   tasks?: Prisma.TaskCreateNestedManyWithoutBranchInput
   officeReports?: Prisma.OfficeDailyReportCreateNestedManyWithoutBranchInput
+  officeIssues?: Prisma.OfficeIssueCreateNestedManyWithoutBranchInput
   employeeCompensations?: Prisma.EmployeeCompensationCreateNestedManyWithoutBranchInput
   teachingEnrollments?: Prisma.TeachingEnrollmentCreateNestedManyWithoutBranchInput
   employeeAttendance?: Prisma.EmployeeAttendanceCreateNestedManyWithoutBranchInput
@@ -3103,6 +3347,7 @@ export type BranchUncheckedCreateWithoutRegistrationsInput = {
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutBranchInput
   tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutBranchInput
   officeReports?: Prisma.OfficeDailyReportUncheckedCreateNestedManyWithoutBranchInput
+  officeIssues?: Prisma.OfficeIssueUncheckedCreateNestedManyWithoutBranchInput
   employeeCompensations?: Prisma.EmployeeCompensationUncheckedCreateNestedManyWithoutBranchInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutBranchInput
   employeeAttendance?: Prisma.EmployeeAttendanceUncheckedCreateNestedManyWithoutBranchInput
@@ -3159,6 +3404,7 @@ export type BranchUpdateWithoutRegistrationsInput = {
   notifications?: Prisma.NotificationUpdateManyWithoutBranchNestedInput
   tasks?: Prisma.TaskUpdateManyWithoutBranchNestedInput
   officeReports?: Prisma.OfficeDailyReportUpdateManyWithoutBranchNestedInput
+  officeIssues?: Prisma.OfficeIssueUpdateManyWithoutBranchNestedInput
   employeeCompensations?: Prisma.EmployeeCompensationUpdateManyWithoutBranchNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUpdateManyWithoutBranchNestedInput
   employeeAttendance?: Prisma.EmployeeAttendanceUpdateManyWithoutBranchNestedInput
@@ -3199,6 +3445,7 @@ export type BranchUncheckedUpdateWithoutRegistrationsInput = {
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutBranchNestedInput
   tasks?: Prisma.TaskUncheckedUpdateManyWithoutBranchNestedInput
   officeReports?: Prisma.OfficeDailyReportUncheckedUpdateManyWithoutBranchNestedInput
+  officeIssues?: Prisma.OfficeIssueUncheckedUpdateManyWithoutBranchNestedInput
   employeeCompensations?: Prisma.EmployeeCompensationUncheckedUpdateManyWithoutBranchNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutBranchNestedInput
   employeeAttendance?: Prisma.EmployeeAttendanceUncheckedUpdateManyWithoutBranchNestedInput
@@ -3239,6 +3486,7 @@ export type BranchCreateWithoutTasksInput = {
   inboundEvents?: Prisma.InboundEventCreateNestedManyWithoutBranchInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutBranchInput
   officeReports?: Prisma.OfficeDailyReportCreateNestedManyWithoutBranchInput
+  officeIssues?: Prisma.OfficeIssueCreateNestedManyWithoutBranchInput
   employeeCompensations?: Prisma.EmployeeCompensationCreateNestedManyWithoutBranchInput
   teachingEnrollments?: Prisma.TeachingEnrollmentCreateNestedManyWithoutBranchInput
   employeeAttendance?: Prisma.EmployeeAttendanceCreateNestedManyWithoutBranchInput
@@ -3279,6 +3527,7 @@ export type BranchUncheckedCreateWithoutTasksInput = {
   inboundEvents?: Prisma.InboundEventUncheckedCreateNestedManyWithoutBranchInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutBranchInput
   officeReports?: Prisma.OfficeDailyReportUncheckedCreateNestedManyWithoutBranchInput
+  officeIssues?: Prisma.OfficeIssueUncheckedCreateNestedManyWithoutBranchInput
   employeeCompensations?: Prisma.EmployeeCompensationUncheckedCreateNestedManyWithoutBranchInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutBranchInput
   employeeAttendance?: Prisma.EmployeeAttendanceUncheckedCreateNestedManyWithoutBranchInput
@@ -3335,6 +3584,7 @@ export type BranchUpdateWithoutTasksInput = {
   inboundEvents?: Prisma.InboundEventUpdateManyWithoutBranchNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutBranchNestedInput
   officeReports?: Prisma.OfficeDailyReportUpdateManyWithoutBranchNestedInput
+  officeIssues?: Prisma.OfficeIssueUpdateManyWithoutBranchNestedInput
   employeeCompensations?: Prisma.EmployeeCompensationUpdateManyWithoutBranchNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUpdateManyWithoutBranchNestedInput
   employeeAttendance?: Prisma.EmployeeAttendanceUpdateManyWithoutBranchNestedInput
@@ -3375,6 +3625,7 @@ export type BranchUncheckedUpdateWithoutTasksInput = {
   inboundEvents?: Prisma.InboundEventUncheckedUpdateManyWithoutBranchNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutBranchNestedInput
   officeReports?: Prisma.OfficeDailyReportUncheckedUpdateManyWithoutBranchNestedInput
+  officeIssues?: Prisma.OfficeIssueUncheckedUpdateManyWithoutBranchNestedInput
   employeeCompensations?: Prisma.EmployeeCompensationUncheckedUpdateManyWithoutBranchNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutBranchNestedInput
   employeeAttendance?: Prisma.EmployeeAttendanceUncheckedUpdateManyWithoutBranchNestedInput
@@ -3415,6 +3666,7 @@ export type BranchCreateWithoutNotificationsInput = {
   inboundEvents?: Prisma.InboundEventCreateNestedManyWithoutBranchInput
   tasks?: Prisma.TaskCreateNestedManyWithoutBranchInput
   officeReports?: Prisma.OfficeDailyReportCreateNestedManyWithoutBranchInput
+  officeIssues?: Prisma.OfficeIssueCreateNestedManyWithoutBranchInput
   employeeCompensations?: Prisma.EmployeeCompensationCreateNestedManyWithoutBranchInput
   teachingEnrollments?: Prisma.TeachingEnrollmentCreateNestedManyWithoutBranchInput
   employeeAttendance?: Prisma.EmployeeAttendanceCreateNestedManyWithoutBranchInput
@@ -3455,6 +3707,7 @@ export type BranchUncheckedCreateWithoutNotificationsInput = {
   inboundEvents?: Prisma.InboundEventUncheckedCreateNestedManyWithoutBranchInput
   tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutBranchInput
   officeReports?: Prisma.OfficeDailyReportUncheckedCreateNestedManyWithoutBranchInput
+  officeIssues?: Prisma.OfficeIssueUncheckedCreateNestedManyWithoutBranchInput
   employeeCompensations?: Prisma.EmployeeCompensationUncheckedCreateNestedManyWithoutBranchInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutBranchInput
   employeeAttendance?: Prisma.EmployeeAttendanceUncheckedCreateNestedManyWithoutBranchInput
@@ -3511,6 +3764,7 @@ export type BranchUpdateWithoutNotificationsInput = {
   inboundEvents?: Prisma.InboundEventUpdateManyWithoutBranchNestedInput
   tasks?: Prisma.TaskUpdateManyWithoutBranchNestedInput
   officeReports?: Prisma.OfficeDailyReportUpdateManyWithoutBranchNestedInput
+  officeIssues?: Prisma.OfficeIssueUpdateManyWithoutBranchNestedInput
   employeeCompensations?: Prisma.EmployeeCompensationUpdateManyWithoutBranchNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUpdateManyWithoutBranchNestedInput
   employeeAttendance?: Prisma.EmployeeAttendanceUpdateManyWithoutBranchNestedInput
@@ -3551,6 +3805,7 @@ export type BranchUncheckedUpdateWithoutNotificationsInput = {
   inboundEvents?: Prisma.InboundEventUncheckedUpdateManyWithoutBranchNestedInput
   tasks?: Prisma.TaskUncheckedUpdateManyWithoutBranchNestedInput
   officeReports?: Prisma.OfficeDailyReportUncheckedUpdateManyWithoutBranchNestedInput
+  officeIssues?: Prisma.OfficeIssueUncheckedUpdateManyWithoutBranchNestedInput
   employeeCompensations?: Prisma.EmployeeCompensationUncheckedUpdateManyWithoutBranchNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutBranchNestedInput
   employeeAttendance?: Prisma.EmployeeAttendanceUncheckedUpdateManyWithoutBranchNestedInput
@@ -3591,6 +3846,7 @@ export type BranchCreateWithoutInvoicesInput = {
   notifications?: Prisma.NotificationCreateNestedManyWithoutBranchInput
   tasks?: Prisma.TaskCreateNestedManyWithoutBranchInput
   officeReports?: Prisma.OfficeDailyReportCreateNestedManyWithoutBranchInput
+  officeIssues?: Prisma.OfficeIssueCreateNestedManyWithoutBranchInput
   employeeCompensations?: Prisma.EmployeeCompensationCreateNestedManyWithoutBranchInput
   teachingEnrollments?: Prisma.TeachingEnrollmentCreateNestedManyWithoutBranchInput
   employeeAttendance?: Prisma.EmployeeAttendanceCreateNestedManyWithoutBranchInput
@@ -3631,6 +3887,7 @@ export type BranchUncheckedCreateWithoutInvoicesInput = {
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutBranchInput
   tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutBranchInput
   officeReports?: Prisma.OfficeDailyReportUncheckedCreateNestedManyWithoutBranchInput
+  officeIssues?: Prisma.OfficeIssueUncheckedCreateNestedManyWithoutBranchInput
   employeeCompensations?: Prisma.EmployeeCompensationUncheckedCreateNestedManyWithoutBranchInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutBranchInput
   employeeAttendance?: Prisma.EmployeeAttendanceUncheckedCreateNestedManyWithoutBranchInput
@@ -3687,6 +3944,7 @@ export type BranchUpdateWithoutInvoicesInput = {
   notifications?: Prisma.NotificationUpdateManyWithoutBranchNestedInput
   tasks?: Prisma.TaskUpdateManyWithoutBranchNestedInput
   officeReports?: Prisma.OfficeDailyReportUpdateManyWithoutBranchNestedInput
+  officeIssues?: Prisma.OfficeIssueUpdateManyWithoutBranchNestedInput
   employeeCompensations?: Prisma.EmployeeCompensationUpdateManyWithoutBranchNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUpdateManyWithoutBranchNestedInput
   employeeAttendance?: Prisma.EmployeeAttendanceUpdateManyWithoutBranchNestedInput
@@ -3727,6 +3985,7 @@ export type BranchUncheckedUpdateWithoutInvoicesInput = {
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutBranchNestedInput
   tasks?: Prisma.TaskUncheckedUpdateManyWithoutBranchNestedInput
   officeReports?: Prisma.OfficeDailyReportUncheckedUpdateManyWithoutBranchNestedInput
+  officeIssues?: Prisma.OfficeIssueUncheckedUpdateManyWithoutBranchNestedInput
   employeeCompensations?: Prisma.EmployeeCompensationUncheckedUpdateManyWithoutBranchNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutBranchNestedInput
   employeeAttendance?: Prisma.EmployeeAttendanceUncheckedUpdateManyWithoutBranchNestedInput
@@ -3767,6 +4026,7 @@ export type BranchCreateWithoutExpensesInput = {
   notifications?: Prisma.NotificationCreateNestedManyWithoutBranchInput
   tasks?: Prisma.TaskCreateNestedManyWithoutBranchInput
   officeReports?: Prisma.OfficeDailyReportCreateNestedManyWithoutBranchInput
+  officeIssues?: Prisma.OfficeIssueCreateNestedManyWithoutBranchInput
   employeeCompensations?: Prisma.EmployeeCompensationCreateNestedManyWithoutBranchInput
   teachingEnrollments?: Prisma.TeachingEnrollmentCreateNestedManyWithoutBranchInput
   employeeAttendance?: Prisma.EmployeeAttendanceCreateNestedManyWithoutBranchInput
@@ -3807,6 +4067,7 @@ export type BranchUncheckedCreateWithoutExpensesInput = {
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutBranchInput
   tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutBranchInput
   officeReports?: Prisma.OfficeDailyReportUncheckedCreateNestedManyWithoutBranchInput
+  officeIssues?: Prisma.OfficeIssueUncheckedCreateNestedManyWithoutBranchInput
   employeeCompensations?: Prisma.EmployeeCompensationUncheckedCreateNestedManyWithoutBranchInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutBranchInput
   employeeAttendance?: Prisma.EmployeeAttendanceUncheckedCreateNestedManyWithoutBranchInput
@@ -3863,6 +4124,7 @@ export type BranchUpdateWithoutExpensesInput = {
   notifications?: Prisma.NotificationUpdateManyWithoutBranchNestedInput
   tasks?: Prisma.TaskUpdateManyWithoutBranchNestedInput
   officeReports?: Prisma.OfficeDailyReportUpdateManyWithoutBranchNestedInput
+  officeIssues?: Prisma.OfficeIssueUpdateManyWithoutBranchNestedInput
   employeeCompensations?: Prisma.EmployeeCompensationUpdateManyWithoutBranchNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUpdateManyWithoutBranchNestedInput
   employeeAttendance?: Prisma.EmployeeAttendanceUpdateManyWithoutBranchNestedInput
@@ -3903,6 +4165,7 @@ export type BranchUncheckedUpdateWithoutExpensesInput = {
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutBranchNestedInput
   tasks?: Prisma.TaskUncheckedUpdateManyWithoutBranchNestedInput
   officeReports?: Prisma.OfficeDailyReportUncheckedUpdateManyWithoutBranchNestedInput
+  officeIssues?: Prisma.OfficeIssueUncheckedUpdateManyWithoutBranchNestedInput
   employeeCompensations?: Prisma.EmployeeCompensationUncheckedUpdateManyWithoutBranchNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutBranchNestedInput
   employeeAttendance?: Prisma.EmployeeAttendanceUncheckedUpdateManyWithoutBranchNestedInput
@@ -3943,6 +4206,7 @@ export type BranchCreateWithoutFinancialEntriesInput = {
   notifications?: Prisma.NotificationCreateNestedManyWithoutBranchInput
   tasks?: Prisma.TaskCreateNestedManyWithoutBranchInput
   officeReports?: Prisma.OfficeDailyReportCreateNestedManyWithoutBranchInput
+  officeIssues?: Prisma.OfficeIssueCreateNestedManyWithoutBranchInput
   employeeCompensations?: Prisma.EmployeeCompensationCreateNestedManyWithoutBranchInput
   teachingEnrollments?: Prisma.TeachingEnrollmentCreateNestedManyWithoutBranchInput
   employeeAttendance?: Prisma.EmployeeAttendanceCreateNestedManyWithoutBranchInput
@@ -3983,6 +4247,7 @@ export type BranchUncheckedCreateWithoutFinancialEntriesInput = {
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutBranchInput
   tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutBranchInput
   officeReports?: Prisma.OfficeDailyReportUncheckedCreateNestedManyWithoutBranchInput
+  officeIssues?: Prisma.OfficeIssueUncheckedCreateNestedManyWithoutBranchInput
   employeeCompensations?: Prisma.EmployeeCompensationUncheckedCreateNestedManyWithoutBranchInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutBranchInput
   employeeAttendance?: Prisma.EmployeeAttendanceUncheckedCreateNestedManyWithoutBranchInput
@@ -4039,6 +4304,7 @@ export type BranchUpdateWithoutFinancialEntriesInput = {
   notifications?: Prisma.NotificationUpdateManyWithoutBranchNestedInput
   tasks?: Prisma.TaskUpdateManyWithoutBranchNestedInput
   officeReports?: Prisma.OfficeDailyReportUpdateManyWithoutBranchNestedInput
+  officeIssues?: Prisma.OfficeIssueUpdateManyWithoutBranchNestedInput
   employeeCompensations?: Prisma.EmployeeCompensationUpdateManyWithoutBranchNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUpdateManyWithoutBranchNestedInput
   employeeAttendance?: Prisma.EmployeeAttendanceUpdateManyWithoutBranchNestedInput
@@ -4079,6 +4345,7 @@ export type BranchUncheckedUpdateWithoutFinancialEntriesInput = {
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutBranchNestedInput
   tasks?: Prisma.TaskUncheckedUpdateManyWithoutBranchNestedInput
   officeReports?: Prisma.OfficeDailyReportUncheckedUpdateManyWithoutBranchNestedInput
+  officeIssues?: Prisma.OfficeIssueUncheckedUpdateManyWithoutBranchNestedInput
   employeeCompensations?: Prisma.EmployeeCompensationUncheckedUpdateManyWithoutBranchNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutBranchNestedInput
   employeeAttendance?: Prisma.EmployeeAttendanceUncheckedUpdateManyWithoutBranchNestedInput
@@ -4119,6 +4386,7 @@ export type BranchCreateWithoutConversationsInput = {
   notifications?: Prisma.NotificationCreateNestedManyWithoutBranchInput
   tasks?: Prisma.TaskCreateNestedManyWithoutBranchInput
   officeReports?: Prisma.OfficeDailyReportCreateNestedManyWithoutBranchInput
+  officeIssues?: Prisma.OfficeIssueCreateNestedManyWithoutBranchInput
   employeeCompensations?: Prisma.EmployeeCompensationCreateNestedManyWithoutBranchInput
   teachingEnrollments?: Prisma.TeachingEnrollmentCreateNestedManyWithoutBranchInput
   employeeAttendance?: Prisma.EmployeeAttendanceCreateNestedManyWithoutBranchInput
@@ -4159,6 +4427,7 @@ export type BranchUncheckedCreateWithoutConversationsInput = {
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutBranchInput
   tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutBranchInput
   officeReports?: Prisma.OfficeDailyReportUncheckedCreateNestedManyWithoutBranchInput
+  officeIssues?: Prisma.OfficeIssueUncheckedCreateNestedManyWithoutBranchInput
   employeeCompensations?: Prisma.EmployeeCompensationUncheckedCreateNestedManyWithoutBranchInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutBranchInput
   employeeAttendance?: Prisma.EmployeeAttendanceUncheckedCreateNestedManyWithoutBranchInput
@@ -4215,6 +4484,7 @@ export type BranchUpdateWithoutConversationsInput = {
   notifications?: Prisma.NotificationUpdateManyWithoutBranchNestedInput
   tasks?: Prisma.TaskUpdateManyWithoutBranchNestedInput
   officeReports?: Prisma.OfficeDailyReportUpdateManyWithoutBranchNestedInput
+  officeIssues?: Prisma.OfficeIssueUpdateManyWithoutBranchNestedInput
   employeeCompensations?: Prisma.EmployeeCompensationUpdateManyWithoutBranchNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUpdateManyWithoutBranchNestedInput
   employeeAttendance?: Prisma.EmployeeAttendanceUpdateManyWithoutBranchNestedInput
@@ -4255,6 +4525,7 @@ export type BranchUncheckedUpdateWithoutConversationsInput = {
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutBranchNestedInput
   tasks?: Prisma.TaskUncheckedUpdateManyWithoutBranchNestedInput
   officeReports?: Prisma.OfficeDailyReportUncheckedUpdateManyWithoutBranchNestedInput
+  officeIssues?: Prisma.OfficeIssueUncheckedUpdateManyWithoutBranchNestedInput
   employeeCompensations?: Prisma.EmployeeCompensationUncheckedUpdateManyWithoutBranchNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutBranchNestedInput
   employeeAttendance?: Prisma.EmployeeAttendanceUncheckedUpdateManyWithoutBranchNestedInput
@@ -4296,6 +4567,7 @@ export type BranchCreateWithoutTeachingEnrollmentsInput = {
   notifications?: Prisma.NotificationCreateNestedManyWithoutBranchInput
   tasks?: Prisma.TaskCreateNestedManyWithoutBranchInput
   officeReports?: Prisma.OfficeDailyReportCreateNestedManyWithoutBranchInput
+  officeIssues?: Prisma.OfficeIssueCreateNestedManyWithoutBranchInput
   employeeCompensations?: Prisma.EmployeeCompensationCreateNestedManyWithoutBranchInput
   employeeAttendance?: Prisma.EmployeeAttendanceCreateNestedManyWithoutBranchInput
   payrollEntries?: Prisma.PayrollEntryCreateNestedManyWithoutBranchInput
@@ -4336,6 +4608,7 @@ export type BranchUncheckedCreateWithoutTeachingEnrollmentsInput = {
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutBranchInput
   tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutBranchInput
   officeReports?: Prisma.OfficeDailyReportUncheckedCreateNestedManyWithoutBranchInput
+  officeIssues?: Prisma.OfficeIssueUncheckedCreateNestedManyWithoutBranchInput
   employeeCompensations?: Prisma.EmployeeCompensationUncheckedCreateNestedManyWithoutBranchInput
   employeeAttendance?: Prisma.EmployeeAttendanceUncheckedCreateNestedManyWithoutBranchInput
   payrollEntries?: Prisma.PayrollEntryUncheckedCreateNestedManyWithoutBranchInput
@@ -4392,6 +4665,7 @@ export type BranchUpdateWithoutTeachingEnrollmentsInput = {
   notifications?: Prisma.NotificationUpdateManyWithoutBranchNestedInput
   tasks?: Prisma.TaskUpdateManyWithoutBranchNestedInput
   officeReports?: Prisma.OfficeDailyReportUpdateManyWithoutBranchNestedInput
+  officeIssues?: Prisma.OfficeIssueUpdateManyWithoutBranchNestedInput
   employeeCompensations?: Prisma.EmployeeCompensationUpdateManyWithoutBranchNestedInput
   employeeAttendance?: Prisma.EmployeeAttendanceUpdateManyWithoutBranchNestedInput
   payrollEntries?: Prisma.PayrollEntryUpdateManyWithoutBranchNestedInput
@@ -4432,6 +4706,7 @@ export type BranchUncheckedUpdateWithoutTeachingEnrollmentsInput = {
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutBranchNestedInput
   tasks?: Prisma.TaskUncheckedUpdateManyWithoutBranchNestedInput
   officeReports?: Prisma.OfficeDailyReportUncheckedUpdateManyWithoutBranchNestedInput
+  officeIssues?: Prisma.OfficeIssueUncheckedUpdateManyWithoutBranchNestedInput
   employeeCompensations?: Prisma.EmployeeCompensationUncheckedUpdateManyWithoutBranchNestedInput
   employeeAttendance?: Prisma.EmployeeAttendanceUncheckedUpdateManyWithoutBranchNestedInput
   payrollEntries?: Prisma.PayrollEntryUncheckedUpdateManyWithoutBranchNestedInput
@@ -4472,6 +4747,7 @@ export type BranchCreateWithoutIntegrationEndpointsInput = {
   notifications?: Prisma.NotificationCreateNestedManyWithoutBranchInput
   tasks?: Prisma.TaskCreateNestedManyWithoutBranchInput
   officeReports?: Prisma.OfficeDailyReportCreateNestedManyWithoutBranchInput
+  officeIssues?: Prisma.OfficeIssueCreateNestedManyWithoutBranchInput
   employeeCompensations?: Prisma.EmployeeCompensationCreateNestedManyWithoutBranchInput
   teachingEnrollments?: Prisma.TeachingEnrollmentCreateNestedManyWithoutBranchInput
   employeeAttendance?: Prisma.EmployeeAttendanceCreateNestedManyWithoutBranchInput
@@ -4512,6 +4788,7 @@ export type BranchUncheckedCreateWithoutIntegrationEndpointsInput = {
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutBranchInput
   tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutBranchInput
   officeReports?: Prisma.OfficeDailyReportUncheckedCreateNestedManyWithoutBranchInput
+  officeIssues?: Prisma.OfficeIssueUncheckedCreateNestedManyWithoutBranchInput
   employeeCompensations?: Prisma.EmployeeCompensationUncheckedCreateNestedManyWithoutBranchInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutBranchInput
   employeeAttendance?: Prisma.EmployeeAttendanceUncheckedCreateNestedManyWithoutBranchInput
@@ -4568,6 +4845,7 @@ export type BranchUpdateWithoutIntegrationEndpointsInput = {
   notifications?: Prisma.NotificationUpdateManyWithoutBranchNestedInput
   tasks?: Prisma.TaskUpdateManyWithoutBranchNestedInput
   officeReports?: Prisma.OfficeDailyReportUpdateManyWithoutBranchNestedInput
+  officeIssues?: Prisma.OfficeIssueUpdateManyWithoutBranchNestedInput
   employeeCompensations?: Prisma.EmployeeCompensationUpdateManyWithoutBranchNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUpdateManyWithoutBranchNestedInput
   employeeAttendance?: Prisma.EmployeeAttendanceUpdateManyWithoutBranchNestedInput
@@ -4608,6 +4886,7 @@ export type BranchUncheckedUpdateWithoutIntegrationEndpointsInput = {
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutBranchNestedInput
   tasks?: Prisma.TaskUncheckedUpdateManyWithoutBranchNestedInput
   officeReports?: Prisma.OfficeDailyReportUncheckedUpdateManyWithoutBranchNestedInput
+  officeIssues?: Prisma.OfficeIssueUncheckedUpdateManyWithoutBranchNestedInput
   employeeCompensations?: Prisma.EmployeeCompensationUncheckedUpdateManyWithoutBranchNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutBranchNestedInput
   employeeAttendance?: Prisma.EmployeeAttendanceUncheckedUpdateManyWithoutBranchNestedInput
@@ -4647,6 +4926,7 @@ export type BranchCreateWithoutInboundEventsInput = {
   notifications?: Prisma.NotificationCreateNestedManyWithoutBranchInput
   tasks?: Prisma.TaskCreateNestedManyWithoutBranchInput
   officeReports?: Prisma.OfficeDailyReportCreateNestedManyWithoutBranchInput
+  officeIssues?: Prisma.OfficeIssueCreateNestedManyWithoutBranchInput
   employeeCompensations?: Prisma.EmployeeCompensationCreateNestedManyWithoutBranchInput
   teachingEnrollments?: Prisma.TeachingEnrollmentCreateNestedManyWithoutBranchInput
   employeeAttendance?: Prisma.EmployeeAttendanceCreateNestedManyWithoutBranchInput
@@ -4687,6 +4967,7 @@ export type BranchUncheckedCreateWithoutInboundEventsInput = {
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutBranchInput
   tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutBranchInput
   officeReports?: Prisma.OfficeDailyReportUncheckedCreateNestedManyWithoutBranchInput
+  officeIssues?: Prisma.OfficeIssueUncheckedCreateNestedManyWithoutBranchInput
   employeeCompensations?: Prisma.EmployeeCompensationUncheckedCreateNestedManyWithoutBranchInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutBranchInput
   employeeAttendance?: Prisma.EmployeeAttendanceUncheckedCreateNestedManyWithoutBranchInput
@@ -4743,6 +5024,7 @@ export type BranchUpdateWithoutInboundEventsInput = {
   notifications?: Prisma.NotificationUpdateManyWithoutBranchNestedInput
   tasks?: Prisma.TaskUpdateManyWithoutBranchNestedInput
   officeReports?: Prisma.OfficeDailyReportUpdateManyWithoutBranchNestedInput
+  officeIssues?: Prisma.OfficeIssueUpdateManyWithoutBranchNestedInput
   employeeCompensations?: Prisma.EmployeeCompensationUpdateManyWithoutBranchNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUpdateManyWithoutBranchNestedInput
   employeeAttendance?: Prisma.EmployeeAttendanceUpdateManyWithoutBranchNestedInput
@@ -4783,6 +5065,7 @@ export type BranchUncheckedUpdateWithoutInboundEventsInput = {
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutBranchNestedInput
   tasks?: Prisma.TaskUncheckedUpdateManyWithoutBranchNestedInput
   officeReports?: Prisma.OfficeDailyReportUncheckedUpdateManyWithoutBranchNestedInput
+  officeIssues?: Prisma.OfficeIssueUncheckedUpdateManyWithoutBranchNestedInput
   employeeCompensations?: Prisma.EmployeeCompensationUncheckedUpdateManyWithoutBranchNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutBranchNestedInput
   employeeAttendance?: Prisma.EmployeeAttendanceUncheckedUpdateManyWithoutBranchNestedInput
@@ -4844,6 +5127,7 @@ export type BranchUpdateWithoutDeactivatedByInput = {
   notifications?: Prisma.NotificationUpdateManyWithoutBranchNestedInput
   tasks?: Prisma.TaskUpdateManyWithoutBranchNestedInput
   officeReports?: Prisma.OfficeDailyReportUpdateManyWithoutBranchNestedInput
+  officeIssues?: Prisma.OfficeIssueUpdateManyWithoutBranchNestedInput
   employeeCompensations?: Prisma.EmployeeCompensationUpdateManyWithoutBranchNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUpdateManyWithoutBranchNestedInput
   employeeAttendance?: Prisma.EmployeeAttendanceUpdateManyWithoutBranchNestedInput
@@ -4884,6 +5168,7 @@ export type BranchUncheckedUpdateWithoutDeactivatedByInput = {
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutBranchNestedInput
   tasks?: Prisma.TaskUncheckedUpdateManyWithoutBranchNestedInput
   officeReports?: Prisma.OfficeDailyReportUncheckedUpdateManyWithoutBranchNestedInput
+  officeIssues?: Prisma.OfficeIssueUncheckedUpdateManyWithoutBranchNestedInput
   employeeCompensations?: Prisma.EmployeeCompensationUncheckedUpdateManyWithoutBranchNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutBranchNestedInput
   employeeAttendance?: Prisma.EmployeeAttendanceUncheckedUpdateManyWithoutBranchNestedInput
@@ -4932,6 +5217,7 @@ export type BranchCountOutputType = {
   notifications: number
   tasks: number
   officeReports: number
+  officeIssues: number
   employeeCompensations: number
   teachingEnrollments: number
   employeeAttendance: number
@@ -4954,6 +5240,7 @@ export type BranchCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions
   notifications?: boolean | BranchCountOutputTypeCountNotificationsArgs
   tasks?: boolean | BranchCountOutputTypeCountTasksArgs
   officeReports?: boolean | BranchCountOutputTypeCountOfficeReportsArgs
+  officeIssues?: boolean | BranchCountOutputTypeCountOfficeIssuesArgs
   employeeCompensations?: boolean | BranchCountOutputTypeCountEmployeeCompensationsArgs
   teachingEnrollments?: boolean | BranchCountOutputTypeCountTeachingEnrollmentsArgs
   employeeAttendance?: boolean | BranchCountOutputTypeCountEmployeeAttendanceArgs
@@ -5066,6 +5353,13 @@ export type BranchCountOutputTypeCountOfficeReportsArgs<ExtArgs extends runtime.
 /**
  * BranchCountOutputType without action
  */
+export type BranchCountOutputTypeCountOfficeIssuesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.OfficeIssueWhereInput
+}
+
+/**
+ * BranchCountOutputType without action
+ */
 export type BranchCountOutputTypeCountEmployeeCompensationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.EmployeeCompensationWhereInput
 }
@@ -5141,6 +5435,7 @@ export type BranchSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   notifications?: boolean | Prisma.Branch$notificationsArgs<ExtArgs>
   tasks?: boolean | Prisma.Branch$tasksArgs<ExtArgs>
   officeReports?: boolean | Prisma.Branch$officeReportsArgs<ExtArgs>
+  officeIssues?: boolean | Prisma.Branch$officeIssuesArgs<ExtArgs>
   employeeCompensations?: boolean | Prisma.Branch$employeeCompensationsArgs<ExtArgs>
   teachingEnrollments?: boolean | Prisma.Branch$teachingEnrollmentsArgs<ExtArgs>
   employeeAttendance?: boolean | Prisma.Branch$employeeAttendanceArgs<ExtArgs>
@@ -5237,6 +5532,7 @@ export type BranchInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   notifications?: boolean | Prisma.Branch$notificationsArgs<ExtArgs>
   tasks?: boolean | Prisma.Branch$tasksArgs<ExtArgs>
   officeReports?: boolean | Prisma.Branch$officeReportsArgs<ExtArgs>
+  officeIssues?: boolean | Prisma.Branch$officeIssuesArgs<ExtArgs>
   employeeCompensations?: boolean | Prisma.Branch$employeeCompensationsArgs<ExtArgs>
   teachingEnrollments?: boolean | Prisma.Branch$teachingEnrollmentsArgs<ExtArgs>
   employeeAttendance?: boolean | Prisma.Branch$employeeAttendanceArgs<ExtArgs>
@@ -5272,6 +5568,7 @@ export type $BranchPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
     notifications: Prisma.$NotificationPayload<ExtArgs>[]
     tasks: Prisma.$TaskPayload<ExtArgs>[]
     officeReports: Prisma.$OfficeDailyReportPayload<ExtArgs>[]
+    officeIssues: Prisma.$OfficeIssuePayload<ExtArgs>[]
     employeeCompensations: Prisma.$EmployeeCompensationPayload<ExtArgs>[]
     teachingEnrollments: Prisma.$TeachingEnrollmentPayload<ExtArgs>[]
     employeeAttendance: Prisma.$EmployeeAttendancePayload<ExtArgs>[]
@@ -5708,6 +6005,7 @@ export interface Prisma__BranchClient<T, Null = never, ExtArgs extends runtime.T
   notifications<T extends Prisma.Branch$notificationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Branch$notificationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$NotificationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   tasks<T extends Prisma.Branch$tasksArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Branch$tasksArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TaskPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   officeReports<T extends Prisma.Branch$officeReportsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Branch$officeReportsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OfficeDailyReportPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  officeIssues<T extends Prisma.Branch$officeIssuesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Branch$officeIssuesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OfficeIssuePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   employeeCompensations<T extends Prisma.Branch$employeeCompensationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Branch$employeeCompensationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$EmployeeCompensationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   teachingEnrollments<T extends Prisma.Branch$teachingEnrollmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Branch$teachingEnrollmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TeachingEnrollmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   employeeAttendance<T extends Prisma.Branch$employeeAttendanceArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Branch$employeeAttendanceArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$EmployeeAttendancePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -6510,6 +6808,30 @@ export type Branch$officeReportsArgs<ExtArgs extends runtime.Types.Extensions.In
   take?: number
   skip?: number
   distinct?: Prisma.OfficeDailyReportScalarFieldEnum | Prisma.OfficeDailyReportScalarFieldEnum[]
+}
+
+/**
+ * Branch.officeIssues
+ */
+export type Branch$officeIssuesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the OfficeIssue
+   */
+  select?: Prisma.OfficeIssueSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the OfficeIssue
+   */
+  omit?: Prisma.OfficeIssueOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.OfficeIssueInclude<ExtArgs> | null
+  where?: Prisma.OfficeIssueWhereInput
+  orderBy?: Prisma.OfficeIssueOrderByWithRelationInput | Prisma.OfficeIssueOrderByWithRelationInput[]
+  cursor?: Prisma.OfficeIssueWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.OfficeIssueScalarFieldEnum | Prisma.OfficeIssueScalarFieldEnum[]
 }
 
 /**

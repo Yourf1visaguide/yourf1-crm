@@ -7,7 +7,7 @@ import { format } from "date-fns";
 
 import { type DataTableFeatures } from "@/components/table/data-table-features";
 
-import type { OfficeReportListItem } from "../schemas/office-reports-schema";
+import { SESSION_LABEL, type OfficeReportListItem } from "../schemas/office-reports-schema";
 
 import { dateStringToLocalDate } from "@/lib/date-range";
 import { Badge } from "@/components/ui/badge";
@@ -43,7 +43,7 @@ export const reportsColumns = columnHelper.columns([
           </p>
 
           <p className="text-xs text-muted-foreground">
-            {format(date, "EEEE")}
+            {format(date, "EEEE")} · {SESSION_LABEL[row.original.session]}
           </p>
         </div>
       );

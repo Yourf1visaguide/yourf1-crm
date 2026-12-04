@@ -1,16 +1,10 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { Archive, ArchiveRestore, Mail, MailOpen, MoreHorizontal, Trash2 } from "lucide-react";
+import { Archive, ArchiveRestore, Mail, MailOpen, MoreHorizontal } from "lucide-react";
 
 import { Checkbox } from "@/components/ui/checkbox";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { cn } from "@/lib/utils";
 
 import { useNotificationAction } from "../api/use-notifications";
@@ -74,10 +68,6 @@ export function NotificationRow({ item, variant = "full", onNavigate, selected, 
             <Archive className="size-4" /> Archive
           </DropdownMenuItem>
         )}
-        <DropdownMenuSeparator />
-        <DropdownMenuItem className="text-destructive focus:text-destructive" onClick={() => action.mutate({ action: "delete", ids: [item.id] })}>
-          <Trash2 className="size-4" /> Delete
-        </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
   );

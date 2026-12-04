@@ -38,8 +38,8 @@ export async function GET(request: NextRequest) {
       Object.fromEntries(request.nextUrl.searchParams.entries()),
     );
 
-    // Missing dates fall back to the app's default office date range.
-    const range = resolveDateRange({ from: query.from, to: query.to });
+    // Missing dates = All time, like the Users page itself.
+    const range = resolveDateRange({ from: query.from, to: query.to }, "all");
 
     const data = await getUserDashboard({
       from: officeDateStart(range.from),

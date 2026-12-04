@@ -88,6 +88,11 @@ export type EmployeeSalaryAdvance = Prisma.EmployeeSalaryAdvanceModel
  */
 export type OfficeDailyReport = Prisma.OfficeDailyReportModel
 /**
+ * Model OfficeIssue
+ * 
+ */
+export type OfficeIssue = Prisma.OfficeIssueModel
+/**
  * Model OfficeDailyReportCheck
  * 
  */
@@ -192,6 +197,11 @@ export type CommissionEntry = Prisma.CommissionEntryModel
  * 
  */
 export type Task = Prisma.TaskModel
+/**
+ * Model AppSetting
+ * 
+ */
+export type AppSetting = Prisma.AppSettingModel
 /**
  * Model Notification
  * 

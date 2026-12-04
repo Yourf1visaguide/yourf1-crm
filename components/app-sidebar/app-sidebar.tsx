@@ -1,8 +1,6 @@
 "use client";
 
 import * as React from "react";
-import { useRouter } from "next/navigation";
-import { useQueryClient } from "@tanstack/react-query";
 import { LogOut, XCircle } from "lucide-react";
 
 import {
@@ -18,7 +16,8 @@ import {
   useSidebar,
 } from "@/components/ui/sidebar";
 import { Separator } from "@/components/ui/separator";
-import { authClient } from "@/lib/auth-client";
+import { FullScreenLoader, LineLoader } from "@/components/resuable-components/loader";
+import { useSignOut } from "@/hooks/use-sign-out";
 import { useSessionUser } from "@/providers/permission-provider";
 import { useNotificationSummary } from "@/features/notifications/api/use-notifications";
 
@@ -80,9 +79,7 @@ export default function AppSidebar() {
 }
 
 function UserFooter({ name, email, role }: { name: string | null; email: string; role: string | null }) {
-  const router = useRouter();
-  const queryClient = useQueryClient();
-  const [signingOut, setSigningOut] = React.useState(false);
+  const { signOut, signingOut } = useSignOut();
 
   const displayName = name?.trim() || email;
   const initials = displayName
@@ -91,31 +88,25 @@ function UserFooter({ name, email, role }: { name: string | null; email: string;
     .map((part) => part[0]?.toUpperCase() ?? "")
     .join("");
 
-  async function signOut() {
-    setSigningOut(true);
-    await authClient.signOut();
-    // Drop every cached response so the next person on this browser sees none of this user's data.
-    queryClient.clear();
-    router.replace("/login");
-    router.refresh();
-  }
-
   return (
-    <SidebarMenuButton
-      tooltip="Sign out"
-      onClick={signOut}
-      disabled={signingOut}
-      className="h-auto min-h-12 rounded-xl py-2"
-      aria-label={`Signed in as ${displayName}. Sign out`}
-    >
-      <div className="flex size-9 shrink-0 items-center justify-center rounded-full bg-primary/10 text-xs font-semibold text-primary">
-        {initials || "?"}
-      </div>
-      <div className="grid flex-1 text-left text-sm leading-tight">
-        <span className="truncate font-medium">{displayName}</span>
-        <span className="truncate text-xs capitalize text-muted-foreground">{role ? role.toLowerCase().replaceAll("_", " ") : "User"}</span>
-      </div>
-      <LogOut className="ml-auto size-4" />
-    </SidebarMenuButton>
+    <>
+      {signingOut && <FullScreenLoader loader={<LineLoader />} text="Signing out…" />}
+      <SidebarMenuButton
+        tooltip="Sign out"
+        onClick={signOut}
+        disabled={signingOut}
+        className="h-auto min-h-12 rounded-xl py-2"
+        aria-label={`Signed in as ${displayName}. Sign out`}
+      >
+        <div className="flex size-9 shrink-0 items-center justify-center rounded-full bg-primary/10 text-xs font-semibold text-primary">
+          {initials || "?"}
+        </div>
+        <div className="grid flex-1 text-left text-sm leading-tight">
+          <span className="truncate font-medium">{displayName}</span>
+          <span className="truncate text-xs capitalize text-muted-foreground">{role ? role.toLowerCase().replaceAll("_", " ") : "User"}</span>
+        </div>
+        <LogOut className="ml-auto size-4" />
+      </SidebarMenuButton>
+    </>
   );
 }

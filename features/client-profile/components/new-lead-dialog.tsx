@@ -31,11 +31,25 @@ function Field({ label, children }: { label: string; children: React.ReactNode }
   );
 }
 
-function Choice({ items, value, onChange, label }: { items: { value: string; label: string }[]; value: string; onChange: (value: string) => void; label: string }) {
+function Choice({
+  items,
+  value,
+  onChange,
+  label,
+  placeholder = "Choose...",
+  disabled = false,
+}: {
+  items: { value: string; label: string }[];
+  value: string;
+  onChange: (value: string) => void;
+  label: string;
+  placeholder?: string;
+  disabled?: boolean;
+}) {
   return (
-    <Select items={items} value={value} onValueChange={(next) => next && onChange(next)}>
+    <Select items={items} value={value} onValueChange={(next) => next && onChange(next)} disabled={disabled}>
       <SelectTrigger className="w-full" aria-label={label}>
-        <SelectValue placeholder="Choose..." />
+        <SelectValue placeholder={placeholder} />
       </SelectTrigger>
       <SelectContent className="max-h-72">
         {items.map((item) => (
@@ -55,6 +69,8 @@ export function NewLeadDialog({ clientId, branchId, clientName, previousLeadCode
   const assignees = useLeadAssignees(form.assignmentType as "TELECALLING" | "COUNSELLING", branchId ?? "");
   const start = useStartNewLead(clientId);
   const people = (assignees.data ?? []).map((person) => ({ value: person.id, label: person.name }));
+  const who = form.assignmentType === "TELECALLING" ? "telecaller" : "counsellor";
+  const noPeople = !assignees.isPending && !assignees.isError && people.length === 0;
   const set = (key: keyof typeof form) => (value: string) => setForm((current) => ({ ...current, [key]: value, ...(key === "assignmentType" ? { assignedToId: "" } : {}) }));
 
   async function submit() {
@@ -101,7 +117,15 @@ export function NewLeadDialog({ clientId, branchId, clientName, previousLeadCode
         </Field>
         <div className="sm:col-span-2">
           <Field label={form.assignmentType === "TELECALLING" ? "Telecaller" : "Counsellor"}>
-            <Choice label="Assignee" items={people} value={form.assignedToId} onChange={set("assignedToId")} />
+            <Choice
+              label="Assignee"
+              items={people}
+              value={form.assignedToId}
+              onChange={set("assignedToId")}
+              disabled={noPeople}
+              placeholder={assignees.isPending ? "Loading…" : noPeople ? `No ${who}s in this branch` : `Choose a ${who}`}
+            />
+            {noPeople && <p className="text-xs text-muted-foreground">Add a {who} to this branch in Users first.</p>}
           </Field>
         </div>
         <div className="sm:col-span-2">

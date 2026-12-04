@@ -65,6 +65,7 @@ export const ModelName = {
   EmployeeAttendance: 'EmployeeAttendance',
   EmployeeSalaryAdvance: 'EmployeeSalaryAdvance',
   OfficeDailyReport: 'OfficeDailyReport',
+  OfficeIssue: 'OfficeIssue',
   OfficeDailyReportCheck: 'OfficeDailyReportCheck',
   Client: 'Client',
   Lead: 'Lead',
@@ -86,6 +87,7 @@ export const ModelName = {
   Registration: 'Registration',
   CommissionEntry: 'CommissionEntry',
   Task: 'Task',
+  AppSetting: 'AppSetting',
   Notification: 'Notification',
   NotificationRule: 'NotificationRule',
   AuditLog: 'AuditLog',
@@ -335,14 +337,39 @@ export type EmployeeSalaryAdvanceScalarFieldEnum = (typeof EmployeeSalaryAdvance
 export const OfficeDailyReportScalarFieldEnum = {
   id: 'id',
   reportDate: 'reportDate',
+  session: 'session',
   generalNotes: 'generalNotes',
   createdById: 'createdById',
+  editedAt: 'editedAt',
+  editedById: 'editedById',
   branchId: 'branchId',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
 
 export type OfficeDailyReportScalarFieldEnum = (typeof OfficeDailyReportScalarFieldEnum)[keyof typeof OfficeDailyReportScalarFieldEnum]
+
+
+export const OfficeIssueScalarFieldEnum = {
+  id: 'id',
+  branchId: 'branchId',
+  itemKey: 'itemKey',
+  category: 'category',
+  label: 'label',
+  note: 'note',
+  actionTaken: 'actionTaken',
+  followUpRequired: 'followUpRequired',
+  status: 'status',
+  openedReportId: 'openedReportId',
+  lastReportId: 'lastReportId',
+  resolvedAt: 'resolvedAt',
+  resolvedById: 'resolvedById',
+  resolvedNote: 'resolvedNote',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type OfficeIssueScalarFieldEnum = (typeof OfficeIssueScalarFieldEnum)[keyof typeof OfficeIssueScalarFieldEnum]
 
 
 export const OfficeDailyReportCheckScalarFieldEnum = {
@@ -711,12 +738,29 @@ export const TaskScalarFieldEnum = {
   cancelledAt: 'cancelledAt',
   entityType: 'entityType',
   entityId: 'entityId',
+  leadId: 'leadId',
+  visitId: 'visitId',
+  snoozedUntil: 'snoozedUntil',
+  snoozeCount: 'snoozeCount',
+  escalatedAt: 'escalatedAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
   branchId: 'branchId'
 } as const
 
 export type TaskScalarFieldEnum = (typeof TaskScalarFieldEnum)[keyof typeof TaskScalarFieldEnum]
+
+
+export const AppSettingScalarFieldEnum = {
+  key: 'key',
+  scope: 'scope',
+  value: 'value',
+  updatedById: 'updatedById',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type AppSettingScalarFieldEnum = (typeof AppSettingScalarFieldEnum)[keyof typeof AppSettingScalarFieldEnum]
 
 
 export const NotificationScalarFieldEnum = {
@@ -1129,6 +1173,13 @@ export const SortOrder = {
 } as const
 
 export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
+
+
+export const JsonNullValueInput = {
+  JsonNull: JsonNull
+} as const
+
+export type JsonNullValueInput = (typeof JsonNullValueInput)[keyof typeof JsonNullValueInput]
 
 
 export const NullableJsonNullValueInput = {

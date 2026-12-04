@@ -15,7 +15,7 @@ describe("sidebar per role (matches the approved visibility table)", () => {
   it("Admin sees everything", () => {
     const links = sidebarFor(ROLES.ADMIN);
     expect(links).toEqual(
-      expect.arrayContaining(["Dashboard", "Clients", "Inbox", "Users", "Reports", "Branches", "Integrations", "Inbound events", "Telecalling", "Marketing (soon)"]),
+      expect.arrayContaining(["Dashboard", "Clients", "Inbox", "Users", "Reports", "Branches", "Integrations", "Inbound events", "General", "Telecalling", "Marketing (soon)"]),
     );
   });
 
@@ -49,6 +49,7 @@ describe("sidebar per role (matches the approved visibility table)", () => {
     for (const role of Object.values(ROLES).filter((item) => item !== ROLES.ADMIN)) {
       expect(sidebarFor(role)).not.toContain("Branches");
       expect(sidebarFor(role)).not.toContain("Integrations");
+      expect(sidebarFor(role)).not.toContain("General");
     }
   });
 });

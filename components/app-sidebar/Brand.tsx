@@ -11,14 +11,15 @@ export default function Brand({ collapsedState }: { collapsedState: "expanded" |
       <div className="flex size-7 shrink-0 items-center justify-center b">
         {/* Replace with your actual logo */}
         <span className="size-7 relative">
-          <Image src="/images/crm/f1-single.png" alt="F1 Logo" fill />
+          {/* sizes = the box's real width, so Next.js serves a small image (and no console warning). */}
+          <Image src="/images/crm/f1-single.png" alt="F1 Logo" fill sizes="28px" />
         </span>
       </div>
 
       {collapsedState === "expanded" && (
         <div className="w-[80px] h-[28.3687943px] relative">
-          <Image src="/images/crm/f1-text.png" alt="F1 Logo" fill className=" block dark:hidden" />
-          <Image src="/images/crm/f1-text-white.png" alt="F1 Logo" fill className="  hidden dark:block  " />
+          <Image src="/images/crm/f1-text.png" alt="F1 Logo" fill sizes="80px" className=" block dark:hidden" />
+          <Image src="/images/crm/f1-text-white.png" alt="F1 Logo" fill sizes="80px" className="  hidden dark:block  " />
           
         </div>
       )}

@@ -16,6 +16,7 @@ import { useLeadWork } from "../api/use-lead-work";
 import type { LeadWorkListQuery } from "../schemas";
 import type { LeadWorkItem } from "../types";
 import { LEAD_WORK_CONFIG, type LeadWorkView } from "../views";
+import { DueCallsPanel } from "./due-calls-panel";
 import { LeadActionDialogs, type ActionKind, type ActionRequest } from "./lead-action-dialogs";
 import { leadWorkColumns } from "./lead-work-columns";
 
@@ -89,6 +90,8 @@ export function LeadWorkspace({ view }: { view: LeadWorkView }) {
         <h1 className="text-2xl font-semibold tracking-tight">{config.title}</h1>
         <p className="text-sm text-muted-foreground">{seesAll ? `${config.description} (Admin: everyone's leads.)` : config.description}</p>
       </div>
+
+      {view === "telecalling" && <DueCallsPanel />}
 
       <div className="mb-5">
         <div className="hidden overflow-x-auto lg:block">

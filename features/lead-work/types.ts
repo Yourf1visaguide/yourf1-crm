@@ -17,7 +17,32 @@ export type LeadWorkItem = {
   counsellor: PersonRef | null;
   lastCall: { outcome: string; at: string } | null;
   openVisit: { id: string; promisedAt: string; status: LeadVisitStatus } | null;
+  // Open call back the telecaller promised (shown under "Last call").
+  callbackAt: string | null;
   convertedAt: string | null;
+};
+
+/** A call the signed-in telecaller has to make (due-call bar and "Due now" list). */
+export type MyCallTask = {
+  id: string;
+  type: "LEAD_CALLBACK" | "VISIT_CONFIRMATION";
+  title: string;
+  dueAt: string;
+  snoozedUntil: string | null;
+  snoozeCount: number;
+  // Snooze rules of the lead's branch.
+  maxSnoozes: number;
+  snoozeMinutes: number;
+  missedVisit: boolean;
+  note: string | null;
+  lead: { id: string; clientId: string; leadCode: string; clientName: string; phone: string | null };
+  visit: { id: string; promisedAt: string; status: LeadVisitStatus } | null;
+};
+
+export type MyCallTasksResponse = {
+  tasks: MyCallTask[];
+  // Office hours of the telecaller's own branch (to warn when a call back is planned outside them).
+  office: { defaultShift: { start: string; end: string }; weeklyOff: number[] };
 };
 
 export type LeadWorkListResponse = {

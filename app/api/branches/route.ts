@@ -3,7 +3,7 @@ import { ApiError } from "@/lib/api-error";
 import { handleApiError, successResponse } from "@/lib/api-response";
 import { requirePermission } from "@/lib/auth/require-permission";
 import { prisma } from "@/lib/prisma";
-import { branchFormSchema } from "@/features/branches/schemas/branch-schema";
+import { branchFormSchema, branchSettingsSourceSchema } from "@/features/branches/schemas/branch-schema";
 import { createBranch } from "@/features/branches/services/branch-service";
 
 // Branch options for dropdowns (e.g. ?active=true in the employee form).
@@ -43,8 +43,11 @@ export async function POST(request: NextRequest) {
       throw new ApiError("INVALID_JSON", "Invalid JSON body.", 400);
     }
 
-    const data = branchFormSchema.parse(body);
-    const branch = await createBranch(data, actor);
+    // "settingsFrom" (company defaults, or copy another branch's own settings) sits next to the
+    // branch fields, which are validated by the shared, strict branch form schema.
+    const { settingsFrom, ...fields } = (body && typeof body === "object" ? body : {}) as Record<string, unknown>;
+    const data = branchFormSchema.parse(fields);
+    const branch = await createBranch(data, actor, branchSettingsSourceSchema.parse(settingsFrom ?? null));
 
     return successResponse(branch, { status: 201, message: "Branch created successfully." });
   } catch (error) {

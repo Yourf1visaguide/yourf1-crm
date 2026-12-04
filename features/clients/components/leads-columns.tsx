@@ -8,6 +8,7 @@ import { format } from "date-fns";
 import { type DataTableFeatures } from "@/components/table/data-table-features";
 import { Badge } from "@/components/ui/badge";
 import { ClientAssignActions } from "@/features/lead-work/components/client-assign-actions";
+import { leadStatusLabel } from "@/features/lead-work/views";
 import type { LeadListItem } from "../schemas/lead-list-schema";
 
 const columnHelper = createColumnHelper<DataTableFeatures, LeadListItem>();
@@ -76,7 +77,7 @@ export const leadsColumns = columnHelper.columns([
         Status <ArrowUpDown className="ml-2 size-4" />
       </button>
     ),
-    cell: ({ row }) => <Badge variant={statusVariant(row.original.status)}>{enumLabel(row.original.status)}</Badge>,
+    cell: ({ row }) => <Badge variant={statusVariant(row.original.status)}>{leadStatusLabel(row.original.status)}</Badge>,
   }),
   columnHelper.accessor("assignmentType", {
     header: "Queue",

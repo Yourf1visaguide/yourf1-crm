@@ -17,6 +17,7 @@ export type LeadWorkTab = {
   leadStatus?: readonly LeadStatus[];
   applicationStatus?: readonly ApplicationStatus[];
   openVisit?: true; // lead has a scheduled / confirmed visit
+  openCallback?: true; // the telecaller promised to call back (open call-back task)
 };
 
 export const LEAD_WORK_CONFIG: Record<LeadWorkView, { title: string; description: string; permission: Permission; tabs: readonly LeadWorkTab[] }> = {
@@ -27,6 +28,7 @@ export const LEAD_WORK_CONFIG: Record<LeadWorkView, { title: string; description
     tabs: [
       { key: "all", label: "All" },
       { key: "new", label: "New", leadStatus: ["NEW", "TELECALLERASSIGNED"] },
+      { key: "callback", label: "Call back", openCallback: true },
       { key: "not_picked", label: "Not picked", leadStatus: ["NOT_PICKED"] },
       { key: "interested", label: "Interested", leadStatus: ["INTERESTED"] },
       { key: "just_info", label: "Just info", leadStatus: ["JUST_INFO"] },
@@ -73,6 +75,8 @@ export function isLeadWorkView(value: unknown): value is LeadWorkView {
 export const TELECALLING_PHASE: readonly LeadStatus[] = ["NEW", "TELECALLERASSIGNED", "NOT_PICKED", "INTERESTED", "JUST_INFO", "NOT_INTERESTED"];
 /** Statuses a counsellor can still work (convert / cold / reject). */
 export const COUNSELLING_PHASE: readonly LeadStatus[] = ["COUNSELORASSIGNED", "COUNSELLING", "COLD"];
+/** Closed leads: no more calls, visits or reassignment. A returning client gets a new lead. */
+export const CLOSED_LEAD_STATUSES: readonly LeadStatus[] = ["CONVERTED", "REJECTED"];
 /** Visits that are still coming up. */
 export const OPEN_VISIT_STATUSES = ["SCHEDULED", "CONFIRMED", "NOT_CONFIRMED"] as const;
 
@@ -88,6 +92,14 @@ export const CALL_OUTCOMES = [
 
 export type CallOutcomeValue = (typeof CALL_OUTCOMES)[number]["value"];
 
+// Outcomes that take a "call again at" time: required for a call back, optional after no answer.
+export const CALLBACK_TIME_OUTCOMES: Partial<Record<CallOutcomeValue, "required" | "optional">> = {
+  CALLBACK_REQUESTED: "required",
+  NOT_PICKED: "optional",
+};
+// Furthest a call back can be planned.
+export const MAX_CALLBACK_DAYS_AHEAD = 30;
+
 export const REJECTION_REASONS = [
   { value: "FAKE", label: "Fake enquiry" },
   { value: "DUPLICATE", label: "Duplicate" },
@@ -96,6 +108,25 @@ export const REJECTION_REASONS = [
   { value: "NOT_ELIGIBLE", label: "Not eligible" },
   { value: "OTHER", label: "Other" },
 ] as const;
+
+/** One wording for lead statuses across tables, tabs and the profile. */
+export const LEAD_STATUS_LABEL: Record<LeadStatus, string> = {
+  NEW: "New",
+  TELECALLERASSIGNED: "Telecaller",
+  NOT_PICKED: "Not picked",
+  NOT_INTERESTED: "Not interested",
+  INTERESTED: "Interested",
+  JUST_INFO: "Just info",
+  COUNSELORASSIGNED: "Counsellor",
+  COUNSELLING: "Counselling",
+  COLD: "Cold",
+  CONVERTED: "Converted",
+  REJECTED: "Rejected",
+};
+
+export function leadStatusLabel(status: string): string {
+  return LEAD_STATUS_LABEL[status as LeadStatus] ?? status;
+}
 
 export const APPLICATION_STATUS_LABEL: Record<ApplicationStatus, string> = {
   INTAKE: "New",

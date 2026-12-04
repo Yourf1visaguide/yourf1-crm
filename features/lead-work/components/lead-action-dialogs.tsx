@@ -14,10 +14,11 @@ import { useLeadAssignees } from "@/features/clients/api/use-lead-assignees";
 import { useBranchContext } from "@/providers/branch-provider";
 import type { ApplicationStatus, ApplicationType } from "@/prisma/generated/prisma/enums";
 
+import { useMyCallTasks } from "../api/use-call-tasks";
 import { useLeadAction } from "../api/use-lead-work";
 import type { LeadActionInput } from "../schemas";
-import type { LeadWorkItem } from "../types";
-import { APPLICATION_STATUS_LABEL, CALL_OUTCOMES, REJECTION_REASONS } from "../views";
+import type { LeadWorkItem, MyCallTasksResponse } from "../types";
+import { APPLICATION_STATUS_LABEL, CALL_OUTCOMES, CALLBACK_TIME_OUTCOMES, REJECTION_REASONS } from "../views";
 
 export type ActionKind = "log_call" | "visit" | "reject" | "convert" | "application_status" | "assign_telecaller" | "assign_counsellor";
 
@@ -118,10 +119,36 @@ function ChoiceField<T extends string>({
 
 // ------------------------------------------------------------------------------------- telecalling
 
+function inAnHour() {
+  const date = new Date(Date.now() + 60 * 60_000);
+  date.setMinutes(Math.ceil(date.getMinutes() / 15) * 15, 0, 0);
+  return format(date, "yyyy-MM-dd'T'HH:mm");
+}
+
+/** Warns (does not block) when a call back is planned outside office hours. */
+function officeHoursWarning(date: Date | null, office: MyCallTasksResponse["office"] | undefined) {
+  if (!date || !office) return null;
+  const hhmm = format(date, "HH:mm");
+  if (office.weeklyOff.includes(date.getDay())) return "That day is a weekly off. Reception and Admin will not be alerted until the next working day.";
+  if (hhmm < office.defaultShift.start || hhmm >= office.defaultShift.end) {
+    return `That is outside office hours (${office.defaultShift.start}–${office.defaultShift.end}). You will still be reminded at that time.`;
+  }
+  return null;
+}
+
 function LogCallDialog({ lead, onClose }: DialogProps) {
   const { submit, pending } = useSubmit(lead, onClose);
+  const { data: calls } = useMyCallTasks();
   const [outcome, setOutcome] = React.useState<(typeof CALL_OUTCOMES)[number]["value"] | "">("");
+  const [callbackAt, setCallbackAt] = React.useState(inAnHour);
+  const [tryAgain, setTryAgain] = React.useState(false);
   const [note, setNote] = React.useState("");
+
+  const timeRule = outcome ? CALLBACK_TIME_OUTCOMES[outcome] : undefined;
+  const wantsTime = timeRule === "required" || (timeRule === "optional" && tryAgain);
+  const date = wantsTime && callbackAt ? new Date(callbackAt) : null;
+  const validTime = !wantsTime || Boolean(date && !Number.isNaN(date.getTime()));
+  const warning = officeHoursWarning(date, calls?.office);
 
   return (
     <FormDialog
@@ -132,10 +159,28 @@ function LogCallDialog({ lead, onClose }: DialogProps) {
       icon={<PhoneCall className="size-5" />}
       submitLabel="Save call"
       pending={pending}
-      submitDisabled={!outcome}
-      onSubmit={() => outcome && submit({ type: "log_call", outcome, note }, "Call logged")}
+      submitDisabled={!outcome || !validTime}
+      onSubmit={() =>
+        outcome &&
+        submit({ type: "log_call", outcome, note, ...(wantsTime && date ? { callbackAt: date.toISOString() } : {}) }, wantsTime ? "Call logged · call back planned" : "Call logged")
+      }
     >
       <ChoiceField id="call-outcome" label="Outcome" value={outcome} onChange={setOutcome} options={CALL_OUTCOMES} placeholder="How did the call go?" />
+      {timeRule === "optional" && (
+        <label className="flex items-center gap-2 text-sm">
+          <input type="checkbox" className="size-4 accent-primary" checked={tryAgain} onChange={(event) => setTryAgain(event.target.checked)} />
+          Remind me to try again
+        </label>
+      )}
+      {wantsTime && (
+        <div className="space-y-2">
+          <Label htmlFor="callback-time">{timeRule === "required" ? "Call back at" : "Try again at"}</Label>
+          <Input id="callback-time" type="datetime-local" value={callbackAt} onChange={(event) => setCallbackAt(event.target.value)} />
+          <p className={warning ? "text-xs text-amber-700 dark:text-amber-400" : "text-xs text-muted-foreground"}>
+            {warning ?? "At that time it appears at the top of every page until you log the call."}
+          </p>
+        </div>
+      )}
       <NoteField value={note} onChange={setNote} />
     </FormDialog>
   );
@@ -182,8 +227,8 @@ function VisitDialog({ lead, onClose }: DialogProps) {
             <Button type="button" size="sm" variant="outline" disabled={pending} onClick={() => updateVisit("confirm", "Visit confirmed")}>
               <CheckCircle2 className="mr-1.5 size-4" /> Confirmed
             </Button>
-            <Button type="button" size="sm" variant="outline" disabled={pending} onClick={() => updateVisit("not_confirmed", "Marked not confirmed")}>
-              Not confirmed
+            <Button type="button" size="sm" variant="outline" disabled={pending} onClick={() => updateVisit("not_confirmed", "Marked not reachable")}>
+              Not reachable
             </Button>
             <Button type="button" size="sm" variant="outline" disabled={pending} onClick={() => updateVisit("missed", "Marked as missed")}>
               Didn&apos;t come
@@ -197,7 +242,7 @@ function VisitDialog({ lead, onClose }: DialogProps) {
       <div className="space-y-2">
         <Label htmlFor="visit-time">{visit ? "New date and time" : "Date and time"}</Label>
         <Input id="visit-time" type="datetime-local" value={when} onChange={(event) => setWhen(event.target.value)} />
-        <p className="text-xs text-muted-foreground">You get a reminder the day before and on the day to call and confirm.</p>
+        <p className="text-xs text-muted-foreground">A &quot;confirm visit&quot; call is due at the start of your shift the day before. If it is not confirmed in time, Reception and Admin are told.</p>
       </div>
       <NoteField value={note} onChange={setNote} />
     </FormDialog>

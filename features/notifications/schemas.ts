@@ -13,9 +13,10 @@ export const notificationListQuerySchema = z.object({
 export type NotificationListQuery = z.infer<typeof notificationListQuerySchema>;
 
 // One body for every bulk / single action. `ids` = selected rows; `all` = every non-archived one.
+// No delete: notifications are archived (kept as a record), never removed by a person.
 export const notificationActionSchema = z
   .object({
-    action: z.enum(["read", "unread", "archive", "unarchive", "delete", "clear"]),
+    action: z.enum(["read", "unread", "archive", "unarchive", "clear"]),
     ids: z.array(z.string().min(1).max(50)).max(200).optional(),
     all: z.literal(true).optional(),
   })

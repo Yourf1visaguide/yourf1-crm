@@ -18,6 +18,7 @@ import { assertBranchWritable, assertCanAccessBranch, getAccessibleBranchIds, ha
 import type { Permission } from "@/lib/auth/permissions";
 import { requirePermission } from "@/lib/auth/require-permission";
 import { notify } from "@/lib/notifications/notify";
+import { leadProfileLink } from "@/features/client-profile/links";
 import { prisma } from "@/lib/prisma";
 import { generateRecordCode } from "@/lib/record-code";
 
@@ -25,11 +26,15 @@ import type { LeadActionInput } from "../schemas";
 import {
   APPLICATION_STATUS_LABEL,
   CALL_OUTCOMES,
+  CALLBACK_TIME_OUTCOMES,
+  CLOSED_LEAD_STATUSES,
   COUNSELLING_PHASE,
+  MAX_CALLBACK_DAYS_AHEAD,
   OPEN_VISIT_STATUSES,
   REJECTION_REASONS,
   TELECALLING_PHASE,
 } from "../views";
+import { closeCallTasks, createCallback, createVisitConfirmation, reassignCallTasks } from "./call-tasks";
 
 type Tx = Prisma.TransactionClient;
 type Actor = Awaited<ReturnType<typeof requirePermission>>;
@@ -168,15 +173,47 @@ async function clearVisitReminders(tx: Tx, visitId: string) {
 
 // ------------------------------------------------------------------------------------- telecalling
 
+/** Converted / rejected leads are closed: their calls, visits and telecaller no longer change. */
+function assertOpen(lead: Lead) {
+  if (CLOSED_LEAD_STATUSES.includes(lead.status)) {
+    const why = lead.status === "CONVERTED" ? "converted" : "rejected";
+    throw new ApiError("BAD_REQUEST", `This lead is already ${why} and closed. For a returning client, use "Start new lead" on the profile.`, 400);
+  }
+}
+
 async function logCall(tx: Tx, actor: Actor, lead: Lead, input: Extract<LeadActionInput, { type: "log_call" }>) {
   requireWorker(actor, lead, "TELECALLING");
+  assertOpen(lead);
   const outcome = CALL_OUTCOMES.find((item) => item.value === input.outcome);
   if (!outcome) throw new ApiError("BAD_REQUEST", "Unknown call outcome.", 400);
   const note = clean(input.note);
 
+  // "Call back at": only for the outcomes that take one; must be in the next 30 days.
+  const callbackAt = CALLBACK_TIME_OUTCOMES[outcome.value] && input.callbackAt ? new Date(input.callbackAt) : null;
+  if (callbackAt) {
+    const now = Date.now();
+    if (callbackAt.getTime() < now - 5 * 60_000) throw new ApiError("BAD_REQUEST", "The call-back time is in the past.", 400);
+    if (callbackAt.getTime() > now + MAX_CALLBACK_DAYS_AHEAD * 86_400_000) {
+      throw new ApiError("BAD_REQUEST", `Plan call backs within ${MAX_CALLBACK_DAYS_AHEAD} days.`, 400);
+    }
+  }
+
   await tx.leadCallAttempt.create({
     data: { leadId: lead.id, attemptedById: actor.id, outcome: input.outcome as LeadCallOutcome, notes: note },
   });
+
+  // The call was made: any call back that was due is done. A new one replaces it if asked for.
+  await closeCallTasks(tx, { leadId: lead.id, types: ["LEAD_CALLBACK"] }, "COMPLETED");
+  if (callbackAt && TELECALLING_PHASE.includes(lead.status)) {
+    await createCallback(tx, {
+      lead,
+      assigneeId: activeAssignment(lead, "TELECALLING")?.assignedToId ?? actor.id,
+      dueAt: callbackAt,
+      createdById: actor.id,
+      clientName: studentName(lead),
+      note,
+    });
+  }
 
   // The status follows the call only while the lead is still in telecalling.
   let toStatus: LeadStatus = lead.status;
@@ -190,7 +227,7 @@ async function logCall(tx: Tx, actor: Actor, lead: Lead, input: Extract<LeadActi
     action: "LEAD_CALL_LOGGED",
     entityType: "Lead",
     entityId: lead.id,
-    metadata: { leadCode: lead.leadCode, outcome: input.outcome, fromStatus: lead.status, toStatus },
+    metadata: { leadCode: lead.leadCode, outcome: input.outcome, fromStatus: lead.status, toStatus, callbackAt: callbackAt?.toISOString() ?? null },
   });
   return { leadId: lead.id, status: toStatus };
 }
@@ -244,14 +281,37 @@ async function scheduleVisit(tx: Tx, actor: Actor, lead: Lead, input: Extract<Le
     visitId = visit.id;
   }
 
+  // Booking a visit means she spoke to them and they want to come: the lead is "Interested".
+  let toStatus: LeadStatus = lead.status;
+  if (lead.status !== "INTERESTED" && TELECALLING_PHASE.includes(lead.status)) {
+    toStatus = "INTERESTED";
+    await setStatus(tx, lead, toStatus, actor.id, open ? "Visit rescheduled" : "Visit booked");
+  }
+
+  // She has spoken to them (call backs done) and the new visit needs its own confirmation call.
+  await closeCallTasks(tx, { leadId: lead.id, types: ["LEAD_CALLBACK"] }, "COMPLETED");
+  await createVisitConfirmation(tx, {
+    lead,
+    visit: { id: visitId, promisedAt },
+    assigneeId: activeAssignment(lead, "TELECALLING")?.assignedToId ?? actor.id,
+    createdById: actor.id,
+    clientName: studentName(lead),
+  });
+
   await writeAudit(tx, {
     actorId: actor.id,
     action: open ? "LEAD_VISIT_RESCHEDULED" : "LEAD_VISIT_SCHEDULED",
     entityType: "Lead",
     entityId: lead.id,
-    metadata: { leadCode: lead.leadCode, visitId, promisedAt: promisedAt.toISOString(), previousPromisedAt: open?.promisedAt.toISOString() ?? null },
+    metadata: {
+      leadCode: lead.leadCode,
+      visitId,
+      promisedAt: promisedAt.toISOString(),
+      previousPromisedAt: open?.promisedAt.toISOString() ?? null,
+      ...(toStatus !== lead.status ? { fromStatus: lead.status, toStatus } : {}),
+    },
   });
-  return { leadId: lead.id, status: lead.status, visitId };
+  return { leadId: lead.id, status: toStatus, visitId };
 }
 
 const VISIT_CHANGE: Record<Extract<LeadActionInput, { type: "update_visit" }>["change"], { status: LeadVisitStatus; event: LeadVisitEventType }> = {
@@ -263,6 +323,7 @@ const VISIT_CHANGE: Record<Extract<LeadActionInput, { type: "update_visit" }>["c
 
 async function updateVisit(tx: Tx, actor: Actor, lead: Lead, input: Extract<LeadActionInput, { type: "update_visit" }>) {
   requireWorker(actor, lead, "TELECALLING");
+  assertOpen(lead);
   const visit = await tx.leadVisit.findFirst({ where: { id: input.visitId, leadId: lead.id }, select: { id: true, status: true } });
   if (!visit) throw new ApiError("NOT_FOUND", "Visit not found.", 404);
   if (!(OPEN_VISIT_STATUSES as readonly string[]).includes(visit.status)) {
@@ -279,6 +340,10 @@ async function updateVisit(tx: Tx, actor: Actor, lead: Lead, input: Extract<Lead
     data: { visitId: visit.id, eventType: change.event, previousStatus: visit.status, newStatus: change.status, note, changedById: actor.id },
   });
   if (input.change === "missed" || input.change === "cancel") await clearVisitReminders(tx, visit.id);
+  // Confirmed / not reachable / didn't come / cancelled: the confirmation call is handled.
+  await closeCallTasks(tx, { leadId: lead.id, types: ["VISIT_CONFIRMATION"], visitId: visit.id }, "COMPLETED");
+  // A cancelled visit needs no "call to reschedule" either.
+  if (input.change === "cancel") await closeCallTasks(tx, { leadId: lead.id, types: ["LEAD_CALLBACK"], visitId: visit.id }, "CANCELLED");
 
   await writeAudit(tx, {
     actorId: actor.id,
@@ -318,6 +383,10 @@ export async function requireEligibleAssignee(tx: Tx, userId: string, type: Lead
 
 async function assignLead(tx: Tx, actor: Actor, lead: Lead, input: Extract<LeadActionInput, { type: "assign" }>) {
   const type = input.assignmentType;
+  // Closed leads keep their people. One exception: an administrator may change the counsellor of a
+  // converted lead (e.g. the counsellor left). Commission is not moved by this (see Finance rules).
+  const adminCounsellorChange = type === "COUNSELLING" && lead.status === "CONVERTED" && isAdmin(actor.roles);
+  if (!adminCounsellorChange) assertOpen(lead);
   const current = activeAssignment(lead, type);
   if (current?.assignedToId === input.assignedToId) {
     throw new ApiError("CONFLICT", "The lead is already assigned to this person.", 409);
@@ -347,7 +416,11 @@ async function assignLead(tx: Tx, actor: Actor, lead: Lead, input: Extract<LeadA
       });
       await clearVisitReminders(tx, visit.id);
     }
+    // The student is here: no more calls to make for this lead.
+    await closeCallTasks(tx, { leadId: lead.id }, "CANCELLED");
   }
+  // New telecaller: the open call tasks move to them.
+  if (type === "TELECALLING") await reassignCallTasks(tx, lead.id, assignee.id);
 
   await writeAudit(tx, {
     actorId: actor.id,
@@ -358,7 +431,6 @@ async function assignLead(tx: Tx, actor: Actor, lead: Lead, input: Extract<LeadA
   });
 
   const event = type === "TELECALLING" ? "LEAD_ASSIGNED_TELECALLING" : "LEAD_ASSIGNED_COUNSELLING";
-  const link = type === "TELECALLING" ? "/telecalling" : "/counselling";
   await notify(tx, {
     event,
     title: "Lead assigned to you",
@@ -367,7 +439,7 @@ async function assignLead(tx: Tx, actor: Actor, lead: Lead, input: Extract<LeadA
     assigneeIds: [assignee.id],
     actorId: actor.id,
     context: context(lead),
-    link,
+    link: leadProfileLink(lead.client.id, lead.id),
     entity: { type: "Lead", id: lead.id },
   });
   if (current) {
@@ -380,7 +452,25 @@ async function assignLead(tx: Tx, actor: Actor, lead: Lead, input: Extract<LeadA
       assigneesOnly: true,
       actorId: actor.id,
       context: context(lead),
-      link,
+      // The previous person may no longer open this profile, so this one points to their queue.
+      link: type === "TELECALLING" ? "/telecalling" : "/counselling",
+      entity: { type: "Lead", id: lead.id },
+    });
+  }
+
+  // Counsellor assigned (e.g. the student walked in): tell the telecaller their lead moved on.
+  const telecaller = activeAssignment(lead, "TELECALLING");
+  if (type === "COUNSELLING" && !current && telecaller && telecaller.assignedToId !== actor.id) {
+    await notify(tx, {
+      event: "LEAD_HANDED_TO_COUNSELLOR",
+      title: "Your lead is with a counsellor",
+      message: `${studentName(lead)} was assigned to counsellor ${assignee.name}.`,
+      branchId: lead.branchId,
+      assigneeIds: [telecaller.assignedToId],
+      assigneesOnly: true,
+      actorId: actor.id,
+      context: context(lead),
+      link: leadProfileLink(lead.client.id, lead.id),
       entity: { type: "Lead", id: lead.id },
     });
   }
@@ -414,6 +504,7 @@ async function rejectLead(tx: Tx, actor: Actor, lead: Lead, input: Extract<LeadA
   const reason = REJECTION_REASONS.find((item) => item.value === input.reason);
   const note = clean(input.note);
   await setStatus(tx, lead, "REJECTED", actor.id, note ? `${reason?.label} - ${note}` : (reason?.label ?? null), input.reason as LeadRejectionReason);
+  await closeCallTasks(tx, { leadId: lead.id }, "CANCELLED");
   await writeAudit(tx, {
     actorId: actor.id,
     action: "LEAD_REJECTED",
@@ -447,6 +538,7 @@ async function convertLead(tx: Tx, actor: Actor, lead: Lead, input: Extract<Lead
 
   const note = clean(input.note);
   await setStatus(tx, lead, "CONVERTED", actor.id, note ? `Converted - ${note}` : "Converted");
+  await closeCallTasks(tx, { leadId: lead.id }, "CANCELLED");
   await writeAudit(tx, {
     actorId: actor.id,
     action: "LEAD_CONVERTED",
@@ -463,7 +555,7 @@ async function convertLead(tx: Tx, actor: Actor, lead: Lead, input: Extract<Lead
     branchId: lead.branchId,
     actorId: actor.id,
     context: context(lead),
-    link: "/filing",
+    link: leadProfileLink(lead.client.id, lead.id),
     entity: { type: "Lead", id: lead.id },
   });
   return { leadId: lead.id, status: "CONVERTED" as const, registrationId: registration.id };
@@ -530,7 +622,7 @@ async function applicationStatus(tx: Tx, actor: Actor, lead: Lead, input: Extrac
     assigneeIds: counsellor ? [counsellor.assignedToId] : [],
     actorId: actor.id,
     context: context(lead),
-    link: "/counselling",
+    link: leadProfileLink(lead.client.id, lead.id),
     entity: { type: "Lead", id: lead.id },
   });
   return { leadId: lead.id, status: lead.status, applicationStatus: input.status };

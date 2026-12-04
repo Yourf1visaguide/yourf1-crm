@@ -14,9 +14,10 @@ function person(user: { id: string; name: string; email: string; username: strin
   return user ? { id: user.id, name: user.name, email: user.email, username: user.username } : null;
 }
 
-function toLead(lead: AccessLead): ProfileLead {
+function toLead(lead: AccessLead, callbacks: Map<string, Date>): ProfileLead {
   const of = (type: "TELECALLING" | "COUNSELLING") => person(lead.assignments.find((row) => row.type === type)?.assignedTo);
   return {
+    callbackAt: callbacks.get(lead.id)?.toISOString() ?? null,
     id: lead.id,
     leadCode: lead.leadCode,
     status: lead.status,
@@ -53,7 +54,7 @@ export async function getClientProfile(clientId: string, leadId?: string | null)
     newLeadBlockedReason,
   });
 
-  const [data, plan, upcomingVisit, dueFollowUp] = await Promise.all([
+  const [data, plan, upcomingVisit, dueFollowUp, openCallbacks] = await Promise.all([
     prisma.client.findUniqueOrThrow({
       where: { id: clientId },
       select: {
@@ -94,17 +95,27 @@ export async function getClientProfile(clientId: string, leadId?: string | null)
       select: { promisedAt: true },
     }),
     prisma.task.findFirst({
-      where: { entityType: "Lead", entityId: selected.id, status: { in: ["OPEN", "IN_PROGRESS"] }, dueAt: { not: null }, assigneeId: viewer.id },
+      where: { type: "LEAD_FOLLOW_UP", entityType: "Lead", entityId: selected.id, status: { in: ["OPEN", "IN_PROGRESS"] }, dueAt: { not: null }, assigneeId: viewer.id },
       orderBy: { dueAt: "asc" },
       select: { dueAt: true, title: true },
     }),
+    // Call backs the telecaller promised, per visible lead (shown in the status and "Next").
+    prisma.task.findMany({
+      where: { type: "LEAD_CALLBACK", leadId: { in: visibleLeads.map((lead) => lead.id) }, status: { in: ["OPEN", "IN_PROGRESS"] }, dueAt: { not: null } },
+      orderBy: { dueAt: "asc" },
+      select: { leadId: true, dueAt: true },
+    }),
   ]);
+  const callbacks = new Map<string, Date>();
+  for (const row of openCallbacks) if (row.leadId && row.dueAt && !callbacks.has(row.leadId)) callbacks.set(row.leadId, row.dueAt);
+  const selectedCallback = callbacks.get(selected.id);
 
   const fullName = [data.givenName, data.middleName, data.surname].filter(Boolean).join(" ") || "Unnamed client";
   const now = Date.now();
   const nextCandidates = [
     upcomingVisit ? { kind: "visit" as const, at: upcomingVisit.promisedAt, label: "Visit" } : null,
     dueFollowUp?.dueAt ? { kind: "follow_up" as const, at: dueFollowUp.dueAt, label: dueFollowUp.title } : null,
+    selectedCallback ? { kind: "callback" as const, at: selectedCallback, label: "Call back" } : null,
   ].filter((item): item is NonNullable<typeof item> => item !== null);
   nextCandidates.sort((a, b) => a.at.getTime() - b.at.getTime());
   const next = nextCandidates[0];
@@ -126,7 +137,7 @@ export async function getClientProfile(clientId: string, leadId?: string | null)
 
   return {
     client: { id: client.id, clientCode: data.clientCode, fullName, branchId: client.branchId, branchName: client.branch?.name ?? null, createdAt: data.createdAt.toISOString() },
-    leads: newestFirst.map(toLead),
+    leads: newestFirst.map((lead) => toLead(lead, callbacks)),
     selectedLeadId: selected.id,
     rules,
     newLeadBlockedReason,

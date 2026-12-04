@@ -11,6 +11,9 @@ import {
 
 } from "@/features/users/schemas/user-schema";
 import { todayLocalDate } from "@/lib/utils";
+import { SETTINGS } from "@/lib/settings/registry";
+
+const DEFAULT_SHIFT = SETTINGS["office.defaultShift"].default;
 import Field from "@/components/resuable-components/form-field";
 import FormSubHeading from "@/components/resuable-components/form-subheading";
 
@@ -32,8 +35,9 @@ export default function UserForm({
   const form = useForm<WorkScheduleInput>({
     resolver: zodResolver(workScheduleSchema),
     defaultValues: {
-      startTime: "09:30",
-      endTime: "05:30",
+      // Default shift from the settings registry (09:30–18:30).
+      startTime: DEFAULT_SHIFT.start,
+      endTime: DEFAULT_SHIFT.end,
       scheduleEffectiveFrom: today,
     },
   });

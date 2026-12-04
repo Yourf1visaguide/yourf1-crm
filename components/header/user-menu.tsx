@@ -2,7 +2,6 @@
 
 import { BriefcaseBusiness, LogOut, Settings, UserRound } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { useQueryClient } from "@tanstack/react-query";
 
 import {
   DropdownMenu,
@@ -15,14 +14,14 @@ import {
 } from "@/components/ui/dropdown-menu";
 
 import { useCurrentUser } from "@/hooks/use-current-user";
-import { authClient } from "@/lib/auth-client";
-import { usersKeys } from "@/features/users/api/users-keys";
+import { useSignOut } from "@/hooks/use-sign-out";
+import { FullScreenLoader, LineLoader } from "@/components/resuable-components/loader";
 import { cn } from "cn";
 
 export function UserMenu() {
   const { data: user, isLoading } = useCurrentUser();
-  const queryClient = useQueryClient();
   const router = useRouter();
+  const { signOut, signingOut } = useSignOut();
 
   if (isLoading) {
     return <div className="size-10 animate-pulse rounded-xl bg-primary/10" />;
@@ -38,22 +37,9 @@ export function UserMenu() {
     ? formatRole(user.employee.department)
     : null;
 
-  async function handleLogout() {
-    await authClient.signOut();
-
-    queryClient.removeQueries({
-      queryKey: usersKeys.all,
-    });
-
-    queryClient.removeQueries({
-      queryKey: ["current-user"],
-    });
-
-    router.replace("/login");
-    router.refresh();
-  }
-
   return (
+    <>
+    {signingOut && <FullScreenLoader loader={<LineLoader />} text="Signing out…" />}
     <DropdownMenu>
       <DropdownMenuTrigger
         render={
@@ -186,7 +172,7 @@ export function UserMenu() {
             <DropdownMenuItem
               variant="destructive"
               className="h-10 rounded-lg px-3"
-              onClick={handleLogout}
+              onClick={() => void signOut()}
             >
               <LogOut className="size-4" />
               <span>Sign out</span>
@@ -195,6 +181,7 @@ export function UserMenu() {
         </DropdownMenuGroup>
       </DropdownMenuContent>
     </DropdownMenu>
+    </>
   );
 }
 

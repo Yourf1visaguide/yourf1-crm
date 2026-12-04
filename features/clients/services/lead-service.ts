@@ -22,6 +22,7 @@ import { getAccessibleBranchIds } from "@/lib/auth/branch-access";
 // Shared with WhatsApp/Facebook/IVR intake so the same person is always the same client.
 import { normalizePhone } from "@/lib/phone/normalize-phone";
 import { notify } from "@/lib/notifications/notify";
+import { leadProfileLink } from "@/features/client-profile/links";
 
 import type { CreateLeadInput } from "../schemas/leads-schema";
 
@@ -104,6 +105,17 @@ function initialLeadState(assignmentType: LeadAssignmentType): LeadStatus {
   return assignmentType === LeadAssignmentType.TELECALLING
     ? LeadStatus.TELECALLERASSIGNED
     : LeadStatus.COUNSELORASSIGNED;
+}
+
+/** 409 that names the existing client and lets the form link to their profile. */
+function duplicatePhoneError(client: { id: string; clientCode: string; givenName: string | null; surname: string | null; leads: { id: string }[] }) {
+  const name = [client.givenName, client.surname].filter(Boolean).join(" ") || "a client";
+  return new ApiError(
+    "DUPLICATE_PHONE",
+    `This phone number already belongs to ${name} (${client.clientCode}) in this branch. Open their profile and use "Start new lead" if they are enquiring again.`,
+    409,
+    { clientId: client.id, leadId: client.leads[0]?.id ?? null },
+  );
 }
 
 export async function createLead(data: CreateLeadInput, actor: Actor) {
@@ -250,6 +262,14 @@ export async function createLead(data: CreateLeadInput, actor: Actor) {
         throw new ApiError("BAD_REQUEST", "The selected branch is not available.", 400);
       }
 
+      // One client per phone number per branch: point to the existing client instead of failing
+      // on the database rule with a vague message.
+      const existing = await tx.client.findUnique({
+        where: { branchId_normalizedPhone: { branchId: data.branchId, normalizedPhone } },
+        select: { id: true, clientCode: true, givenName: true, surname: true, leads: { orderBy: { createdAt: "desc" }, take: 1, select: { id: true } } },
+      });
+      if (existing) throw duplicatePhoneError(existing);
+
       const client = await tx.client.create({
         data: {
           clientCode: code("CLI"),
@@ -384,7 +404,7 @@ export async function createLead(data: CreateLeadInput, actor: Actor) {
         branchId: data.branchId,
         actorId: actor.id,
         context,
-        link: "/clients",
+        link: leadProfileLink(client.id, lead.id),
         entity: { type: "Lead", id: lead.id },
       });
       await notify(tx, {
@@ -395,7 +415,7 @@ export async function createLead(data: CreateLeadInput, actor: Actor) {
         assigneeIds: [data.assignedToId],
         actorId: actor.id,
         context,
-        link: assignmentType === LeadAssignmentType.TELECALLING ? "/telecalling" : "/counselling",
+        link: leadProfileLink(client.id, lead.id),
         entity: { type: "Lead", id: lead.id },
       });
 
@@ -412,15 +432,12 @@ export async function createLead(data: CreateLeadInput, actor: Actor) {
       error instanceof Prisma.PrismaClientKnownRequestError &&
       error.code === "P2002"
     ) {
-      const target = error.meta?.target;
-      const targetText = Array.isArray(target)
-        ? target.join(",")
-        : String(target ?? "");
-
-      if (targetText.includes("normalizedPhone")) {
+      // Two people saving the same number at the same moment: the database rule catches the second.
+      // (With the database adapter the clashing field can sit at different places in error.meta.)
+      if (JSON.stringify(error.meta ?? {}).includes("normalizedPhone")) {
         throw new ApiError(
-          "CONFLICT",
-          "A client with this phone number already exists. Check the existing client before creating another lead.",
+          "DUPLICATE_PHONE",
+          "A client with this phone number already exists in this branch. Search for them and use \"Start new lead\" on their profile.",
           409,
         );
       }

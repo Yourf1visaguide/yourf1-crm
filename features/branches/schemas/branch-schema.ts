@@ -95,6 +95,9 @@ export const branchFormSchema = z
 
 export type BranchFormValues = z.infer<typeof branchFormSchema>;
 
+/** New branch: null = follow the company defaults; a branch id = copy that branch's own settings. */
+export const branchSettingsSourceSchema = z.string().min(1).max(64).nullable();
+
 export const branchStatusSchema = z
   .discriminatedUnion("active", [
     z.object({ active: z.literal(true) }).strict(),

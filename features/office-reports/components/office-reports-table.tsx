@@ -15,12 +15,9 @@ import { DataTable } from "@/components/table/data-table";
 import { DataTableSkeleton } from "@/features/users/components/data-table-skelton";
 
 import { useOfficeReports } from "../api/use-office-reports";
-import { useOfficeReportSheet } from "../store/use-office-report-sheet";
 import { reportsColumns } from "./reports-columns";
+import { OfficeToday } from "./office-today";
 import { useBranchContext } from "@/providers/branch-provider";
-import { useBranchWriteGuard } from "@/hooks/use-branch-write-guard";
-import { Can } from "@/components/auth/can";
-import { useCurrentUser } from "@/hooks/use-current-user";
 
 type OfficeReportTableProps = {
   from: string;
@@ -31,10 +28,6 @@ export default function OfficeReportTable({
   from,
   to,
 }: OfficeReportTableProps) {
-  const onOpen = useOfficeReportSheet(
-    (state) => state.onOpen,
-  );
-
   const [pagination, setPagination] =
     React.useState<PaginationState>({
       pageIndex: 0,
@@ -45,10 +38,6 @@ export default function OfficeReportTable({
     React.useState<SortingState>([]);
 
   const { selectedBranchId } = useBranchContext();
-
-  // Reports are always created for the user's own branch, so check that one.
-  const { guard } = useBranchWriteGuard();
-  const { data: currentUser } = useCurrentUser();
 
   // A new branch or date range is a new result set: return to page 1.
   const filterKey = `${selectedBranchId}|${from}|${to}`;
@@ -95,7 +84,7 @@ export default function OfficeReportTable({
           </h3>
 
           <p className="mt-1.5 text-sm leading-6 text-muted-foreground">
-            We couldn't retrieve the office reports. Please
+            We couldn&apos;t retrieve the office reports. Please
             try again.
           </p>
 
@@ -122,21 +111,13 @@ export default function OfficeReportTable({
           </h1>
 
           <p className="text-sm text-muted-foreground">
-            Review daily office reports and checklist results.
+            Morning and evening checklists of every office day.
           </p>
         </div>
-
-        {/* Admin + Reception (OFFICE_REPORT_CREATE). */}
-        <Can anyOf="OFFICE_REPORT_CREATE">
-          <Button
-            size="default"
-            onClick={() => guard(() => onOpen("new"), currentUser?.branchId)}
-            className="w-full sm:w-auto"
-          >
-            Add Office Report
-          </Button>
-        </Can>
       </div>
+
+      {/* Today's reports (submit / correct) and the open issues. */}
+      <OfficeToday />
 
       <DataTable
         columns={reportsColumns}

@@ -107,16 +107,33 @@ export function getDefaultDateRange(): DateRangeValue {
 }
 
 /**
+ * "All time" is an ordinary range from a date before the CRM existed until today, so every page
+ * and API that already takes from/to understands it without changes.
+ */
+export const ALL_TIME_FROM = "2020-01-01";
+
+export function getAllTimeRange(): DateRangeValue {
+  return { from: ALL_TIME_FROM, to: getOfficeTodayString() };
+}
+
+export function isAllTime(range: { from: string }) {
+  return range.from === ALL_TIME_FROM;
+}
+
+/**
  * Resolve URL parameters into a safe date range.
  *
- * Invalid or incomplete URL values fall back to the
- * application's default office date range.
+ * Invalid or incomplete URL values fall back to the page's default:
+ * the last 7 days, or All time for pages that open on everything (e.g. Users).
  */
-export function resolveDateRange(params: {
-  from?: string | null;
-  to?: string | null;
-}): DateRangeValue {
-  const defaults = getDefaultDateRange();
+export function resolveDateRange(
+  params: {
+    from?: string | null;
+    to?: string | null;
+  },
+  fallback: "recent" | "all" = "recent",
+): DateRangeValue {
+  const defaults = fallback === "all" ? getAllTimeRange() : getDefaultDateRange();
 
   const from = isValidDateString(params.from)
     ? params.from
@@ -148,6 +165,8 @@ export function formatDateRangeValue(
 export function formatDateRangeLabel(
   range: DateRangeValue,
 ): string {
+  if (isAllTime(range)) return "All time";
+
   const from =
     dateStringToLocalDate(
       range.from,

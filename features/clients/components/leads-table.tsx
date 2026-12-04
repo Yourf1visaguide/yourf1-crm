@@ -35,12 +35,12 @@ type LeadSortBy =
 
 const statusOptions: Array<{ value: LeadStatus; label: string }> = [
   { value: LeadStatus.NEW, label: "New" },
-  { value: LeadStatus.TELECALLERASSIGNED, label: "Telecaller Assigned" },
+  { value: LeadStatus.TELECALLERASSIGNED, label: "Telecaller" },
   // { value: LeadStatus.NOT_PICKED, label: "Not Picked" },
   // { value: LeadStatus.NOT_INTERESTED, label: "Not Interested" },
   // { value: LeadStatus.INTERESTED, label: "Interested" },
   // { value: LeadStatus.JUST_INFO, label: "Just Info" },
-  { value: LeadStatus.COUNSELORASSIGNED, label: "Counselor Assigned" },
+  { value: LeadStatus.COUNSELORASSIGNED, label: "Counsellor" },
   // { value: LeadStatus.COUNSELLING, label: "Counselling" },
   { value: LeadStatus.COLD, label: "Cold" },
   { value: LeadStatus.CONVERTED, label: "Converted" },

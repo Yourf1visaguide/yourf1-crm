@@ -19,8 +19,9 @@ export function useCreateBranch() {
   const invalidate = useInvalidateBranches();
 
   return useMutation({
-    mutationFn: async (values: BranchFormValues) =>
-      (await apiFetch<BranchRef>("/api/branches", { method: "POST", body: JSON.stringify(values) })).data,
+    // settingsFrom: null = company defaults; a branch id = copy that branch's own settings.
+    mutationFn: async ({ values, settingsFrom = null }: { values: BranchFormValues; settingsFrom?: string | null }) =>
+      (await apiFetch<BranchRef>("/api/branches", { method: "POST", body: JSON.stringify({ ...values, settingsFrom }) })).data,
 
     onSuccess: async (branch) => {
       await invalidate();

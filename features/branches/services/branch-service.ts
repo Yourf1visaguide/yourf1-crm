@@ -6,6 +6,7 @@ import { prisma } from "@/lib/prisma";
 import { ApiError } from "@/lib/api-error";
 import { writeAudit } from "@/lib/audit/audit";
 import { attachStoredFile, deleteStoredFile } from "@/lib/uploads/upload-service";
+import { copyBranchSettings, deleteBranchSettings } from "@/lib/settings/settings";
 
 import type { BranchFormValues, BranchStatusInput } from "../schemas/branch-schema";
 import { getBranchDeletionImpact } from "../queries/branch-queries";
@@ -65,10 +66,13 @@ function rethrowUniqueConflict(error: unknown): never {
   throw error;
 }
 
-export async function createBranch(input: BranchFormValues, actor: Actor) {
+export async function createBranch(input: BranchFormValues, actor: Actor, settingsFrom: string | null = null) {
   try {
     return await prisma.$transaction(async (tx) => {
       await assertUniqueFields(tx, input, null);
+
+      const source = settingsFrom ? await tx.branch.findUnique({ where: { id: settingsFrom }, select: { id: true, name: true } }) : null;
+      if (settingsFrom && !source) throw new ApiError("BAD_REQUEST", "The branch to copy settings from was not found.", 400);
 
       if (input.letterheadFileId) {
         await attachStoredFile(tx, {
@@ -83,12 +87,20 @@ export async function createBranch(input: BranchFormValues, actor: Actor) {
         select: { id: true, name: true, branchCode: true },
       });
 
+      // Settings: copy the chosen branch's own values; without a source it follows the company defaults.
+      const copiedSettings = source ? await copyBranchSettings(tx, source.id, branch.id, actor.id) : 0;
+
       await writeAudit(tx, {
         actorId: actor.id,
         action: "BRANCH_CREATED",
         entityType: "Branch",
         entityId: branch.id,
-        metadata: { name: branch.name, branchCode: branch.branchCode },
+        metadata: {
+          name: branch.name,
+          branchCode: branch.branchCode,
+          settingsFrom: source ? source.name : "Company defaults",
+          copiedSettings,
+        },
       });
 
       return branch;
@@ -207,6 +219,7 @@ export async function deleteEmptyBranch(branchId: string, actor: Actor) {
       }
 
       await tx.userBranchAccess.deleteMany({ where: { branchId } });
+      await deleteBranchSettings(tx, branchId);
       await tx.branch.delete({ where: { id: branchId } });
 
       await writeAudit(tx, {

@@ -26,7 +26,7 @@ import {
 import type { ProfileLead } from "../types";
 import { Eyebrow } from "./field-controls";
 import { NotesPanel } from "./notes-panel";
-import { ProfileHeader } from "./profile-header";
+import { ProfileHeader, currentStatus } from "./profile-header";
 import { LockedSection, ProfileSection, SectionCard } from "./profile-section";
 import { TimelinePanel } from "./timeline-panel";
 
@@ -66,7 +66,7 @@ export function ClientProfilePage({ clientId }: { clientId: string }) {
         <Eyebrow>Client profile</Eyebrow>
         <p className="text-lg font-semibold tracking-tight">This profile is not available</p>
         <p className="text-sm text-muted-foreground">{profile.error.message} It may belong to another branch, or the lead is not assigned to you.</p>
-        <Button variant="outline" render={<Link href="/clients" />}>
+        <Button variant="outline" nativeButton={false} render={<Link href="/clients" />}>
           Back to clients
         </Button>
       </div>
@@ -264,7 +264,7 @@ function Overview({ data, lead }: { data: ProfileResponse; lead: ProfileLead }) 
                     {enumLabel(item.source)} · {new Date(item.createdAt).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}
                   </span>
                 </span>
-                <span className="shrink-0 text-xs">{index === 0 ? <span className="font-medium">{enumLabel(item.status)}</span> : enumLabel(item.status)}</span>
+                <span className="shrink-0 text-xs">{index === 0 ? <span className="font-medium">{currentStatus(item).label}</span> : currentStatus(item).label}</span>
               </li>
             ))}
           </ul>

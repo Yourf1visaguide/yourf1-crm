@@ -16,6 +16,7 @@ import {
 
 import { isRouteActive, type NavItem } from "./nav-config";
 import SidebarNavItem, { SoonTag } from "./side-bar-navItem";
+import { NavLinkIcon } from "./nav-link-icon";
 
 type Group = { title: string; icon: React.ElementType; items: NavItem[] };
 
@@ -70,7 +71,7 @@ export default function SidebarNavGroup({ group, countFor }: { group: Group; cou
                 <SidebarMenuSubItem key={item.href}>
                   <SidebarMenuSubButton render={<Link href={item.href} />} className={cn("rounded-md py-4 hover:bg-accent", active && "bg-secondary")}>
                     {active && <span className="absolute bottom-2 left-0 top-2 w-[3px] rounded-r-full bg-primary" />}
-                    <ItemIcon className="size-4" strokeWidth={1.8} />
+                    <NavLinkIcon icon={ItemIcon} className="size-4" />
                     <span>{item.title}</span>
                     {(countFor?.(item) ?? 0) > 0 && (
                       <span className="ml-auto rounded-md bg-primary px-1.5 text-[10px] font-semibold text-primary-foreground">{countFor?.(item)}</span>

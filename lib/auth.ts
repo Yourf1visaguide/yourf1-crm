@@ -1,6 +1,7 @@
 import { betterAuth } from "better-auth";
 import { prismaAdapter } from "better-auth/adapters/prisma";
 import { username } from "better-auth/plugins";
+import { APIError } from "better-auth/api";
 import { prisma } from "@/lib/prisma";
 import { authAuditAfter, authAuditBefore } from "@/lib/audit/auth-audit";
 
@@ -21,6 +22,21 @@ export const auth = betterAuth({
   hooks: {
     before: authAuditBefore,
     after: authAuditAfter,
+  },
+
+  // A deactivated account cannot get a session at all (sign-in is refused, not just later pages).
+  // Deactivating someone also deletes their open sessions (employee service).
+  databaseHooks: {
+    session: {
+      create: {
+        async before(session) {
+          const user = await prisma.user.findUnique({ where: { id: session.userId }, select: { isActive: true } });
+          if (!user?.isActive) {
+            throw APIError.from("FORBIDDEN", { message: "This account is deactivated. Contact your administrator.", code: "ACCOUNT_DEACTIVATED" });
+          }
+        },
+      },
+    },
   },
 
   plugins: [

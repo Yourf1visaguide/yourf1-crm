@@ -14,7 +14,7 @@ import { useConfirmDialogStore } from "@/store/confirm-dialog-store";
 
 import { useLeadAction } from "../api/use-lead-work";
 import type { LeadWorkItem } from "../types";
-import { COUNSELLING_PHASE, TELECALLING_PHASE, type LeadWorkView } from "../views";
+import { CLOSED_LEAD_STATUSES, COUNSELLING_PHASE, TELECALLING_PHASE, type LeadWorkView } from "../views";
 import type { ActionKind } from "./lead-action-dialogs";
 
 type Item = { label: string; onSelect: () => void; destructive?: boolean };
@@ -28,6 +28,8 @@ export function LeadRowActions({ view, lead, onAction }: { view: LeadWorkView; l
   const canAssign = usePermission("LEAD_ASSIGN");
   const canConvert = usePermission("LEAD_CONVERT");
   const canFile = usePermission("APPLICATION_UPDATE");
+  // Only administrators hold SETTINGS_MANAGE (used here as "is an administrator").
+  const isAdmin = usePermission("SETTINGS_MANAGE");
   const openConfirm = useConfirmDialogStore((state) => state.openConfirm);
   const action = useLeadAction();
 
@@ -47,13 +49,18 @@ export function LeadRowActions({ view, lead, onAction }: { view: LeadWorkView; l
   const inTelecalling = TELECALLING_PHASE.includes(lead.status);
   const inCounselling = COUNSELLING_PHASE.includes(lead.status);
 
+  // Converted / rejected = closed: no calls, visits or reassignment (Admin may still change the
+  // counsellor of a converted lead). The server enforces the same.
+  const closed = CLOSED_LEAD_STATUSES.includes(lead.status);
+  const canChangeCounsellor = canAssign && (!closed || (isAdmin && lead.status === "CONVERTED"));
+
   if (view === "telecalling") {
-    if (canUpdate) {
+    if (canUpdate && !closed) {
       primary.push({ label: "Log call", onSelect: () => onAction("log_call") });
       if (inTelecalling || lead.openVisit) primary.push({ label: lead.openVisit ? "Visit..." : "Schedule visit", onSelect: () => onAction("visit") });
       if (inTelecalling) primary.push({ label: "Reject", onSelect: () => onAction("reject"), destructive: true });
     }
-    if (canAssign && lead.status !== "CONVERTED") {
+    if (canAssign && !closed) {
       assign.push({ label: lead.counsellor ? "Change counsellor" : "Assign counsellor", onSelect: () => onAction("assign_counsellor") });
       assign.push({ label: "Change telecaller", onSelect: () => onAction("assign_telecaller") });
     }
@@ -64,7 +71,7 @@ export function LeadRowActions({ view, lead, onAction }: { view: LeadWorkView; l
     if (canUpdate && (lead.status === "COUNSELORASSIGNED" || lead.status === "COUNSELLING")) primary.push({ label: "Mark cold", onSelect: () => confirmStatus("COLD") });
     if (canConvert && inCounselling) primary.push({ label: "Convert", onSelect: () => onAction("convert") });
     if (canUpdate && inCounselling) primary.push({ label: "Reject", onSelect: () => onAction("reject"), destructive: true });
-    if (canAssign) assign.push({ label: "Change counsellor", onSelect: () => onAction("assign_counsellor") });
+    if (canChangeCounsellor) assign.push({ label: "Change counsellor", onSelect: () => onAction("assign_counsellor") });
   }
 
   if (view === "filing" && canFile) {

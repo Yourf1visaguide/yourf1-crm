@@ -40,7 +40,14 @@ const ACTIONS: Record<string, ActionInfo> = {
   CLIENT_NOTE_HIDDEN: { group: "LEADS", title: "Removed a note", text: (_m, t) => `removed a note on ${t}` },
   FOLLOW_UP_COMPLETED: { group: "LEADS", title: "Finished a follow-up", text: (_m, t) => `finished a follow-up on ${t}` },
   FOLLOW_UP_REOPENED: { group: "LEADS", title: "Reopened a follow-up", text: (_m, t) => `reopened a follow-up on ${t}` },
-  LEAD_CALL_LOGGED: { group: "LEADS", title: "Logged a call", text: (m, t) => `logged a call on ${t}: ${words(m.outcome)}${statusChange(m)}` },
+  LEAD_CALL_LOGGED: { group: "LEADS", title: "Logged a call", text: (m, t) => `logged a call on ${t}: ${words(m.outcome)}${statusChange(m)}${m.callbackAt ? `, call back${when(m.callbackAt)}` : ""}` },
+  CALL_TASK_SNOOZED: { group: "LEADS", title: "Snoozed a due call", text: (m, t) => `snoozed a due call on ${t}${Number(m.snoozeCount) > 1 ? ` (${m.snoozeCount} times)` : ""}` },
+  CALL_TASK_ESCALATED: {
+    group: "LEADS",
+    title: "Call not handled in time",
+    severity: "sensitive",
+    text: (m, t) => `${m.absent ? "telecaller absent: " : ""}${words(m.taskType)} on ${t} was escalated${typeof m.telecaller === "string" ? ` (${m.telecaller})` : ""}`,
+  },
   LEAD_VISIT_SCHEDULED: { group: "LEADS", title: "Scheduled a visit", text: (m, t) => `scheduled a visit for ${t}${when(m.promisedAt)}` },
   LEAD_VISIT_RESCHEDULED: { group: "LEADS", title: "Rescheduled a visit", text: (m, t) => `rescheduled the visit of ${t}${when(m.promisedAt)}` },
   LEAD_VISIT_UPDATED: { group: "LEADS", title: "Updated a visit", text: (m, t) => `marked the visit of ${t} as ${words(m.toStatus)}` },
@@ -86,11 +93,32 @@ const ACTIONS: Record<string, ActionInfo> = {
   INTEGRATION_CREATED: { group: "SETTINGS", title: "Added integration", severity: "sensitive", text: (m) => `added the ${words(m.provider)} integration ${m.displayName ?? ""}`.trim() },
   INTEGRATION_UPDATED: { group: "SETTINGS", title: "Updated integration", severity: "sensitive", text: (m) => `updated the ${words(m.provider)} integration ${m.displayName ?? ""}`.trim() },
   INTEGRATION_DELETED: { group: "SETTINGS", title: "Removed integration", severity: "sensitive", text: (m) => `removed the ${words(m.provider)} integration ${m.displayName ?? ""}`.trim() },
+  SETTING_UPDATED: {
+    group: "SETTINGS",
+    title: "Changed a setting",
+    severity: "sensitive",
+    text: (m) => {
+      const name = `"${typeof m.label === "string" ? m.label : "?"}"`;
+      const where = typeof m.branchName === "string" ? ` for ${m.branchName}` : " for the company";
+      if (!m.reset) return `changed the setting ${name}${where}`;
+      return typeof m.branchName === "string" ? `set ${name} for ${m.branchName} back to the company default` : `reset ${name} to its default`;
+    },
+  },
   INBOUND_EVENT_REPROCESSED: { group: "SETTINGS", title: "Reprocessed inbound event", text: () => "reprocessed an inbound event" },
   NOTIFICATION_RULE_UPDATED: { group: "SETTINGS", title: "Changed notification rule", severity: "sensitive", text: (_m, t) => `changed the notification rule "${t}"` },
 
   // Office
-  OFFICE_REPORT_SUBMITTED: { group: "OFFICE", title: "Submitted office report", text: (m) => `submitted the office report for ${m.reportDate ?? "the day"}${Number(m.issues) > 0 ? ` (${m.issues} issue(s))` : ""}` },
+  OFFICE_REPORT_SUBMITTED: {
+    group: "OFFICE",
+    title: "Submitted office report",
+    text: (m) => `submitted the ${m.session ? `${words(m.session)} ` : ""}office report for ${m.reportDate ?? "the day"}${Number(m.issues) > 0 ? ` (${m.issues} issue(s))` : ""}`,
+  },
+  OFFICE_REPORT_EDITED: {
+    group: "OFFICE",
+    title: "Corrected office report",
+    text: (m) => `corrected the ${m.session ? `${words(m.session)} ` : ""}office report for ${m.reportDate ?? "the day"}${Array.isArray(m.changes) && m.changes.length > 0 ? ` (${m.changes.length} item(s) changed)` : ""}`,
+  },
+  OFFICE_ISSUE_RESOLVED: { group: "OFFICE", title: "Resolved office issue", text: (m) => `resolved the office issue "${typeof m.label === "string" ? m.label : "?"}"` },
 };
 
 // Enum values that are two words written together.

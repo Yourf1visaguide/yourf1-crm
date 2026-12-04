@@ -1,6 +1,6 @@
 # YourF1 CRM — what is done, what is left
 
-Last updated: **2 Dec 2026**. Updated at the end of every phase.
+Last updated: **3 Dec 2026**. Updated at the end of every phase.
 
 **Sources:**
 1. **The owner's requirements** (Finance CRM, Customer Relations, Teaching, Filing), given 2 Dec 2026, quoted in short below.
@@ -38,7 +38,11 @@ Last updated: **2 Dec 2026**. Updated at the end of every phase.
 | Audit of every change + Activity page (Admin) | ✅ | Sign-ins and failed sign-ins too |
 | Notifications: bell, page, sidebar counts, configurable recipients | ✅ | Settings → Notifications |
 | Background jobs (reminders, retries) + `npm run jobs` | ✅ | Needs a scheduler when hosted 🔒 |
-| Office daily reports | ✅ | |
+| Office reports: **morning + evening** per branch, evening starts from the morning, same-day correction (audited), never deleted | ✅ | Needs migration `office_report_sessions_issues` |
+| Office **open issues**: carry into every next report until marked OK or resolved with a note; number on **Reports** in the sidebar (no notifications) | ✅ | Reception handles; Admin sees, adds, resolves |
+| QA fixes (3 Dec): deactivated users cannot sign in, admin creates leads in any branch, duplicate phone names the client, closed leads locked, visit → Interested, no notification delete, instant read/archive, Users "All time" + cards = table, page/sidebar loaders | ✅ | |
+| **Settings per branch** (Settings → General): office hours, weekly off, call-alert timings, registration fee, GST %, commissions | ✅ | Company default + any value different per branch (branch → company → default). New branch: company defaults or copy another branch. New settings need no database change; every change audited; amounts are copied onto records so history never changes |
+| Working time per person: weekly off → biometric attendance → own schedule → default shift | ✅ | Uses biometric punches automatically once attendance is connected |
 | **Partner role** (owner + partners only) | ⬜ | Needed for the Partner Dashboard; permission `PARTNER_PROFIT_READ` already exists |
 | Staff see only their own leads | ✅ | Telecaller/counsellor: assigned leads; Filing: converted leads of the branch |
 
@@ -56,6 +60,9 @@ Last updated: **2 Dec 2026**. Updated at the end of every phase.
 | **SLA escalation:** enquiry not "Resolved" within e.g. 24 h → escalate to Admin | ⬜ | Needs a "resolved" state per enquiry, a configurable time, and an escalation job + notification |
 | **Post-visa automation:** "Visa stamped" → auto **€1,100 invoice** (study visa) + checklist for **Flights, Forex, Accommodation** | ⬜ | `PostVisaTask` table exists. Needs the Finance invoices (EUR) |
 | Client profile: one shared record, per-role sections, notes & @mentions, follow-ups, timeline, re-enquiry | ✅ | Phase 4a |
+| **Call backs & visit confirmations the telecaller cannot ignore** | ✅ | Call back with date/time; "call due" bar on every page (clears only by logging the call, 2 short snoozes); "Due now" list + Call back tab in Telecalling; confirm-visit call the day before; missed visit → call to reschedule; **escalation to Reception + Admin after 1 working hour** of her shift (absent → at office opening). Biometric-ready |
+| Reception hands a walk-in to a counsellor | ✅ | Allowed without the telecaller's update; the telecaller is notified; her open calls are closed |
+| Notifications open the lead's profile | ✅ | Not a list |
 | "My follow-ups" page across all clients | ⬜ | Sidebar item is "soon" |
 | Dashboard per role (today's calls, visits, follow-ups, conversions) | ⬜ | Page is a placeholder |
 | Marketing report: conversion rate by lead source | ⬜ | Marketing role |
@@ -127,7 +134,8 @@ Last updated: **2 Dec 2026**. Updated at the end of every phase.
 
 ## 🔒 Before going live
 
-- [ ] Choose **hosting**, then the **scheduler** that calls `/api/internal/jobs/tick` every minute.
+- [ ] Choose **hosting**, then the **scheduler** that calls `/api/internal/jobs/tick` every minute. Plan: Vercel **Hobby** → `vercel.json` cron must be once a day (e.g. `0 3 * * *`); **cron-job.org** calls the tick every minute with `Authorization: Bearer <CRON_SECRET>`.
+- [ ] **File storage on Vercel:** uploads and WhatsApp media are saved to a local `storage/` folder, which Vercel does not keep. Add a cloud storage driver (Vercel Blob, S3 or Cloudflare R2) before going live there.
 - [ ] **Meta setup:** business verification, Blue Tick WhatsApp number, app with WhatsApp + Lead Ads, approved templates.
 - [ ] New random **CRON_SECRET** on the server; rotate the **Sukam token** (both appeared in chat).
 - [ ] Change the admin credentials in `scripts/create-admin.ts` (they are in git) and reset the database.

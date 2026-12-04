@@ -411,6 +411,7 @@ export const ModelName = {
   EmployeeAttendance: 'EmployeeAttendance',
   EmployeeSalaryAdvance: 'EmployeeSalaryAdvance',
   OfficeDailyReport: 'OfficeDailyReport',
+  OfficeIssue: 'OfficeIssue',
   OfficeDailyReportCheck: 'OfficeDailyReportCheck',
   Client: 'Client',
   Lead: 'Lead',
@@ -432,6 +433,7 @@ export const ModelName = {
   Registration: 'Registration',
   CommissionEntry: 'CommissionEntry',
   Task: 'Task',
+  AppSetting: 'AppSetting',
   Notification: 'Notification',
   NotificationRule: 'NotificationRule',
   AuditLog: 'AuditLog',
@@ -467,7 +469,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "branch" | "storedFile" | "userBranchAccess" | "user" | "session" | "account" | "verification" | "employee" | "employeeCompensation" | "employeeWorkSchedule" | "payrollEntry" | "employeeAttendance" | "employeeSalaryAdvance" | "officeDailyReport" | "officeDailyReportCheck" | "client" | "lead" | "leadStatusHistory" | "leadAssignment" | "leadCallAttempt" | "leadVisit" | "leadVisitEvent" | "clientAddress" | "clientFamilyMember" | "clientEducation" | "clientTest" | "clientWorkExperience" | "clientPassport" | "application" | "applicationCredential" | "clientNote" | "clientNoteMention" | "registration" | "commissionEntry" | "task" | "notification" | "notificationRule" | "auditLog" | "documentRequirement" | "applicationDocument" | "invoice" | "payment" | "refund" | "expense" | "financialEntry" | "postVisaTask" | "conversation" | "conversationMessage" | "teachingEnrollment" | "teachingDailyRecord" | "teacherDailyProgress" | "touristPrep" | "branchIntegrationEndpoint" | "inboundEvent" | "leadSourceRef"
+    modelProps: "branch" | "storedFile" | "userBranchAccess" | "user" | "session" | "account" | "verification" | "employee" | "employeeCompensation" | "employeeWorkSchedule" | "payrollEntry" | "employeeAttendance" | "employeeSalaryAdvance" | "officeDailyReport" | "officeIssue" | "officeDailyReportCheck" | "client" | "lead" | "leadStatusHistory" | "leadAssignment" | "leadCallAttempt" | "leadVisit" | "leadVisitEvent" | "clientAddress" | "clientFamilyMember" | "clientEducation" | "clientTest" | "clientWorkExperience" | "clientPassport" | "application" | "applicationCredential" | "clientNote" | "clientNoteMention" | "registration" | "commissionEntry" | "task" | "appSetting" | "notification" | "notificationRule" | "auditLog" | "documentRequirement" | "applicationDocument" | "invoice" | "payment" | "refund" | "expense" | "financialEntry" | "postVisaTask" | "conversation" | "conversationMessage" | "teachingEnrollment" | "teachingDailyRecord" | "teacherDailyProgress" | "touristPrep" | "branchIntegrationEndpoint" | "inboundEvent" | "leadSourceRef"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1504,6 +1506,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.OfficeDailyReportCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.OfficeDailyReportCountAggregateOutputType> | number
+        }
+      }
+    }
+    OfficeIssue: {
+      payload: Prisma.$OfficeIssuePayload<ExtArgs>
+      fields: Prisma.OfficeIssueFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.OfficeIssueFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OfficeIssuePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.OfficeIssueFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OfficeIssuePayload>
+        }
+        findFirst: {
+          args: Prisma.OfficeIssueFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OfficeIssuePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.OfficeIssueFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OfficeIssuePayload>
+        }
+        findMany: {
+          args: Prisma.OfficeIssueFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OfficeIssuePayload>[]
+        }
+        create: {
+          args: Prisma.OfficeIssueCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OfficeIssuePayload>
+        }
+        createMany: {
+          args: Prisma.OfficeIssueCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.OfficeIssueCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OfficeIssuePayload>[]
+        }
+        delete: {
+          args: Prisma.OfficeIssueDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OfficeIssuePayload>
+        }
+        update: {
+          args: Prisma.OfficeIssueUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OfficeIssuePayload>
+        }
+        deleteMany: {
+          args: Prisma.OfficeIssueDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.OfficeIssueUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.OfficeIssueUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OfficeIssuePayload>[]
+        }
+        upsert: {
+          args: Prisma.OfficeIssueUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OfficeIssuePayload>
+        }
+        aggregate: {
+          args: Prisma.OfficeIssueAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateOfficeIssue>
+        }
+        groupBy: {
+          args: Prisma.OfficeIssueGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.OfficeIssueGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.OfficeIssueCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.OfficeIssueCountAggregateOutputType> | number
         }
       }
     }
@@ -3058,6 +3134,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.TaskCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.TaskCountAggregateOutputType> | number
+        }
+      }
+    }
+    AppSetting: {
+      payload: Prisma.$AppSettingPayload<ExtArgs>
+      fields: Prisma.AppSettingFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.AppSettingFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AppSettingPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.AppSettingFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AppSettingPayload>
+        }
+        findFirst: {
+          args: Prisma.AppSettingFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AppSettingPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.AppSettingFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AppSettingPayload>
+        }
+        findMany: {
+          args: Prisma.AppSettingFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AppSettingPayload>[]
+        }
+        create: {
+          args: Prisma.AppSettingCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AppSettingPayload>
+        }
+        createMany: {
+          args: Prisma.AppSettingCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.AppSettingCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AppSettingPayload>[]
+        }
+        delete: {
+          args: Prisma.AppSettingDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AppSettingPayload>
+        }
+        update: {
+          args: Prisma.AppSettingUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AppSettingPayload>
+        }
+        deleteMany: {
+          args: Prisma.AppSettingDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.AppSettingUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.AppSettingUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AppSettingPayload>[]
+        }
+        upsert: {
+          args: Prisma.AppSettingUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AppSettingPayload>
+        }
+        aggregate: {
+          args: Prisma.AppSettingAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateAppSetting>
+        }
+        groupBy: {
+          args: Prisma.AppSettingGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AppSettingGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.AppSettingCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AppSettingCountAggregateOutputType> | number
         }
       }
     }
@@ -4791,14 +4941,39 @@ export type EmployeeSalaryAdvanceScalarFieldEnum = (typeof EmployeeSalaryAdvance
 export const OfficeDailyReportScalarFieldEnum = {
   id: 'id',
   reportDate: 'reportDate',
+  session: 'session',
   generalNotes: 'generalNotes',
   createdById: 'createdById',
+  editedAt: 'editedAt',
+  editedById: 'editedById',
   branchId: 'branchId',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
 
 export type OfficeDailyReportScalarFieldEnum = (typeof OfficeDailyReportScalarFieldEnum)[keyof typeof OfficeDailyReportScalarFieldEnum]
+
+
+export const OfficeIssueScalarFieldEnum = {
+  id: 'id',
+  branchId: 'branchId',
+  itemKey: 'itemKey',
+  category: 'category',
+  label: 'label',
+  note: 'note',
+  actionTaken: 'actionTaken',
+  followUpRequired: 'followUpRequired',
+  status: 'status',
+  openedReportId: 'openedReportId',
+  lastReportId: 'lastReportId',
+  resolvedAt: 'resolvedAt',
+  resolvedById: 'resolvedById',
+  resolvedNote: 'resolvedNote',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type OfficeIssueScalarFieldEnum = (typeof OfficeIssueScalarFieldEnum)[keyof typeof OfficeIssueScalarFieldEnum]
 
 
 export const OfficeDailyReportCheckScalarFieldEnum = {
@@ -5167,12 +5342,29 @@ export const TaskScalarFieldEnum = {
   cancelledAt: 'cancelledAt',
   entityType: 'entityType',
   entityId: 'entityId',
+  leadId: 'leadId',
+  visitId: 'visitId',
+  snoozedUntil: 'snoozedUntil',
+  snoozeCount: 'snoozeCount',
+  escalatedAt: 'escalatedAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
   branchId: 'branchId'
 } as const
 
 export type TaskScalarFieldEnum = (typeof TaskScalarFieldEnum)[keyof typeof TaskScalarFieldEnum]
+
+
+export const AppSettingScalarFieldEnum = {
+  key: 'key',
+  scope: 'scope',
+  value: 'value',
+  updatedById: 'updatedById',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type AppSettingScalarFieldEnum = (typeof AppSettingScalarFieldEnum)[keyof typeof AppSettingScalarFieldEnum]
 
 
 export const NotificationScalarFieldEnum = {
@@ -5587,6 +5779,13 @@ export const SortOrder = {
 export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
 
 
+export const JsonNullValueInput = {
+  JsonNull: JsonNull
+} as const
+
+export type JsonNullValueInput = (typeof JsonNullValueInput)[keyof typeof JsonNullValueInput]
+
+
 export const NullableJsonNullValueInput = {
   DbNull: DbNull,
   JsonNull: JsonNull
@@ -5784,6 +5983,34 @@ export type EnumSalaryAdvanceStatusFieldRefInput<$PrismaModel> = FieldRefInputTy
  * Reference to a field of type 'SalaryAdvanceStatus[]'
  */
 export type ListEnumSalaryAdvanceStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'SalaryAdvanceStatus[]'>
+    
+
+
+/**
+ * Reference to a field of type 'OfficeReportSession'
+ */
+export type EnumOfficeReportSessionFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'OfficeReportSession'>
+    
+
+
+/**
+ * Reference to a field of type 'OfficeReportSession[]'
+ */
+export type ListEnumOfficeReportSessionFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'OfficeReportSession[]'>
+    
+
+
+/**
+ * Reference to a field of type 'OfficeIssueStatus'
+ */
+export type EnumOfficeIssueStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'OfficeIssueStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'OfficeIssueStatus[]'
+ */
+export type ListEnumOfficeIssueStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'OfficeIssueStatus[]'>
     
 
 
@@ -6152,6 +6379,20 @@ export type ListEnumTaskPriorityFieldRefInput<$PrismaModel> = FieldRefInputType<
 
 
 /**
+ * Reference to a field of type 'Json'
+ */
+export type JsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Json'>
+    
+
+
+/**
+ * Reference to a field of type 'QueryMode'
+ */
+export type EnumQueryModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'QueryMode'>
+    
+
+
+/**
  * Reference to a field of type 'NotificationPriority'
  */
 export type EnumNotificationPriorityFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'NotificationPriority'>
@@ -6190,20 +6431,6 @@ export type EnumNotificationCategoryFieldRefInput<$PrismaModel> = FieldRefInputT
  * Reference to a field of type 'NotificationCategory[]'
  */
 export type ListEnumNotificationCategoryFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'NotificationCategory[]'>
-    
-
-
-/**
- * Reference to a field of type 'Json'
- */
-export type JsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Json'>
-    
-
-
-/**
- * Reference to a field of type 'QueryMode'
- */
-export type EnumQueryModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'QueryMode'>
     
 
 
@@ -6763,6 +6990,7 @@ export type GlobalOmitConfig = {
   employeeAttendance?: Prisma.EmployeeAttendanceOmit
   employeeSalaryAdvance?: Prisma.EmployeeSalaryAdvanceOmit
   officeDailyReport?: Prisma.OfficeDailyReportOmit
+  officeIssue?: Prisma.OfficeIssueOmit
   officeDailyReportCheck?: Prisma.OfficeDailyReportCheckOmit
   client?: Prisma.ClientOmit
   lead?: Prisma.LeadOmit
@@ -6784,6 +7012,7 @@ export type GlobalOmitConfig = {
   registration?: Prisma.RegistrationOmit
   commissionEntry?: Prisma.CommissionEntryOmit
   task?: Prisma.TaskOmit
+  appSetting?: Prisma.AppSettingOmit
   notification?: Prisma.NotificationOmit
   notificationRule?: Prisma.NotificationRuleOmit
   auditLog?: Prisma.AuditLogOmit

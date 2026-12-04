@@ -159,8 +159,8 @@ export async function applyNotificationAction(userId: string, body: Notification
     // "Clear": read + moved to Archived.
     case "clear":
       return (await prisma.notification.updateMany({ where: target, data: { archivedAt: now, readAt: now } })).count;
-    case "delete":
-      return (await prisma.notification.deleteMany({ where: target })).count;
+    // No "delete": people archive instead, so nobody can say a notification never came. Archived
+    // ones are removed by the job after 90 days.
   }
 }
 

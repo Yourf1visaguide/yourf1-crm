@@ -11,11 +11,12 @@ import { initialsOf } from "@/components/resuable-components/initials-avatar";
 import { useLeadAction } from "@/features/lead-work/api/use-lead-work";
 import { LeadActionDialogs, type ActionKind, type ActionRequest } from "@/features/lead-work/components/lead-action-dialogs";
 import { personHandle } from "@/features/activity/describe";
+import { APPLICATION_STATUS_LABEL, TELECALLING_PHASE, leadStatusLabel } from "@/features/lead-work/views";
+import type { ApplicationStatus, LeadStatus } from "@/prisma/generated/prisma/enums";
 import { cn } from "@/lib/utils";
 import { useConfirmDialogStore } from "@/store/confirm-dialog-store";
 
 import type { ProfileResponse } from "../api/use-profile";
-import { enumLabel } from "../fields";
 import type { ProfileLead, ProfilePerson } from "../types";
 import { Eyebrow } from "./field-controls";
 import { JourneyBar } from "./journey-bar";
@@ -26,10 +27,30 @@ const STATUS_TONE: Record<string, string> = {
   REJECTED: "bg-rose-500",
   COLD: "bg-slate-400",
   NOT_INTERESTED: "bg-slate-400",
+  VISA_STAMPED: "bg-emerald-500",
+  DENIED: "bg-rose-500",
+  CANCELLED: "bg-slate-400",
 };
 
 export function StatusDot({ status }: { status: string }) {
   return <span className={cn("size-1.5 rounded-full", STATUS_TONE[status] ?? "bg-primary")} />;
+}
+
+const NEXT_LABEL = { visit: "Visit", follow_up: "Follow-up", callback: "Call back" } as const;
+
+const callbackTime = new Intl.DateTimeFormat("en-IN", { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" });
+
+/**
+ * The lead's present situation: once converted, the application's status; while calling, a
+ * promised call back ("Call back · 4 Dec, 3:00 pm"); otherwise the lead status.
+ */
+export function currentStatus(lead: ProfileLead): { key: string; label: string } {
+  const app = lead.application?.status as ApplicationStatus | undefined;
+  if (lead.status === "CONVERTED" && app) return { key: app, label: `Filing · ${APPLICATION_STATUS_LABEL[app]}` };
+  if (lead.callbackAt && TELECALLING_PHASE.includes(lead.status as LeadStatus)) {
+    return { key: lead.status, label: `Call back · ${callbackTime.format(new Date(lead.callbackAt))}` };
+  }
+  return { key: lead.status, label: leadStatusLabel(lead.status) };
 }
 
 function Person({ role, person }: { role: string; person: ProfilePerson | null }) {
@@ -92,8 +113,10 @@ export function ProfileHeader({ profile, lead, onSelectLead }: { profile: Profil
     if (lead.status !== "COLD") more.push({ label: "Mark cold", onSelect: () => confirmStatus("COLD") });
   }
   if (rules.actions.applicationStatus) primary.push({ label: "Update application", onSelect: () => open("application_status") });
-  if (rules.actions.assign && lead.status !== "CONVERTED") {
+  if (rules.actions.changeCounsellor) {
     more.push({ label: lead.counsellor ? "Change counsellor" : "Assign counsellor", onSelect: () => open("assign_counsellor") });
+  }
+  if (rules.actions.assign) {
     more.push({ label: lead.telecaller ? "Change telecaller" : "Assign telecaller", onSelect: () => open("assign_telecaller") });
   }
   if ((rules.actions.logCall || rules.actions.counselling) && !closed) more.push({ label: "Reject lead", onSelect: () => open("reject"), destructive: true });
@@ -101,6 +124,7 @@ export function ProfileHeader({ profile, lead, onSelectLead }: { profile: Profil
   const previous = profile.leads[0] ?? null;
 
   const name = client.fullName;
+  const status = currentStatus(lead);
   const contact = [
     personal.phone && { icon: Phone, label: personal.phone, href: `tel:${personal.phone.replace(/[^+\d]/g, "")}` },
     personal.whatsappPhone && personal.whatsappPhone !== personal.phone && { icon: MessageCircle, label: personal.whatsappPhone, href: null },
@@ -128,8 +152,8 @@ export function ProfileHeader({ profile, lead, onSelectLead }: { profile: Profil
             <h1 className="text-[28px] font-semibold leading-tight tracking-[-0.02em] sm:text-[32px]">{name}</h1>
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-sm text-muted-foreground">
               <span className="inline-flex items-center gap-1.5 rounded-full border border-border/80 px-2.5 py-0.5 text-xs font-medium text-foreground">
-                <StatusDot status={lead.status} />
-                {enumLabel(lead.status)}
+                <StatusDot status={status.key} />
+                {status.label}
               </span>
               <span className="font-mono text-xs">{lead.leadCode}</span>
               {client.branchName && <span>· {client.branchName}</span>}
@@ -236,7 +260,7 @@ export function ProfileHeader({ profile, lead, onSelectLead }: { profile: Profil
             {nextAction ? (
               <p className={cn("mt-1 flex items-center gap-1.5 truncate text-sm", nextAction.overdue && "text-rose-600 dark:text-rose-400")}>
                 <CalendarClock className="size-3.5 shrink-0" />
-                {nextAction.kind === "visit" ? "Visit" : "Follow-up"} {nextAction.overdue ? "overdue" : formatDistanceToNowStrict(new Date(nextAction.at), { addSuffix: true })}
+                {NEXT_LABEL[nextAction.kind]} {nextAction.overdue ? "overdue" : formatDistanceToNowStrict(new Date(nextAction.at), { addSuffix: true })}
               </p>
             ) : (
               <p className="mt-1 text-sm text-muted-foreground/70">Nothing scheduled</p>

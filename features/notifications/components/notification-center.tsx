@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { AlertTriangle, Archive, Bell, CheckCheck, ChevronDown, Info, Layers, Loader2, MailOpen, Settings2, Trash2 } from "lucide-react";
+import { AlertTriangle, Archive, Bell, CheckCheck, ChevronDown, Info, Layers, Loader2, MailOpen, Settings2 } from "lucide-react";
 
 import { StatCard } from "@/components/resuable-components/stat-card";
 import { Button } from "@/components/ui/button";
@@ -70,7 +70,7 @@ export function NotificationCenter() {
     });
   }
 
-  function bulk(kind: "read" | "clear" | "delete") {
+  function bulk(kind: "read" | "clear") {
     action.mutate({ action: kind, ids: [...selected] }, { onSuccess: () => setSelected(new Set()) });
   }
 
@@ -129,15 +129,6 @@ export function NotificationCenter() {
             <Button size="sm" variant="outline" onClick={() => bulk("clear")} disabled={selected.size === 0 || action.isPending}>
               <Archive className="mr-1.5 size-4" /> Archive
             </Button>
-            <Button
-              size="sm"
-              variant="outline"
-              className="border-red-500/30 text-red-600 hover:bg-red-500/10 dark:text-red-400"
-              onClick={() => bulk("delete")}
-              disabled={selected.size === 0 || action.isPending}
-            >
-              <Trash2 className="mr-1.5 size-4" /> Delete
-            </Button>
           </div>
 
           {list.isPending ? (
@@ -195,9 +186,8 @@ export function NotificationCenter() {
                 disabled={!counts?.unread || action.isPending}
               />
               <QuickAction
-                icon={Trash2}
-                label="Clear notifications"
-                danger
+                icon={Archive}
+                label="Clear all (to Archived)"
                 onClick={() => action.mutate({ action: "clear", all: true })}
                 disabled={!counts?.total || action.isPending}
               />

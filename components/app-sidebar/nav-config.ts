@@ -65,7 +65,7 @@ export const NAVIGATION: NavSection[] = [
       { title: "Dashboard", href: "/dashboard", icon: LayoutDashboard, access: "signed-in", status: "ready" },
       // Every lead (manual, WhatsApp, Facebook, IVR): Admin + Reception.
       { title: "Clients", href: "/clients", icon: UserRoundPlus, access: ["LEAD_READ_ALL"], status: "ready", badge: "CLIENTS" },
-      { title: "Inbox", href: "/inbox", icon: MessageCircle, access: ["CONVERSATION_READ_ALL", "CONVERSATION_READ_ASSIGNED"], status: "ready", badge: "INBOX" },
+      { title: "Inbox", href: "/inbox", icon: MessageCircle, access: ["CONVERSATION_READ_ALL", "CONVERSATION_READ_ASSIGNED"], status: "soon", badge: "INBOX" },
       { title: "Notifications", href: "/notifications", icon: Bell, access: "signed-in", status: "ready", badge: "NOTIFICATIONS" },
       // Leads assigned to me for calling (any status).
       { title: "Telecalling", href: "/telecalling", icon: HeadsetIcon, access: ["TELECALLING_READ"], status: "ready", badge: "TELECALLING" },
@@ -108,7 +108,7 @@ export const NAVIGATION: NavSection[] = [
     icon: Settings,
     // Admin only (BRANCH_UPDATE). The header branch selector is separate and for everyone.
     items: [
-      { title: "General", href: "/settings", icon: Settings, access: ["BRANCH_UPDATE"], status: "soon" },
+      { title: "General", href: "/settings", icon: Settings, access: ["SETTINGS_MANAGE"], status: "ready" },
       { title: "Branches", href: "/settings/branches", icon: Building2, access: ["BRANCH_UPDATE"], status: "ready" },
       { title: "Integrations", href: "/settings/integrations", icon: Plug, access: ["BRANCH_UPDATE"], status: "ready" },
       { title: "Inbound events", href: "/settings/integrations/events", icon: Inbox, access: ["BRANCH_UPDATE"], status: "ready" },
@@ -122,8 +122,10 @@ export const NAVIGATION: NavSection[] = [
       { title: "Finance", href: "/finance", icon: CreditCard, access: ["FINANCE_REPORT_READ"], status: "soon" },
       // Lead success / conversion rates by source (WhatsApp, Facebook/Instagram, IVR).
       { title: "Marketing", href: "/marketing", icon: Megaphone, access: ["MARKETING_REPORT_READ"], status: "soon" },
-      { title: "Reports", href: "/office-reports", icon: BarChart3, access: ["OFFICE_REPORT_READ"], status: "ready" },
-      { title: "Activity", href: "/activity", icon: Activity, access: ["AUDIT_LOG_READ"], status: "ready" },
+      // Number = open office issues (not notifications); it drops when issues are fixed.
+      { title: "Reports", href: "/office-reports", icon: BarChart3, access: ["OFFICE_REPORT_READ"], status: "ready", badge: "OFFICE_REPORTS" },
+      // { title: "Activity", href: "/activity", icon: Activity, access: ["AUDIT_LOG_READ"], status: "ready" },
+      { title: "Activity", href: "/activity", icon: Activity, access: ["AUDIT_LOG_READ"], status: "soon" },
     ],
   },
 ];

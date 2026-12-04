@@ -168,7 +168,9 @@ function Composer({ clientId, leadId }: { clientId: string; leadId: string }) {
             <Eyebrow>Follow-up for</Eyebrow>
             <Select items={assigneeItems} value={followUp.assigneeId} onValueChange={(value) => setFollowUp({ ...followUp, assigneeId: value ?? "" })}>
               <SelectTrigger className="w-full" aria-label="Follow-up for">
-                <SelectValue placeholder={people.isPending ? "Loading…" : "Choose a colleague"} />
+                <SelectValue
+                  placeholder={people.isPending ? "Loading…" : assigneeItems.length === 0 ? "No colleague can open this profile" : "Choose a colleague"}
+                />
               </SelectTrigger>
               <SelectContent>
                 {assigneeItems.map((item) => (

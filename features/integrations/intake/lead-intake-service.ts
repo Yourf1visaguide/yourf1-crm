@@ -4,6 +4,7 @@ import { prisma } from "@/lib/prisma";
 import { normalizePhone } from "@/lib/phone/normalize-phone";
 import { generateRecordCode } from "@/lib/record-code";
 import { notify } from "@/lib/notifications/notify";
+import { leadProfileLink } from "@/features/client-profile/links";
 import { stripMarkup } from "@/lib/validation/text";
 import { writeAudit } from "@/lib/audit/audit";
 import type { Prisma } from "@/prisma/generated/prisma/client";
@@ -216,7 +217,7 @@ export async function runLeadIntake(input: IntakeInput, endpoint: ResolvedEndpoi
         message: `${name ?? "A new contact"} came in from ${channel}.`,
         branchId,
         context,
-        link: "/clients",
+        link: leadProfileLink(client.id, lead.id),
         entity: { type: "Lead", id: lead.id },
       });
       if (assigneeId) {
@@ -229,7 +230,7 @@ export async function runLeadIntake(input: IntakeInput, endpoint: ResolvedEndpoi
           branchId,
           assigneeIds: [assigneeId],
           context,
-          link: "/telecalling",
+          link: leadProfileLink(client.id, lead.id),
           entity: { type: "Lead", id: lead.id },
         });
       }

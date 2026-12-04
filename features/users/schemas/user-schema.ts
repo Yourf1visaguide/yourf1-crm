@@ -45,22 +45,37 @@ export const compensationSchema = z.object({
 
 export type CompensationInput = z.infer<typeof compensationSchema>;
 
-export const workScheduleSchema = z.object({
-  startTime: z.string().min(1, "Start time is required"),
+const scheduleTime = (label: string) =>
+  z
+    .string()
+    .min(1, `${label} is required`)
+    .regex(/^([01]\d|2[0-3]):[0-5]\d$/, `${label} must be a time like 09:30`);
 
-  endTime: z.string().min(1, "End time is required"),
-
+const workScheduleFields = {
+  startTime: scheduleTime("Start time"),
+  endTime: scheduleTime("End time"),
   scheduleEffectiveFrom: z.string().min(1, "Schedule start date is required"),
-});
+};
+
+// Same-day shifts only: the end must be after the start (no night shifts in this office).
+function endAfterStart(data: { startTime: string; endTime: string }, ctx: z.RefinementCtx) {
+  if (data.startTime && data.endTime && data.endTime <= data.startTime) {
+    ctx.addIssue({ code: "custom", path: ["endTime"], message: "End time must be after the start time." });
+  }
+}
+
+export const workScheduleSchema = z.object(workScheduleFields).superRefine(endAfterStart);
 
 export type WorkScheduleInput = z.infer<typeof workScheduleSchema>;
 
-export const employeeFormSchema = z.object({
-  ...userAccountSchema.shape,
-  ...employeeSchema.shape,
-  ...compensationSchema.shape,
-  ...workScheduleSchema.shape,
-});
+export const employeeFormSchema = z
+  .object({
+    ...userAccountSchema.shape,
+    ...employeeSchema.shape,
+    ...compensationSchema.shape,
+    ...workScheduleFields,
+  })
+  .superRefine(endAfterStart);
 
 export type CreateEmployeeFormValues = z.infer<typeof employeeFormSchema>;
 export const editEmployeeFormSchema = z

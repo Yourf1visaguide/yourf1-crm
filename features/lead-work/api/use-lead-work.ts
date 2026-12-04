@@ -59,6 +59,8 @@ export function useLeadAction() {
         queryClient.invalidateQueries({ queryKey: notificationKeys.all }),
         // An open client profile (header, timeline) shows the change too.
         queryClient.invalidateQueries({ queryKey: ["client-profile"] }),
+        // Logging a call / visit clears it from the due-call bar.
+        queryClient.invalidateQueries({ queryKey: ["call-tasks"] }),
       ]);
       toast.add({ type: "success", title: variables.successMessage ?? "Lead updated" });
     },

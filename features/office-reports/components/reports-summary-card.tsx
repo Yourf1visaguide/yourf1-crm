@@ -89,7 +89,7 @@ export function ReportsSummaryCard({
           </h3>
 
           <p className="mt-1.5 text-sm leading-6 text-muted-foreground">
-            We couldn't retrieve the summary for the selected period.
+            We couldn&apos;t retrieve the summary for the selected period.
           </p>
 
           <Button

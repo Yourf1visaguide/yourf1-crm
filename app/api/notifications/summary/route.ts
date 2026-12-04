@@ -2,8 +2,9 @@ import { NextRequest } from "next/server";
 
 import { ApiError } from "@/lib/api-error";
 import { handleApiError, successResponse } from "@/lib/api-response";
-import { hasPermission } from "@/lib/auth/branch-access";
-import { getRequestedBranchId } from "@/lib/auth/resolve-branch-context";
+import { getAccessibleBranchIds, hasPermission } from "@/lib/auth/branch-access";
+import { getRequestedBranchId, resolveRequestBranchContext } from "@/lib/auth/resolve-branch-context";
+import { countOpenIssues } from "@/features/office-reports/services/office-report-service";
 import { getNotificationSummary, requireNotificationUser } from "@/features/notifications/server/notification-service";
 import { requireConversationListAccess } from "@/features/conversations/server/conversation-access";
 import { countConversationsNeedingReply } from "@/features/conversations/server/conversation-queries";
@@ -24,6 +25,16 @@ export async function GET(request: NextRequest) {
         summary.sections.INBOX = await countConversationsNeedingReply(where);
       } catch (error) {
         // A branch the user cannot see in the selector: no inbox badge rather than an error.
+        if (!(error instanceof ApiError)) throw error;
+      }
+    }
+
+    // Reports badge = open office issues in the selected branch (or all the user may see).
+    if (hasPermission(user.roles, "OFFICE_REPORT_READ")) {
+      try {
+        const branchContext = await resolveRequestBranchContext(request, user);
+        summary.sections.OFFICE_REPORTS = await countOpenIssues({ branchId: branchContext.branchId, accessibleBranchIds: getAccessibleBranchIds(user) });
+      } catch (error) {
         if (!(error instanceof ApiError)) throw error;
       }
     }

@@ -234,6 +234,8 @@ export type UserWhereInput = {
   branchesDeactivated?: Prisma.BranchListRelationFilter
   filesUploaded?: Prisma.StoredFileListRelationFilter
   officeReportsCreated?: Prisma.OfficeDailyReportListRelationFilter
+  officeReportsEdited?: Prisma.OfficeDailyReportListRelationFilter
+  officeIssuesResolved?: Prisma.OfficeIssueListRelationFilter
   leadAssignedTo?: Prisma.LeadAssignmentListRelationFilter
   leadAssignedBy?: Prisma.LeadAssignmentListRelationFilter
   registrations?: Prisma.RegistrationListRelationFilter
@@ -271,6 +273,7 @@ export type UserWhereInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionListRelationFilter
   credentialsCreated?: Prisma.ApplicationCredentialListRelationFilter
   credentialsUpdated?: Prisma.ApplicationCredentialListRelationFilter
+  appSettingsUpdated?: Prisma.AppSettingListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
@@ -293,6 +296,8 @@ export type UserOrderByWithRelationInput = {
   branchesDeactivated?: Prisma.BranchOrderByRelationAggregateInput
   filesUploaded?: Prisma.StoredFileOrderByRelationAggregateInput
   officeReportsCreated?: Prisma.OfficeDailyReportOrderByRelationAggregateInput
+  officeReportsEdited?: Prisma.OfficeDailyReportOrderByRelationAggregateInput
+  officeIssuesResolved?: Prisma.OfficeIssueOrderByRelationAggregateInput
   leadAssignedTo?: Prisma.LeadAssignmentOrderByRelationAggregateInput
   leadAssignedBy?: Prisma.LeadAssignmentOrderByRelationAggregateInput
   registrations?: Prisma.RegistrationOrderByRelationAggregateInput
@@ -330,6 +335,7 @@ export type UserOrderByWithRelationInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionOrderByRelationAggregateInput
   credentialsCreated?: Prisma.ApplicationCredentialOrderByRelationAggregateInput
   credentialsUpdated?: Prisma.ApplicationCredentialOrderByRelationAggregateInput
+  appSettingsUpdated?: Prisma.AppSettingOrderByRelationAggregateInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -355,6 +361,8 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   branchesDeactivated?: Prisma.BranchListRelationFilter
   filesUploaded?: Prisma.StoredFileListRelationFilter
   officeReportsCreated?: Prisma.OfficeDailyReportListRelationFilter
+  officeReportsEdited?: Prisma.OfficeDailyReportListRelationFilter
+  officeIssuesResolved?: Prisma.OfficeIssueListRelationFilter
   leadAssignedTo?: Prisma.LeadAssignmentListRelationFilter
   leadAssignedBy?: Prisma.LeadAssignmentListRelationFilter
   registrations?: Prisma.RegistrationListRelationFilter
@@ -392,6 +400,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   clientNoteMentions?: Prisma.ClientNoteMentionListRelationFilter
   credentialsCreated?: Prisma.ApplicationCredentialListRelationFilter
   credentialsUpdated?: Prisma.ApplicationCredentialListRelationFilter
+  appSettingsUpdated?: Prisma.AppSettingListRelationFilter
 }, "id" | "email" | "username">
 
 export type UserOrderByWithAggregationInput = {
@@ -447,6 +456,8 @@ export type UserCreateInput = {
   branchesDeactivated?: Prisma.BranchCreateNestedManyWithoutDeactivatedByInput
   filesUploaded?: Prisma.StoredFileCreateNestedManyWithoutUploadedByInput
   officeReportsCreated?: Prisma.OfficeDailyReportCreateNestedManyWithoutCreatedByInput
+  officeReportsEdited?: Prisma.OfficeDailyReportCreateNestedManyWithoutEditedByInput
+  officeIssuesResolved?: Prisma.OfficeIssueCreateNestedManyWithoutResolvedByInput
   leadAssignedTo?: Prisma.LeadAssignmentCreateNestedManyWithoutAssignedToInput
   leadAssignedBy?: Prisma.LeadAssignmentCreateNestedManyWithoutAssignedByInput
   registrations?: Prisma.RegistrationCreateNestedManyWithoutRegisteredByInput
@@ -484,6 +495,7 @@ export type UserCreateInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionCreateNestedManyWithoutUserInput
   credentialsCreated?: Prisma.ApplicationCredentialCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialCreateNestedManyWithoutUpdatedByInput
+  appSettingsUpdated?: Prisma.AppSettingCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -505,6 +517,8 @@ export type UserUncheckedCreateInput = {
   branchesDeactivated?: Prisma.BranchUncheckedCreateNestedManyWithoutDeactivatedByInput
   filesUploaded?: Prisma.StoredFileUncheckedCreateNestedManyWithoutUploadedByInput
   officeReportsCreated?: Prisma.OfficeDailyReportUncheckedCreateNestedManyWithoutCreatedByInput
+  officeReportsEdited?: Prisma.OfficeDailyReportUncheckedCreateNestedManyWithoutEditedByInput
+  officeIssuesResolved?: Prisma.OfficeIssueUncheckedCreateNestedManyWithoutResolvedByInput
   leadAssignedTo?: Prisma.LeadAssignmentUncheckedCreateNestedManyWithoutAssignedToInput
   leadAssignedBy?: Prisma.LeadAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
   registrations?: Prisma.RegistrationUncheckedCreateNestedManyWithoutRegisteredByInput
@@ -542,6 +556,7 @@ export type UserUncheckedCreateInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionUncheckedCreateNestedManyWithoutUserInput
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutUpdatedByInput
+  appSettingsUpdated?: Prisma.AppSettingUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserUpdateInput = {
@@ -563,6 +578,8 @@ export type UserUpdateInput = {
   branchesDeactivated?: Prisma.BranchUpdateManyWithoutDeactivatedByNestedInput
   filesUploaded?: Prisma.StoredFileUpdateManyWithoutUploadedByNestedInput
   officeReportsCreated?: Prisma.OfficeDailyReportUpdateManyWithoutCreatedByNestedInput
+  officeReportsEdited?: Prisma.OfficeDailyReportUpdateManyWithoutEditedByNestedInput
+  officeIssuesResolved?: Prisma.OfficeIssueUpdateManyWithoutResolvedByNestedInput
   leadAssignedTo?: Prisma.LeadAssignmentUpdateManyWithoutAssignedToNestedInput
   leadAssignedBy?: Prisma.LeadAssignmentUpdateManyWithoutAssignedByNestedInput
   registrations?: Prisma.RegistrationUpdateManyWithoutRegisteredByNestedInput
@@ -600,6 +617,7 @@ export type UserUpdateInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionUpdateManyWithoutUserNestedInput
   credentialsCreated?: Prisma.ApplicationCredentialUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUpdateManyWithoutUpdatedByNestedInput
+  appSettingsUpdated?: Prisma.AppSettingUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -621,6 +639,8 @@ export type UserUncheckedUpdateInput = {
   branchesDeactivated?: Prisma.BranchUncheckedUpdateManyWithoutDeactivatedByNestedInput
   filesUploaded?: Prisma.StoredFileUncheckedUpdateManyWithoutUploadedByNestedInput
   officeReportsCreated?: Prisma.OfficeDailyReportUncheckedUpdateManyWithoutCreatedByNestedInput
+  officeReportsEdited?: Prisma.OfficeDailyReportUncheckedUpdateManyWithoutEditedByNestedInput
+  officeIssuesResolved?: Prisma.OfficeIssueUncheckedUpdateManyWithoutResolvedByNestedInput
   leadAssignedTo?: Prisma.LeadAssignmentUncheckedUpdateManyWithoutAssignedToNestedInput
   leadAssignedBy?: Prisma.LeadAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
   registrations?: Prisma.RegistrationUncheckedUpdateManyWithoutRegisteredByNestedInput
@@ -658,6 +678,7 @@ export type UserUncheckedUpdateInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionUncheckedUpdateManyWithoutUserNestedInput
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutUpdatedByNestedInput
+  appSettingsUpdated?: Prisma.AppSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -944,12 +965,44 @@ export type UserCreateNestedOneWithoutOfficeReportsCreatedInput = {
   connect?: Prisma.UserWhereUniqueInput
 }
 
+export type UserCreateNestedOneWithoutOfficeReportsEditedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutOfficeReportsEditedInput, Prisma.UserUncheckedCreateWithoutOfficeReportsEditedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutOfficeReportsEditedInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
 export type UserUpdateOneRequiredWithoutOfficeReportsCreatedNestedInput = {
   create?: Prisma.XOR<Prisma.UserCreateWithoutOfficeReportsCreatedInput, Prisma.UserUncheckedCreateWithoutOfficeReportsCreatedInput>
   connectOrCreate?: Prisma.UserCreateOrConnectWithoutOfficeReportsCreatedInput
   upsert?: Prisma.UserUpsertWithoutOfficeReportsCreatedInput
   connect?: Prisma.UserWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutOfficeReportsCreatedInput, Prisma.UserUpdateWithoutOfficeReportsCreatedInput>, Prisma.UserUncheckedUpdateWithoutOfficeReportsCreatedInput>
+}
+
+export type UserUpdateOneWithoutOfficeReportsEditedNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutOfficeReportsEditedInput, Prisma.UserUncheckedCreateWithoutOfficeReportsEditedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutOfficeReportsEditedInput
+  upsert?: Prisma.UserUpsertWithoutOfficeReportsEditedInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutOfficeReportsEditedInput, Prisma.UserUpdateWithoutOfficeReportsEditedInput>, Prisma.UserUncheckedUpdateWithoutOfficeReportsEditedInput>
+}
+
+export type UserCreateNestedOneWithoutOfficeIssuesResolvedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutOfficeIssuesResolvedInput, Prisma.UserUncheckedCreateWithoutOfficeIssuesResolvedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutOfficeIssuesResolvedInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneWithoutOfficeIssuesResolvedNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutOfficeIssuesResolvedInput, Prisma.UserUncheckedCreateWithoutOfficeIssuesResolvedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutOfficeIssuesResolvedInput
+  upsert?: Prisma.UserUpsertWithoutOfficeIssuesResolvedInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutOfficeIssuesResolvedInput, Prisma.UserUpdateWithoutOfficeIssuesResolvedInput>, Prisma.UserUncheckedUpdateWithoutOfficeIssuesResolvedInput>
 }
 
 export type UserCreateNestedOneWithoutLeadStatusHistoryChangedInput = {
@@ -1158,6 +1211,22 @@ export type UserUpdateOneWithoutTasksCreatedNestedInput = {
   delete?: Prisma.UserWhereInput | boolean
   connect?: Prisma.UserWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutTasksCreatedInput, Prisma.UserUpdateWithoutTasksCreatedInput>, Prisma.UserUncheckedUpdateWithoutTasksCreatedInput>
+}
+
+export type UserCreateNestedOneWithoutAppSettingsUpdatedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutAppSettingsUpdatedInput, Prisma.UserUncheckedCreateWithoutAppSettingsUpdatedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutAppSettingsUpdatedInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneWithoutAppSettingsUpdatedNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutAppSettingsUpdatedInput, Prisma.UserUncheckedCreateWithoutAppSettingsUpdatedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutAppSettingsUpdatedInput
+  upsert?: Prisma.UserUpsertWithoutAppSettingsUpdatedInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutAppSettingsUpdatedInput, Prisma.UserUpdateWithoutAppSettingsUpdatedInput>, Prisma.UserUncheckedUpdateWithoutAppSettingsUpdatedInput>
 }
 
 export type UserCreateNestedOneWithoutNotificationsInput = {
@@ -1496,6 +1565,8 @@ export type UserCreateWithoutBranchesDeactivatedInput = {
   branchAccesses?: Prisma.UserBranchAccessCreateNestedManyWithoutUserInput
   filesUploaded?: Prisma.StoredFileCreateNestedManyWithoutUploadedByInput
   officeReportsCreated?: Prisma.OfficeDailyReportCreateNestedManyWithoutCreatedByInput
+  officeReportsEdited?: Prisma.OfficeDailyReportCreateNestedManyWithoutEditedByInput
+  officeIssuesResolved?: Prisma.OfficeIssueCreateNestedManyWithoutResolvedByInput
   leadAssignedTo?: Prisma.LeadAssignmentCreateNestedManyWithoutAssignedToInput
   leadAssignedBy?: Prisma.LeadAssignmentCreateNestedManyWithoutAssignedByInput
   registrations?: Prisma.RegistrationCreateNestedManyWithoutRegisteredByInput
@@ -1533,6 +1604,7 @@ export type UserCreateWithoutBranchesDeactivatedInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionCreateNestedManyWithoutUserInput
   credentialsCreated?: Prisma.ApplicationCredentialCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialCreateNestedManyWithoutUpdatedByInput
+  appSettingsUpdated?: Prisma.AppSettingCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserUncheckedCreateWithoutBranchesDeactivatedInput = {
@@ -1553,6 +1625,8 @@ export type UserUncheckedCreateWithoutBranchesDeactivatedInput = {
   branchAccesses?: Prisma.UserBranchAccessUncheckedCreateNestedManyWithoutUserInput
   filesUploaded?: Prisma.StoredFileUncheckedCreateNestedManyWithoutUploadedByInput
   officeReportsCreated?: Prisma.OfficeDailyReportUncheckedCreateNestedManyWithoutCreatedByInput
+  officeReportsEdited?: Prisma.OfficeDailyReportUncheckedCreateNestedManyWithoutEditedByInput
+  officeIssuesResolved?: Prisma.OfficeIssueUncheckedCreateNestedManyWithoutResolvedByInput
   leadAssignedTo?: Prisma.LeadAssignmentUncheckedCreateNestedManyWithoutAssignedToInput
   leadAssignedBy?: Prisma.LeadAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
   registrations?: Prisma.RegistrationUncheckedCreateNestedManyWithoutRegisteredByInput
@@ -1590,6 +1664,7 @@ export type UserUncheckedCreateWithoutBranchesDeactivatedInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionUncheckedCreateNestedManyWithoutUserInput
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutUpdatedByInput
+  appSettingsUpdated?: Prisma.AppSettingUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserCreateOrConnectWithoutBranchesDeactivatedInput = {
@@ -1615,6 +1690,8 @@ export type UserCreateWithoutBranchInput = {
   branchesDeactivated?: Prisma.BranchCreateNestedManyWithoutDeactivatedByInput
   filesUploaded?: Prisma.StoredFileCreateNestedManyWithoutUploadedByInput
   officeReportsCreated?: Prisma.OfficeDailyReportCreateNestedManyWithoutCreatedByInput
+  officeReportsEdited?: Prisma.OfficeDailyReportCreateNestedManyWithoutEditedByInput
+  officeIssuesResolved?: Prisma.OfficeIssueCreateNestedManyWithoutResolvedByInput
   leadAssignedTo?: Prisma.LeadAssignmentCreateNestedManyWithoutAssignedToInput
   leadAssignedBy?: Prisma.LeadAssignmentCreateNestedManyWithoutAssignedByInput
   registrations?: Prisma.RegistrationCreateNestedManyWithoutRegisteredByInput
@@ -1652,6 +1729,7 @@ export type UserCreateWithoutBranchInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionCreateNestedManyWithoutUserInput
   credentialsCreated?: Prisma.ApplicationCredentialCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialCreateNestedManyWithoutUpdatedByInput
+  appSettingsUpdated?: Prisma.AppSettingCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserUncheckedCreateWithoutBranchInput = {
@@ -1672,6 +1750,8 @@ export type UserUncheckedCreateWithoutBranchInput = {
   branchesDeactivated?: Prisma.BranchUncheckedCreateNestedManyWithoutDeactivatedByInput
   filesUploaded?: Prisma.StoredFileUncheckedCreateNestedManyWithoutUploadedByInput
   officeReportsCreated?: Prisma.OfficeDailyReportUncheckedCreateNestedManyWithoutCreatedByInput
+  officeReportsEdited?: Prisma.OfficeDailyReportUncheckedCreateNestedManyWithoutEditedByInput
+  officeIssuesResolved?: Prisma.OfficeIssueUncheckedCreateNestedManyWithoutResolvedByInput
   leadAssignedTo?: Prisma.LeadAssignmentUncheckedCreateNestedManyWithoutAssignedToInput
   leadAssignedBy?: Prisma.LeadAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
   registrations?: Prisma.RegistrationUncheckedCreateNestedManyWithoutRegisteredByInput
@@ -1709,6 +1789,7 @@ export type UserUncheckedCreateWithoutBranchInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionUncheckedCreateNestedManyWithoutUserInput
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutUpdatedByInput
+  appSettingsUpdated?: Prisma.AppSettingUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserCreateOrConnectWithoutBranchInput = {
@@ -1750,6 +1831,8 @@ export type UserUpdateWithoutBranchesDeactivatedInput = {
   branchAccesses?: Prisma.UserBranchAccessUpdateManyWithoutUserNestedInput
   filesUploaded?: Prisma.StoredFileUpdateManyWithoutUploadedByNestedInput
   officeReportsCreated?: Prisma.OfficeDailyReportUpdateManyWithoutCreatedByNestedInput
+  officeReportsEdited?: Prisma.OfficeDailyReportUpdateManyWithoutEditedByNestedInput
+  officeIssuesResolved?: Prisma.OfficeIssueUpdateManyWithoutResolvedByNestedInput
   leadAssignedTo?: Prisma.LeadAssignmentUpdateManyWithoutAssignedToNestedInput
   leadAssignedBy?: Prisma.LeadAssignmentUpdateManyWithoutAssignedByNestedInput
   registrations?: Prisma.RegistrationUpdateManyWithoutRegisteredByNestedInput
@@ -1787,6 +1870,7 @@ export type UserUpdateWithoutBranchesDeactivatedInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionUpdateManyWithoutUserNestedInput
   credentialsCreated?: Prisma.ApplicationCredentialUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUpdateManyWithoutUpdatedByNestedInput
+  appSettingsUpdated?: Prisma.AppSettingUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutBranchesDeactivatedInput = {
@@ -1807,6 +1891,8 @@ export type UserUncheckedUpdateWithoutBranchesDeactivatedInput = {
   branchAccesses?: Prisma.UserBranchAccessUncheckedUpdateManyWithoutUserNestedInput
   filesUploaded?: Prisma.StoredFileUncheckedUpdateManyWithoutUploadedByNestedInput
   officeReportsCreated?: Prisma.OfficeDailyReportUncheckedUpdateManyWithoutCreatedByNestedInput
+  officeReportsEdited?: Prisma.OfficeDailyReportUncheckedUpdateManyWithoutEditedByNestedInput
+  officeIssuesResolved?: Prisma.OfficeIssueUncheckedUpdateManyWithoutResolvedByNestedInput
   leadAssignedTo?: Prisma.LeadAssignmentUncheckedUpdateManyWithoutAssignedToNestedInput
   leadAssignedBy?: Prisma.LeadAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
   registrations?: Prisma.RegistrationUncheckedUpdateManyWithoutRegisteredByNestedInput
@@ -1844,6 +1930,7 @@ export type UserUncheckedUpdateWithoutBranchesDeactivatedInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionUncheckedUpdateManyWithoutUserNestedInput
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutUpdatedByNestedInput
+  appSettingsUpdated?: Prisma.AppSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUpsertWithWhereUniqueWithoutBranchInput = {
@@ -1897,6 +1984,8 @@ export type UserCreateWithoutFilesUploadedInput = {
   branchAccesses?: Prisma.UserBranchAccessCreateNestedManyWithoutUserInput
   branchesDeactivated?: Prisma.BranchCreateNestedManyWithoutDeactivatedByInput
   officeReportsCreated?: Prisma.OfficeDailyReportCreateNestedManyWithoutCreatedByInput
+  officeReportsEdited?: Prisma.OfficeDailyReportCreateNestedManyWithoutEditedByInput
+  officeIssuesResolved?: Prisma.OfficeIssueCreateNestedManyWithoutResolvedByInput
   leadAssignedTo?: Prisma.LeadAssignmentCreateNestedManyWithoutAssignedToInput
   leadAssignedBy?: Prisma.LeadAssignmentCreateNestedManyWithoutAssignedByInput
   registrations?: Prisma.RegistrationCreateNestedManyWithoutRegisteredByInput
@@ -1934,6 +2023,7 @@ export type UserCreateWithoutFilesUploadedInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionCreateNestedManyWithoutUserInput
   credentialsCreated?: Prisma.ApplicationCredentialCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialCreateNestedManyWithoutUpdatedByInput
+  appSettingsUpdated?: Prisma.AppSettingCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserUncheckedCreateWithoutFilesUploadedInput = {
@@ -1954,6 +2044,8 @@ export type UserUncheckedCreateWithoutFilesUploadedInput = {
   branchAccesses?: Prisma.UserBranchAccessUncheckedCreateNestedManyWithoutUserInput
   branchesDeactivated?: Prisma.BranchUncheckedCreateNestedManyWithoutDeactivatedByInput
   officeReportsCreated?: Prisma.OfficeDailyReportUncheckedCreateNestedManyWithoutCreatedByInput
+  officeReportsEdited?: Prisma.OfficeDailyReportUncheckedCreateNestedManyWithoutEditedByInput
+  officeIssuesResolved?: Prisma.OfficeIssueUncheckedCreateNestedManyWithoutResolvedByInput
   leadAssignedTo?: Prisma.LeadAssignmentUncheckedCreateNestedManyWithoutAssignedToInput
   leadAssignedBy?: Prisma.LeadAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
   registrations?: Prisma.RegistrationUncheckedCreateNestedManyWithoutRegisteredByInput
@@ -1991,6 +2083,7 @@ export type UserUncheckedCreateWithoutFilesUploadedInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionUncheckedCreateNestedManyWithoutUserInput
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutUpdatedByInput
+  appSettingsUpdated?: Prisma.AppSettingUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserCreateOrConnectWithoutFilesUploadedInput = {
@@ -2027,6 +2120,8 @@ export type UserUpdateWithoutFilesUploadedInput = {
   branchAccesses?: Prisma.UserBranchAccessUpdateManyWithoutUserNestedInput
   branchesDeactivated?: Prisma.BranchUpdateManyWithoutDeactivatedByNestedInput
   officeReportsCreated?: Prisma.OfficeDailyReportUpdateManyWithoutCreatedByNestedInput
+  officeReportsEdited?: Prisma.OfficeDailyReportUpdateManyWithoutEditedByNestedInput
+  officeIssuesResolved?: Prisma.OfficeIssueUpdateManyWithoutResolvedByNestedInput
   leadAssignedTo?: Prisma.LeadAssignmentUpdateManyWithoutAssignedToNestedInput
   leadAssignedBy?: Prisma.LeadAssignmentUpdateManyWithoutAssignedByNestedInput
   registrations?: Prisma.RegistrationUpdateManyWithoutRegisteredByNestedInput
@@ -2064,6 +2159,7 @@ export type UserUpdateWithoutFilesUploadedInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionUpdateManyWithoutUserNestedInput
   credentialsCreated?: Prisma.ApplicationCredentialUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUpdateManyWithoutUpdatedByNestedInput
+  appSettingsUpdated?: Prisma.AppSettingUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutFilesUploadedInput = {
@@ -2084,6 +2180,8 @@ export type UserUncheckedUpdateWithoutFilesUploadedInput = {
   branchAccesses?: Prisma.UserBranchAccessUncheckedUpdateManyWithoutUserNestedInput
   branchesDeactivated?: Prisma.BranchUncheckedUpdateManyWithoutDeactivatedByNestedInput
   officeReportsCreated?: Prisma.OfficeDailyReportUncheckedUpdateManyWithoutCreatedByNestedInput
+  officeReportsEdited?: Prisma.OfficeDailyReportUncheckedUpdateManyWithoutEditedByNestedInput
+  officeIssuesResolved?: Prisma.OfficeIssueUncheckedUpdateManyWithoutResolvedByNestedInput
   leadAssignedTo?: Prisma.LeadAssignmentUncheckedUpdateManyWithoutAssignedToNestedInput
   leadAssignedBy?: Prisma.LeadAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
   registrations?: Prisma.RegistrationUncheckedUpdateManyWithoutRegisteredByNestedInput
@@ -2121,6 +2219,7 @@ export type UserUncheckedUpdateWithoutFilesUploadedInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionUncheckedUpdateManyWithoutUserNestedInput
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutUpdatedByNestedInput
+  appSettingsUpdated?: Prisma.AppSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserCreateWithoutBranchAccessesInput = {
@@ -2141,6 +2240,8 @@ export type UserCreateWithoutBranchAccessesInput = {
   branchesDeactivated?: Prisma.BranchCreateNestedManyWithoutDeactivatedByInput
   filesUploaded?: Prisma.StoredFileCreateNestedManyWithoutUploadedByInput
   officeReportsCreated?: Prisma.OfficeDailyReportCreateNestedManyWithoutCreatedByInput
+  officeReportsEdited?: Prisma.OfficeDailyReportCreateNestedManyWithoutEditedByInput
+  officeIssuesResolved?: Prisma.OfficeIssueCreateNestedManyWithoutResolvedByInput
   leadAssignedTo?: Prisma.LeadAssignmentCreateNestedManyWithoutAssignedToInput
   leadAssignedBy?: Prisma.LeadAssignmentCreateNestedManyWithoutAssignedByInput
   registrations?: Prisma.RegistrationCreateNestedManyWithoutRegisteredByInput
@@ -2178,6 +2279,7 @@ export type UserCreateWithoutBranchAccessesInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionCreateNestedManyWithoutUserInput
   credentialsCreated?: Prisma.ApplicationCredentialCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialCreateNestedManyWithoutUpdatedByInput
+  appSettingsUpdated?: Prisma.AppSettingCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserUncheckedCreateWithoutBranchAccessesInput = {
@@ -2198,6 +2300,8 @@ export type UserUncheckedCreateWithoutBranchAccessesInput = {
   branchesDeactivated?: Prisma.BranchUncheckedCreateNestedManyWithoutDeactivatedByInput
   filesUploaded?: Prisma.StoredFileUncheckedCreateNestedManyWithoutUploadedByInput
   officeReportsCreated?: Prisma.OfficeDailyReportUncheckedCreateNestedManyWithoutCreatedByInput
+  officeReportsEdited?: Prisma.OfficeDailyReportUncheckedCreateNestedManyWithoutEditedByInput
+  officeIssuesResolved?: Prisma.OfficeIssueUncheckedCreateNestedManyWithoutResolvedByInput
   leadAssignedTo?: Prisma.LeadAssignmentUncheckedCreateNestedManyWithoutAssignedToInput
   leadAssignedBy?: Prisma.LeadAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
   registrations?: Prisma.RegistrationUncheckedCreateNestedManyWithoutRegisteredByInput
@@ -2235,6 +2339,7 @@ export type UserUncheckedCreateWithoutBranchAccessesInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionUncheckedCreateNestedManyWithoutUserInput
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutUpdatedByInput
+  appSettingsUpdated?: Prisma.AppSettingUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserCreateOrConnectWithoutBranchAccessesInput = {
@@ -2271,6 +2376,8 @@ export type UserUpdateWithoutBranchAccessesInput = {
   branchesDeactivated?: Prisma.BranchUpdateManyWithoutDeactivatedByNestedInput
   filesUploaded?: Prisma.StoredFileUpdateManyWithoutUploadedByNestedInput
   officeReportsCreated?: Prisma.OfficeDailyReportUpdateManyWithoutCreatedByNestedInput
+  officeReportsEdited?: Prisma.OfficeDailyReportUpdateManyWithoutEditedByNestedInput
+  officeIssuesResolved?: Prisma.OfficeIssueUpdateManyWithoutResolvedByNestedInput
   leadAssignedTo?: Prisma.LeadAssignmentUpdateManyWithoutAssignedToNestedInput
   leadAssignedBy?: Prisma.LeadAssignmentUpdateManyWithoutAssignedByNestedInput
   registrations?: Prisma.RegistrationUpdateManyWithoutRegisteredByNestedInput
@@ -2308,6 +2415,7 @@ export type UserUpdateWithoutBranchAccessesInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionUpdateManyWithoutUserNestedInput
   credentialsCreated?: Prisma.ApplicationCredentialUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUpdateManyWithoutUpdatedByNestedInput
+  appSettingsUpdated?: Prisma.AppSettingUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutBranchAccessesInput = {
@@ -2328,6 +2436,8 @@ export type UserUncheckedUpdateWithoutBranchAccessesInput = {
   branchesDeactivated?: Prisma.BranchUncheckedUpdateManyWithoutDeactivatedByNestedInput
   filesUploaded?: Prisma.StoredFileUncheckedUpdateManyWithoutUploadedByNestedInput
   officeReportsCreated?: Prisma.OfficeDailyReportUncheckedUpdateManyWithoutCreatedByNestedInput
+  officeReportsEdited?: Prisma.OfficeDailyReportUncheckedUpdateManyWithoutEditedByNestedInput
+  officeIssuesResolved?: Prisma.OfficeIssueUncheckedUpdateManyWithoutResolvedByNestedInput
   leadAssignedTo?: Prisma.LeadAssignmentUncheckedUpdateManyWithoutAssignedToNestedInput
   leadAssignedBy?: Prisma.LeadAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
   registrations?: Prisma.RegistrationUncheckedUpdateManyWithoutRegisteredByNestedInput
@@ -2365,6 +2475,7 @@ export type UserUncheckedUpdateWithoutBranchAccessesInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionUncheckedUpdateManyWithoutUserNestedInput
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutUpdatedByNestedInput
+  appSettingsUpdated?: Prisma.AppSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserCreateWithoutSessionsInput = {
@@ -2385,6 +2496,8 @@ export type UserCreateWithoutSessionsInput = {
   branchesDeactivated?: Prisma.BranchCreateNestedManyWithoutDeactivatedByInput
   filesUploaded?: Prisma.StoredFileCreateNestedManyWithoutUploadedByInput
   officeReportsCreated?: Prisma.OfficeDailyReportCreateNestedManyWithoutCreatedByInput
+  officeReportsEdited?: Prisma.OfficeDailyReportCreateNestedManyWithoutEditedByInput
+  officeIssuesResolved?: Prisma.OfficeIssueCreateNestedManyWithoutResolvedByInput
   leadAssignedTo?: Prisma.LeadAssignmentCreateNestedManyWithoutAssignedToInput
   leadAssignedBy?: Prisma.LeadAssignmentCreateNestedManyWithoutAssignedByInput
   registrations?: Prisma.RegistrationCreateNestedManyWithoutRegisteredByInput
@@ -2422,6 +2535,7 @@ export type UserCreateWithoutSessionsInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionCreateNestedManyWithoutUserInput
   credentialsCreated?: Prisma.ApplicationCredentialCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialCreateNestedManyWithoutUpdatedByInput
+  appSettingsUpdated?: Prisma.AppSettingCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserUncheckedCreateWithoutSessionsInput = {
@@ -2442,6 +2556,8 @@ export type UserUncheckedCreateWithoutSessionsInput = {
   branchesDeactivated?: Prisma.BranchUncheckedCreateNestedManyWithoutDeactivatedByInput
   filesUploaded?: Prisma.StoredFileUncheckedCreateNestedManyWithoutUploadedByInput
   officeReportsCreated?: Prisma.OfficeDailyReportUncheckedCreateNestedManyWithoutCreatedByInput
+  officeReportsEdited?: Prisma.OfficeDailyReportUncheckedCreateNestedManyWithoutEditedByInput
+  officeIssuesResolved?: Prisma.OfficeIssueUncheckedCreateNestedManyWithoutResolvedByInput
   leadAssignedTo?: Prisma.LeadAssignmentUncheckedCreateNestedManyWithoutAssignedToInput
   leadAssignedBy?: Prisma.LeadAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
   registrations?: Prisma.RegistrationUncheckedCreateNestedManyWithoutRegisteredByInput
@@ -2479,6 +2595,7 @@ export type UserUncheckedCreateWithoutSessionsInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionUncheckedCreateNestedManyWithoutUserInput
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutUpdatedByInput
+  appSettingsUpdated?: Prisma.AppSettingUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserCreateOrConnectWithoutSessionsInput = {
@@ -2515,6 +2632,8 @@ export type UserUpdateWithoutSessionsInput = {
   branchesDeactivated?: Prisma.BranchUpdateManyWithoutDeactivatedByNestedInput
   filesUploaded?: Prisma.StoredFileUpdateManyWithoutUploadedByNestedInput
   officeReportsCreated?: Prisma.OfficeDailyReportUpdateManyWithoutCreatedByNestedInput
+  officeReportsEdited?: Prisma.OfficeDailyReportUpdateManyWithoutEditedByNestedInput
+  officeIssuesResolved?: Prisma.OfficeIssueUpdateManyWithoutResolvedByNestedInput
   leadAssignedTo?: Prisma.LeadAssignmentUpdateManyWithoutAssignedToNestedInput
   leadAssignedBy?: Prisma.LeadAssignmentUpdateManyWithoutAssignedByNestedInput
   registrations?: Prisma.RegistrationUpdateManyWithoutRegisteredByNestedInput
@@ -2552,6 +2671,7 @@ export type UserUpdateWithoutSessionsInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionUpdateManyWithoutUserNestedInput
   credentialsCreated?: Prisma.ApplicationCredentialUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUpdateManyWithoutUpdatedByNestedInput
+  appSettingsUpdated?: Prisma.AppSettingUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSessionsInput = {
@@ -2572,6 +2692,8 @@ export type UserUncheckedUpdateWithoutSessionsInput = {
   branchesDeactivated?: Prisma.BranchUncheckedUpdateManyWithoutDeactivatedByNestedInput
   filesUploaded?: Prisma.StoredFileUncheckedUpdateManyWithoutUploadedByNestedInput
   officeReportsCreated?: Prisma.OfficeDailyReportUncheckedUpdateManyWithoutCreatedByNestedInput
+  officeReportsEdited?: Prisma.OfficeDailyReportUncheckedUpdateManyWithoutEditedByNestedInput
+  officeIssuesResolved?: Prisma.OfficeIssueUncheckedUpdateManyWithoutResolvedByNestedInput
   leadAssignedTo?: Prisma.LeadAssignmentUncheckedUpdateManyWithoutAssignedToNestedInput
   leadAssignedBy?: Prisma.LeadAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
   registrations?: Prisma.RegistrationUncheckedUpdateManyWithoutRegisteredByNestedInput
@@ -2609,6 +2731,7 @@ export type UserUncheckedUpdateWithoutSessionsInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionUncheckedUpdateManyWithoutUserNestedInput
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutUpdatedByNestedInput
+  appSettingsUpdated?: Prisma.AppSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserCreateWithoutAccountsInput = {
@@ -2629,6 +2752,8 @@ export type UserCreateWithoutAccountsInput = {
   branchesDeactivated?: Prisma.BranchCreateNestedManyWithoutDeactivatedByInput
   filesUploaded?: Prisma.StoredFileCreateNestedManyWithoutUploadedByInput
   officeReportsCreated?: Prisma.OfficeDailyReportCreateNestedManyWithoutCreatedByInput
+  officeReportsEdited?: Prisma.OfficeDailyReportCreateNestedManyWithoutEditedByInput
+  officeIssuesResolved?: Prisma.OfficeIssueCreateNestedManyWithoutResolvedByInput
   leadAssignedTo?: Prisma.LeadAssignmentCreateNestedManyWithoutAssignedToInput
   leadAssignedBy?: Prisma.LeadAssignmentCreateNestedManyWithoutAssignedByInput
   registrations?: Prisma.RegistrationCreateNestedManyWithoutRegisteredByInput
@@ -2666,6 +2791,7 @@ export type UserCreateWithoutAccountsInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionCreateNestedManyWithoutUserInput
   credentialsCreated?: Prisma.ApplicationCredentialCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialCreateNestedManyWithoutUpdatedByInput
+  appSettingsUpdated?: Prisma.AppSettingCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserUncheckedCreateWithoutAccountsInput = {
@@ -2686,6 +2812,8 @@ export type UserUncheckedCreateWithoutAccountsInput = {
   branchesDeactivated?: Prisma.BranchUncheckedCreateNestedManyWithoutDeactivatedByInput
   filesUploaded?: Prisma.StoredFileUncheckedCreateNestedManyWithoutUploadedByInput
   officeReportsCreated?: Prisma.OfficeDailyReportUncheckedCreateNestedManyWithoutCreatedByInput
+  officeReportsEdited?: Prisma.OfficeDailyReportUncheckedCreateNestedManyWithoutEditedByInput
+  officeIssuesResolved?: Prisma.OfficeIssueUncheckedCreateNestedManyWithoutResolvedByInput
   leadAssignedTo?: Prisma.LeadAssignmentUncheckedCreateNestedManyWithoutAssignedToInput
   leadAssignedBy?: Prisma.LeadAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
   registrations?: Prisma.RegistrationUncheckedCreateNestedManyWithoutRegisteredByInput
@@ -2723,6 +2851,7 @@ export type UserUncheckedCreateWithoutAccountsInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionUncheckedCreateNestedManyWithoutUserInput
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutUpdatedByInput
+  appSettingsUpdated?: Prisma.AppSettingUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserCreateOrConnectWithoutAccountsInput = {
@@ -2759,6 +2888,8 @@ export type UserUpdateWithoutAccountsInput = {
   branchesDeactivated?: Prisma.BranchUpdateManyWithoutDeactivatedByNestedInput
   filesUploaded?: Prisma.StoredFileUpdateManyWithoutUploadedByNestedInput
   officeReportsCreated?: Prisma.OfficeDailyReportUpdateManyWithoutCreatedByNestedInput
+  officeReportsEdited?: Prisma.OfficeDailyReportUpdateManyWithoutEditedByNestedInput
+  officeIssuesResolved?: Prisma.OfficeIssueUpdateManyWithoutResolvedByNestedInput
   leadAssignedTo?: Prisma.LeadAssignmentUpdateManyWithoutAssignedToNestedInput
   leadAssignedBy?: Prisma.LeadAssignmentUpdateManyWithoutAssignedByNestedInput
   registrations?: Prisma.RegistrationUpdateManyWithoutRegisteredByNestedInput
@@ -2796,6 +2927,7 @@ export type UserUpdateWithoutAccountsInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionUpdateManyWithoutUserNestedInput
   credentialsCreated?: Prisma.ApplicationCredentialUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUpdateManyWithoutUpdatedByNestedInput
+  appSettingsUpdated?: Prisma.AppSettingUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAccountsInput = {
@@ -2816,6 +2948,8 @@ export type UserUncheckedUpdateWithoutAccountsInput = {
   branchesDeactivated?: Prisma.BranchUncheckedUpdateManyWithoutDeactivatedByNestedInput
   filesUploaded?: Prisma.StoredFileUncheckedUpdateManyWithoutUploadedByNestedInput
   officeReportsCreated?: Prisma.OfficeDailyReportUncheckedUpdateManyWithoutCreatedByNestedInput
+  officeReportsEdited?: Prisma.OfficeDailyReportUncheckedUpdateManyWithoutEditedByNestedInput
+  officeIssuesResolved?: Prisma.OfficeIssueUncheckedUpdateManyWithoutResolvedByNestedInput
   leadAssignedTo?: Prisma.LeadAssignmentUncheckedUpdateManyWithoutAssignedToNestedInput
   leadAssignedBy?: Prisma.LeadAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
   registrations?: Prisma.RegistrationUncheckedUpdateManyWithoutRegisteredByNestedInput
@@ -2853,6 +2987,7 @@ export type UserUncheckedUpdateWithoutAccountsInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionUncheckedUpdateManyWithoutUserNestedInput
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutUpdatedByNestedInput
+  appSettingsUpdated?: Prisma.AppSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserCreateWithoutEmployeeInput = {
@@ -2873,6 +3008,8 @@ export type UserCreateWithoutEmployeeInput = {
   branchesDeactivated?: Prisma.BranchCreateNestedManyWithoutDeactivatedByInput
   filesUploaded?: Prisma.StoredFileCreateNestedManyWithoutUploadedByInput
   officeReportsCreated?: Prisma.OfficeDailyReportCreateNestedManyWithoutCreatedByInput
+  officeReportsEdited?: Prisma.OfficeDailyReportCreateNestedManyWithoutEditedByInput
+  officeIssuesResolved?: Prisma.OfficeIssueCreateNestedManyWithoutResolvedByInput
   leadAssignedTo?: Prisma.LeadAssignmentCreateNestedManyWithoutAssignedToInput
   leadAssignedBy?: Prisma.LeadAssignmentCreateNestedManyWithoutAssignedByInput
   registrations?: Prisma.RegistrationCreateNestedManyWithoutRegisteredByInput
@@ -2910,6 +3047,7 @@ export type UserCreateWithoutEmployeeInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionCreateNestedManyWithoutUserInput
   credentialsCreated?: Prisma.ApplicationCredentialCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialCreateNestedManyWithoutUpdatedByInput
+  appSettingsUpdated?: Prisma.AppSettingCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserUncheckedCreateWithoutEmployeeInput = {
@@ -2930,6 +3068,8 @@ export type UserUncheckedCreateWithoutEmployeeInput = {
   branchesDeactivated?: Prisma.BranchUncheckedCreateNestedManyWithoutDeactivatedByInput
   filesUploaded?: Prisma.StoredFileUncheckedCreateNestedManyWithoutUploadedByInput
   officeReportsCreated?: Prisma.OfficeDailyReportUncheckedCreateNestedManyWithoutCreatedByInput
+  officeReportsEdited?: Prisma.OfficeDailyReportUncheckedCreateNestedManyWithoutEditedByInput
+  officeIssuesResolved?: Prisma.OfficeIssueUncheckedCreateNestedManyWithoutResolvedByInput
   leadAssignedTo?: Prisma.LeadAssignmentUncheckedCreateNestedManyWithoutAssignedToInput
   leadAssignedBy?: Prisma.LeadAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
   registrations?: Prisma.RegistrationUncheckedCreateNestedManyWithoutRegisteredByInput
@@ -2967,6 +3107,7 @@ export type UserUncheckedCreateWithoutEmployeeInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionUncheckedCreateNestedManyWithoutUserInput
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutUpdatedByInput
+  appSettingsUpdated?: Prisma.AppSettingUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserCreateOrConnectWithoutEmployeeInput = {
@@ -3003,6 +3144,8 @@ export type UserUpdateWithoutEmployeeInput = {
   branchesDeactivated?: Prisma.BranchUpdateManyWithoutDeactivatedByNestedInput
   filesUploaded?: Prisma.StoredFileUpdateManyWithoutUploadedByNestedInput
   officeReportsCreated?: Prisma.OfficeDailyReportUpdateManyWithoutCreatedByNestedInput
+  officeReportsEdited?: Prisma.OfficeDailyReportUpdateManyWithoutEditedByNestedInput
+  officeIssuesResolved?: Prisma.OfficeIssueUpdateManyWithoutResolvedByNestedInput
   leadAssignedTo?: Prisma.LeadAssignmentUpdateManyWithoutAssignedToNestedInput
   leadAssignedBy?: Prisma.LeadAssignmentUpdateManyWithoutAssignedByNestedInput
   registrations?: Prisma.RegistrationUpdateManyWithoutRegisteredByNestedInput
@@ -3040,6 +3183,7 @@ export type UserUpdateWithoutEmployeeInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionUpdateManyWithoutUserNestedInput
   credentialsCreated?: Prisma.ApplicationCredentialUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUpdateManyWithoutUpdatedByNestedInput
+  appSettingsUpdated?: Prisma.AppSettingUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutEmployeeInput = {
@@ -3060,6 +3204,8 @@ export type UserUncheckedUpdateWithoutEmployeeInput = {
   branchesDeactivated?: Prisma.BranchUncheckedUpdateManyWithoutDeactivatedByNestedInput
   filesUploaded?: Prisma.StoredFileUncheckedUpdateManyWithoutUploadedByNestedInput
   officeReportsCreated?: Prisma.OfficeDailyReportUncheckedUpdateManyWithoutCreatedByNestedInput
+  officeReportsEdited?: Prisma.OfficeDailyReportUncheckedUpdateManyWithoutEditedByNestedInput
+  officeIssuesResolved?: Prisma.OfficeIssueUncheckedUpdateManyWithoutResolvedByNestedInput
   leadAssignedTo?: Prisma.LeadAssignmentUncheckedUpdateManyWithoutAssignedToNestedInput
   leadAssignedBy?: Prisma.LeadAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
   registrations?: Prisma.RegistrationUncheckedUpdateManyWithoutRegisteredByNestedInput
@@ -3097,6 +3243,7 @@ export type UserUncheckedUpdateWithoutEmployeeInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionUncheckedUpdateManyWithoutUserNestedInput
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutUpdatedByNestedInput
+  appSettingsUpdated?: Prisma.AppSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserCreateWithoutEmployeeAttendancesRecordedInput = {
@@ -3118,6 +3265,8 @@ export type UserCreateWithoutEmployeeAttendancesRecordedInput = {
   branchesDeactivated?: Prisma.BranchCreateNestedManyWithoutDeactivatedByInput
   filesUploaded?: Prisma.StoredFileCreateNestedManyWithoutUploadedByInput
   officeReportsCreated?: Prisma.OfficeDailyReportCreateNestedManyWithoutCreatedByInput
+  officeReportsEdited?: Prisma.OfficeDailyReportCreateNestedManyWithoutEditedByInput
+  officeIssuesResolved?: Prisma.OfficeIssueCreateNestedManyWithoutResolvedByInput
   leadAssignedTo?: Prisma.LeadAssignmentCreateNestedManyWithoutAssignedToInput
   leadAssignedBy?: Prisma.LeadAssignmentCreateNestedManyWithoutAssignedByInput
   registrations?: Prisma.RegistrationCreateNestedManyWithoutRegisteredByInput
@@ -3154,6 +3303,7 @@ export type UserCreateWithoutEmployeeAttendancesRecordedInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionCreateNestedManyWithoutUserInput
   credentialsCreated?: Prisma.ApplicationCredentialCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialCreateNestedManyWithoutUpdatedByInput
+  appSettingsUpdated?: Prisma.AppSettingCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserUncheckedCreateWithoutEmployeeAttendancesRecordedInput = {
@@ -3175,6 +3325,8 @@ export type UserUncheckedCreateWithoutEmployeeAttendancesRecordedInput = {
   branchesDeactivated?: Prisma.BranchUncheckedCreateNestedManyWithoutDeactivatedByInput
   filesUploaded?: Prisma.StoredFileUncheckedCreateNestedManyWithoutUploadedByInput
   officeReportsCreated?: Prisma.OfficeDailyReportUncheckedCreateNestedManyWithoutCreatedByInput
+  officeReportsEdited?: Prisma.OfficeDailyReportUncheckedCreateNestedManyWithoutEditedByInput
+  officeIssuesResolved?: Prisma.OfficeIssueUncheckedCreateNestedManyWithoutResolvedByInput
   leadAssignedTo?: Prisma.LeadAssignmentUncheckedCreateNestedManyWithoutAssignedToInput
   leadAssignedBy?: Prisma.LeadAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
   registrations?: Prisma.RegistrationUncheckedCreateNestedManyWithoutRegisteredByInput
@@ -3211,6 +3363,7 @@ export type UserUncheckedCreateWithoutEmployeeAttendancesRecordedInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionUncheckedCreateNestedManyWithoutUserInput
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutUpdatedByInput
+  appSettingsUpdated?: Prisma.AppSettingUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserCreateOrConnectWithoutEmployeeAttendancesRecordedInput = {
@@ -3248,6 +3401,8 @@ export type UserUpdateWithoutEmployeeAttendancesRecordedInput = {
   branchesDeactivated?: Prisma.BranchUpdateManyWithoutDeactivatedByNestedInput
   filesUploaded?: Prisma.StoredFileUpdateManyWithoutUploadedByNestedInput
   officeReportsCreated?: Prisma.OfficeDailyReportUpdateManyWithoutCreatedByNestedInput
+  officeReportsEdited?: Prisma.OfficeDailyReportUpdateManyWithoutEditedByNestedInput
+  officeIssuesResolved?: Prisma.OfficeIssueUpdateManyWithoutResolvedByNestedInput
   leadAssignedTo?: Prisma.LeadAssignmentUpdateManyWithoutAssignedToNestedInput
   leadAssignedBy?: Prisma.LeadAssignmentUpdateManyWithoutAssignedByNestedInput
   registrations?: Prisma.RegistrationUpdateManyWithoutRegisteredByNestedInput
@@ -3284,6 +3439,7 @@ export type UserUpdateWithoutEmployeeAttendancesRecordedInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionUpdateManyWithoutUserNestedInput
   credentialsCreated?: Prisma.ApplicationCredentialUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUpdateManyWithoutUpdatedByNestedInput
+  appSettingsUpdated?: Prisma.AppSettingUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutEmployeeAttendancesRecordedInput = {
@@ -3305,6 +3461,8 @@ export type UserUncheckedUpdateWithoutEmployeeAttendancesRecordedInput = {
   branchesDeactivated?: Prisma.BranchUncheckedUpdateManyWithoutDeactivatedByNestedInput
   filesUploaded?: Prisma.StoredFileUncheckedUpdateManyWithoutUploadedByNestedInput
   officeReportsCreated?: Prisma.OfficeDailyReportUncheckedUpdateManyWithoutCreatedByNestedInput
+  officeReportsEdited?: Prisma.OfficeDailyReportUncheckedUpdateManyWithoutEditedByNestedInput
+  officeIssuesResolved?: Prisma.OfficeIssueUncheckedUpdateManyWithoutResolvedByNestedInput
   leadAssignedTo?: Prisma.LeadAssignmentUncheckedUpdateManyWithoutAssignedToNestedInput
   leadAssignedBy?: Prisma.LeadAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
   registrations?: Prisma.RegistrationUncheckedUpdateManyWithoutRegisteredByNestedInput
@@ -3341,6 +3499,7 @@ export type UserUncheckedUpdateWithoutEmployeeAttendancesRecordedInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionUncheckedUpdateManyWithoutUserNestedInput
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutUpdatedByNestedInput
+  appSettingsUpdated?: Prisma.AppSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserCreateWithoutSalaryAdvancesRecordedInput = {
@@ -3362,6 +3521,8 @@ export type UserCreateWithoutSalaryAdvancesRecordedInput = {
   branchesDeactivated?: Prisma.BranchCreateNestedManyWithoutDeactivatedByInput
   filesUploaded?: Prisma.StoredFileCreateNestedManyWithoutUploadedByInput
   officeReportsCreated?: Prisma.OfficeDailyReportCreateNestedManyWithoutCreatedByInput
+  officeReportsEdited?: Prisma.OfficeDailyReportCreateNestedManyWithoutEditedByInput
+  officeIssuesResolved?: Prisma.OfficeIssueCreateNestedManyWithoutResolvedByInput
   leadAssignedTo?: Prisma.LeadAssignmentCreateNestedManyWithoutAssignedToInput
   leadAssignedBy?: Prisma.LeadAssignmentCreateNestedManyWithoutAssignedByInput
   registrations?: Prisma.RegistrationCreateNestedManyWithoutRegisteredByInput
@@ -3398,6 +3559,7 @@ export type UserCreateWithoutSalaryAdvancesRecordedInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionCreateNestedManyWithoutUserInput
   credentialsCreated?: Prisma.ApplicationCredentialCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialCreateNestedManyWithoutUpdatedByInput
+  appSettingsUpdated?: Prisma.AppSettingCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserUncheckedCreateWithoutSalaryAdvancesRecordedInput = {
@@ -3419,6 +3581,8 @@ export type UserUncheckedCreateWithoutSalaryAdvancesRecordedInput = {
   branchesDeactivated?: Prisma.BranchUncheckedCreateNestedManyWithoutDeactivatedByInput
   filesUploaded?: Prisma.StoredFileUncheckedCreateNestedManyWithoutUploadedByInput
   officeReportsCreated?: Prisma.OfficeDailyReportUncheckedCreateNestedManyWithoutCreatedByInput
+  officeReportsEdited?: Prisma.OfficeDailyReportUncheckedCreateNestedManyWithoutEditedByInput
+  officeIssuesResolved?: Prisma.OfficeIssueUncheckedCreateNestedManyWithoutResolvedByInput
   leadAssignedTo?: Prisma.LeadAssignmentUncheckedCreateNestedManyWithoutAssignedToInput
   leadAssignedBy?: Prisma.LeadAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
   registrations?: Prisma.RegistrationUncheckedCreateNestedManyWithoutRegisteredByInput
@@ -3455,6 +3619,7 @@ export type UserUncheckedCreateWithoutSalaryAdvancesRecordedInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionUncheckedCreateNestedManyWithoutUserInput
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutUpdatedByInput
+  appSettingsUpdated?: Prisma.AppSettingUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserCreateOrConnectWithoutSalaryAdvancesRecordedInput = {
@@ -3492,6 +3657,8 @@ export type UserUpdateWithoutSalaryAdvancesRecordedInput = {
   branchesDeactivated?: Prisma.BranchUpdateManyWithoutDeactivatedByNestedInput
   filesUploaded?: Prisma.StoredFileUpdateManyWithoutUploadedByNestedInput
   officeReportsCreated?: Prisma.OfficeDailyReportUpdateManyWithoutCreatedByNestedInput
+  officeReportsEdited?: Prisma.OfficeDailyReportUpdateManyWithoutEditedByNestedInput
+  officeIssuesResolved?: Prisma.OfficeIssueUpdateManyWithoutResolvedByNestedInput
   leadAssignedTo?: Prisma.LeadAssignmentUpdateManyWithoutAssignedToNestedInput
   leadAssignedBy?: Prisma.LeadAssignmentUpdateManyWithoutAssignedByNestedInput
   registrations?: Prisma.RegistrationUpdateManyWithoutRegisteredByNestedInput
@@ -3528,6 +3695,7 @@ export type UserUpdateWithoutSalaryAdvancesRecordedInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionUpdateManyWithoutUserNestedInput
   credentialsCreated?: Prisma.ApplicationCredentialUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUpdateManyWithoutUpdatedByNestedInput
+  appSettingsUpdated?: Prisma.AppSettingUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSalaryAdvancesRecordedInput = {
@@ -3549,6 +3717,8 @@ export type UserUncheckedUpdateWithoutSalaryAdvancesRecordedInput = {
   branchesDeactivated?: Prisma.BranchUncheckedUpdateManyWithoutDeactivatedByNestedInput
   filesUploaded?: Prisma.StoredFileUncheckedUpdateManyWithoutUploadedByNestedInput
   officeReportsCreated?: Prisma.OfficeDailyReportUncheckedUpdateManyWithoutCreatedByNestedInput
+  officeReportsEdited?: Prisma.OfficeDailyReportUncheckedUpdateManyWithoutEditedByNestedInput
+  officeIssuesResolved?: Prisma.OfficeIssueUncheckedUpdateManyWithoutResolvedByNestedInput
   leadAssignedTo?: Prisma.LeadAssignmentUncheckedUpdateManyWithoutAssignedToNestedInput
   leadAssignedBy?: Prisma.LeadAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
   registrations?: Prisma.RegistrationUncheckedUpdateManyWithoutRegisteredByNestedInput
@@ -3585,6 +3755,7 @@ export type UserUncheckedUpdateWithoutSalaryAdvancesRecordedInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionUncheckedUpdateManyWithoutUserNestedInput
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutUpdatedByNestedInput
+  appSettingsUpdated?: Prisma.AppSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserCreateWithoutOfficeReportsCreatedInput = {
@@ -3605,6 +3776,8 @@ export type UserCreateWithoutOfficeReportsCreatedInput = {
   branchAccesses?: Prisma.UserBranchAccessCreateNestedManyWithoutUserInput
   branchesDeactivated?: Prisma.BranchCreateNestedManyWithoutDeactivatedByInput
   filesUploaded?: Prisma.StoredFileCreateNestedManyWithoutUploadedByInput
+  officeReportsEdited?: Prisma.OfficeDailyReportCreateNestedManyWithoutEditedByInput
+  officeIssuesResolved?: Prisma.OfficeIssueCreateNestedManyWithoutResolvedByInput
   leadAssignedTo?: Prisma.LeadAssignmentCreateNestedManyWithoutAssignedToInput
   leadAssignedBy?: Prisma.LeadAssignmentCreateNestedManyWithoutAssignedByInput
   registrations?: Prisma.RegistrationCreateNestedManyWithoutRegisteredByInput
@@ -3642,6 +3815,7 @@ export type UserCreateWithoutOfficeReportsCreatedInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionCreateNestedManyWithoutUserInput
   credentialsCreated?: Prisma.ApplicationCredentialCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialCreateNestedManyWithoutUpdatedByInput
+  appSettingsUpdated?: Prisma.AppSettingCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserUncheckedCreateWithoutOfficeReportsCreatedInput = {
@@ -3662,6 +3836,8 @@ export type UserUncheckedCreateWithoutOfficeReportsCreatedInput = {
   branchAccesses?: Prisma.UserBranchAccessUncheckedCreateNestedManyWithoutUserInput
   branchesDeactivated?: Prisma.BranchUncheckedCreateNestedManyWithoutDeactivatedByInput
   filesUploaded?: Prisma.StoredFileUncheckedCreateNestedManyWithoutUploadedByInput
+  officeReportsEdited?: Prisma.OfficeDailyReportUncheckedCreateNestedManyWithoutEditedByInput
+  officeIssuesResolved?: Prisma.OfficeIssueUncheckedCreateNestedManyWithoutResolvedByInput
   leadAssignedTo?: Prisma.LeadAssignmentUncheckedCreateNestedManyWithoutAssignedToInput
   leadAssignedBy?: Prisma.LeadAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
   registrations?: Prisma.RegistrationUncheckedCreateNestedManyWithoutRegisteredByInput
@@ -3699,11 +3875,137 @@ export type UserUncheckedCreateWithoutOfficeReportsCreatedInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionUncheckedCreateNestedManyWithoutUserInput
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutUpdatedByInput
+  appSettingsUpdated?: Prisma.AppSettingUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserCreateOrConnectWithoutOfficeReportsCreatedInput = {
   where: Prisma.UserWhereUniqueInput
   create: Prisma.XOR<Prisma.UserCreateWithoutOfficeReportsCreatedInput, Prisma.UserUncheckedCreateWithoutOfficeReportsCreatedInput>
+}
+
+export type UserCreateWithoutOfficeReportsEditedInput = {
+  id?: string
+  email: string
+  isActive?: boolean
+  roles?: Prisma.UserCreaterolesInput | $Enums.ROLES[]
+  name: string
+  emailVerified?: boolean
+  image?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  username?: string | null
+  employee?: Prisma.EmployeeCreateNestedOneWithoutUserInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
+  branch?: Prisma.BranchCreateNestedOneWithoutPrimaryUsersInput
+  branchAccesses?: Prisma.UserBranchAccessCreateNestedManyWithoutUserInput
+  branchesDeactivated?: Prisma.BranchCreateNestedManyWithoutDeactivatedByInput
+  filesUploaded?: Prisma.StoredFileCreateNestedManyWithoutUploadedByInput
+  officeReportsCreated?: Prisma.OfficeDailyReportCreateNestedManyWithoutCreatedByInput
+  officeIssuesResolved?: Prisma.OfficeIssueCreateNestedManyWithoutResolvedByInput
+  leadAssignedTo?: Prisma.LeadAssignmentCreateNestedManyWithoutAssignedToInput
+  leadAssignedBy?: Prisma.LeadAssignmentCreateNestedManyWithoutAssignedByInput
+  registrations?: Prisma.RegistrationCreateNestedManyWithoutRegisteredByInput
+  registrationsCancelled?: Prisma.RegistrationCreateNestedManyWithoutCancelledByInput
+  paymentsReceived?: Prisma.PaymentCreateNestedManyWithoutReceivedByInput
+  refundsProcessed?: Prisma.RefundCreateNestedManyWithoutRefundedByInput
+  tasksAssigned?: Prisma.TaskCreateNestedManyWithoutAssigneeInput
+  tasksCreated?: Prisma.TaskCreateNestedManyWithoutCreatedByInput
+  leadCallAttemptBy?: Prisma.LeadCallAttemptCreateNestedManyWithoutAttemptedByInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  notificationsResolved?: Prisma.NotificationCreateNestedManyWithoutResolvedByInput
+  notificationRulesUpdated?: Prisma.NotificationRuleCreateNestedManyWithoutUpdatedByInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  applicationDocumentsUploaded?: Prisma.ApplicationDocumentCreateNestedManyWithoutUploadedByInput
+  expensesRecorded?: Prisma.ExpenseCreateNestedManyWithoutRecordedByInput
+  expensesVoided?: Prisma.ExpenseCreateNestedManyWithoutVoidedByInput
+  financialEntriesRecorded?: Prisma.FinancialEntryCreateNestedManyWithoutRecordedByInput
+  financialEntriesVoided?: Prisma.FinancialEntryCreateNestedManyWithoutVoidedByInput
+  postVisaTasksCompleted?: Prisma.PostVisaTaskCreateNestedManyWithoutCompletedByInput
+  conversationsAssigned?: Prisma.ConversationCreateNestedManyWithoutAssignedToInput
+  conversationsClosed?: Prisma.ConversationCreateNestedManyWithoutClosedByInput
+  conversationMessagesSent?: Prisma.ConversationMessageCreateNestedManyWithoutSentByInput
+  teachingEnrollments?: Prisma.TeachingEnrollmentCreateNestedManyWithoutTeacherInput
+  teachingExamBookings?: Prisma.TeachingEnrollmentCreateNestedManyWithoutExamBookedByInput
+  teachingDailyRecords?: Prisma.TeachingDailyRecordCreateNestedManyWithoutRecordedByInput
+  teacherDailyProgress?: Prisma.TeacherDailyProgressCreateNestedManyWithoutTeacherInput
+  touristPrepsCompleted?: Prisma.TouristPrepCreateNestedManyWithoutCompletedByInput
+  touristPrepsCreated?: Prisma.TouristPrepCreateNestedManyWithoutTeacherInput
+  employeeAttendancesRecorded?: Prisma.EmployeeAttendanceCreateNestedManyWithoutRecordedByInput
+  salaryAdvancesRecorded?: Prisma.EmployeeSalaryAdvanceCreateNestedManyWithoutRecordedByInput
+  leadStatusHistoryChanged?: Prisma.LeadStatusHistoryCreateNestedManyWithoutChangedByInput
+  leadVisitsCreated?: Prisma.LeadVisitCreateNestedManyWithoutCreatedByInput
+  leadVisitEvents?: Prisma.LeadVisitEventCreateNestedManyWithoutChangedByInput
+  clientNotesWritten?: Prisma.ClientNoteCreateNestedManyWithoutAuthorInput
+  clientNoteMentions?: Prisma.ClientNoteMentionCreateNestedManyWithoutUserInput
+  credentialsCreated?: Prisma.ApplicationCredentialCreateNestedManyWithoutCreatedByInput
+  credentialsUpdated?: Prisma.ApplicationCredentialCreateNestedManyWithoutUpdatedByInput
+  appSettingsUpdated?: Prisma.AppSettingCreateNestedManyWithoutUpdatedByInput
+}
+
+export type UserUncheckedCreateWithoutOfficeReportsEditedInput = {
+  id?: string
+  email: string
+  isActive?: boolean
+  roles?: Prisma.UserCreaterolesInput | $Enums.ROLES[]
+  name: string
+  emailVerified?: boolean
+  image?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  username?: string | null
+  branchId?: string | null
+  employee?: Prisma.EmployeeUncheckedCreateNestedOneWithoutUserInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
+  branchAccesses?: Prisma.UserBranchAccessUncheckedCreateNestedManyWithoutUserInput
+  branchesDeactivated?: Prisma.BranchUncheckedCreateNestedManyWithoutDeactivatedByInput
+  filesUploaded?: Prisma.StoredFileUncheckedCreateNestedManyWithoutUploadedByInput
+  officeReportsCreated?: Prisma.OfficeDailyReportUncheckedCreateNestedManyWithoutCreatedByInput
+  officeIssuesResolved?: Prisma.OfficeIssueUncheckedCreateNestedManyWithoutResolvedByInput
+  leadAssignedTo?: Prisma.LeadAssignmentUncheckedCreateNestedManyWithoutAssignedToInput
+  leadAssignedBy?: Prisma.LeadAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  registrations?: Prisma.RegistrationUncheckedCreateNestedManyWithoutRegisteredByInput
+  registrationsCancelled?: Prisma.RegistrationUncheckedCreateNestedManyWithoutCancelledByInput
+  paymentsReceived?: Prisma.PaymentUncheckedCreateNestedManyWithoutReceivedByInput
+  refundsProcessed?: Prisma.RefundUncheckedCreateNestedManyWithoutRefundedByInput
+  tasksAssigned?: Prisma.TaskUncheckedCreateNestedManyWithoutAssigneeInput
+  tasksCreated?: Prisma.TaskUncheckedCreateNestedManyWithoutCreatedByInput
+  leadCallAttemptBy?: Prisma.LeadCallAttemptUncheckedCreateNestedManyWithoutAttemptedByInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  notificationsResolved?: Prisma.NotificationUncheckedCreateNestedManyWithoutResolvedByInput
+  notificationRulesUpdated?: Prisma.NotificationRuleUncheckedCreateNestedManyWithoutUpdatedByInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  applicationDocumentsUploaded?: Prisma.ApplicationDocumentUncheckedCreateNestedManyWithoutUploadedByInput
+  expensesRecorded?: Prisma.ExpenseUncheckedCreateNestedManyWithoutRecordedByInput
+  expensesVoided?: Prisma.ExpenseUncheckedCreateNestedManyWithoutVoidedByInput
+  financialEntriesRecorded?: Prisma.FinancialEntryUncheckedCreateNestedManyWithoutRecordedByInput
+  financialEntriesVoided?: Prisma.FinancialEntryUncheckedCreateNestedManyWithoutVoidedByInput
+  postVisaTasksCompleted?: Prisma.PostVisaTaskUncheckedCreateNestedManyWithoutCompletedByInput
+  conversationsAssigned?: Prisma.ConversationUncheckedCreateNestedManyWithoutAssignedToInput
+  conversationsClosed?: Prisma.ConversationUncheckedCreateNestedManyWithoutClosedByInput
+  conversationMessagesSent?: Prisma.ConversationMessageUncheckedCreateNestedManyWithoutSentByInput
+  teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutTeacherInput
+  teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutExamBookedByInput
+  teachingDailyRecords?: Prisma.TeachingDailyRecordUncheckedCreateNestedManyWithoutRecordedByInput
+  teacherDailyProgress?: Prisma.TeacherDailyProgressUncheckedCreateNestedManyWithoutTeacherInput
+  touristPrepsCompleted?: Prisma.TouristPrepUncheckedCreateNestedManyWithoutCompletedByInput
+  touristPrepsCreated?: Prisma.TouristPrepUncheckedCreateNestedManyWithoutTeacherInput
+  employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUncheckedCreateNestedManyWithoutRecordedByInput
+  salaryAdvancesRecorded?: Prisma.EmployeeSalaryAdvanceUncheckedCreateNestedManyWithoutRecordedByInput
+  leadStatusHistoryChanged?: Prisma.LeadStatusHistoryUncheckedCreateNestedManyWithoutChangedByInput
+  leadVisitsCreated?: Prisma.LeadVisitUncheckedCreateNestedManyWithoutCreatedByInput
+  leadVisitEvents?: Prisma.LeadVisitEventUncheckedCreateNestedManyWithoutChangedByInput
+  clientNotesWritten?: Prisma.ClientNoteUncheckedCreateNestedManyWithoutAuthorInput
+  clientNoteMentions?: Prisma.ClientNoteMentionUncheckedCreateNestedManyWithoutUserInput
+  credentialsCreated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutCreatedByInput
+  credentialsUpdated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutUpdatedByInput
+  appSettingsUpdated?: Prisma.AppSettingUncheckedCreateNestedManyWithoutUpdatedByInput
+}
+
+export type UserCreateOrConnectWithoutOfficeReportsEditedInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutOfficeReportsEditedInput, Prisma.UserUncheckedCreateWithoutOfficeReportsEditedInput>
 }
 
 export type UserUpsertWithoutOfficeReportsCreatedInput = {
@@ -3735,6 +4037,8 @@ export type UserUpdateWithoutOfficeReportsCreatedInput = {
   branchAccesses?: Prisma.UserBranchAccessUpdateManyWithoutUserNestedInput
   branchesDeactivated?: Prisma.BranchUpdateManyWithoutDeactivatedByNestedInput
   filesUploaded?: Prisma.StoredFileUpdateManyWithoutUploadedByNestedInput
+  officeReportsEdited?: Prisma.OfficeDailyReportUpdateManyWithoutEditedByNestedInput
+  officeIssuesResolved?: Prisma.OfficeIssueUpdateManyWithoutResolvedByNestedInput
   leadAssignedTo?: Prisma.LeadAssignmentUpdateManyWithoutAssignedToNestedInput
   leadAssignedBy?: Prisma.LeadAssignmentUpdateManyWithoutAssignedByNestedInput
   registrations?: Prisma.RegistrationUpdateManyWithoutRegisteredByNestedInput
@@ -3772,6 +4076,7 @@ export type UserUpdateWithoutOfficeReportsCreatedInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionUpdateManyWithoutUserNestedInput
   credentialsCreated?: Prisma.ApplicationCredentialUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUpdateManyWithoutUpdatedByNestedInput
+  appSettingsUpdated?: Prisma.AppSettingUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutOfficeReportsCreatedInput = {
@@ -3792,6 +4097,8 @@ export type UserUncheckedUpdateWithoutOfficeReportsCreatedInput = {
   branchAccesses?: Prisma.UserBranchAccessUncheckedUpdateManyWithoutUserNestedInput
   branchesDeactivated?: Prisma.BranchUncheckedUpdateManyWithoutDeactivatedByNestedInput
   filesUploaded?: Prisma.StoredFileUncheckedUpdateManyWithoutUploadedByNestedInput
+  officeReportsEdited?: Prisma.OfficeDailyReportUncheckedUpdateManyWithoutEditedByNestedInput
+  officeIssuesResolved?: Prisma.OfficeIssueUncheckedUpdateManyWithoutResolvedByNestedInput
   leadAssignedTo?: Prisma.LeadAssignmentUncheckedUpdateManyWithoutAssignedToNestedInput
   leadAssignedBy?: Prisma.LeadAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
   registrations?: Prisma.RegistrationUncheckedUpdateManyWithoutRegisteredByNestedInput
@@ -3829,6 +4136,394 @@ export type UserUncheckedUpdateWithoutOfficeReportsCreatedInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionUncheckedUpdateManyWithoutUserNestedInput
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutUpdatedByNestedInput
+  appSettingsUpdated?: Prisma.AppSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
+}
+
+export type UserUpsertWithoutOfficeReportsEditedInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutOfficeReportsEditedInput, Prisma.UserUncheckedUpdateWithoutOfficeReportsEditedInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutOfficeReportsEditedInput, Prisma.UserUncheckedCreateWithoutOfficeReportsEditedInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutOfficeReportsEditedInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutOfficeReportsEditedInput, Prisma.UserUncheckedUpdateWithoutOfficeReportsEditedInput>
+}
+
+export type UserUpdateWithoutOfficeReportsEditedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  roles?: Prisma.UserUpdaterolesInput | $Enums.ROLES[]
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  employee?: Prisma.EmployeeUpdateOneWithoutUserNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
+  branch?: Prisma.BranchUpdateOneWithoutPrimaryUsersNestedInput
+  branchAccesses?: Prisma.UserBranchAccessUpdateManyWithoutUserNestedInput
+  branchesDeactivated?: Prisma.BranchUpdateManyWithoutDeactivatedByNestedInput
+  filesUploaded?: Prisma.StoredFileUpdateManyWithoutUploadedByNestedInput
+  officeReportsCreated?: Prisma.OfficeDailyReportUpdateManyWithoutCreatedByNestedInput
+  officeIssuesResolved?: Prisma.OfficeIssueUpdateManyWithoutResolvedByNestedInput
+  leadAssignedTo?: Prisma.LeadAssignmentUpdateManyWithoutAssignedToNestedInput
+  leadAssignedBy?: Prisma.LeadAssignmentUpdateManyWithoutAssignedByNestedInput
+  registrations?: Prisma.RegistrationUpdateManyWithoutRegisteredByNestedInput
+  registrationsCancelled?: Prisma.RegistrationUpdateManyWithoutCancelledByNestedInput
+  paymentsReceived?: Prisma.PaymentUpdateManyWithoutReceivedByNestedInput
+  refundsProcessed?: Prisma.RefundUpdateManyWithoutRefundedByNestedInput
+  tasksAssigned?: Prisma.TaskUpdateManyWithoutAssigneeNestedInput
+  tasksCreated?: Prisma.TaskUpdateManyWithoutCreatedByNestedInput
+  leadCallAttemptBy?: Prisma.LeadCallAttemptUpdateManyWithoutAttemptedByNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  notificationsResolved?: Prisma.NotificationUpdateManyWithoutResolvedByNestedInput
+  notificationRulesUpdated?: Prisma.NotificationRuleUpdateManyWithoutUpdatedByNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  applicationDocumentsUploaded?: Prisma.ApplicationDocumentUpdateManyWithoutUploadedByNestedInput
+  expensesRecorded?: Prisma.ExpenseUpdateManyWithoutRecordedByNestedInput
+  expensesVoided?: Prisma.ExpenseUpdateManyWithoutVoidedByNestedInput
+  financialEntriesRecorded?: Prisma.FinancialEntryUpdateManyWithoutRecordedByNestedInput
+  financialEntriesVoided?: Prisma.FinancialEntryUpdateManyWithoutVoidedByNestedInput
+  postVisaTasksCompleted?: Prisma.PostVisaTaskUpdateManyWithoutCompletedByNestedInput
+  conversationsAssigned?: Prisma.ConversationUpdateManyWithoutAssignedToNestedInput
+  conversationsClosed?: Prisma.ConversationUpdateManyWithoutClosedByNestedInput
+  conversationMessagesSent?: Prisma.ConversationMessageUpdateManyWithoutSentByNestedInput
+  teachingEnrollments?: Prisma.TeachingEnrollmentUpdateManyWithoutTeacherNestedInput
+  teachingExamBookings?: Prisma.TeachingEnrollmentUpdateManyWithoutExamBookedByNestedInput
+  teachingDailyRecords?: Prisma.TeachingDailyRecordUpdateManyWithoutRecordedByNestedInput
+  teacherDailyProgress?: Prisma.TeacherDailyProgressUpdateManyWithoutTeacherNestedInput
+  touristPrepsCompleted?: Prisma.TouristPrepUpdateManyWithoutCompletedByNestedInput
+  touristPrepsCreated?: Prisma.TouristPrepUpdateManyWithoutTeacherNestedInput
+  employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUpdateManyWithoutRecordedByNestedInput
+  salaryAdvancesRecorded?: Prisma.EmployeeSalaryAdvanceUpdateManyWithoutRecordedByNestedInput
+  leadStatusHistoryChanged?: Prisma.LeadStatusHistoryUpdateManyWithoutChangedByNestedInput
+  leadVisitsCreated?: Prisma.LeadVisitUpdateManyWithoutCreatedByNestedInput
+  leadVisitEvents?: Prisma.LeadVisitEventUpdateManyWithoutChangedByNestedInput
+  clientNotesWritten?: Prisma.ClientNoteUpdateManyWithoutAuthorNestedInput
+  clientNoteMentions?: Prisma.ClientNoteMentionUpdateManyWithoutUserNestedInput
+  credentialsCreated?: Prisma.ApplicationCredentialUpdateManyWithoutCreatedByNestedInput
+  credentialsUpdated?: Prisma.ApplicationCredentialUpdateManyWithoutUpdatedByNestedInput
+  appSettingsUpdated?: Prisma.AppSettingUpdateManyWithoutUpdatedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutOfficeReportsEditedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  roles?: Prisma.UserUpdaterolesInput | $Enums.ROLES[]
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  branchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  employee?: Prisma.EmployeeUncheckedUpdateOneWithoutUserNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
+  branchAccesses?: Prisma.UserBranchAccessUncheckedUpdateManyWithoutUserNestedInput
+  branchesDeactivated?: Prisma.BranchUncheckedUpdateManyWithoutDeactivatedByNestedInput
+  filesUploaded?: Prisma.StoredFileUncheckedUpdateManyWithoutUploadedByNestedInput
+  officeReportsCreated?: Prisma.OfficeDailyReportUncheckedUpdateManyWithoutCreatedByNestedInput
+  officeIssuesResolved?: Prisma.OfficeIssueUncheckedUpdateManyWithoutResolvedByNestedInput
+  leadAssignedTo?: Prisma.LeadAssignmentUncheckedUpdateManyWithoutAssignedToNestedInput
+  leadAssignedBy?: Prisma.LeadAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  registrations?: Prisma.RegistrationUncheckedUpdateManyWithoutRegisteredByNestedInput
+  registrationsCancelled?: Prisma.RegistrationUncheckedUpdateManyWithoutCancelledByNestedInput
+  paymentsReceived?: Prisma.PaymentUncheckedUpdateManyWithoutReceivedByNestedInput
+  refundsProcessed?: Prisma.RefundUncheckedUpdateManyWithoutRefundedByNestedInput
+  tasksAssigned?: Prisma.TaskUncheckedUpdateManyWithoutAssigneeNestedInput
+  tasksCreated?: Prisma.TaskUncheckedUpdateManyWithoutCreatedByNestedInput
+  leadCallAttemptBy?: Prisma.LeadCallAttemptUncheckedUpdateManyWithoutAttemptedByNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  notificationsResolved?: Prisma.NotificationUncheckedUpdateManyWithoutResolvedByNestedInput
+  notificationRulesUpdated?: Prisma.NotificationRuleUncheckedUpdateManyWithoutUpdatedByNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  applicationDocumentsUploaded?: Prisma.ApplicationDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
+  expensesRecorded?: Prisma.ExpenseUncheckedUpdateManyWithoutRecordedByNestedInput
+  expensesVoided?: Prisma.ExpenseUncheckedUpdateManyWithoutVoidedByNestedInput
+  financialEntriesRecorded?: Prisma.FinancialEntryUncheckedUpdateManyWithoutRecordedByNestedInput
+  financialEntriesVoided?: Prisma.FinancialEntryUncheckedUpdateManyWithoutVoidedByNestedInput
+  postVisaTasksCompleted?: Prisma.PostVisaTaskUncheckedUpdateManyWithoutCompletedByNestedInput
+  conversationsAssigned?: Prisma.ConversationUncheckedUpdateManyWithoutAssignedToNestedInput
+  conversationsClosed?: Prisma.ConversationUncheckedUpdateManyWithoutClosedByNestedInput
+  conversationMessagesSent?: Prisma.ConversationMessageUncheckedUpdateManyWithoutSentByNestedInput
+  teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutTeacherNestedInput
+  teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutExamBookedByNestedInput
+  teachingDailyRecords?: Prisma.TeachingDailyRecordUncheckedUpdateManyWithoutRecordedByNestedInput
+  teacherDailyProgress?: Prisma.TeacherDailyProgressUncheckedUpdateManyWithoutTeacherNestedInput
+  touristPrepsCompleted?: Prisma.TouristPrepUncheckedUpdateManyWithoutCompletedByNestedInput
+  touristPrepsCreated?: Prisma.TouristPrepUncheckedUpdateManyWithoutTeacherNestedInput
+  employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUncheckedUpdateManyWithoutRecordedByNestedInput
+  salaryAdvancesRecorded?: Prisma.EmployeeSalaryAdvanceUncheckedUpdateManyWithoutRecordedByNestedInput
+  leadStatusHistoryChanged?: Prisma.LeadStatusHistoryUncheckedUpdateManyWithoutChangedByNestedInput
+  leadVisitsCreated?: Prisma.LeadVisitUncheckedUpdateManyWithoutCreatedByNestedInput
+  leadVisitEvents?: Prisma.LeadVisitEventUncheckedUpdateManyWithoutChangedByNestedInput
+  clientNotesWritten?: Prisma.ClientNoteUncheckedUpdateManyWithoutAuthorNestedInput
+  clientNoteMentions?: Prisma.ClientNoteMentionUncheckedUpdateManyWithoutUserNestedInput
+  credentialsCreated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutCreatedByNestedInput
+  credentialsUpdated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutUpdatedByNestedInput
+  appSettingsUpdated?: Prisma.AppSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
+}
+
+export type UserCreateWithoutOfficeIssuesResolvedInput = {
+  id?: string
+  email: string
+  isActive?: boolean
+  roles?: Prisma.UserCreaterolesInput | $Enums.ROLES[]
+  name: string
+  emailVerified?: boolean
+  image?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  username?: string | null
+  employee?: Prisma.EmployeeCreateNestedOneWithoutUserInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
+  branch?: Prisma.BranchCreateNestedOneWithoutPrimaryUsersInput
+  branchAccesses?: Prisma.UserBranchAccessCreateNestedManyWithoutUserInput
+  branchesDeactivated?: Prisma.BranchCreateNestedManyWithoutDeactivatedByInput
+  filesUploaded?: Prisma.StoredFileCreateNestedManyWithoutUploadedByInput
+  officeReportsCreated?: Prisma.OfficeDailyReportCreateNestedManyWithoutCreatedByInput
+  officeReportsEdited?: Prisma.OfficeDailyReportCreateNestedManyWithoutEditedByInput
+  leadAssignedTo?: Prisma.LeadAssignmentCreateNestedManyWithoutAssignedToInput
+  leadAssignedBy?: Prisma.LeadAssignmentCreateNestedManyWithoutAssignedByInput
+  registrations?: Prisma.RegistrationCreateNestedManyWithoutRegisteredByInput
+  registrationsCancelled?: Prisma.RegistrationCreateNestedManyWithoutCancelledByInput
+  paymentsReceived?: Prisma.PaymentCreateNestedManyWithoutReceivedByInput
+  refundsProcessed?: Prisma.RefundCreateNestedManyWithoutRefundedByInput
+  tasksAssigned?: Prisma.TaskCreateNestedManyWithoutAssigneeInput
+  tasksCreated?: Prisma.TaskCreateNestedManyWithoutCreatedByInput
+  leadCallAttemptBy?: Prisma.LeadCallAttemptCreateNestedManyWithoutAttemptedByInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  notificationsResolved?: Prisma.NotificationCreateNestedManyWithoutResolvedByInput
+  notificationRulesUpdated?: Prisma.NotificationRuleCreateNestedManyWithoutUpdatedByInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  applicationDocumentsUploaded?: Prisma.ApplicationDocumentCreateNestedManyWithoutUploadedByInput
+  expensesRecorded?: Prisma.ExpenseCreateNestedManyWithoutRecordedByInput
+  expensesVoided?: Prisma.ExpenseCreateNestedManyWithoutVoidedByInput
+  financialEntriesRecorded?: Prisma.FinancialEntryCreateNestedManyWithoutRecordedByInput
+  financialEntriesVoided?: Prisma.FinancialEntryCreateNestedManyWithoutVoidedByInput
+  postVisaTasksCompleted?: Prisma.PostVisaTaskCreateNestedManyWithoutCompletedByInput
+  conversationsAssigned?: Prisma.ConversationCreateNestedManyWithoutAssignedToInput
+  conversationsClosed?: Prisma.ConversationCreateNestedManyWithoutClosedByInput
+  conversationMessagesSent?: Prisma.ConversationMessageCreateNestedManyWithoutSentByInput
+  teachingEnrollments?: Prisma.TeachingEnrollmentCreateNestedManyWithoutTeacherInput
+  teachingExamBookings?: Prisma.TeachingEnrollmentCreateNestedManyWithoutExamBookedByInput
+  teachingDailyRecords?: Prisma.TeachingDailyRecordCreateNestedManyWithoutRecordedByInput
+  teacherDailyProgress?: Prisma.TeacherDailyProgressCreateNestedManyWithoutTeacherInput
+  touristPrepsCompleted?: Prisma.TouristPrepCreateNestedManyWithoutCompletedByInput
+  touristPrepsCreated?: Prisma.TouristPrepCreateNestedManyWithoutTeacherInput
+  employeeAttendancesRecorded?: Prisma.EmployeeAttendanceCreateNestedManyWithoutRecordedByInput
+  salaryAdvancesRecorded?: Prisma.EmployeeSalaryAdvanceCreateNestedManyWithoutRecordedByInput
+  leadStatusHistoryChanged?: Prisma.LeadStatusHistoryCreateNestedManyWithoutChangedByInput
+  leadVisitsCreated?: Prisma.LeadVisitCreateNestedManyWithoutCreatedByInput
+  leadVisitEvents?: Prisma.LeadVisitEventCreateNestedManyWithoutChangedByInput
+  clientNotesWritten?: Prisma.ClientNoteCreateNestedManyWithoutAuthorInput
+  clientNoteMentions?: Prisma.ClientNoteMentionCreateNestedManyWithoutUserInput
+  credentialsCreated?: Prisma.ApplicationCredentialCreateNestedManyWithoutCreatedByInput
+  credentialsUpdated?: Prisma.ApplicationCredentialCreateNestedManyWithoutUpdatedByInput
+  appSettingsUpdated?: Prisma.AppSettingCreateNestedManyWithoutUpdatedByInput
+}
+
+export type UserUncheckedCreateWithoutOfficeIssuesResolvedInput = {
+  id?: string
+  email: string
+  isActive?: boolean
+  roles?: Prisma.UserCreaterolesInput | $Enums.ROLES[]
+  name: string
+  emailVerified?: boolean
+  image?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  username?: string | null
+  branchId?: string | null
+  employee?: Prisma.EmployeeUncheckedCreateNestedOneWithoutUserInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
+  branchAccesses?: Prisma.UserBranchAccessUncheckedCreateNestedManyWithoutUserInput
+  branchesDeactivated?: Prisma.BranchUncheckedCreateNestedManyWithoutDeactivatedByInput
+  filesUploaded?: Prisma.StoredFileUncheckedCreateNestedManyWithoutUploadedByInput
+  officeReportsCreated?: Prisma.OfficeDailyReportUncheckedCreateNestedManyWithoutCreatedByInput
+  officeReportsEdited?: Prisma.OfficeDailyReportUncheckedCreateNestedManyWithoutEditedByInput
+  leadAssignedTo?: Prisma.LeadAssignmentUncheckedCreateNestedManyWithoutAssignedToInput
+  leadAssignedBy?: Prisma.LeadAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  registrations?: Prisma.RegistrationUncheckedCreateNestedManyWithoutRegisteredByInput
+  registrationsCancelled?: Prisma.RegistrationUncheckedCreateNestedManyWithoutCancelledByInput
+  paymentsReceived?: Prisma.PaymentUncheckedCreateNestedManyWithoutReceivedByInput
+  refundsProcessed?: Prisma.RefundUncheckedCreateNestedManyWithoutRefundedByInput
+  tasksAssigned?: Prisma.TaskUncheckedCreateNestedManyWithoutAssigneeInput
+  tasksCreated?: Prisma.TaskUncheckedCreateNestedManyWithoutCreatedByInput
+  leadCallAttemptBy?: Prisma.LeadCallAttemptUncheckedCreateNestedManyWithoutAttemptedByInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  notificationsResolved?: Prisma.NotificationUncheckedCreateNestedManyWithoutResolvedByInput
+  notificationRulesUpdated?: Prisma.NotificationRuleUncheckedCreateNestedManyWithoutUpdatedByInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  applicationDocumentsUploaded?: Prisma.ApplicationDocumentUncheckedCreateNestedManyWithoutUploadedByInput
+  expensesRecorded?: Prisma.ExpenseUncheckedCreateNestedManyWithoutRecordedByInput
+  expensesVoided?: Prisma.ExpenseUncheckedCreateNestedManyWithoutVoidedByInput
+  financialEntriesRecorded?: Prisma.FinancialEntryUncheckedCreateNestedManyWithoutRecordedByInput
+  financialEntriesVoided?: Prisma.FinancialEntryUncheckedCreateNestedManyWithoutVoidedByInput
+  postVisaTasksCompleted?: Prisma.PostVisaTaskUncheckedCreateNestedManyWithoutCompletedByInput
+  conversationsAssigned?: Prisma.ConversationUncheckedCreateNestedManyWithoutAssignedToInput
+  conversationsClosed?: Prisma.ConversationUncheckedCreateNestedManyWithoutClosedByInput
+  conversationMessagesSent?: Prisma.ConversationMessageUncheckedCreateNestedManyWithoutSentByInput
+  teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutTeacherInput
+  teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutExamBookedByInput
+  teachingDailyRecords?: Prisma.TeachingDailyRecordUncheckedCreateNestedManyWithoutRecordedByInput
+  teacherDailyProgress?: Prisma.TeacherDailyProgressUncheckedCreateNestedManyWithoutTeacherInput
+  touristPrepsCompleted?: Prisma.TouristPrepUncheckedCreateNestedManyWithoutCompletedByInput
+  touristPrepsCreated?: Prisma.TouristPrepUncheckedCreateNestedManyWithoutTeacherInput
+  employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUncheckedCreateNestedManyWithoutRecordedByInput
+  salaryAdvancesRecorded?: Prisma.EmployeeSalaryAdvanceUncheckedCreateNestedManyWithoutRecordedByInput
+  leadStatusHistoryChanged?: Prisma.LeadStatusHistoryUncheckedCreateNestedManyWithoutChangedByInput
+  leadVisitsCreated?: Prisma.LeadVisitUncheckedCreateNestedManyWithoutCreatedByInput
+  leadVisitEvents?: Prisma.LeadVisitEventUncheckedCreateNestedManyWithoutChangedByInput
+  clientNotesWritten?: Prisma.ClientNoteUncheckedCreateNestedManyWithoutAuthorInput
+  clientNoteMentions?: Prisma.ClientNoteMentionUncheckedCreateNestedManyWithoutUserInput
+  credentialsCreated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutCreatedByInput
+  credentialsUpdated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutUpdatedByInput
+  appSettingsUpdated?: Prisma.AppSettingUncheckedCreateNestedManyWithoutUpdatedByInput
+}
+
+export type UserCreateOrConnectWithoutOfficeIssuesResolvedInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutOfficeIssuesResolvedInput, Prisma.UserUncheckedCreateWithoutOfficeIssuesResolvedInput>
+}
+
+export type UserUpsertWithoutOfficeIssuesResolvedInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutOfficeIssuesResolvedInput, Prisma.UserUncheckedUpdateWithoutOfficeIssuesResolvedInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutOfficeIssuesResolvedInput, Prisma.UserUncheckedCreateWithoutOfficeIssuesResolvedInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutOfficeIssuesResolvedInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutOfficeIssuesResolvedInput, Prisma.UserUncheckedUpdateWithoutOfficeIssuesResolvedInput>
+}
+
+export type UserUpdateWithoutOfficeIssuesResolvedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  roles?: Prisma.UserUpdaterolesInput | $Enums.ROLES[]
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  employee?: Prisma.EmployeeUpdateOneWithoutUserNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
+  branch?: Prisma.BranchUpdateOneWithoutPrimaryUsersNestedInput
+  branchAccesses?: Prisma.UserBranchAccessUpdateManyWithoutUserNestedInput
+  branchesDeactivated?: Prisma.BranchUpdateManyWithoutDeactivatedByNestedInput
+  filesUploaded?: Prisma.StoredFileUpdateManyWithoutUploadedByNestedInput
+  officeReportsCreated?: Prisma.OfficeDailyReportUpdateManyWithoutCreatedByNestedInput
+  officeReportsEdited?: Prisma.OfficeDailyReportUpdateManyWithoutEditedByNestedInput
+  leadAssignedTo?: Prisma.LeadAssignmentUpdateManyWithoutAssignedToNestedInput
+  leadAssignedBy?: Prisma.LeadAssignmentUpdateManyWithoutAssignedByNestedInput
+  registrations?: Prisma.RegistrationUpdateManyWithoutRegisteredByNestedInput
+  registrationsCancelled?: Prisma.RegistrationUpdateManyWithoutCancelledByNestedInput
+  paymentsReceived?: Prisma.PaymentUpdateManyWithoutReceivedByNestedInput
+  refundsProcessed?: Prisma.RefundUpdateManyWithoutRefundedByNestedInput
+  tasksAssigned?: Prisma.TaskUpdateManyWithoutAssigneeNestedInput
+  tasksCreated?: Prisma.TaskUpdateManyWithoutCreatedByNestedInput
+  leadCallAttemptBy?: Prisma.LeadCallAttemptUpdateManyWithoutAttemptedByNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  notificationsResolved?: Prisma.NotificationUpdateManyWithoutResolvedByNestedInput
+  notificationRulesUpdated?: Prisma.NotificationRuleUpdateManyWithoutUpdatedByNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  applicationDocumentsUploaded?: Prisma.ApplicationDocumentUpdateManyWithoutUploadedByNestedInput
+  expensesRecorded?: Prisma.ExpenseUpdateManyWithoutRecordedByNestedInput
+  expensesVoided?: Prisma.ExpenseUpdateManyWithoutVoidedByNestedInput
+  financialEntriesRecorded?: Prisma.FinancialEntryUpdateManyWithoutRecordedByNestedInput
+  financialEntriesVoided?: Prisma.FinancialEntryUpdateManyWithoutVoidedByNestedInput
+  postVisaTasksCompleted?: Prisma.PostVisaTaskUpdateManyWithoutCompletedByNestedInput
+  conversationsAssigned?: Prisma.ConversationUpdateManyWithoutAssignedToNestedInput
+  conversationsClosed?: Prisma.ConversationUpdateManyWithoutClosedByNestedInput
+  conversationMessagesSent?: Prisma.ConversationMessageUpdateManyWithoutSentByNestedInput
+  teachingEnrollments?: Prisma.TeachingEnrollmentUpdateManyWithoutTeacherNestedInput
+  teachingExamBookings?: Prisma.TeachingEnrollmentUpdateManyWithoutExamBookedByNestedInput
+  teachingDailyRecords?: Prisma.TeachingDailyRecordUpdateManyWithoutRecordedByNestedInput
+  teacherDailyProgress?: Prisma.TeacherDailyProgressUpdateManyWithoutTeacherNestedInput
+  touristPrepsCompleted?: Prisma.TouristPrepUpdateManyWithoutCompletedByNestedInput
+  touristPrepsCreated?: Prisma.TouristPrepUpdateManyWithoutTeacherNestedInput
+  employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUpdateManyWithoutRecordedByNestedInput
+  salaryAdvancesRecorded?: Prisma.EmployeeSalaryAdvanceUpdateManyWithoutRecordedByNestedInput
+  leadStatusHistoryChanged?: Prisma.LeadStatusHistoryUpdateManyWithoutChangedByNestedInput
+  leadVisitsCreated?: Prisma.LeadVisitUpdateManyWithoutCreatedByNestedInput
+  leadVisitEvents?: Prisma.LeadVisitEventUpdateManyWithoutChangedByNestedInput
+  clientNotesWritten?: Prisma.ClientNoteUpdateManyWithoutAuthorNestedInput
+  clientNoteMentions?: Prisma.ClientNoteMentionUpdateManyWithoutUserNestedInput
+  credentialsCreated?: Prisma.ApplicationCredentialUpdateManyWithoutCreatedByNestedInput
+  credentialsUpdated?: Prisma.ApplicationCredentialUpdateManyWithoutUpdatedByNestedInput
+  appSettingsUpdated?: Prisma.AppSettingUpdateManyWithoutUpdatedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutOfficeIssuesResolvedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  roles?: Prisma.UserUpdaterolesInput | $Enums.ROLES[]
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  branchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  employee?: Prisma.EmployeeUncheckedUpdateOneWithoutUserNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
+  branchAccesses?: Prisma.UserBranchAccessUncheckedUpdateManyWithoutUserNestedInput
+  branchesDeactivated?: Prisma.BranchUncheckedUpdateManyWithoutDeactivatedByNestedInput
+  filesUploaded?: Prisma.StoredFileUncheckedUpdateManyWithoutUploadedByNestedInput
+  officeReportsCreated?: Prisma.OfficeDailyReportUncheckedUpdateManyWithoutCreatedByNestedInput
+  officeReportsEdited?: Prisma.OfficeDailyReportUncheckedUpdateManyWithoutEditedByNestedInput
+  leadAssignedTo?: Prisma.LeadAssignmentUncheckedUpdateManyWithoutAssignedToNestedInput
+  leadAssignedBy?: Prisma.LeadAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  registrations?: Prisma.RegistrationUncheckedUpdateManyWithoutRegisteredByNestedInput
+  registrationsCancelled?: Prisma.RegistrationUncheckedUpdateManyWithoutCancelledByNestedInput
+  paymentsReceived?: Prisma.PaymentUncheckedUpdateManyWithoutReceivedByNestedInput
+  refundsProcessed?: Prisma.RefundUncheckedUpdateManyWithoutRefundedByNestedInput
+  tasksAssigned?: Prisma.TaskUncheckedUpdateManyWithoutAssigneeNestedInput
+  tasksCreated?: Prisma.TaskUncheckedUpdateManyWithoutCreatedByNestedInput
+  leadCallAttemptBy?: Prisma.LeadCallAttemptUncheckedUpdateManyWithoutAttemptedByNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  notificationsResolved?: Prisma.NotificationUncheckedUpdateManyWithoutResolvedByNestedInput
+  notificationRulesUpdated?: Prisma.NotificationRuleUncheckedUpdateManyWithoutUpdatedByNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  applicationDocumentsUploaded?: Prisma.ApplicationDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
+  expensesRecorded?: Prisma.ExpenseUncheckedUpdateManyWithoutRecordedByNestedInput
+  expensesVoided?: Prisma.ExpenseUncheckedUpdateManyWithoutVoidedByNestedInput
+  financialEntriesRecorded?: Prisma.FinancialEntryUncheckedUpdateManyWithoutRecordedByNestedInput
+  financialEntriesVoided?: Prisma.FinancialEntryUncheckedUpdateManyWithoutVoidedByNestedInput
+  postVisaTasksCompleted?: Prisma.PostVisaTaskUncheckedUpdateManyWithoutCompletedByNestedInput
+  conversationsAssigned?: Prisma.ConversationUncheckedUpdateManyWithoutAssignedToNestedInput
+  conversationsClosed?: Prisma.ConversationUncheckedUpdateManyWithoutClosedByNestedInput
+  conversationMessagesSent?: Prisma.ConversationMessageUncheckedUpdateManyWithoutSentByNestedInput
+  teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutTeacherNestedInput
+  teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutExamBookedByNestedInput
+  teachingDailyRecords?: Prisma.TeachingDailyRecordUncheckedUpdateManyWithoutRecordedByNestedInput
+  teacherDailyProgress?: Prisma.TeacherDailyProgressUncheckedUpdateManyWithoutTeacherNestedInput
+  touristPrepsCompleted?: Prisma.TouristPrepUncheckedUpdateManyWithoutCompletedByNestedInput
+  touristPrepsCreated?: Prisma.TouristPrepUncheckedUpdateManyWithoutTeacherNestedInput
+  employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUncheckedUpdateManyWithoutRecordedByNestedInput
+  salaryAdvancesRecorded?: Prisma.EmployeeSalaryAdvanceUncheckedUpdateManyWithoutRecordedByNestedInput
+  leadStatusHistoryChanged?: Prisma.LeadStatusHistoryUncheckedUpdateManyWithoutChangedByNestedInput
+  leadVisitsCreated?: Prisma.LeadVisitUncheckedUpdateManyWithoutCreatedByNestedInput
+  leadVisitEvents?: Prisma.LeadVisitEventUncheckedUpdateManyWithoutChangedByNestedInput
+  clientNotesWritten?: Prisma.ClientNoteUncheckedUpdateManyWithoutAuthorNestedInput
+  clientNoteMentions?: Prisma.ClientNoteMentionUncheckedUpdateManyWithoutUserNestedInput
+  credentialsCreated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutCreatedByNestedInput
+  credentialsUpdated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutUpdatedByNestedInput
+  appSettingsUpdated?: Prisma.AppSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserCreateWithoutLeadStatusHistoryChangedInput = {
@@ -3850,6 +4545,8 @@ export type UserCreateWithoutLeadStatusHistoryChangedInput = {
   branchesDeactivated?: Prisma.BranchCreateNestedManyWithoutDeactivatedByInput
   filesUploaded?: Prisma.StoredFileCreateNestedManyWithoutUploadedByInput
   officeReportsCreated?: Prisma.OfficeDailyReportCreateNestedManyWithoutCreatedByInput
+  officeReportsEdited?: Prisma.OfficeDailyReportCreateNestedManyWithoutEditedByInput
+  officeIssuesResolved?: Prisma.OfficeIssueCreateNestedManyWithoutResolvedByInput
   leadAssignedTo?: Prisma.LeadAssignmentCreateNestedManyWithoutAssignedToInput
   leadAssignedBy?: Prisma.LeadAssignmentCreateNestedManyWithoutAssignedByInput
   registrations?: Prisma.RegistrationCreateNestedManyWithoutRegisteredByInput
@@ -3886,6 +4583,7 @@ export type UserCreateWithoutLeadStatusHistoryChangedInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionCreateNestedManyWithoutUserInput
   credentialsCreated?: Prisma.ApplicationCredentialCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialCreateNestedManyWithoutUpdatedByInput
+  appSettingsUpdated?: Prisma.AppSettingCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserUncheckedCreateWithoutLeadStatusHistoryChangedInput = {
@@ -3907,6 +4605,8 @@ export type UserUncheckedCreateWithoutLeadStatusHistoryChangedInput = {
   branchesDeactivated?: Prisma.BranchUncheckedCreateNestedManyWithoutDeactivatedByInput
   filesUploaded?: Prisma.StoredFileUncheckedCreateNestedManyWithoutUploadedByInput
   officeReportsCreated?: Prisma.OfficeDailyReportUncheckedCreateNestedManyWithoutCreatedByInput
+  officeReportsEdited?: Prisma.OfficeDailyReportUncheckedCreateNestedManyWithoutEditedByInput
+  officeIssuesResolved?: Prisma.OfficeIssueUncheckedCreateNestedManyWithoutResolvedByInput
   leadAssignedTo?: Prisma.LeadAssignmentUncheckedCreateNestedManyWithoutAssignedToInput
   leadAssignedBy?: Prisma.LeadAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
   registrations?: Prisma.RegistrationUncheckedCreateNestedManyWithoutRegisteredByInput
@@ -3943,6 +4643,7 @@ export type UserUncheckedCreateWithoutLeadStatusHistoryChangedInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionUncheckedCreateNestedManyWithoutUserInput
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutUpdatedByInput
+  appSettingsUpdated?: Prisma.AppSettingUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserCreateOrConnectWithoutLeadStatusHistoryChangedInput = {
@@ -3980,6 +4681,8 @@ export type UserUpdateWithoutLeadStatusHistoryChangedInput = {
   branchesDeactivated?: Prisma.BranchUpdateManyWithoutDeactivatedByNestedInput
   filesUploaded?: Prisma.StoredFileUpdateManyWithoutUploadedByNestedInput
   officeReportsCreated?: Prisma.OfficeDailyReportUpdateManyWithoutCreatedByNestedInput
+  officeReportsEdited?: Prisma.OfficeDailyReportUpdateManyWithoutEditedByNestedInput
+  officeIssuesResolved?: Prisma.OfficeIssueUpdateManyWithoutResolvedByNestedInput
   leadAssignedTo?: Prisma.LeadAssignmentUpdateManyWithoutAssignedToNestedInput
   leadAssignedBy?: Prisma.LeadAssignmentUpdateManyWithoutAssignedByNestedInput
   registrations?: Prisma.RegistrationUpdateManyWithoutRegisteredByNestedInput
@@ -4016,6 +4719,7 @@ export type UserUpdateWithoutLeadStatusHistoryChangedInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionUpdateManyWithoutUserNestedInput
   credentialsCreated?: Prisma.ApplicationCredentialUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUpdateManyWithoutUpdatedByNestedInput
+  appSettingsUpdated?: Prisma.AppSettingUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutLeadStatusHistoryChangedInput = {
@@ -4037,6 +4741,8 @@ export type UserUncheckedUpdateWithoutLeadStatusHistoryChangedInput = {
   branchesDeactivated?: Prisma.BranchUncheckedUpdateManyWithoutDeactivatedByNestedInput
   filesUploaded?: Prisma.StoredFileUncheckedUpdateManyWithoutUploadedByNestedInput
   officeReportsCreated?: Prisma.OfficeDailyReportUncheckedUpdateManyWithoutCreatedByNestedInput
+  officeReportsEdited?: Prisma.OfficeDailyReportUncheckedUpdateManyWithoutEditedByNestedInput
+  officeIssuesResolved?: Prisma.OfficeIssueUncheckedUpdateManyWithoutResolvedByNestedInput
   leadAssignedTo?: Prisma.LeadAssignmentUncheckedUpdateManyWithoutAssignedToNestedInput
   leadAssignedBy?: Prisma.LeadAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
   registrations?: Prisma.RegistrationUncheckedUpdateManyWithoutRegisteredByNestedInput
@@ -4073,6 +4779,7 @@ export type UserUncheckedUpdateWithoutLeadStatusHistoryChangedInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionUncheckedUpdateManyWithoutUserNestedInput
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutUpdatedByNestedInput
+  appSettingsUpdated?: Prisma.AppSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserCreateWithoutLeadAssignedToInput = {
@@ -4094,6 +4801,8 @@ export type UserCreateWithoutLeadAssignedToInput = {
   branchesDeactivated?: Prisma.BranchCreateNestedManyWithoutDeactivatedByInput
   filesUploaded?: Prisma.StoredFileCreateNestedManyWithoutUploadedByInput
   officeReportsCreated?: Prisma.OfficeDailyReportCreateNestedManyWithoutCreatedByInput
+  officeReportsEdited?: Prisma.OfficeDailyReportCreateNestedManyWithoutEditedByInput
+  officeIssuesResolved?: Prisma.OfficeIssueCreateNestedManyWithoutResolvedByInput
   leadAssignedBy?: Prisma.LeadAssignmentCreateNestedManyWithoutAssignedByInput
   registrations?: Prisma.RegistrationCreateNestedManyWithoutRegisteredByInput
   registrationsCancelled?: Prisma.RegistrationCreateNestedManyWithoutCancelledByInput
@@ -4130,6 +4839,7 @@ export type UserCreateWithoutLeadAssignedToInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionCreateNestedManyWithoutUserInput
   credentialsCreated?: Prisma.ApplicationCredentialCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialCreateNestedManyWithoutUpdatedByInput
+  appSettingsUpdated?: Prisma.AppSettingCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserUncheckedCreateWithoutLeadAssignedToInput = {
@@ -4151,6 +4861,8 @@ export type UserUncheckedCreateWithoutLeadAssignedToInput = {
   branchesDeactivated?: Prisma.BranchUncheckedCreateNestedManyWithoutDeactivatedByInput
   filesUploaded?: Prisma.StoredFileUncheckedCreateNestedManyWithoutUploadedByInput
   officeReportsCreated?: Prisma.OfficeDailyReportUncheckedCreateNestedManyWithoutCreatedByInput
+  officeReportsEdited?: Prisma.OfficeDailyReportUncheckedCreateNestedManyWithoutEditedByInput
+  officeIssuesResolved?: Prisma.OfficeIssueUncheckedCreateNestedManyWithoutResolvedByInput
   leadAssignedBy?: Prisma.LeadAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
   registrations?: Prisma.RegistrationUncheckedCreateNestedManyWithoutRegisteredByInput
   registrationsCancelled?: Prisma.RegistrationUncheckedCreateNestedManyWithoutCancelledByInput
@@ -4187,6 +4899,7 @@ export type UserUncheckedCreateWithoutLeadAssignedToInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionUncheckedCreateNestedManyWithoutUserInput
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutUpdatedByInput
+  appSettingsUpdated?: Prisma.AppSettingUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserCreateOrConnectWithoutLeadAssignedToInput = {
@@ -4213,6 +4926,8 @@ export type UserCreateWithoutLeadAssignedByInput = {
   branchesDeactivated?: Prisma.BranchCreateNestedManyWithoutDeactivatedByInput
   filesUploaded?: Prisma.StoredFileCreateNestedManyWithoutUploadedByInput
   officeReportsCreated?: Prisma.OfficeDailyReportCreateNestedManyWithoutCreatedByInput
+  officeReportsEdited?: Prisma.OfficeDailyReportCreateNestedManyWithoutEditedByInput
+  officeIssuesResolved?: Prisma.OfficeIssueCreateNestedManyWithoutResolvedByInput
   leadAssignedTo?: Prisma.LeadAssignmentCreateNestedManyWithoutAssignedToInput
   registrations?: Prisma.RegistrationCreateNestedManyWithoutRegisteredByInput
   registrationsCancelled?: Prisma.RegistrationCreateNestedManyWithoutCancelledByInput
@@ -4249,6 +4964,7 @@ export type UserCreateWithoutLeadAssignedByInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionCreateNestedManyWithoutUserInput
   credentialsCreated?: Prisma.ApplicationCredentialCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialCreateNestedManyWithoutUpdatedByInput
+  appSettingsUpdated?: Prisma.AppSettingCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserUncheckedCreateWithoutLeadAssignedByInput = {
@@ -4270,6 +4986,8 @@ export type UserUncheckedCreateWithoutLeadAssignedByInput = {
   branchesDeactivated?: Prisma.BranchUncheckedCreateNestedManyWithoutDeactivatedByInput
   filesUploaded?: Prisma.StoredFileUncheckedCreateNestedManyWithoutUploadedByInput
   officeReportsCreated?: Prisma.OfficeDailyReportUncheckedCreateNestedManyWithoutCreatedByInput
+  officeReportsEdited?: Prisma.OfficeDailyReportUncheckedCreateNestedManyWithoutEditedByInput
+  officeIssuesResolved?: Prisma.OfficeIssueUncheckedCreateNestedManyWithoutResolvedByInput
   leadAssignedTo?: Prisma.LeadAssignmentUncheckedCreateNestedManyWithoutAssignedToInput
   registrations?: Prisma.RegistrationUncheckedCreateNestedManyWithoutRegisteredByInput
   registrationsCancelled?: Prisma.RegistrationUncheckedCreateNestedManyWithoutCancelledByInput
@@ -4306,6 +5024,7 @@ export type UserUncheckedCreateWithoutLeadAssignedByInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionUncheckedCreateNestedManyWithoutUserInput
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutUpdatedByInput
+  appSettingsUpdated?: Prisma.AppSettingUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserCreateOrConnectWithoutLeadAssignedByInput = {
@@ -4343,6 +5062,8 @@ export type UserUpdateWithoutLeadAssignedToInput = {
   branchesDeactivated?: Prisma.BranchUpdateManyWithoutDeactivatedByNestedInput
   filesUploaded?: Prisma.StoredFileUpdateManyWithoutUploadedByNestedInput
   officeReportsCreated?: Prisma.OfficeDailyReportUpdateManyWithoutCreatedByNestedInput
+  officeReportsEdited?: Prisma.OfficeDailyReportUpdateManyWithoutEditedByNestedInput
+  officeIssuesResolved?: Prisma.OfficeIssueUpdateManyWithoutResolvedByNestedInput
   leadAssignedBy?: Prisma.LeadAssignmentUpdateManyWithoutAssignedByNestedInput
   registrations?: Prisma.RegistrationUpdateManyWithoutRegisteredByNestedInput
   registrationsCancelled?: Prisma.RegistrationUpdateManyWithoutCancelledByNestedInput
@@ -4379,6 +5100,7 @@ export type UserUpdateWithoutLeadAssignedToInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionUpdateManyWithoutUserNestedInput
   credentialsCreated?: Prisma.ApplicationCredentialUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUpdateManyWithoutUpdatedByNestedInput
+  appSettingsUpdated?: Prisma.AppSettingUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutLeadAssignedToInput = {
@@ -4400,6 +5122,8 @@ export type UserUncheckedUpdateWithoutLeadAssignedToInput = {
   branchesDeactivated?: Prisma.BranchUncheckedUpdateManyWithoutDeactivatedByNestedInput
   filesUploaded?: Prisma.StoredFileUncheckedUpdateManyWithoutUploadedByNestedInput
   officeReportsCreated?: Prisma.OfficeDailyReportUncheckedUpdateManyWithoutCreatedByNestedInput
+  officeReportsEdited?: Prisma.OfficeDailyReportUncheckedUpdateManyWithoutEditedByNestedInput
+  officeIssuesResolved?: Prisma.OfficeIssueUncheckedUpdateManyWithoutResolvedByNestedInput
   leadAssignedBy?: Prisma.LeadAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
   registrations?: Prisma.RegistrationUncheckedUpdateManyWithoutRegisteredByNestedInput
   registrationsCancelled?: Prisma.RegistrationUncheckedUpdateManyWithoutCancelledByNestedInput
@@ -4436,6 +5160,7 @@ export type UserUncheckedUpdateWithoutLeadAssignedToInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionUncheckedUpdateManyWithoutUserNestedInput
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutUpdatedByNestedInput
+  appSettingsUpdated?: Prisma.AppSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUpsertWithoutLeadAssignedByInput = {
@@ -4468,6 +5193,8 @@ export type UserUpdateWithoutLeadAssignedByInput = {
   branchesDeactivated?: Prisma.BranchUpdateManyWithoutDeactivatedByNestedInput
   filesUploaded?: Prisma.StoredFileUpdateManyWithoutUploadedByNestedInput
   officeReportsCreated?: Prisma.OfficeDailyReportUpdateManyWithoutCreatedByNestedInput
+  officeReportsEdited?: Prisma.OfficeDailyReportUpdateManyWithoutEditedByNestedInput
+  officeIssuesResolved?: Prisma.OfficeIssueUpdateManyWithoutResolvedByNestedInput
   leadAssignedTo?: Prisma.LeadAssignmentUpdateManyWithoutAssignedToNestedInput
   registrations?: Prisma.RegistrationUpdateManyWithoutRegisteredByNestedInput
   registrationsCancelled?: Prisma.RegistrationUpdateManyWithoutCancelledByNestedInput
@@ -4504,6 +5231,7 @@ export type UserUpdateWithoutLeadAssignedByInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionUpdateManyWithoutUserNestedInput
   credentialsCreated?: Prisma.ApplicationCredentialUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUpdateManyWithoutUpdatedByNestedInput
+  appSettingsUpdated?: Prisma.AppSettingUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutLeadAssignedByInput = {
@@ -4525,6 +5253,8 @@ export type UserUncheckedUpdateWithoutLeadAssignedByInput = {
   branchesDeactivated?: Prisma.BranchUncheckedUpdateManyWithoutDeactivatedByNestedInput
   filesUploaded?: Prisma.StoredFileUncheckedUpdateManyWithoutUploadedByNestedInput
   officeReportsCreated?: Prisma.OfficeDailyReportUncheckedUpdateManyWithoutCreatedByNestedInput
+  officeReportsEdited?: Prisma.OfficeDailyReportUncheckedUpdateManyWithoutEditedByNestedInput
+  officeIssuesResolved?: Prisma.OfficeIssueUncheckedUpdateManyWithoutResolvedByNestedInput
   leadAssignedTo?: Prisma.LeadAssignmentUncheckedUpdateManyWithoutAssignedToNestedInput
   registrations?: Prisma.RegistrationUncheckedUpdateManyWithoutRegisteredByNestedInput
   registrationsCancelled?: Prisma.RegistrationUncheckedUpdateManyWithoutCancelledByNestedInput
@@ -4561,6 +5291,7 @@ export type UserUncheckedUpdateWithoutLeadAssignedByInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionUncheckedUpdateManyWithoutUserNestedInput
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutUpdatedByNestedInput
+  appSettingsUpdated?: Prisma.AppSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserCreateWithoutLeadCallAttemptByInput = {
@@ -4582,6 +5313,8 @@ export type UserCreateWithoutLeadCallAttemptByInput = {
   branchesDeactivated?: Prisma.BranchCreateNestedManyWithoutDeactivatedByInput
   filesUploaded?: Prisma.StoredFileCreateNestedManyWithoutUploadedByInput
   officeReportsCreated?: Prisma.OfficeDailyReportCreateNestedManyWithoutCreatedByInput
+  officeReportsEdited?: Prisma.OfficeDailyReportCreateNestedManyWithoutEditedByInput
+  officeIssuesResolved?: Prisma.OfficeIssueCreateNestedManyWithoutResolvedByInput
   leadAssignedTo?: Prisma.LeadAssignmentCreateNestedManyWithoutAssignedToInput
   leadAssignedBy?: Prisma.LeadAssignmentCreateNestedManyWithoutAssignedByInput
   registrations?: Prisma.RegistrationCreateNestedManyWithoutRegisteredByInput
@@ -4618,6 +5351,7 @@ export type UserCreateWithoutLeadCallAttemptByInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionCreateNestedManyWithoutUserInput
   credentialsCreated?: Prisma.ApplicationCredentialCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialCreateNestedManyWithoutUpdatedByInput
+  appSettingsUpdated?: Prisma.AppSettingCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserUncheckedCreateWithoutLeadCallAttemptByInput = {
@@ -4639,6 +5373,8 @@ export type UserUncheckedCreateWithoutLeadCallAttemptByInput = {
   branchesDeactivated?: Prisma.BranchUncheckedCreateNestedManyWithoutDeactivatedByInput
   filesUploaded?: Prisma.StoredFileUncheckedCreateNestedManyWithoutUploadedByInput
   officeReportsCreated?: Prisma.OfficeDailyReportUncheckedCreateNestedManyWithoutCreatedByInput
+  officeReportsEdited?: Prisma.OfficeDailyReportUncheckedCreateNestedManyWithoutEditedByInput
+  officeIssuesResolved?: Prisma.OfficeIssueUncheckedCreateNestedManyWithoutResolvedByInput
   leadAssignedTo?: Prisma.LeadAssignmentUncheckedCreateNestedManyWithoutAssignedToInput
   leadAssignedBy?: Prisma.LeadAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
   registrations?: Prisma.RegistrationUncheckedCreateNestedManyWithoutRegisteredByInput
@@ -4675,6 +5411,7 @@ export type UserUncheckedCreateWithoutLeadCallAttemptByInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionUncheckedCreateNestedManyWithoutUserInput
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutUpdatedByInput
+  appSettingsUpdated?: Prisma.AppSettingUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserCreateOrConnectWithoutLeadCallAttemptByInput = {
@@ -4712,6 +5449,8 @@ export type UserUpdateWithoutLeadCallAttemptByInput = {
   branchesDeactivated?: Prisma.BranchUpdateManyWithoutDeactivatedByNestedInput
   filesUploaded?: Prisma.StoredFileUpdateManyWithoutUploadedByNestedInput
   officeReportsCreated?: Prisma.OfficeDailyReportUpdateManyWithoutCreatedByNestedInput
+  officeReportsEdited?: Prisma.OfficeDailyReportUpdateManyWithoutEditedByNestedInput
+  officeIssuesResolved?: Prisma.OfficeIssueUpdateManyWithoutResolvedByNestedInput
   leadAssignedTo?: Prisma.LeadAssignmentUpdateManyWithoutAssignedToNestedInput
   leadAssignedBy?: Prisma.LeadAssignmentUpdateManyWithoutAssignedByNestedInput
   registrations?: Prisma.RegistrationUpdateManyWithoutRegisteredByNestedInput
@@ -4748,6 +5487,7 @@ export type UserUpdateWithoutLeadCallAttemptByInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionUpdateManyWithoutUserNestedInput
   credentialsCreated?: Prisma.ApplicationCredentialUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUpdateManyWithoutUpdatedByNestedInput
+  appSettingsUpdated?: Prisma.AppSettingUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutLeadCallAttemptByInput = {
@@ -4769,6 +5509,8 @@ export type UserUncheckedUpdateWithoutLeadCallAttemptByInput = {
   branchesDeactivated?: Prisma.BranchUncheckedUpdateManyWithoutDeactivatedByNestedInput
   filesUploaded?: Prisma.StoredFileUncheckedUpdateManyWithoutUploadedByNestedInput
   officeReportsCreated?: Prisma.OfficeDailyReportUncheckedUpdateManyWithoutCreatedByNestedInput
+  officeReportsEdited?: Prisma.OfficeDailyReportUncheckedUpdateManyWithoutEditedByNestedInput
+  officeIssuesResolved?: Prisma.OfficeIssueUncheckedUpdateManyWithoutResolvedByNestedInput
   leadAssignedTo?: Prisma.LeadAssignmentUncheckedUpdateManyWithoutAssignedToNestedInput
   leadAssignedBy?: Prisma.LeadAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
   registrations?: Prisma.RegistrationUncheckedUpdateManyWithoutRegisteredByNestedInput
@@ -4805,6 +5547,7 @@ export type UserUncheckedUpdateWithoutLeadCallAttemptByInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionUncheckedUpdateManyWithoutUserNestedInput
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutUpdatedByNestedInput
+  appSettingsUpdated?: Prisma.AppSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserCreateWithoutLeadVisitsCreatedInput = {
@@ -4826,6 +5569,8 @@ export type UserCreateWithoutLeadVisitsCreatedInput = {
   branchesDeactivated?: Prisma.BranchCreateNestedManyWithoutDeactivatedByInput
   filesUploaded?: Prisma.StoredFileCreateNestedManyWithoutUploadedByInput
   officeReportsCreated?: Prisma.OfficeDailyReportCreateNestedManyWithoutCreatedByInput
+  officeReportsEdited?: Prisma.OfficeDailyReportCreateNestedManyWithoutEditedByInput
+  officeIssuesResolved?: Prisma.OfficeIssueCreateNestedManyWithoutResolvedByInput
   leadAssignedTo?: Prisma.LeadAssignmentCreateNestedManyWithoutAssignedToInput
   leadAssignedBy?: Prisma.LeadAssignmentCreateNestedManyWithoutAssignedByInput
   registrations?: Prisma.RegistrationCreateNestedManyWithoutRegisteredByInput
@@ -4862,6 +5607,7 @@ export type UserCreateWithoutLeadVisitsCreatedInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionCreateNestedManyWithoutUserInput
   credentialsCreated?: Prisma.ApplicationCredentialCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialCreateNestedManyWithoutUpdatedByInput
+  appSettingsUpdated?: Prisma.AppSettingCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserUncheckedCreateWithoutLeadVisitsCreatedInput = {
@@ -4883,6 +5629,8 @@ export type UserUncheckedCreateWithoutLeadVisitsCreatedInput = {
   branchesDeactivated?: Prisma.BranchUncheckedCreateNestedManyWithoutDeactivatedByInput
   filesUploaded?: Prisma.StoredFileUncheckedCreateNestedManyWithoutUploadedByInput
   officeReportsCreated?: Prisma.OfficeDailyReportUncheckedCreateNestedManyWithoutCreatedByInput
+  officeReportsEdited?: Prisma.OfficeDailyReportUncheckedCreateNestedManyWithoutEditedByInput
+  officeIssuesResolved?: Prisma.OfficeIssueUncheckedCreateNestedManyWithoutResolvedByInput
   leadAssignedTo?: Prisma.LeadAssignmentUncheckedCreateNestedManyWithoutAssignedToInput
   leadAssignedBy?: Prisma.LeadAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
   registrations?: Prisma.RegistrationUncheckedCreateNestedManyWithoutRegisteredByInput
@@ -4919,6 +5667,7 @@ export type UserUncheckedCreateWithoutLeadVisitsCreatedInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionUncheckedCreateNestedManyWithoutUserInput
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutUpdatedByInput
+  appSettingsUpdated?: Prisma.AppSettingUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserCreateOrConnectWithoutLeadVisitsCreatedInput = {
@@ -4956,6 +5705,8 @@ export type UserUpdateWithoutLeadVisitsCreatedInput = {
   branchesDeactivated?: Prisma.BranchUpdateManyWithoutDeactivatedByNestedInput
   filesUploaded?: Prisma.StoredFileUpdateManyWithoutUploadedByNestedInput
   officeReportsCreated?: Prisma.OfficeDailyReportUpdateManyWithoutCreatedByNestedInput
+  officeReportsEdited?: Prisma.OfficeDailyReportUpdateManyWithoutEditedByNestedInput
+  officeIssuesResolved?: Prisma.OfficeIssueUpdateManyWithoutResolvedByNestedInput
   leadAssignedTo?: Prisma.LeadAssignmentUpdateManyWithoutAssignedToNestedInput
   leadAssignedBy?: Prisma.LeadAssignmentUpdateManyWithoutAssignedByNestedInput
   registrations?: Prisma.RegistrationUpdateManyWithoutRegisteredByNestedInput
@@ -4992,6 +5743,7 @@ export type UserUpdateWithoutLeadVisitsCreatedInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionUpdateManyWithoutUserNestedInput
   credentialsCreated?: Prisma.ApplicationCredentialUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUpdateManyWithoutUpdatedByNestedInput
+  appSettingsUpdated?: Prisma.AppSettingUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutLeadVisitsCreatedInput = {
@@ -5013,6 +5765,8 @@ export type UserUncheckedUpdateWithoutLeadVisitsCreatedInput = {
   branchesDeactivated?: Prisma.BranchUncheckedUpdateManyWithoutDeactivatedByNestedInput
   filesUploaded?: Prisma.StoredFileUncheckedUpdateManyWithoutUploadedByNestedInput
   officeReportsCreated?: Prisma.OfficeDailyReportUncheckedUpdateManyWithoutCreatedByNestedInput
+  officeReportsEdited?: Prisma.OfficeDailyReportUncheckedUpdateManyWithoutEditedByNestedInput
+  officeIssuesResolved?: Prisma.OfficeIssueUncheckedUpdateManyWithoutResolvedByNestedInput
   leadAssignedTo?: Prisma.LeadAssignmentUncheckedUpdateManyWithoutAssignedToNestedInput
   leadAssignedBy?: Prisma.LeadAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
   registrations?: Prisma.RegistrationUncheckedUpdateManyWithoutRegisteredByNestedInput
@@ -5049,6 +5803,7 @@ export type UserUncheckedUpdateWithoutLeadVisitsCreatedInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionUncheckedUpdateManyWithoutUserNestedInput
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutUpdatedByNestedInput
+  appSettingsUpdated?: Prisma.AppSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserCreateWithoutLeadVisitEventsInput = {
@@ -5070,6 +5825,8 @@ export type UserCreateWithoutLeadVisitEventsInput = {
   branchesDeactivated?: Prisma.BranchCreateNestedManyWithoutDeactivatedByInput
   filesUploaded?: Prisma.StoredFileCreateNestedManyWithoutUploadedByInput
   officeReportsCreated?: Prisma.OfficeDailyReportCreateNestedManyWithoutCreatedByInput
+  officeReportsEdited?: Prisma.OfficeDailyReportCreateNestedManyWithoutEditedByInput
+  officeIssuesResolved?: Prisma.OfficeIssueCreateNestedManyWithoutResolvedByInput
   leadAssignedTo?: Prisma.LeadAssignmentCreateNestedManyWithoutAssignedToInput
   leadAssignedBy?: Prisma.LeadAssignmentCreateNestedManyWithoutAssignedByInput
   registrations?: Prisma.RegistrationCreateNestedManyWithoutRegisteredByInput
@@ -5106,6 +5863,7 @@ export type UserCreateWithoutLeadVisitEventsInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionCreateNestedManyWithoutUserInput
   credentialsCreated?: Prisma.ApplicationCredentialCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialCreateNestedManyWithoutUpdatedByInput
+  appSettingsUpdated?: Prisma.AppSettingCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserUncheckedCreateWithoutLeadVisitEventsInput = {
@@ -5127,6 +5885,8 @@ export type UserUncheckedCreateWithoutLeadVisitEventsInput = {
   branchesDeactivated?: Prisma.BranchUncheckedCreateNestedManyWithoutDeactivatedByInput
   filesUploaded?: Prisma.StoredFileUncheckedCreateNestedManyWithoutUploadedByInput
   officeReportsCreated?: Prisma.OfficeDailyReportUncheckedCreateNestedManyWithoutCreatedByInput
+  officeReportsEdited?: Prisma.OfficeDailyReportUncheckedCreateNestedManyWithoutEditedByInput
+  officeIssuesResolved?: Prisma.OfficeIssueUncheckedCreateNestedManyWithoutResolvedByInput
   leadAssignedTo?: Prisma.LeadAssignmentUncheckedCreateNestedManyWithoutAssignedToInput
   leadAssignedBy?: Prisma.LeadAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
   registrations?: Prisma.RegistrationUncheckedCreateNestedManyWithoutRegisteredByInput
@@ -5163,6 +5923,7 @@ export type UserUncheckedCreateWithoutLeadVisitEventsInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionUncheckedCreateNestedManyWithoutUserInput
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutUpdatedByInput
+  appSettingsUpdated?: Prisma.AppSettingUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserCreateOrConnectWithoutLeadVisitEventsInput = {
@@ -5200,6 +5961,8 @@ export type UserUpdateWithoutLeadVisitEventsInput = {
   branchesDeactivated?: Prisma.BranchUpdateManyWithoutDeactivatedByNestedInput
   filesUploaded?: Prisma.StoredFileUpdateManyWithoutUploadedByNestedInput
   officeReportsCreated?: Prisma.OfficeDailyReportUpdateManyWithoutCreatedByNestedInput
+  officeReportsEdited?: Prisma.OfficeDailyReportUpdateManyWithoutEditedByNestedInput
+  officeIssuesResolved?: Prisma.OfficeIssueUpdateManyWithoutResolvedByNestedInput
   leadAssignedTo?: Prisma.LeadAssignmentUpdateManyWithoutAssignedToNestedInput
   leadAssignedBy?: Prisma.LeadAssignmentUpdateManyWithoutAssignedByNestedInput
   registrations?: Prisma.RegistrationUpdateManyWithoutRegisteredByNestedInput
@@ -5236,6 +5999,7 @@ export type UserUpdateWithoutLeadVisitEventsInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionUpdateManyWithoutUserNestedInput
   credentialsCreated?: Prisma.ApplicationCredentialUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUpdateManyWithoutUpdatedByNestedInput
+  appSettingsUpdated?: Prisma.AppSettingUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutLeadVisitEventsInput = {
@@ -5257,6 +6021,8 @@ export type UserUncheckedUpdateWithoutLeadVisitEventsInput = {
   branchesDeactivated?: Prisma.BranchUncheckedUpdateManyWithoutDeactivatedByNestedInput
   filesUploaded?: Prisma.StoredFileUncheckedUpdateManyWithoutUploadedByNestedInput
   officeReportsCreated?: Prisma.OfficeDailyReportUncheckedUpdateManyWithoutCreatedByNestedInput
+  officeReportsEdited?: Prisma.OfficeDailyReportUncheckedUpdateManyWithoutEditedByNestedInput
+  officeIssuesResolved?: Prisma.OfficeIssueUncheckedUpdateManyWithoutResolvedByNestedInput
   leadAssignedTo?: Prisma.LeadAssignmentUncheckedUpdateManyWithoutAssignedToNestedInput
   leadAssignedBy?: Prisma.LeadAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
   registrations?: Prisma.RegistrationUncheckedUpdateManyWithoutRegisteredByNestedInput
@@ -5293,6 +6059,7 @@ export type UserUncheckedUpdateWithoutLeadVisitEventsInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionUncheckedUpdateManyWithoutUserNestedInput
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutUpdatedByNestedInput
+  appSettingsUpdated?: Prisma.AppSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserCreateWithoutCredentialsCreatedInput = {
@@ -5314,6 +6081,8 @@ export type UserCreateWithoutCredentialsCreatedInput = {
   branchesDeactivated?: Prisma.BranchCreateNestedManyWithoutDeactivatedByInput
   filesUploaded?: Prisma.StoredFileCreateNestedManyWithoutUploadedByInput
   officeReportsCreated?: Prisma.OfficeDailyReportCreateNestedManyWithoutCreatedByInput
+  officeReportsEdited?: Prisma.OfficeDailyReportCreateNestedManyWithoutEditedByInput
+  officeIssuesResolved?: Prisma.OfficeIssueCreateNestedManyWithoutResolvedByInput
   leadAssignedTo?: Prisma.LeadAssignmentCreateNestedManyWithoutAssignedToInput
   leadAssignedBy?: Prisma.LeadAssignmentCreateNestedManyWithoutAssignedByInput
   registrations?: Prisma.RegistrationCreateNestedManyWithoutRegisteredByInput
@@ -5350,6 +6119,7 @@ export type UserCreateWithoutCredentialsCreatedInput = {
   clientNotesWritten?: Prisma.ClientNoteCreateNestedManyWithoutAuthorInput
   clientNoteMentions?: Prisma.ClientNoteMentionCreateNestedManyWithoutUserInput
   credentialsUpdated?: Prisma.ApplicationCredentialCreateNestedManyWithoutUpdatedByInput
+  appSettingsUpdated?: Prisma.AppSettingCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserUncheckedCreateWithoutCredentialsCreatedInput = {
@@ -5371,6 +6141,8 @@ export type UserUncheckedCreateWithoutCredentialsCreatedInput = {
   branchesDeactivated?: Prisma.BranchUncheckedCreateNestedManyWithoutDeactivatedByInput
   filesUploaded?: Prisma.StoredFileUncheckedCreateNestedManyWithoutUploadedByInput
   officeReportsCreated?: Prisma.OfficeDailyReportUncheckedCreateNestedManyWithoutCreatedByInput
+  officeReportsEdited?: Prisma.OfficeDailyReportUncheckedCreateNestedManyWithoutEditedByInput
+  officeIssuesResolved?: Prisma.OfficeIssueUncheckedCreateNestedManyWithoutResolvedByInput
   leadAssignedTo?: Prisma.LeadAssignmentUncheckedCreateNestedManyWithoutAssignedToInput
   leadAssignedBy?: Prisma.LeadAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
   registrations?: Prisma.RegistrationUncheckedCreateNestedManyWithoutRegisteredByInput
@@ -5407,6 +6179,7 @@ export type UserUncheckedCreateWithoutCredentialsCreatedInput = {
   clientNotesWritten?: Prisma.ClientNoteUncheckedCreateNestedManyWithoutAuthorInput
   clientNoteMentions?: Prisma.ClientNoteMentionUncheckedCreateNestedManyWithoutUserInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutUpdatedByInput
+  appSettingsUpdated?: Prisma.AppSettingUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserCreateOrConnectWithoutCredentialsCreatedInput = {
@@ -5433,6 +6206,8 @@ export type UserCreateWithoutCredentialsUpdatedInput = {
   branchesDeactivated?: Prisma.BranchCreateNestedManyWithoutDeactivatedByInput
   filesUploaded?: Prisma.StoredFileCreateNestedManyWithoutUploadedByInput
   officeReportsCreated?: Prisma.OfficeDailyReportCreateNestedManyWithoutCreatedByInput
+  officeReportsEdited?: Prisma.OfficeDailyReportCreateNestedManyWithoutEditedByInput
+  officeIssuesResolved?: Prisma.OfficeIssueCreateNestedManyWithoutResolvedByInput
   leadAssignedTo?: Prisma.LeadAssignmentCreateNestedManyWithoutAssignedToInput
   leadAssignedBy?: Prisma.LeadAssignmentCreateNestedManyWithoutAssignedByInput
   registrations?: Prisma.RegistrationCreateNestedManyWithoutRegisteredByInput
@@ -5469,6 +6244,7 @@ export type UserCreateWithoutCredentialsUpdatedInput = {
   clientNotesWritten?: Prisma.ClientNoteCreateNestedManyWithoutAuthorInput
   clientNoteMentions?: Prisma.ClientNoteMentionCreateNestedManyWithoutUserInput
   credentialsCreated?: Prisma.ApplicationCredentialCreateNestedManyWithoutCreatedByInput
+  appSettingsUpdated?: Prisma.AppSettingCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserUncheckedCreateWithoutCredentialsUpdatedInput = {
@@ -5490,6 +6266,8 @@ export type UserUncheckedCreateWithoutCredentialsUpdatedInput = {
   branchesDeactivated?: Prisma.BranchUncheckedCreateNestedManyWithoutDeactivatedByInput
   filesUploaded?: Prisma.StoredFileUncheckedCreateNestedManyWithoutUploadedByInput
   officeReportsCreated?: Prisma.OfficeDailyReportUncheckedCreateNestedManyWithoutCreatedByInput
+  officeReportsEdited?: Prisma.OfficeDailyReportUncheckedCreateNestedManyWithoutEditedByInput
+  officeIssuesResolved?: Prisma.OfficeIssueUncheckedCreateNestedManyWithoutResolvedByInput
   leadAssignedTo?: Prisma.LeadAssignmentUncheckedCreateNestedManyWithoutAssignedToInput
   leadAssignedBy?: Prisma.LeadAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
   registrations?: Prisma.RegistrationUncheckedCreateNestedManyWithoutRegisteredByInput
@@ -5526,6 +6304,7 @@ export type UserUncheckedCreateWithoutCredentialsUpdatedInput = {
   clientNotesWritten?: Prisma.ClientNoteUncheckedCreateNestedManyWithoutAuthorInput
   clientNoteMentions?: Prisma.ClientNoteMentionUncheckedCreateNestedManyWithoutUserInput
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutCreatedByInput
+  appSettingsUpdated?: Prisma.AppSettingUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserCreateOrConnectWithoutCredentialsUpdatedInput = {
@@ -5563,6 +6342,8 @@ export type UserUpdateWithoutCredentialsCreatedInput = {
   branchesDeactivated?: Prisma.BranchUpdateManyWithoutDeactivatedByNestedInput
   filesUploaded?: Prisma.StoredFileUpdateManyWithoutUploadedByNestedInput
   officeReportsCreated?: Prisma.OfficeDailyReportUpdateManyWithoutCreatedByNestedInput
+  officeReportsEdited?: Prisma.OfficeDailyReportUpdateManyWithoutEditedByNestedInput
+  officeIssuesResolved?: Prisma.OfficeIssueUpdateManyWithoutResolvedByNestedInput
   leadAssignedTo?: Prisma.LeadAssignmentUpdateManyWithoutAssignedToNestedInput
   leadAssignedBy?: Prisma.LeadAssignmentUpdateManyWithoutAssignedByNestedInput
   registrations?: Prisma.RegistrationUpdateManyWithoutRegisteredByNestedInput
@@ -5599,6 +6380,7 @@ export type UserUpdateWithoutCredentialsCreatedInput = {
   clientNotesWritten?: Prisma.ClientNoteUpdateManyWithoutAuthorNestedInput
   clientNoteMentions?: Prisma.ClientNoteMentionUpdateManyWithoutUserNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUpdateManyWithoutUpdatedByNestedInput
+  appSettingsUpdated?: Prisma.AppSettingUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCredentialsCreatedInput = {
@@ -5620,6 +6402,8 @@ export type UserUncheckedUpdateWithoutCredentialsCreatedInput = {
   branchesDeactivated?: Prisma.BranchUncheckedUpdateManyWithoutDeactivatedByNestedInput
   filesUploaded?: Prisma.StoredFileUncheckedUpdateManyWithoutUploadedByNestedInput
   officeReportsCreated?: Prisma.OfficeDailyReportUncheckedUpdateManyWithoutCreatedByNestedInput
+  officeReportsEdited?: Prisma.OfficeDailyReportUncheckedUpdateManyWithoutEditedByNestedInput
+  officeIssuesResolved?: Prisma.OfficeIssueUncheckedUpdateManyWithoutResolvedByNestedInput
   leadAssignedTo?: Prisma.LeadAssignmentUncheckedUpdateManyWithoutAssignedToNestedInput
   leadAssignedBy?: Prisma.LeadAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
   registrations?: Prisma.RegistrationUncheckedUpdateManyWithoutRegisteredByNestedInput
@@ -5656,6 +6440,7 @@ export type UserUncheckedUpdateWithoutCredentialsCreatedInput = {
   clientNotesWritten?: Prisma.ClientNoteUncheckedUpdateManyWithoutAuthorNestedInput
   clientNoteMentions?: Prisma.ClientNoteMentionUncheckedUpdateManyWithoutUserNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutUpdatedByNestedInput
+  appSettingsUpdated?: Prisma.AppSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUpsertWithoutCredentialsUpdatedInput = {
@@ -5688,6 +6473,8 @@ export type UserUpdateWithoutCredentialsUpdatedInput = {
   branchesDeactivated?: Prisma.BranchUpdateManyWithoutDeactivatedByNestedInput
   filesUploaded?: Prisma.StoredFileUpdateManyWithoutUploadedByNestedInput
   officeReportsCreated?: Prisma.OfficeDailyReportUpdateManyWithoutCreatedByNestedInput
+  officeReportsEdited?: Prisma.OfficeDailyReportUpdateManyWithoutEditedByNestedInput
+  officeIssuesResolved?: Prisma.OfficeIssueUpdateManyWithoutResolvedByNestedInput
   leadAssignedTo?: Prisma.LeadAssignmentUpdateManyWithoutAssignedToNestedInput
   leadAssignedBy?: Prisma.LeadAssignmentUpdateManyWithoutAssignedByNestedInput
   registrations?: Prisma.RegistrationUpdateManyWithoutRegisteredByNestedInput
@@ -5724,6 +6511,7 @@ export type UserUpdateWithoutCredentialsUpdatedInput = {
   clientNotesWritten?: Prisma.ClientNoteUpdateManyWithoutAuthorNestedInput
   clientNoteMentions?: Prisma.ClientNoteMentionUpdateManyWithoutUserNestedInput
   credentialsCreated?: Prisma.ApplicationCredentialUpdateManyWithoutCreatedByNestedInput
+  appSettingsUpdated?: Prisma.AppSettingUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCredentialsUpdatedInput = {
@@ -5745,6 +6533,8 @@ export type UserUncheckedUpdateWithoutCredentialsUpdatedInput = {
   branchesDeactivated?: Prisma.BranchUncheckedUpdateManyWithoutDeactivatedByNestedInput
   filesUploaded?: Prisma.StoredFileUncheckedUpdateManyWithoutUploadedByNestedInput
   officeReportsCreated?: Prisma.OfficeDailyReportUncheckedUpdateManyWithoutCreatedByNestedInput
+  officeReportsEdited?: Prisma.OfficeDailyReportUncheckedUpdateManyWithoutEditedByNestedInput
+  officeIssuesResolved?: Prisma.OfficeIssueUncheckedUpdateManyWithoutResolvedByNestedInput
   leadAssignedTo?: Prisma.LeadAssignmentUncheckedUpdateManyWithoutAssignedToNestedInput
   leadAssignedBy?: Prisma.LeadAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
   registrations?: Prisma.RegistrationUncheckedUpdateManyWithoutRegisteredByNestedInput
@@ -5781,6 +6571,7 @@ export type UserUncheckedUpdateWithoutCredentialsUpdatedInput = {
   clientNotesWritten?: Prisma.ClientNoteUncheckedUpdateManyWithoutAuthorNestedInput
   clientNoteMentions?: Prisma.ClientNoteMentionUncheckedUpdateManyWithoutUserNestedInput
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutCreatedByNestedInput
+  appSettingsUpdated?: Prisma.AppSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserCreateWithoutClientNotesWrittenInput = {
@@ -5802,6 +6593,8 @@ export type UserCreateWithoutClientNotesWrittenInput = {
   branchesDeactivated?: Prisma.BranchCreateNestedManyWithoutDeactivatedByInput
   filesUploaded?: Prisma.StoredFileCreateNestedManyWithoutUploadedByInput
   officeReportsCreated?: Prisma.OfficeDailyReportCreateNestedManyWithoutCreatedByInput
+  officeReportsEdited?: Prisma.OfficeDailyReportCreateNestedManyWithoutEditedByInput
+  officeIssuesResolved?: Prisma.OfficeIssueCreateNestedManyWithoutResolvedByInput
   leadAssignedTo?: Prisma.LeadAssignmentCreateNestedManyWithoutAssignedToInput
   leadAssignedBy?: Prisma.LeadAssignmentCreateNestedManyWithoutAssignedByInput
   registrations?: Prisma.RegistrationCreateNestedManyWithoutRegisteredByInput
@@ -5838,6 +6631,7 @@ export type UserCreateWithoutClientNotesWrittenInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionCreateNestedManyWithoutUserInput
   credentialsCreated?: Prisma.ApplicationCredentialCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialCreateNestedManyWithoutUpdatedByInput
+  appSettingsUpdated?: Prisma.AppSettingCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserUncheckedCreateWithoutClientNotesWrittenInput = {
@@ -5859,6 +6653,8 @@ export type UserUncheckedCreateWithoutClientNotesWrittenInput = {
   branchesDeactivated?: Prisma.BranchUncheckedCreateNestedManyWithoutDeactivatedByInput
   filesUploaded?: Prisma.StoredFileUncheckedCreateNestedManyWithoutUploadedByInput
   officeReportsCreated?: Prisma.OfficeDailyReportUncheckedCreateNestedManyWithoutCreatedByInput
+  officeReportsEdited?: Prisma.OfficeDailyReportUncheckedCreateNestedManyWithoutEditedByInput
+  officeIssuesResolved?: Prisma.OfficeIssueUncheckedCreateNestedManyWithoutResolvedByInput
   leadAssignedTo?: Prisma.LeadAssignmentUncheckedCreateNestedManyWithoutAssignedToInput
   leadAssignedBy?: Prisma.LeadAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
   registrations?: Prisma.RegistrationUncheckedCreateNestedManyWithoutRegisteredByInput
@@ -5895,6 +6691,7 @@ export type UserUncheckedCreateWithoutClientNotesWrittenInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionUncheckedCreateNestedManyWithoutUserInput
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutUpdatedByInput
+  appSettingsUpdated?: Prisma.AppSettingUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserCreateOrConnectWithoutClientNotesWrittenInput = {
@@ -5932,6 +6729,8 @@ export type UserUpdateWithoutClientNotesWrittenInput = {
   branchesDeactivated?: Prisma.BranchUpdateManyWithoutDeactivatedByNestedInput
   filesUploaded?: Prisma.StoredFileUpdateManyWithoutUploadedByNestedInput
   officeReportsCreated?: Prisma.OfficeDailyReportUpdateManyWithoutCreatedByNestedInput
+  officeReportsEdited?: Prisma.OfficeDailyReportUpdateManyWithoutEditedByNestedInput
+  officeIssuesResolved?: Prisma.OfficeIssueUpdateManyWithoutResolvedByNestedInput
   leadAssignedTo?: Prisma.LeadAssignmentUpdateManyWithoutAssignedToNestedInput
   leadAssignedBy?: Prisma.LeadAssignmentUpdateManyWithoutAssignedByNestedInput
   registrations?: Prisma.RegistrationUpdateManyWithoutRegisteredByNestedInput
@@ -5968,6 +6767,7 @@ export type UserUpdateWithoutClientNotesWrittenInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionUpdateManyWithoutUserNestedInput
   credentialsCreated?: Prisma.ApplicationCredentialUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUpdateManyWithoutUpdatedByNestedInput
+  appSettingsUpdated?: Prisma.AppSettingUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutClientNotesWrittenInput = {
@@ -5989,6 +6789,8 @@ export type UserUncheckedUpdateWithoutClientNotesWrittenInput = {
   branchesDeactivated?: Prisma.BranchUncheckedUpdateManyWithoutDeactivatedByNestedInput
   filesUploaded?: Prisma.StoredFileUncheckedUpdateManyWithoutUploadedByNestedInput
   officeReportsCreated?: Prisma.OfficeDailyReportUncheckedUpdateManyWithoutCreatedByNestedInput
+  officeReportsEdited?: Prisma.OfficeDailyReportUncheckedUpdateManyWithoutEditedByNestedInput
+  officeIssuesResolved?: Prisma.OfficeIssueUncheckedUpdateManyWithoutResolvedByNestedInput
   leadAssignedTo?: Prisma.LeadAssignmentUncheckedUpdateManyWithoutAssignedToNestedInput
   leadAssignedBy?: Prisma.LeadAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
   registrations?: Prisma.RegistrationUncheckedUpdateManyWithoutRegisteredByNestedInput
@@ -6025,6 +6827,7 @@ export type UserUncheckedUpdateWithoutClientNotesWrittenInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionUncheckedUpdateManyWithoutUserNestedInput
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutUpdatedByNestedInput
+  appSettingsUpdated?: Prisma.AppSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserCreateWithoutClientNoteMentionsInput = {
@@ -6046,6 +6849,8 @@ export type UserCreateWithoutClientNoteMentionsInput = {
   branchesDeactivated?: Prisma.BranchCreateNestedManyWithoutDeactivatedByInput
   filesUploaded?: Prisma.StoredFileCreateNestedManyWithoutUploadedByInput
   officeReportsCreated?: Prisma.OfficeDailyReportCreateNestedManyWithoutCreatedByInput
+  officeReportsEdited?: Prisma.OfficeDailyReportCreateNestedManyWithoutEditedByInput
+  officeIssuesResolved?: Prisma.OfficeIssueCreateNestedManyWithoutResolvedByInput
   leadAssignedTo?: Prisma.LeadAssignmentCreateNestedManyWithoutAssignedToInput
   leadAssignedBy?: Prisma.LeadAssignmentCreateNestedManyWithoutAssignedByInput
   registrations?: Prisma.RegistrationCreateNestedManyWithoutRegisteredByInput
@@ -6082,6 +6887,7 @@ export type UserCreateWithoutClientNoteMentionsInput = {
   clientNotesWritten?: Prisma.ClientNoteCreateNestedManyWithoutAuthorInput
   credentialsCreated?: Prisma.ApplicationCredentialCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialCreateNestedManyWithoutUpdatedByInput
+  appSettingsUpdated?: Prisma.AppSettingCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserUncheckedCreateWithoutClientNoteMentionsInput = {
@@ -6103,6 +6909,8 @@ export type UserUncheckedCreateWithoutClientNoteMentionsInput = {
   branchesDeactivated?: Prisma.BranchUncheckedCreateNestedManyWithoutDeactivatedByInput
   filesUploaded?: Prisma.StoredFileUncheckedCreateNestedManyWithoutUploadedByInput
   officeReportsCreated?: Prisma.OfficeDailyReportUncheckedCreateNestedManyWithoutCreatedByInput
+  officeReportsEdited?: Prisma.OfficeDailyReportUncheckedCreateNestedManyWithoutEditedByInput
+  officeIssuesResolved?: Prisma.OfficeIssueUncheckedCreateNestedManyWithoutResolvedByInput
   leadAssignedTo?: Prisma.LeadAssignmentUncheckedCreateNestedManyWithoutAssignedToInput
   leadAssignedBy?: Prisma.LeadAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
   registrations?: Prisma.RegistrationUncheckedCreateNestedManyWithoutRegisteredByInput
@@ -6139,6 +6947,7 @@ export type UserUncheckedCreateWithoutClientNoteMentionsInput = {
   clientNotesWritten?: Prisma.ClientNoteUncheckedCreateNestedManyWithoutAuthorInput
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutUpdatedByInput
+  appSettingsUpdated?: Prisma.AppSettingUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserCreateOrConnectWithoutClientNoteMentionsInput = {
@@ -6176,6 +6985,8 @@ export type UserUpdateWithoutClientNoteMentionsInput = {
   branchesDeactivated?: Prisma.BranchUpdateManyWithoutDeactivatedByNestedInput
   filesUploaded?: Prisma.StoredFileUpdateManyWithoutUploadedByNestedInput
   officeReportsCreated?: Prisma.OfficeDailyReportUpdateManyWithoutCreatedByNestedInput
+  officeReportsEdited?: Prisma.OfficeDailyReportUpdateManyWithoutEditedByNestedInput
+  officeIssuesResolved?: Prisma.OfficeIssueUpdateManyWithoutResolvedByNestedInput
   leadAssignedTo?: Prisma.LeadAssignmentUpdateManyWithoutAssignedToNestedInput
   leadAssignedBy?: Prisma.LeadAssignmentUpdateManyWithoutAssignedByNestedInput
   registrations?: Prisma.RegistrationUpdateManyWithoutRegisteredByNestedInput
@@ -6212,6 +7023,7 @@ export type UserUpdateWithoutClientNoteMentionsInput = {
   clientNotesWritten?: Prisma.ClientNoteUpdateManyWithoutAuthorNestedInput
   credentialsCreated?: Prisma.ApplicationCredentialUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUpdateManyWithoutUpdatedByNestedInput
+  appSettingsUpdated?: Prisma.AppSettingUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutClientNoteMentionsInput = {
@@ -6233,6 +7045,8 @@ export type UserUncheckedUpdateWithoutClientNoteMentionsInput = {
   branchesDeactivated?: Prisma.BranchUncheckedUpdateManyWithoutDeactivatedByNestedInput
   filesUploaded?: Prisma.StoredFileUncheckedUpdateManyWithoutUploadedByNestedInput
   officeReportsCreated?: Prisma.OfficeDailyReportUncheckedUpdateManyWithoutCreatedByNestedInput
+  officeReportsEdited?: Prisma.OfficeDailyReportUncheckedUpdateManyWithoutEditedByNestedInput
+  officeIssuesResolved?: Prisma.OfficeIssueUncheckedUpdateManyWithoutResolvedByNestedInput
   leadAssignedTo?: Prisma.LeadAssignmentUncheckedUpdateManyWithoutAssignedToNestedInput
   leadAssignedBy?: Prisma.LeadAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
   registrations?: Prisma.RegistrationUncheckedUpdateManyWithoutRegisteredByNestedInput
@@ -6269,6 +7083,7 @@ export type UserUncheckedUpdateWithoutClientNoteMentionsInput = {
   clientNotesWritten?: Prisma.ClientNoteUncheckedUpdateManyWithoutAuthorNestedInput
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutUpdatedByNestedInput
+  appSettingsUpdated?: Prisma.AppSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserCreateWithoutRegistrationsInput = {
@@ -6290,6 +7105,8 @@ export type UserCreateWithoutRegistrationsInput = {
   branchesDeactivated?: Prisma.BranchCreateNestedManyWithoutDeactivatedByInput
   filesUploaded?: Prisma.StoredFileCreateNestedManyWithoutUploadedByInput
   officeReportsCreated?: Prisma.OfficeDailyReportCreateNestedManyWithoutCreatedByInput
+  officeReportsEdited?: Prisma.OfficeDailyReportCreateNestedManyWithoutEditedByInput
+  officeIssuesResolved?: Prisma.OfficeIssueCreateNestedManyWithoutResolvedByInput
   leadAssignedTo?: Prisma.LeadAssignmentCreateNestedManyWithoutAssignedToInput
   leadAssignedBy?: Prisma.LeadAssignmentCreateNestedManyWithoutAssignedByInput
   registrationsCancelled?: Prisma.RegistrationCreateNestedManyWithoutCancelledByInput
@@ -6326,6 +7143,7 @@ export type UserCreateWithoutRegistrationsInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionCreateNestedManyWithoutUserInput
   credentialsCreated?: Prisma.ApplicationCredentialCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialCreateNestedManyWithoutUpdatedByInput
+  appSettingsUpdated?: Prisma.AppSettingCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserUncheckedCreateWithoutRegistrationsInput = {
@@ -6347,6 +7165,8 @@ export type UserUncheckedCreateWithoutRegistrationsInput = {
   branchesDeactivated?: Prisma.BranchUncheckedCreateNestedManyWithoutDeactivatedByInput
   filesUploaded?: Prisma.StoredFileUncheckedCreateNestedManyWithoutUploadedByInput
   officeReportsCreated?: Prisma.OfficeDailyReportUncheckedCreateNestedManyWithoutCreatedByInput
+  officeReportsEdited?: Prisma.OfficeDailyReportUncheckedCreateNestedManyWithoutEditedByInput
+  officeIssuesResolved?: Prisma.OfficeIssueUncheckedCreateNestedManyWithoutResolvedByInput
   leadAssignedTo?: Prisma.LeadAssignmentUncheckedCreateNestedManyWithoutAssignedToInput
   leadAssignedBy?: Prisma.LeadAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
   registrationsCancelled?: Prisma.RegistrationUncheckedCreateNestedManyWithoutCancelledByInput
@@ -6383,6 +7203,7 @@ export type UserUncheckedCreateWithoutRegistrationsInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionUncheckedCreateNestedManyWithoutUserInput
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutUpdatedByInput
+  appSettingsUpdated?: Prisma.AppSettingUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserCreateOrConnectWithoutRegistrationsInput = {
@@ -6409,6 +7230,8 @@ export type UserCreateWithoutRegistrationsCancelledInput = {
   branchesDeactivated?: Prisma.BranchCreateNestedManyWithoutDeactivatedByInput
   filesUploaded?: Prisma.StoredFileCreateNestedManyWithoutUploadedByInput
   officeReportsCreated?: Prisma.OfficeDailyReportCreateNestedManyWithoutCreatedByInput
+  officeReportsEdited?: Prisma.OfficeDailyReportCreateNestedManyWithoutEditedByInput
+  officeIssuesResolved?: Prisma.OfficeIssueCreateNestedManyWithoutResolvedByInput
   leadAssignedTo?: Prisma.LeadAssignmentCreateNestedManyWithoutAssignedToInput
   leadAssignedBy?: Prisma.LeadAssignmentCreateNestedManyWithoutAssignedByInput
   registrations?: Prisma.RegistrationCreateNestedManyWithoutRegisteredByInput
@@ -6445,6 +7268,7 @@ export type UserCreateWithoutRegistrationsCancelledInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionCreateNestedManyWithoutUserInput
   credentialsCreated?: Prisma.ApplicationCredentialCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialCreateNestedManyWithoutUpdatedByInput
+  appSettingsUpdated?: Prisma.AppSettingCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserUncheckedCreateWithoutRegistrationsCancelledInput = {
@@ -6466,6 +7290,8 @@ export type UserUncheckedCreateWithoutRegistrationsCancelledInput = {
   branchesDeactivated?: Prisma.BranchUncheckedCreateNestedManyWithoutDeactivatedByInput
   filesUploaded?: Prisma.StoredFileUncheckedCreateNestedManyWithoutUploadedByInput
   officeReportsCreated?: Prisma.OfficeDailyReportUncheckedCreateNestedManyWithoutCreatedByInput
+  officeReportsEdited?: Prisma.OfficeDailyReportUncheckedCreateNestedManyWithoutEditedByInput
+  officeIssuesResolved?: Prisma.OfficeIssueUncheckedCreateNestedManyWithoutResolvedByInput
   leadAssignedTo?: Prisma.LeadAssignmentUncheckedCreateNestedManyWithoutAssignedToInput
   leadAssignedBy?: Prisma.LeadAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
   registrations?: Prisma.RegistrationUncheckedCreateNestedManyWithoutRegisteredByInput
@@ -6502,6 +7328,7 @@ export type UserUncheckedCreateWithoutRegistrationsCancelledInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionUncheckedCreateNestedManyWithoutUserInput
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutUpdatedByInput
+  appSettingsUpdated?: Prisma.AppSettingUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserCreateOrConnectWithoutRegistrationsCancelledInput = {
@@ -6539,6 +7366,8 @@ export type UserUpdateWithoutRegistrationsInput = {
   branchesDeactivated?: Prisma.BranchUpdateManyWithoutDeactivatedByNestedInput
   filesUploaded?: Prisma.StoredFileUpdateManyWithoutUploadedByNestedInput
   officeReportsCreated?: Prisma.OfficeDailyReportUpdateManyWithoutCreatedByNestedInput
+  officeReportsEdited?: Prisma.OfficeDailyReportUpdateManyWithoutEditedByNestedInput
+  officeIssuesResolved?: Prisma.OfficeIssueUpdateManyWithoutResolvedByNestedInput
   leadAssignedTo?: Prisma.LeadAssignmentUpdateManyWithoutAssignedToNestedInput
   leadAssignedBy?: Prisma.LeadAssignmentUpdateManyWithoutAssignedByNestedInput
   registrationsCancelled?: Prisma.RegistrationUpdateManyWithoutCancelledByNestedInput
@@ -6575,6 +7404,7 @@ export type UserUpdateWithoutRegistrationsInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionUpdateManyWithoutUserNestedInput
   credentialsCreated?: Prisma.ApplicationCredentialUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUpdateManyWithoutUpdatedByNestedInput
+  appSettingsUpdated?: Prisma.AppSettingUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRegistrationsInput = {
@@ -6596,6 +7426,8 @@ export type UserUncheckedUpdateWithoutRegistrationsInput = {
   branchesDeactivated?: Prisma.BranchUncheckedUpdateManyWithoutDeactivatedByNestedInput
   filesUploaded?: Prisma.StoredFileUncheckedUpdateManyWithoutUploadedByNestedInput
   officeReportsCreated?: Prisma.OfficeDailyReportUncheckedUpdateManyWithoutCreatedByNestedInput
+  officeReportsEdited?: Prisma.OfficeDailyReportUncheckedUpdateManyWithoutEditedByNestedInput
+  officeIssuesResolved?: Prisma.OfficeIssueUncheckedUpdateManyWithoutResolvedByNestedInput
   leadAssignedTo?: Prisma.LeadAssignmentUncheckedUpdateManyWithoutAssignedToNestedInput
   leadAssignedBy?: Prisma.LeadAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
   registrationsCancelled?: Prisma.RegistrationUncheckedUpdateManyWithoutCancelledByNestedInput
@@ -6632,6 +7464,7 @@ export type UserUncheckedUpdateWithoutRegistrationsInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionUncheckedUpdateManyWithoutUserNestedInput
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutUpdatedByNestedInput
+  appSettingsUpdated?: Prisma.AppSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUpsertWithoutRegistrationsCancelledInput = {
@@ -6664,6 +7497,8 @@ export type UserUpdateWithoutRegistrationsCancelledInput = {
   branchesDeactivated?: Prisma.BranchUpdateManyWithoutDeactivatedByNestedInput
   filesUploaded?: Prisma.StoredFileUpdateManyWithoutUploadedByNestedInput
   officeReportsCreated?: Prisma.OfficeDailyReportUpdateManyWithoutCreatedByNestedInput
+  officeReportsEdited?: Prisma.OfficeDailyReportUpdateManyWithoutEditedByNestedInput
+  officeIssuesResolved?: Prisma.OfficeIssueUpdateManyWithoutResolvedByNestedInput
   leadAssignedTo?: Prisma.LeadAssignmentUpdateManyWithoutAssignedToNestedInput
   leadAssignedBy?: Prisma.LeadAssignmentUpdateManyWithoutAssignedByNestedInput
   registrations?: Prisma.RegistrationUpdateManyWithoutRegisteredByNestedInput
@@ -6700,6 +7535,7 @@ export type UserUpdateWithoutRegistrationsCancelledInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionUpdateManyWithoutUserNestedInput
   credentialsCreated?: Prisma.ApplicationCredentialUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUpdateManyWithoutUpdatedByNestedInput
+  appSettingsUpdated?: Prisma.AppSettingUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRegistrationsCancelledInput = {
@@ -6721,6 +7557,8 @@ export type UserUncheckedUpdateWithoutRegistrationsCancelledInput = {
   branchesDeactivated?: Prisma.BranchUncheckedUpdateManyWithoutDeactivatedByNestedInput
   filesUploaded?: Prisma.StoredFileUncheckedUpdateManyWithoutUploadedByNestedInput
   officeReportsCreated?: Prisma.OfficeDailyReportUncheckedUpdateManyWithoutCreatedByNestedInput
+  officeReportsEdited?: Prisma.OfficeDailyReportUncheckedUpdateManyWithoutEditedByNestedInput
+  officeIssuesResolved?: Prisma.OfficeIssueUncheckedUpdateManyWithoutResolvedByNestedInput
   leadAssignedTo?: Prisma.LeadAssignmentUncheckedUpdateManyWithoutAssignedToNestedInput
   leadAssignedBy?: Prisma.LeadAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
   registrations?: Prisma.RegistrationUncheckedUpdateManyWithoutRegisteredByNestedInput
@@ -6757,6 +7595,7 @@ export type UserUncheckedUpdateWithoutRegistrationsCancelledInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionUncheckedUpdateManyWithoutUserNestedInput
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutUpdatedByNestedInput
+  appSettingsUpdated?: Prisma.AppSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserCreateWithoutTasksAssignedInput = {
@@ -6778,6 +7617,8 @@ export type UserCreateWithoutTasksAssignedInput = {
   branchesDeactivated?: Prisma.BranchCreateNestedManyWithoutDeactivatedByInput
   filesUploaded?: Prisma.StoredFileCreateNestedManyWithoutUploadedByInput
   officeReportsCreated?: Prisma.OfficeDailyReportCreateNestedManyWithoutCreatedByInput
+  officeReportsEdited?: Prisma.OfficeDailyReportCreateNestedManyWithoutEditedByInput
+  officeIssuesResolved?: Prisma.OfficeIssueCreateNestedManyWithoutResolvedByInput
   leadAssignedTo?: Prisma.LeadAssignmentCreateNestedManyWithoutAssignedToInput
   leadAssignedBy?: Prisma.LeadAssignmentCreateNestedManyWithoutAssignedByInput
   registrations?: Prisma.RegistrationCreateNestedManyWithoutRegisteredByInput
@@ -6814,6 +7655,7 @@ export type UserCreateWithoutTasksAssignedInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionCreateNestedManyWithoutUserInput
   credentialsCreated?: Prisma.ApplicationCredentialCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialCreateNestedManyWithoutUpdatedByInput
+  appSettingsUpdated?: Prisma.AppSettingCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserUncheckedCreateWithoutTasksAssignedInput = {
@@ -6835,6 +7677,8 @@ export type UserUncheckedCreateWithoutTasksAssignedInput = {
   branchesDeactivated?: Prisma.BranchUncheckedCreateNestedManyWithoutDeactivatedByInput
   filesUploaded?: Prisma.StoredFileUncheckedCreateNestedManyWithoutUploadedByInput
   officeReportsCreated?: Prisma.OfficeDailyReportUncheckedCreateNestedManyWithoutCreatedByInput
+  officeReportsEdited?: Prisma.OfficeDailyReportUncheckedCreateNestedManyWithoutEditedByInput
+  officeIssuesResolved?: Prisma.OfficeIssueUncheckedCreateNestedManyWithoutResolvedByInput
   leadAssignedTo?: Prisma.LeadAssignmentUncheckedCreateNestedManyWithoutAssignedToInput
   leadAssignedBy?: Prisma.LeadAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
   registrations?: Prisma.RegistrationUncheckedCreateNestedManyWithoutRegisteredByInput
@@ -6871,6 +7715,7 @@ export type UserUncheckedCreateWithoutTasksAssignedInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionUncheckedCreateNestedManyWithoutUserInput
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutUpdatedByInput
+  appSettingsUpdated?: Prisma.AppSettingUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserCreateOrConnectWithoutTasksAssignedInput = {
@@ -6897,6 +7742,8 @@ export type UserCreateWithoutTasksCreatedInput = {
   branchesDeactivated?: Prisma.BranchCreateNestedManyWithoutDeactivatedByInput
   filesUploaded?: Prisma.StoredFileCreateNestedManyWithoutUploadedByInput
   officeReportsCreated?: Prisma.OfficeDailyReportCreateNestedManyWithoutCreatedByInput
+  officeReportsEdited?: Prisma.OfficeDailyReportCreateNestedManyWithoutEditedByInput
+  officeIssuesResolved?: Prisma.OfficeIssueCreateNestedManyWithoutResolvedByInput
   leadAssignedTo?: Prisma.LeadAssignmentCreateNestedManyWithoutAssignedToInput
   leadAssignedBy?: Prisma.LeadAssignmentCreateNestedManyWithoutAssignedByInput
   registrations?: Prisma.RegistrationCreateNestedManyWithoutRegisteredByInput
@@ -6933,6 +7780,7 @@ export type UserCreateWithoutTasksCreatedInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionCreateNestedManyWithoutUserInput
   credentialsCreated?: Prisma.ApplicationCredentialCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialCreateNestedManyWithoutUpdatedByInput
+  appSettingsUpdated?: Prisma.AppSettingCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserUncheckedCreateWithoutTasksCreatedInput = {
@@ -6954,6 +7802,8 @@ export type UserUncheckedCreateWithoutTasksCreatedInput = {
   branchesDeactivated?: Prisma.BranchUncheckedCreateNestedManyWithoutDeactivatedByInput
   filesUploaded?: Prisma.StoredFileUncheckedCreateNestedManyWithoutUploadedByInput
   officeReportsCreated?: Prisma.OfficeDailyReportUncheckedCreateNestedManyWithoutCreatedByInput
+  officeReportsEdited?: Prisma.OfficeDailyReportUncheckedCreateNestedManyWithoutEditedByInput
+  officeIssuesResolved?: Prisma.OfficeIssueUncheckedCreateNestedManyWithoutResolvedByInput
   leadAssignedTo?: Prisma.LeadAssignmentUncheckedCreateNestedManyWithoutAssignedToInput
   leadAssignedBy?: Prisma.LeadAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
   registrations?: Prisma.RegistrationUncheckedCreateNestedManyWithoutRegisteredByInput
@@ -6990,6 +7840,7 @@ export type UserUncheckedCreateWithoutTasksCreatedInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionUncheckedCreateNestedManyWithoutUserInput
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutUpdatedByInput
+  appSettingsUpdated?: Prisma.AppSettingUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserCreateOrConnectWithoutTasksCreatedInput = {
@@ -7027,6 +7878,8 @@ export type UserUpdateWithoutTasksAssignedInput = {
   branchesDeactivated?: Prisma.BranchUpdateManyWithoutDeactivatedByNestedInput
   filesUploaded?: Prisma.StoredFileUpdateManyWithoutUploadedByNestedInput
   officeReportsCreated?: Prisma.OfficeDailyReportUpdateManyWithoutCreatedByNestedInput
+  officeReportsEdited?: Prisma.OfficeDailyReportUpdateManyWithoutEditedByNestedInput
+  officeIssuesResolved?: Prisma.OfficeIssueUpdateManyWithoutResolvedByNestedInput
   leadAssignedTo?: Prisma.LeadAssignmentUpdateManyWithoutAssignedToNestedInput
   leadAssignedBy?: Prisma.LeadAssignmentUpdateManyWithoutAssignedByNestedInput
   registrations?: Prisma.RegistrationUpdateManyWithoutRegisteredByNestedInput
@@ -7063,6 +7916,7 @@ export type UserUpdateWithoutTasksAssignedInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionUpdateManyWithoutUserNestedInput
   credentialsCreated?: Prisma.ApplicationCredentialUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUpdateManyWithoutUpdatedByNestedInput
+  appSettingsUpdated?: Prisma.AppSettingUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutTasksAssignedInput = {
@@ -7084,6 +7938,8 @@ export type UserUncheckedUpdateWithoutTasksAssignedInput = {
   branchesDeactivated?: Prisma.BranchUncheckedUpdateManyWithoutDeactivatedByNestedInput
   filesUploaded?: Prisma.StoredFileUncheckedUpdateManyWithoutUploadedByNestedInput
   officeReportsCreated?: Prisma.OfficeDailyReportUncheckedUpdateManyWithoutCreatedByNestedInput
+  officeReportsEdited?: Prisma.OfficeDailyReportUncheckedUpdateManyWithoutEditedByNestedInput
+  officeIssuesResolved?: Prisma.OfficeIssueUncheckedUpdateManyWithoutResolvedByNestedInput
   leadAssignedTo?: Prisma.LeadAssignmentUncheckedUpdateManyWithoutAssignedToNestedInput
   leadAssignedBy?: Prisma.LeadAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
   registrations?: Prisma.RegistrationUncheckedUpdateManyWithoutRegisteredByNestedInput
@@ -7120,6 +7976,7 @@ export type UserUncheckedUpdateWithoutTasksAssignedInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionUncheckedUpdateManyWithoutUserNestedInput
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutUpdatedByNestedInput
+  appSettingsUpdated?: Prisma.AppSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUpsertWithoutTasksCreatedInput = {
@@ -7152,6 +8009,8 @@ export type UserUpdateWithoutTasksCreatedInput = {
   branchesDeactivated?: Prisma.BranchUpdateManyWithoutDeactivatedByNestedInput
   filesUploaded?: Prisma.StoredFileUpdateManyWithoutUploadedByNestedInput
   officeReportsCreated?: Prisma.OfficeDailyReportUpdateManyWithoutCreatedByNestedInput
+  officeReportsEdited?: Prisma.OfficeDailyReportUpdateManyWithoutEditedByNestedInput
+  officeIssuesResolved?: Prisma.OfficeIssueUpdateManyWithoutResolvedByNestedInput
   leadAssignedTo?: Prisma.LeadAssignmentUpdateManyWithoutAssignedToNestedInput
   leadAssignedBy?: Prisma.LeadAssignmentUpdateManyWithoutAssignedByNestedInput
   registrations?: Prisma.RegistrationUpdateManyWithoutRegisteredByNestedInput
@@ -7188,6 +8047,7 @@ export type UserUpdateWithoutTasksCreatedInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionUpdateManyWithoutUserNestedInput
   credentialsCreated?: Prisma.ApplicationCredentialUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUpdateManyWithoutUpdatedByNestedInput
+  appSettingsUpdated?: Prisma.AppSettingUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutTasksCreatedInput = {
@@ -7209,6 +8069,8 @@ export type UserUncheckedUpdateWithoutTasksCreatedInput = {
   branchesDeactivated?: Prisma.BranchUncheckedUpdateManyWithoutDeactivatedByNestedInput
   filesUploaded?: Prisma.StoredFileUncheckedUpdateManyWithoutUploadedByNestedInput
   officeReportsCreated?: Prisma.OfficeDailyReportUncheckedUpdateManyWithoutCreatedByNestedInput
+  officeReportsEdited?: Prisma.OfficeDailyReportUncheckedUpdateManyWithoutEditedByNestedInput
+  officeIssuesResolved?: Prisma.OfficeIssueUncheckedUpdateManyWithoutResolvedByNestedInput
   leadAssignedTo?: Prisma.LeadAssignmentUncheckedUpdateManyWithoutAssignedToNestedInput
   leadAssignedBy?: Prisma.LeadAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
   registrations?: Prisma.RegistrationUncheckedUpdateManyWithoutRegisteredByNestedInput
@@ -7216,6 +8078,263 @@ export type UserUncheckedUpdateWithoutTasksCreatedInput = {
   paymentsReceived?: Prisma.PaymentUncheckedUpdateManyWithoutReceivedByNestedInput
   refundsProcessed?: Prisma.RefundUncheckedUpdateManyWithoutRefundedByNestedInput
   tasksAssigned?: Prisma.TaskUncheckedUpdateManyWithoutAssigneeNestedInput
+  leadCallAttemptBy?: Prisma.LeadCallAttemptUncheckedUpdateManyWithoutAttemptedByNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  notificationsResolved?: Prisma.NotificationUncheckedUpdateManyWithoutResolvedByNestedInput
+  notificationRulesUpdated?: Prisma.NotificationRuleUncheckedUpdateManyWithoutUpdatedByNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  applicationDocumentsUploaded?: Prisma.ApplicationDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
+  expensesRecorded?: Prisma.ExpenseUncheckedUpdateManyWithoutRecordedByNestedInput
+  expensesVoided?: Prisma.ExpenseUncheckedUpdateManyWithoutVoidedByNestedInput
+  financialEntriesRecorded?: Prisma.FinancialEntryUncheckedUpdateManyWithoutRecordedByNestedInput
+  financialEntriesVoided?: Prisma.FinancialEntryUncheckedUpdateManyWithoutVoidedByNestedInput
+  postVisaTasksCompleted?: Prisma.PostVisaTaskUncheckedUpdateManyWithoutCompletedByNestedInput
+  conversationsAssigned?: Prisma.ConversationUncheckedUpdateManyWithoutAssignedToNestedInput
+  conversationsClosed?: Prisma.ConversationUncheckedUpdateManyWithoutClosedByNestedInput
+  conversationMessagesSent?: Prisma.ConversationMessageUncheckedUpdateManyWithoutSentByNestedInput
+  teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutTeacherNestedInput
+  teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutExamBookedByNestedInput
+  teachingDailyRecords?: Prisma.TeachingDailyRecordUncheckedUpdateManyWithoutRecordedByNestedInput
+  teacherDailyProgress?: Prisma.TeacherDailyProgressUncheckedUpdateManyWithoutTeacherNestedInput
+  touristPrepsCompleted?: Prisma.TouristPrepUncheckedUpdateManyWithoutCompletedByNestedInput
+  touristPrepsCreated?: Prisma.TouristPrepUncheckedUpdateManyWithoutTeacherNestedInput
+  employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUncheckedUpdateManyWithoutRecordedByNestedInput
+  salaryAdvancesRecorded?: Prisma.EmployeeSalaryAdvanceUncheckedUpdateManyWithoutRecordedByNestedInput
+  leadStatusHistoryChanged?: Prisma.LeadStatusHistoryUncheckedUpdateManyWithoutChangedByNestedInput
+  leadVisitsCreated?: Prisma.LeadVisitUncheckedUpdateManyWithoutCreatedByNestedInput
+  leadVisitEvents?: Prisma.LeadVisitEventUncheckedUpdateManyWithoutChangedByNestedInput
+  clientNotesWritten?: Prisma.ClientNoteUncheckedUpdateManyWithoutAuthorNestedInput
+  clientNoteMentions?: Prisma.ClientNoteMentionUncheckedUpdateManyWithoutUserNestedInput
+  credentialsCreated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutCreatedByNestedInput
+  credentialsUpdated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutUpdatedByNestedInput
+  appSettingsUpdated?: Prisma.AppSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
+}
+
+export type UserCreateWithoutAppSettingsUpdatedInput = {
+  id?: string
+  email: string
+  isActive?: boolean
+  roles?: Prisma.UserCreaterolesInput | $Enums.ROLES[]
+  name: string
+  emailVerified?: boolean
+  image?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  username?: string | null
+  employee?: Prisma.EmployeeCreateNestedOneWithoutUserInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
+  branch?: Prisma.BranchCreateNestedOneWithoutPrimaryUsersInput
+  branchAccesses?: Prisma.UserBranchAccessCreateNestedManyWithoutUserInput
+  branchesDeactivated?: Prisma.BranchCreateNestedManyWithoutDeactivatedByInput
+  filesUploaded?: Prisma.StoredFileCreateNestedManyWithoutUploadedByInput
+  officeReportsCreated?: Prisma.OfficeDailyReportCreateNestedManyWithoutCreatedByInput
+  officeReportsEdited?: Prisma.OfficeDailyReportCreateNestedManyWithoutEditedByInput
+  officeIssuesResolved?: Prisma.OfficeIssueCreateNestedManyWithoutResolvedByInput
+  leadAssignedTo?: Prisma.LeadAssignmentCreateNestedManyWithoutAssignedToInput
+  leadAssignedBy?: Prisma.LeadAssignmentCreateNestedManyWithoutAssignedByInput
+  registrations?: Prisma.RegistrationCreateNestedManyWithoutRegisteredByInput
+  registrationsCancelled?: Prisma.RegistrationCreateNestedManyWithoutCancelledByInput
+  paymentsReceived?: Prisma.PaymentCreateNestedManyWithoutReceivedByInput
+  refundsProcessed?: Prisma.RefundCreateNestedManyWithoutRefundedByInput
+  tasksAssigned?: Prisma.TaskCreateNestedManyWithoutAssigneeInput
+  tasksCreated?: Prisma.TaskCreateNestedManyWithoutCreatedByInput
+  leadCallAttemptBy?: Prisma.LeadCallAttemptCreateNestedManyWithoutAttemptedByInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  notificationsResolved?: Prisma.NotificationCreateNestedManyWithoutResolvedByInput
+  notificationRulesUpdated?: Prisma.NotificationRuleCreateNestedManyWithoutUpdatedByInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  applicationDocumentsUploaded?: Prisma.ApplicationDocumentCreateNestedManyWithoutUploadedByInput
+  expensesRecorded?: Prisma.ExpenseCreateNestedManyWithoutRecordedByInput
+  expensesVoided?: Prisma.ExpenseCreateNestedManyWithoutVoidedByInput
+  financialEntriesRecorded?: Prisma.FinancialEntryCreateNestedManyWithoutRecordedByInput
+  financialEntriesVoided?: Prisma.FinancialEntryCreateNestedManyWithoutVoidedByInput
+  postVisaTasksCompleted?: Prisma.PostVisaTaskCreateNestedManyWithoutCompletedByInput
+  conversationsAssigned?: Prisma.ConversationCreateNestedManyWithoutAssignedToInput
+  conversationsClosed?: Prisma.ConversationCreateNestedManyWithoutClosedByInput
+  conversationMessagesSent?: Prisma.ConversationMessageCreateNestedManyWithoutSentByInput
+  teachingEnrollments?: Prisma.TeachingEnrollmentCreateNestedManyWithoutTeacherInput
+  teachingExamBookings?: Prisma.TeachingEnrollmentCreateNestedManyWithoutExamBookedByInput
+  teachingDailyRecords?: Prisma.TeachingDailyRecordCreateNestedManyWithoutRecordedByInput
+  teacherDailyProgress?: Prisma.TeacherDailyProgressCreateNestedManyWithoutTeacherInput
+  touristPrepsCompleted?: Prisma.TouristPrepCreateNestedManyWithoutCompletedByInput
+  touristPrepsCreated?: Prisma.TouristPrepCreateNestedManyWithoutTeacherInput
+  employeeAttendancesRecorded?: Prisma.EmployeeAttendanceCreateNestedManyWithoutRecordedByInput
+  salaryAdvancesRecorded?: Prisma.EmployeeSalaryAdvanceCreateNestedManyWithoutRecordedByInput
+  leadStatusHistoryChanged?: Prisma.LeadStatusHistoryCreateNestedManyWithoutChangedByInput
+  leadVisitsCreated?: Prisma.LeadVisitCreateNestedManyWithoutCreatedByInput
+  leadVisitEvents?: Prisma.LeadVisitEventCreateNestedManyWithoutChangedByInput
+  clientNotesWritten?: Prisma.ClientNoteCreateNestedManyWithoutAuthorInput
+  clientNoteMentions?: Prisma.ClientNoteMentionCreateNestedManyWithoutUserInput
+  credentialsCreated?: Prisma.ApplicationCredentialCreateNestedManyWithoutCreatedByInput
+  credentialsUpdated?: Prisma.ApplicationCredentialCreateNestedManyWithoutUpdatedByInput
+}
+
+export type UserUncheckedCreateWithoutAppSettingsUpdatedInput = {
+  id?: string
+  email: string
+  isActive?: boolean
+  roles?: Prisma.UserCreaterolesInput | $Enums.ROLES[]
+  name: string
+  emailVerified?: boolean
+  image?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  username?: string | null
+  branchId?: string | null
+  employee?: Prisma.EmployeeUncheckedCreateNestedOneWithoutUserInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
+  branchAccesses?: Prisma.UserBranchAccessUncheckedCreateNestedManyWithoutUserInput
+  branchesDeactivated?: Prisma.BranchUncheckedCreateNestedManyWithoutDeactivatedByInput
+  filesUploaded?: Prisma.StoredFileUncheckedCreateNestedManyWithoutUploadedByInput
+  officeReportsCreated?: Prisma.OfficeDailyReportUncheckedCreateNestedManyWithoutCreatedByInput
+  officeReportsEdited?: Prisma.OfficeDailyReportUncheckedCreateNestedManyWithoutEditedByInput
+  officeIssuesResolved?: Prisma.OfficeIssueUncheckedCreateNestedManyWithoutResolvedByInput
+  leadAssignedTo?: Prisma.LeadAssignmentUncheckedCreateNestedManyWithoutAssignedToInput
+  leadAssignedBy?: Prisma.LeadAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  registrations?: Prisma.RegistrationUncheckedCreateNestedManyWithoutRegisteredByInput
+  registrationsCancelled?: Prisma.RegistrationUncheckedCreateNestedManyWithoutCancelledByInput
+  paymentsReceived?: Prisma.PaymentUncheckedCreateNestedManyWithoutReceivedByInput
+  refundsProcessed?: Prisma.RefundUncheckedCreateNestedManyWithoutRefundedByInput
+  tasksAssigned?: Prisma.TaskUncheckedCreateNestedManyWithoutAssigneeInput
+  tasksCreated?: Prisma.TaskUncheckedCreateNestedManyWithoutCreatedByInput
+  leadCallAttemptBy?: Prisma.LeadCallAttemptUncheckedCreateNestedManyWithoutAttemptedByInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  notificationsResolved?: Prisma.NotificationUncheckedCreateNestedManyWithoutResolvedByInput
+  notificationRulesUpdated?: Prisma.NotificationRuleUncheckedCreateNestedManyWithoutUpdatedByInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  applicationDocumentsUploaded?: Prisma.ApplicationDocumentUncheckedCreateNestedManyWithoutUploadedByInput
+  expensesRecorded?: Prisma.ExpenseUncheckedCreateNestedManyWithoutRecordedByInput
+  expensesVoided?: Prisma.ExpenseUncheckedCreateNestedManyWithoutVoidedByInput
+  financialEntriesRecorded?: Prisma.FinancialEntryUncheckedCreateNestedManyWithoutRecordedByInput
+  financialEntriesVoided?: Prisma.FinancialEntryUncheckedCreateNestedManyWithoutVoidedByInput
+  postVisaTasksCompleted?: Prisma.PostVisaTaskUncheckedCreateNestedManyWithoutCompletedByInput
+  conversationsAssigned?: Prisma.ConversationUncheckedCreateNestedManyWithoutAssignedToInput
+  conversationsClosed?: Prisma.ConversationUncheckedCreateNestedManyWithoutClosedByInput
+  conversationMessagesSent?: Prisma.ConversationMessageUncheckedCreateNestedManyWithoutSentByInput
+  teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutTeacherInput
+  teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutExamBookedByInput
+  teachingDailyRecords?: Prisma.TeachingDailyRecordUncheckedCreateNestedManyWithoutRecordedByInput
+  teacherDailyProgress?: Prisma.TeacherDailyProgressUncheckedCreateNestedManyWithoutTeacherInput
+  touristPrepsCompleted?: Prisma.TouristPrepUncheckedCreateNestedManyWithoutCompletedByInput
+  touristPrepsCreated?: Prisma.TouristPrepUncheckedCreateNestedManyWithoutTeacherInput
+  employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUncheckedCreateNestedManyWithoutRecordedByInput
+  salaryAdvancesRecorded?: Prisma.EmployeeSalaryAdvanceUncheckedCreateNestedManyWithoutRecordedByInput
+  leadStatusHistoryChanged?: Prisma.LeadStatusHistoryUncheckedCreateNestedManyWithoutChangedByInput
+  leadVisitsCreated?: Prisma.LeadVisitUncheckedCreateNestedManyWithoutCreatedByInput
+  leadVisitEvents?: Prisma.LeadVisitEventUncheckedCreateNestedManyWithoutChangedByInput
+  clientNotesWritten?: Prisma.ClientNoteUncheckedCreateNestedManyWithoutAuthorInput
+  clientNoteMentions?: Prisma.ClientNoteMentionUncheckedCreateNestedManyWithoutUserInput
+  credentialsCreated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutCreatedByInput
+  credentialsUpdated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutUpdatedByInput
+}
+
+export type UserCreateOrConnectWithoutAppSettingsUpdatedInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutAppSettingsUpdatedInput, Prisma.UserUncheckedCreateWithoutAppSettingsUpdatedInput>
+}
+
+export type UserUpsertWithoutAppSettingsUpdatedInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutAppSettingsUpdatedInput, Prisma.UserUncheckedUpdateWithoutAppSettingsUpdatedInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutAppSettingsUpdatedInput, Prisma.UserUncheckedCreateWithoutAppSettingsUpdatedInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutAppSettingsUpdatedInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutAppSettingsUpdatedInput, Prisma.UserUncheckedUpdateWithoutAppSettingsUpdatedInput>
+}
+
+export type UserUpdateWithoutAppSettingsUpdatedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  roles?: Prisma.UserUpdaterolesInput | $Enums.ROLES[]
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  employee?: Prisma.EmployeeUpdateOneWithoutUserNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
+  branch?: Prisma.BranchUpdateOneWithoutPrimaryUsersNestedInput
+  branchAccesses?: Prisma.UserBranchAccessUpdateManyWithoutUserNestedInput
+  branchesDeactivated?: Prisma.BranchUpdateManyWithoutDeactivatedByNestedInput
+  filesUploaded?: Prisma.StoredFileUpdateManyWithoutUploadedByNestedInput
+  officeReportsCreated?: Prisma.OfficeDailyReportUpdateManyWithoutCreatedByNestedInput
+  officeReportsEdited?: Prisma.OfficeDailyReportUpdateManyWithoutEditedByNestedInput
+  officeIssuesResolved?: Prisma.OfficeIssueUpdateManyWithoutResolvedByNestedInput
+  leadAssignedTo?: Prisma.LeadAssignmentUpdateManyWithoutAssignedToNestedInput
+  leadAssignedBy?: Prisma.LeadAssignmentUpdateManyWithoutAssignedByNestedInput
+  registrations?: Prisma.RegistrationUpdateManyWithoutRegisteredByNestedInput
+  registrationsCancelled?: Prisma.RegistrationUpdateManyWithoutCancelledByNestedInput
+  paymentsReceived?: Prisma.PaymentUpdateManyWithoutReceivedByNestedInput
+  refundsProcessed?: Prisma.RefundUpdateManyWithoutRefundedByNestedInput
+  tasksAssigned?: Prisma.TaskUpdateManyWithoutAssigneeNestedInput
+  tasksCreated?: Prisma.TaskUpdateManyWithoutCreatedByNestedInput
+  leadCallAttemptBy?: Prisma.LeadCallAttemptUpdateManyWithoutAttemptedByNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  notificationsResolved?: Prisma.NotificationUpdateManyWithoutResolvedByNestedInput
+  notificationRulesUpdated?: Prisma.NotificationRuleUpdateManyWithoutUpdatedByNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  applicationDocumentsUploaded?: Prisma.ApplicationDocumentUpdateManyWithoutUploadedByNestedInput
+  expensesRecorded?: Prisma.ExpenseUpdateManyWithoutRecordedByNestedInput
+  expensesVoided?: Prisma.ExpenseUpdateManyWithoutVoidedByNestedInput
+  financialEntriesRecorded?: Prisma.FinancialEntryUpdateManyWithoutRecordedByNestedInput
+  financialEntriesVoided?: Prisma.FinancialEntryUpdateManyWithoutVoidedByNestedInput
+  postVisaTasksCompleted?: Prisma.PostVisaTaskUpdateManyWithoutCompletedByNestedInput
+  conversationsAssigned?: Prisma.ConversationUpdateManyWithoutAssignedToNestedInput
+  conversationsClosed?: Prisma.ConversationUpdateManyWithoutClosedByNestedInput
+  conversationMessagesSent?: Prisma.ConversationMessageUpdateManyWithoutSentByNestedInput
+  teachingEnrollments?: Prisma.TeachingEnrollmentUpdateManyWithoutTeacherNestedInput
+  teachingExamBookings?: Prisma.TeachingEnrollmentUpdateManyWithoutExamBookedByNestedInput
+  teachingDailyRecords?: Prisma.TeachingDailyRecordUpdateManyWithoutRecordedByNestedInput
+  teacherDailyProgress?: Prisma.TeacherDailyProgressUpdateManyWithoutTeacherNestedInput
+  touristPrepsCompleted?: Prisma.TouristPrepUpdateManyWithoutCompletedByNestedInput
+  touristPrepsCreated?: Prisma.TouristPrepUpdateManyWithoutTeacherNestedInput
+  employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUpdateManyWithoutRecordedByNestedInput
+  salaryAdvancesRecorded?: Prisma.EmployeeSalaryAdvanceUpdateManyWithoutRecordedByNestedInput
+  leadStatusHistoryChanged?: Prisma.LeadStatusHistoryUpdateManyWithoutChangedByNestedInput
+  leadVisitsCreated?: Prisma.LeadVisitUpdateManyWithoutCreatedByNestedInput
+  leadVisitEvents?: Prisma.LeadVisitEventUpdateManyWithoutChangedByNestedInput
+  clientNotesWritten?: Prisma.ClientNoteUpdateManyWithoutAuthorNestedInput
+  clientNoteMentions?: Prisma.ClientNoteMentionUpdateManyWithoutUserNestedInput
+  credentialsCreated?: Prisma.ApplicationCredentialUpdateManyWithoutCreatedByNestedInput
+  credentialsUpdated?: Prisma.ApplicationCredentialUpdateManyWithoutUpdatedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutAppSettingsUpdatedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  roles?: Prisma.UserUpdaterolesInput | $Enums.ROLES[]
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  branchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  employee?: Prisma.EmployeeUncheckedUpdateOneWithoutUserNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
+  branchAccesses?: Prisma.UserBranchAccessUncheckedUpdateManyWithoutUserNestedInput
+  branchesDeactivated?: Prisma.BranchUncheckedUpdateManyWithoutDeactivatedByNestedInput
+  filesUploaded?: Prisma.StoredFileUncheckedUpdateManyWithoutUploadedByNestedInput
+  officeReportsCreated?: Prisma.OfficeDailyReportUncheckedUpdateManyWithoutCreatedByNestedInput
+  officeReportsEdited?: Prisma.OfficeDailyReportUncheckedUpdateManyWithoutEditedByNestedInput
+  officeIssuesResolved?: Prisma.OfficeIssueUncheckedUpdateManyWithoutResolvedByNestedInput
+  leadAssignedTo?: Prisma.LeadAssignmentUncheckedUpdateManyWithoutAssignedToNestedInput
+  leadAssignedBy?: Prisma.LeadAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  registrations?: Prisma.RegistrationUncheckedUpdateManyWithoutRegisteredByNestedInput
+  registrationsCancelled?: Prisma.RegistrationUncheckedUpdateManyWithoutCancelledByNestedInput
+  paymentsReceived?: Prisma.PaymentUncheckedUpdateManyWithoutReceivedByNestedInput
+  refundsProcessed?: Prisma.RefundUncheckedUpdateManyWithoutRefundedByNestedInput
+  tasksAssigned?: Prisma.TaskUncheckedUpdateManyWithoutAssigneeNestedInput
+  tasksCreated?: Prisma.TaskUncheckedUpdateManyWithoutCreatedByNestedInput
   leadCallAttemptBy?: Prisma.LeadCallAttemptUncheckedUpdateManyWithoutAttemptedByNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   notificationsResolved?: Prisma.NotificationUncheckedUpdateManyWithoutResolvedByNestedInput
@@ -7266,6 +8385,8 @@ export type UserCreateWithoutNotificationsInput = {
   branchesDeactivated?: Prisma.BranchCreateNestedManyWithoutDeactivatedByInput
   filesUploaded?: Prisma.StoredFileCreateNestedManyWithoutUploadedByInput
   officeReportsCreated?: Prisma.OfficeDailyReportCreateNestedManyWithoutCreatedByInput
+  officeReportsEdited?: Prisma.OfficeDailyReportCreateNestedManyWithoutEditedByInput
+  officeIssuesResolved?: Prisma.OfficeIssueCreateNestedManyWithoutResolvedByInput
   leadAssignedTo?: Prisma.LeadAssignmentCreateNestedManyWithoutAssignedToInput
   leadAssignedBy?: Prisma.LeadAssignmentCreateNestedManyWithoutAssignedByInput
   registrations?: Prisma.RegistrationCreateNestedManyWithoutRegisteredByInput
@@ -7302,6 +8423,7 @@ export type UserCreateWithoutNotificationsInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionCreateNestedManyWithoutUserInput
   credentialsCreated?: Prisma.ApplicationCredentialCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialCreateNestedManyWithoutUpdatedByInput
+  appSettingsUpdated?: Prisma.AppSettingCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserUncheckedCreateWithoutNotificationsInput = {
@@ -7323,6 +8445,8 @@ export type UserUncheckedCreateWithoutNotificationsInput = {
   branchesDeactivated?: Prisma.BranchUncheckedCreateNestedManyWithoutDeactivatedByInput
   filesUploaded?: Prisma.StoredFileUncheckedCreateNestedManyWithoutUploadedByInput
   officeReportsCreated?: Prisma.OfficeDailyReportUncheckedCreateNestedManyWithoutCreatedByInput
+  officeReportsEdited?: Prisma.OfficeDailyReportUncheckedCreateNestedManyWithoutEditedByInput
+  officeIssuesResolved?: Prisma.OfficeIssueUncheckedCreateNestedManyWithoutResolvedByInput
   leadAssignedTo?: Prisma.LeadAssignmentUncheckedCreateNestedManyWithoutAssignedToInput
   leadAssignedBy?: Prisma.LeadAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
   registrations?: Prisma.RegistrationUncheckedCreateNestedManyWithoutRegisteredByInput
@@ -7359,6 +8483,7 @@ export type UserUncheckedCreateWithoutNotificationsInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionUncheckedCreateNestedManyWithoutUserInput
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutUpdatedByInput
+  appSettingsUpdated?: Prisma.AppSettingUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserCreateOrConnectWithoutNotificationsInput = {
@@ -7385,6 +8510,8 @@ export type UserCreateWithoutNotificationsResolvedInput = {
   branchesDeactivated?: Prisma.BranchCreateNestedManyWithoutDeactivatedByInput
   filesUploaded?: Prisma.StoredFileCreateNestedManyWithoutUploadedByInput
   officeReportsCreated?: Prisma.OfficeDailyReportCreateNestedManyWithoutCreatedByInput
+  officeReportsEdited?: Prisma.OfficeDailyReportCreateNestedManyWithoutEditedByInput
+  officeIssuesResolved?: Prisma.OfficeIssueCreateNestedManyWithoutResolvedByInput
   leadAssignedTo?: Prisma.LeadAssignmentCreateNestedManyWithoutAssignedToInput
   leadAssignedBy?: Prisma.LeadAssignmentCreateNestedManyWithoutAssignedByInput
   registrations?: Prisma.RegistrationCreateNestedManyWithoutRegisteredByInput
@@ -7421,6 +8548,7 @@ export type UserCreateWithoutNotificationsResolvedInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionCreateNestedManyWithoutUserInput
   credentialsCreated?: Prisma.ApplicationCredentialCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialCreateNestedManyWithoutUpdatedByInput
+  appSettingsUpdated?: Prisma.AppSettingCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserUncheckedCreateWithoutNotificationsResolvedInput = {
@@ -7442,6 +8570,8 @@ export type UserUncheckedCreateWithoutNotificationsResolvedInput = {
   branchesDeactivated?: Prisma.BranchUncheckedCreateNestedManyWithoutDeactivatedByInput
   filesUploaded?: Prisma.StoredFileUncheckedCreateNestedManyWithoutUploadedByInput
   officeReportsCreated?: Prisma.OfficeDailyReportUncheckedCreateNestedManyWithoutCreatedByInput
+  officeReportsEdited?: Prisma.OfficeDailyReportUncheckedCreateNestedManyWithoutEditedByInput
+  officeIssuesResolved?: Prisma.OfficeIssueUncheckedCreateNestedManyWithoutResolvedByInput
   leadAssignedTo?: Prisma.LeadAssignmentUncheckedCreateNestedManyWithoutAssignedToInput
   leadAssignedBy?: Prisma.LeadAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
   registrations?: Prisma.RegistrationUncheckedCreateNestedManyWithoutRegisteredByInput
@@ -7478,6 +8608,7 @@ export type UserUncheckedCreateWithoutNotificationsResolvedInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionUncheckedCreateNestedManyWithoutUserInput
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutUpdatedByInput
+  appSettingsUpdated?: Prisma.AppSettingUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserCreateOrConnectWithoutNotificationsResolvedInput = {
@@ -7515,6 +8646,8 @@ export type UserUpdateWithoutNotificationsInput = {
   branchesDeactivated?: Prisma.BranchUpdateManyWithoutDeactivatedByNestedInput
   filesUploaded?: Prisma.StoredFileUpdateManyWithoutUploadedByNestedInput
   officeReportsCreated?: Prisma.OfficeDailyReportUpdateManyWithoutCreatedByNestedInput
+  officeReportsEdited?: Prisma.OfficeDailyReportUpdateManyWithoutEditedByNestedInput
+  officeIssuesResolved?: Prisma.OfficeIssueUpdateManyWithoutResolvedByNestedInput
   leadAssignedTo?: Prisma.LeadAssignmentUpdateManyWithoutAssignedToNestedInput
   leadAssignedBy?: Prisma.LeadAssignmentUpdateManyWithoutAssignedByNestedInput
   registrations?: Prisma.RegistrationUpdateManyWithoutRegisteredByNestedInput
@@ -7551,6 +8684,7 @@ export type UserUpdateWithoutNotificationsInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionUpdateManyWithoutUserNestedInput
   credentialsCreated?: Prisma.ApplicationCredentialUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUpdateManyWithoutUpdatedByNestedInput
+  appSettingsUpdated?: Prisma.AppSettingUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutNotificationsInput = {
@@ -7572,6 +8706,8 @@ export type UserUncheckedUpdateWithoutNotificationsInput = {
   branchesDeactivated?: Prisma.BranchUncheckedUpdateManyWithoutDeactivatedByNestedInput
   filesUploaded?: Prisma.StoredFileUncheckedUpdateManyWithoutUploadedByNestedInput
   officeReportsCreated?: Prisma.OfficeDailyReportUncheckedUpdateManyWithoutCreatedByNestedInput
+  officeReportsEdited?: Prisma.OfficeDailyReportUncheckedUpdateManyWithoutEditedByNestedInput
+  officeIssuesResolved?: Prisma.OfficeIssueUncheckedUpdateManyWithoutResolvedByNestedInput
   leadAssignedTo?: Prisma.LeadAssignmentUncheckedUpdateManyWithoutAssignedToNestedInput
   leadAssignedBy?: Prisma.LeadAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
   registrations?: Prisma.RegistrationUncheckedUpdateManyWithoutRegisteredByNestedInput
@@ -7608,6 +8744,7 @@ export type UserUncheckedUpdateWithoutNotificationsInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionUncheckedUpdateManyWithoutUserNestedInput
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutUpdatedByNestedInput
+  appSettingsUpdated?: Prisma.AppSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUpsertWithoutNotificationsResolvedInput = {
@@ -7640,6 +8777,8 @@ export type UserUpdateWithoutNotificationsResolvedInput = {
   branchesDeactivated?: Prisma.BranchUpdateManyWithoutDeactivatedByNestedInput
   filesUploaded?: Prisma.StoredFileUpdateManyWithoutUploadedByNestedInput
   officeReportsCreated?: Prisma.OfficeDailyReportUpdateManyWithoutCreatedByNestedInput
+  officeReportsEdited?: Prisma.OfficeDailyReportUpdateManyWithoutEditedByNestedInput
+  officeIssuesResolved?: Prisma.OfficeIssueUpdateManyWithoutResolvedByNestedInput
   leadAssignedTo?: Prisma.LeadAssignmentUpdateManyWithoutAssignedToNestedInput
   leadAssignedBy?: Prisma.LeadAssignmentUpdateManyWithoutAssignedByNestedInput
   registrations?: Prisma.RegistrationUpdateManyWithoutRegisteredByNestedInput
@@ -7676,6 +8815,7 @@ export type UserUpdateWithoutNotificationsResolvedInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionUpdateManyWithoutUserNestedInput
   credentialsCreated?: Prisma.ApplicationCredentialUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUpdateManyWithoutUpdatedByNestedInput
+  appSettingsUpdated?: Prisma.AppSettingUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutNotificationsResolvedInput = {
@@ -7697,6 +8837,8 @@ export type UserUncheckedUpdateWithoutNotificationsResolvedInput = {
   branchesDeactivated?: Prisma.BranchUncheckedUpdateManyWithoutDeactivatedByNestedInput
   filesUploaded?: Prisma.StoredFileUncheckedUpdateManyWithoutUploadedByNestedInput
   officeReportsCreated?: Prisma.OfficeDailyReportUncheckedUpdateManyWithoutCreatedByNestedInput
+  officeReportsEdited?: Prisma.OfficeDailyReportUncheckedUpdateManyWithoutEditedByNestedInput
+  officeIssuesResolved?: Prisma.OfficeIssueUncheckedUpdateManyWithoutResolvedByNestedInput
   leadAssignedTo?: Prisma.LeadAssignmentUncheckedUpdateManyWithoutAssignedToNestedInput
   leadAssignedBy?: Prisma.LeadAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
   registrations?: Prisma.RegistrationUncheckedUpdateManyWithoutRegisteredByNestedInput
@@ -7733,6 +8875,7 @@ export type UserUncheckedUpdateWithoutNotificationsResolvedInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionUncheckedUpdateManyWithoutUserNestedInput
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutUpdatedByNestedInput
+  appSettingsUpdated?: Prisma.AppSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserCreateWithoutNotificationRulesUpdatedInput = {
@@ -7754,6 +8897,8 @@ export type UserCreateWithoutNotificationRulesUpdatedInput = {
   branchesDeactivated?: Prisma.BranchCreateNestedManyWithoutDeactivatedByInput
   filesUploaded?: Prisma.StoredFileCreateNestedManyWithoutUploadedByInput
   officeReportsCreated?: Prisma.OfficeDailyReportCreateNestedManyWithoutCreatedByInput
+  officeReportsEdited?: Prisma.OfficeDailyReportCreateNestedManyWithoutEditedByInput
+  officeIssuesResolved?: Prisma.OfficeIssueCreateNestedManyWithoutResolvedByInput
   leadAssignedTo?: Prisma.LeadAssignmentCreateNestedManyWithoutAssignedToInput
   leadAssignedBy?: Prisma.LeadAssignmentCreateNestedManyWithoutAssignedByInput
   registrations?: Prisma.RegistrationCreateNestedManyWithoutRegisteredByInput
@@ -7790,6 +8935,7 @@ export type UserCreateWithoutNotificationRulesUpdatedInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionCreateNestedManyWithoutUserInput
   credentialsCreated?: Prisma.ApplicationCredentialCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialCreateNestedManyWithoutUpdatedByInput
+  appSettingsUpdated?: Prisma.AppSettingCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserUncheckedCreateWithoutNotificationRulesUpdatedInput = {
@@ -7811,6 +8957,8 @@ export type UserUncheckedCreateWithoutNotificationRulesUpdatedInput = {
   branchesDeactivated?: Prisma.BranchUncheckedCreateNestedManyWithoutDeactivatedByInput
   filesUploaded?: Prisma.StoredFileUncheckedCreateNestedManyWithoutUploadedByInput
   officeReportsCreated?: Prisma.OfficeDailyReportUncheckedCreateNestedManyWithoutCreatedByInput
+  officeReportsEdited?: Prisma.OfficeDailyReportUncheckedCreateNestedManyWithoutEditedByInput
+  officeIssuesResolved?: Prisma.OfficeIssueUncheckedCreateNestedManyWithoutResolvedByInput
   leadAssignedTo?: Prisma.LeadAssignmentUncheckedCreateNestedManyWithoutAssignedToInput
   leadAssignedBy?: Prisma.LeadAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
   registrations?: Prisma.RegistrationUncheckedCreateNestedManyWithoutRegisteredByInput
@@ -7847,6 +8995,7 @@ export type UserUncheckedCreateWithoutNotificationRulesUpdatedInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionUncheckedCreateNestedManyWithoutUserInput
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutUpdatedByInput
+  appSettingsUpdated?: Prisma.AppSettingUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserCreateOrConnectWithoutNotificationRulesUpdatedInput = {
@@ -7884,6 +9033,8 @@ export type UserUpdateWithoutNotificationRulesUpdatedInput = {
   branchesDeactivated?: Prisma.BranchUpdateManyWithoutDeactivatedByNestedInput
   filesUploaded?: Prisma.StoredFileUpdateManyWithoutUploadedByNestedInput
   officeReportsCreated?: Prisma.OfficeDailyReportUpdateManyWithoutCreatedByNestedInput
+  officeReportsEdited?: Prisma.OfficeDailyReportUpdateManyWithoutEditedByNestedInput
+  officeIssuesResolved?: Prisma.OfficeIssueUpdateManyWithoutResolvedByNestedInput
   leadAssignedTo?: Prisma.LeadAssignmentUpdateManyWithoutAssignedToNestedInput
   leadAssignedBy?: Prisma.LeadAssignmentUpdateManyWithoutAssignedByNestedInput
   registrations?: Prisma.RegistrationUpdateManyWithoutRegisteredByNestedInput
@@ -7920,6 +9071,7 @@ export type UserUpdateWithoutNotificationRulesUpdatedInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionUpdateManyWithoutUserNestedInput
   credentialsCreated?: Prisma.ApplicationCredentialUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUpdateManyWithoutUpdatedByNestedInput
+  appSettingsUpdated?: Prisma.AppSettingUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutNotificationRulesUpdatedInput = {
@@ -7941,6 +9093,8 @@ export type UserUncheckedUpdateWithoutNotificationRulesUpdatedInput = {
   branchesDeactivated?: Prisma.BranchUncheckedUpdateManyWithoutDeactivatedByNestedInput
   filesUploaded?: Prisma.StoredFileUncheckedUpdateManyWithoutUploadedByNestedInput
   officeReportsCreated?: Prisma.OfficeDailyReportUncheckedUpdateManyWithoutCreatedByNestedInput
+  officeReportsEdited?: Prisma.OfficeDailyReportUncheckedUpdateManyWithoutEditedByNestedInput
+  officeIssuesResolved?: Prisma.OfficeIssueUncheckedUpdateManyWithoutResolvedByNestedInput
   leadAssignedTo?: Prisma.LeadAssignmentUncheckedUpdateManyWithoutAssignedToNestedInput
   leadAssignedBy?: Prisma.LeadAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
   registrations?: Prisma.RegistrationUncheckedUpdateManyWithoutRegisteredByNestedInput
@@ -7977,6 +9131,7 @@ export type UserUncheckedUpdateWithoutNotificationRulesUpdatedInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionUncheckedUpdateManyWithoutUserNestedInput
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutUpdatedByNestedInput
+  appSettingsUpdated?: Prisma.AppSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserCreateWithoutAuditLogsInput = {
@@ -7998,6 +9153,8 @@ export type UserCreateWithoutAuditLogsInput = {
   branchesDeactivated?: Prisma.BranchCreateNestedManyWithoutDeactivatedByInput
   filesUploaded?: Prisma.StoredFileCreateNestedManyWithoutUploadedByInput
   officeReportsCreated?: Prisma.OfficeDailyReportCreateNestedManyWithoutCreatedByInput
+  officeReportsEdited?: Prisma.OfficeDailyReportCreateNestedManyWithoutEditedByInput
+  officeIssuesResolved?: Prisma.OfficeIssueCreateNestedManyWithoutResolvedByInput
   leadAssignedTo?: Prisma.LeadAssignmentCreateNestedManyWithoutAssignedToInput
   leadAssignedBy?: Prisma.LeadAssignmentCreateNestedManyWithoutAssignedByInput
   registrations?: Prisma.RegistrationCreateNestedManyWithoutRegisteredByInput
@@ -8034,6 +9191,7 @@ export type UserCreateWithoutAuditLogsInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionCreateNestedManyWithoutUserInput
   credentialsCreated?: Prisma.ApplicationCredentialCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialCreateNestedManyWithoutUpdatedByInput
+  appSettingsUpdated?: Prisma.AppSettingCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserUncheckedCreateWithoutAuditLogsInput = {
@@ -8055,6 +9213,8 @@ export type UserUncheckedCreateWithoutAuditLogsInput = {
   branchesDeactivated?: Prisma.BranchUncheckedCreateNestedManyWithoutDeactivatedByInput
   filesUploaded?: Prisma.StoredFileUncheckedCreateNestedManyWithoutUploadedByInput
   officeReportsCreated?: Prisma.OfficeDailyReportUncheckedCreateNestedManyWithoutCreatedByInput
+  officeReportsEdited?: Prisma.OfficeDailyReportUncheckedCreateNestedManyWithoutEditedByInput
+  officeIssuesResolved?: Prisma.OfficeIssueUncheckedCreateNestedManyWithoutResolvedByInput
   leadAssignedTo?: Prisma.LeadAssignmentUncheckedCreateNestedManyWithoutAssignedToInput
   leadAssignedBy?: Prisma.LeadAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
   registrations?: Prisma.RegistrationUncheckedCreateNestedManyWithoutRegisteredByInput
@@ -8091,6 +9251,7 @@ export type UserUncheckedCreateWithoutAuditLogsInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionUncheckedCreateNestedManyWithoutUserInput
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutUpdatedByInput
+  appSettingsUpdated?: Prisma.AppSettingUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserCreateOrConnectWithoutAuditLogsInput = {
@@ -8128,6 +9289,8 @@ export type UserUpdateWithoutAuditLogsInput = {
   branchesDeactivated?: Prisma.BranchUpdateManyWithoutDeactivatedByNestedInput
   filesUploaded?: Prisma.StoredFileUpdateManyWithoutUploadedByNestedInput
   officeReportsCreated?: Prisma.OfficeDailyReportUpdateManyWithoutCreatedByNestedInput
+  officeReportsEdited?: Prisma.OfficeDailyReportUpdateManyWithoutEditedByNestedInput
+  officeIssuesResolved?: Prisma.OfficeIssueUpdateManyWithoutResolvedByNestedInput
   leadAssignedTo?: Prisma.LeadAssignmentUpdateManyWithoutAssignedToNestedInput
   leadAssignedBy?: Prisma.LeadAssignmentUpdateManyWithoutAssignedByNestedInput
   registrations?: Prisma.RegistrationUpdateManyWithoutRegisteredByNestedInput
@@ -8164,6 +9327,7 @@ export type UserUpdateWithoutAuditLogsInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionUpdateManyWithoutUserNestedInput
   credentialsCreated?: Prisma.ApplicationCredentialUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUpdateManyWithoutUpdatedByNestedInput
+  appSettingsUpdated?: Prisma.AppSettingUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAuditLogsInput = {
@@ -8185,6 +9349,8 @@ export type UserUncheckedUpdateWithoutAuditLogsInput = {
   branchesDeactivated?: Prisma.BranchUncheckedUpdateManyWithoutDeactivatedByNestedInput
   filesUploaded?: Prisma.StoredFileUncheckedUpdateManyWithoutUploadedByNestedInput
   officeReportsCreated?: Prisma.OfficeDailyReportUncheckedUpdateManyWithoutCreatedByNestedInput
+  officeReportsEdited?: Prisma.OfficeDailyReportUncheckedUpdateManyWithoutEditedByNestedInput
+  officeIssuesResolved?: Prisma.OfficeIssueUncheckedUpdateManyWithoutResolvedByNestedInput
   leadAssignedTo?: Prisma.LeadAssignmentUncheckedUpdateManyWithoutAssignedToNestedInput
   leadAssignedBy?: Prisma.LeadAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
   registrations?: Prisma.RegistrationUncheckedUpdateManyWithoutRegisteredByNestedInput
@@ -8221,6 +9387,7 @@ export type UserUncheckedUpdateWithoutAuditLogsInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionUncheckedUpdateManyWithoutUserNestedInput
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutUpdatedByNestedInput
+  appSettingsUpdated?: Prisma.AppSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserCreateWithoutApplicationDocumentsUploadedInput = {
@@ -8242,6 +9409,8 @@ export type UserCreateWithoutApplicationDocumentsUploadedInput = {
   branchesDeactivated?: Prisma.BranchCreateNestedManyWithoutDeactivatedByInput
   filesUploaded?: Prisma.StoredFileCreateNestedManyWithoutUploadedByInput
   officeReportsCreated?: Prisma.OfficeDailyReportCreateNestedManyWithoutCreatedByInput
+  officeReportsEdited?: Prisma.OfficeDailyReportCreateNestedManyWithoutEditedByInput
+  officeIssuesResolved?: Prisma.OfficeIssueCreateNestedManyWithoutResolvedByInput
   leadAssignedTo?: Prisma.LeadAssignmentCreateNestedManyWithoutAssignedToInput
   leadAssignedBy?: Prisma.LeadAssignmentCreateNestedManyWithoutAssignedByInput
   registrations?: Prisma.RegistrationCreateNestedManyWithoutRegisteredByInput
@@ -8278,6 +9447,7 @@ export type UserCreateWithoutApplicationDocumentsUploadedInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionCreateNestedManyWithoutUserInput
   credentialsCreated?: Prisma.ApplicationCredentialCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialCreateNestedManyWithoutUpdatedByInput
+  appSettingsUpdated?: Prisma.AppSettingCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserUncheckedCreateWithoutApplicationDocumentsUploadedInput = {
@@ -8299,6 +9469,8 @@ export type UserUncheckedCreateWithoutApplicationDocumentsUploadedInput = {
   branchesDeactivated?: Prisma.BranchUncheckedCreateNestedManyWithoutDeactivatedByInput
   filesUploaded?: Prisma.StoredFileUncheckedCreateNestedManyWithoutUploadedByInput
   officeReportsCreated?: Prisma.OfficeDailyReportUncheckedCreateNestedManyWithoutCreatedByInput
+  officeReportsEdited?: Prisma.OfficeDailyReportUncheckedCreateNestedManyWithoutEditedByInput
+  officeIssuesResolved?: Prisma.OfficeIssueUncheckedCreateNestedManyWithoutResolvedByInput
   leadAssignedTo?: Prisma.LeadAssignmentUncheckedCreateNestedManyWithoutAssignedToInput
   leadAssignedBy?: Prisma.LeadAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
   registrations?: Prisma.RegistrationUncheckedCreateNestedManyWithoutRegisteredByInput
@@ -8335,6 +9507,7 @@ export type UserUncheckedCreateWithoutApplicationDocumentsUploadedInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionUncheckedCreateNestedManyWithoutUserInput
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutUpdatedByInput
+  appSettingsUpdated?: Prisma.AppSettingUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserCreateOrConnectWithoutApplicationDocumentsUploadedInput = {
@@ -8372,6 +9545,8 @@ export type UserUpdateWithoutApplicationDocumentsUploadedInput = {
   branchesDeactivated?: Prisma.BranchUpdateManyWithoutDeactivatedByNestedInput
   filesUploaded?: Prisma.StoredFileUpdateManyWithoutUploadedByNestedInput
   officeReportsCreated?: Prisma.OfficeDailyReportUpdateManyWithoutCreatedByNestedInput
+  officeReportsEdited?: Prisma.OfficeDailyReportUpdateManyWithoutEditedByNestedInput
+  officeIssuesResolved?: Prisma.OfficeIssueUpdateManyWithoutResolvedByNestedInput
   leadAssignedTo?: Prisma.LeadAssignmentUpdateManyWithoutAssignedToNestedInput
   leadAssignedBy?: Prisma.LeadAssignmentUpdateManyWithoutAssignedByNestedInput
   registrations?: Prisma.RegistrationUpdateManyWithoutRegisteredByNestedInput
@@ -8408,6 +9583,7 @@ export type UserUpdateWithoutApplicationDocumentsUploadedInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionUpdateManyWithoutUserNestedInput
   credentialsCreated?: Prisma.ApplicationCredentialUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUpdateManyWithoutUpdatedByNestedInput
+  appSettingsUpdated?: Prisma.AppSettingUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutApplicationDocumentsUploadedInput = {
@@ -8429,6 +9605,8 @@ export type UserUncheckedUpdateWithoutApplicationDocumentsUploadedInput = {
   branchesDeactivated?: Prisma.BranchUncheckedUpdateManyWithoutDeactivatedByNestedInput
   filesUploaded?: Prisma.StoredFileUncheckedUpdateManyWithoutUploadedByNestedInput
   officeReportsCreated?: Prisma.OfficeDailyReportUncheckedUpdateManyWithoutCreatedByNestedInput
+  officeReportsEdited?: Prisma.OfficeDailyReportUncheckedUpdateManyWithoutEditedByNestedInput
+  officeIssuesResolved?: Prisma.OfficeIssueUncheckedUpdateManyWithoutResolvedByNestedInput
   leadAssignedTo?: Prisma.LeadAssignmentUncheckedUpdateManyWithoutAssignedToNestedInput
   leadAssignedBy?: Prisma.LeadAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
   registrations?: Prisma.RegistrationUncheckedUpdateManyWithoutRegisteredByNestedInput
@@ -8465,6 +9643,7 @@ export type UserUncheckedUpdateWithoutApplicationDocumentsUploadedInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionUncheckedUpdateManyWithoutUserNestedInput
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutUpdatedByNestedInput
+  appSettingsUpdated?: Prisma.AppSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserCreateWithoutPaymentsReceivedInput = {
@@ -8486,6 +9665,8 @@ export type UserCreateWithoutPaymentsReceivedInput = {
   branchesDeactivated?: Prisma.BranchCreateNestedManyWithoutDeactivatedByInput
   filesUploaded?: Prisma.StoredFileCreateNestedManyWithoutUploadedByInput
   officeReportsCreated?: Prisma.OfficeDailyReportCreateNestedManyWithoutCreatedByInput
+  officeReportsEdited?: Prisma.OfficeDailyReportCreateNestedManyWithoutEditedByInput
+  officeIssuesResolved?: Prisma.OfficeIssueCreateNestedManyWithoutResolvedByInput
   leadAssignedTo?: Prisma.LeadAssignmentCreateNestedManyWithoutAssignedToInput
   leadAssignedBy?: Prisma.LeadAssignmentCreateNestedManyWithoutAssignedByInput
   registrations?: Prisma.RegistrationCreateNestedManyWithoutRegisteredByInput
@@ -8522,6 +9703,7 @@ export type UserCreateWithoutPaymentsReceivedInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionCreateNestedManyWithoutUserInput
   credentialsCreated?: Prisma.ApplicationCredentialCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialCreateNestedManyWithoutUpdatedByInput
+  appSettingsUpdated?: Prisma.AppSettingCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserUncheckedCreateWithoutPaymentsReceivedInput = {
@@ -8543,6 +9725,8 @@ export type UserUncheckedCreateWithoutPaymentsReceivedInput = {
   branchesDeactivated?: Prisma.BranchUncheckedCreateNestedManyWithoutDeactivatedByInput
   filesUploaded?: Prisma.StoredFileUncheckedCreateNestedManyWithoutUploadedByInput
   officeReportsCreated?: Prisma.OfficeDailyReportUncheckedCreateNestedManyWithoutCreatedByInput
+  officeReportsEdited?: Prisma.OfficeDailyReportUncheckedCreateNestedManyWithoutEditedByInput
+  officeIssuesResolved?: Prisma.OfficeIssueUncheckedCreateNestedManyWithoutResolvedByInput
   leadAssignedTo?: Prisma.LeadAssignmentUncheckedCreateNestedManyWithoutAssignedToInput
   leadAssignedBy?: Prisma.LeadAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
   registrations?: Prisma.RegistrationUncheckedCreateNestedManyWithoutRegisteredByInput
@@ -8579,6 +9763,7 @@ export type UserUncheckedCreateWithoutPaymentsReceivedInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionUncheckedCreateNestedManyWithoutUserInput
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutUpdatedByInput
+  appSettingsUpdated?: Prisma.AppSettingUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserCreateOrConnectWithoutPaymentsReceivedInput = {
@@ -8616,6 +9801,8 @@ export type UserUpdateWithoutPaymentsReceivedInput = {
   branchesDeactivated?: Prisma.BranchUpdateManyWithoutDeactivatedByNestedInput
   filesUploaded?: Prisma.StoredFileUpdateManyWithoutUploadedByNestedInput
   officeReportsCreated?: Prisma.OfficeDailyReportUpdateManyWithoutCreatedByNestedInput
+  officeReportsEdited?: Prisma.OfficeDailyReportUpdateManyWithoutEditedByNestedInput
+  officeIssuesResolved?: Prisma.OfficeIssueUpdateManyWithoutResolvedByNestedInput
   leadAssignedTo?: Prisma.LeadAssignmentUpdateManyWithoutAssignedToNestedInput
   leadAssignedBy?: Prisma.LeadAssignmentUpdateManyWithoutAssignedByNestedInput
   registrations?: Prisma.RegistrationUpdateManyWithoutRegisteredByNestedInput
@@ -8652,6 +9839,7 @@ export type UserUpdateWithoutPaymentsReceivedInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionUpdateManyWithoutUserNestedInput
   credentialsCreated?: Prisma.ApplicationCredentialUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUpdateManyWithoutUpdatedByNestedInput
+  appSettingsUpdated?: Prisma.AppSettingUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutPaymentsReceivedInput = {
@@ -8673,6 +9861,8 @@ export type UserUncheckedUpdateWithoutPaymentsReceivedInput = {
   branchesDeactivated?: Prisma.BranchUncheckedUpdateManyWithoutDeactivatedByNestedInput
   filesUploaded?: Prisma.StoredFileUncheckedUpdateManyWithoutUploadedByNestedInput
   officeReportsCreated?: Prisma.OfficeDailyReportUncheckedUpdateManyWithoutCreatedByNestedInput
+  officeReportsEdited?: Prisma.OfficeDailyReportUncheckedUpdateManyWithoutEditedByNestedInput
+  officeIssuesResolved?: Prisma.OfficeIssueUncheckedUpdateManyWithoutResolvedByNestedInput
   leadAssignedTo?: Prisma.LeadAssignmentUncheckedUpdateManyWithoutAssignedToNestedInput
   leadAssignedBy?: Prisma.LeadAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
   registrations?: Prisma.RegistrationUncheckedUpdateManyWithoutRegisteredByNestedInput
@@ -8709,6 +9899,7 @@ export type UserUncheckedUpdateWithoutPaymentsReceivedInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionUncheckedUpdateManyWithoutUserNestedInput
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutUpdatedByNestedInput
+  appSettingsUpdated?: Prisma.AppSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserCreateWithoutRefundsProcessedInput = {
@@ -8730,6 +9921,8 @@ export type UserCreateWithoutRefundsProcessedInput = {
   branchesDeactivated?: Prisma.BranchCreateNestedManyWithoutDeactivatedByInput
   filesUploaded?: Prisma.StoredFileCreateNestedManyWithoutUploadedByInput
   officeReportsCreated?: Prisma.OfficeDailyReportCreateNestedManyWithoutCreatedByInput
+  officeReportsEdited?: Prisma.OfficeDailyReportCreateNestedManyWithoutEditedByInput
+  officeIssuesResolved?: Prisma.OfficeIssueCreateNestedManyWithoutResolvedByInput
   leadAssignedTo?: Prisma.LeadAssignmentCreateNestedManyWithoutAssignedToInput
   leadAssignedBy?: Prisma.LeadAssignmentCreateNestedManyWithoutAssignedByInput
   registrations?: Prisma.RegistrationCreateNestedManyWithoutRegisteredByInput
@@ -8766,6 +9959,7 @@ export type UserCreateWithoutRefundsProcessedInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionCreateNestedManyWithoutUserInput
   credentialsCreated?: Prisma.ApplicationCredentialCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialCreateNestedManyWithoutUpdatedByInput
+  appSettingsUpdated?: Prisma.AppSettingCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserUncheckedCreateWithoutRefundsProcessedInput = {
@@ -8787,6 +9981,8 @@ export type UserUncheckedCreateWithoutRefundsProcessedInput = {
   branchesDeactivated?: Prisma.BranchUncheckedCreateNestedManyWithoutDeactivatedByInput
   filesUploaded?: Prisma.StoredFileUncheckedCreateNestedManyWithoutUploadedByInput
   officeReportsCreated?: Prisma.OfficeDailyReportUncheckedCreateNestedManyWithoutCreatedByInput
+  officeReportsEdited?: Prisma.OfficeDailyReportUncheckedCreateNestedManyWithoutEditedByInput
+  officeIssuesResolved?: Prisma.OfficeIssueUncheckedCreateNestedManyWithoutResolvedByInput
   leadAssignedTo?: Prisma.LeadAssignmentUncheckedCreateNestedManyWithoutAssignedToInput
   leadAssignedBy?: Prisma.LeadAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
   registrations?: Prisma.RegistrationUncheckedCreateNestedManyWithoutRegisteredByInput
@@ -8823,6 +10019,7 @@ export type UserUncheckedCreateWithoutRefundsProcessedInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionUncheckedCreateNestedManyWithoutUserInput
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutUpdatedByInput
+  appSettingsUpdated?: Prisma.AppSettingUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserCreateOrConnectWithoutRefundsProcessedInput = {
@@ -8860,6 +10057,8 @@ export type UserUpdateWithoutRefundsProcessedInput = {
   branchesDeactivated?: Prisma.BranchUpdateManyWithoutDeactivatedByNestedInput
   filesUploaded?: Prisma.StoredFileUpdateManyWithoutUploadedByNestedInput
   officeReportsCreated?: Prisma.OfficeDailyReportUpdateManyWithoutCreatedByNestedInput
+  officeReportsEdited?: Prisma.OfficeDailyReportUpdateManyWithoutEditedByNestedInput
+  officeIssuesResolved?: Prisma.OfficeIssueUpdateManyWithoutResolvedByNestedInput
   leadAssignedTo?: Prisma.LeadAssignmentUpdateManyWithoutAssignedToNestedInput
   leadAssignedBy?: Prisma.LeadAssignmentUpdateManyWithoutAssignedByNestedInput
   registrations?: Prisma.RegistrationUpdateManyWithoutRegisteredByNestedInput
@@ -8896,6 +10095,7 @@ export type UserUpdateWithoutRefundsProcessedInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionUpdateManyWithoutUserNestedInput
   credentialsCreated?: Prisma.ApplicationCredentialUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUpdateManyWithoutUpdatedByNestedInput
+  appSettingsUpdated?: Prisma.AppSettingUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRefundsProcessedInput = {
@@ -8917,6 +10117,8 @@ export type UserUncheckedUpdateWithoutRefundsProcessedInput = {
   branchesDeactivated?: Prisma.BranchUncheckedUpdateManyWithoutDeactivatedByNestedInput
   filesUploaded?: Prisma.StoredFileUncheckedUpdateManyWithoutUploadedByNestedInput
   officeReportsCreated?: Prisma.OfficeDailyReportUncheckedUpdateManyWithoutCreatedByNestedInput
+  officeReportsEdited?: Prisma.OfficeDailyReportUncheckedUpdateManyWithoutEditedByNestedInput
+  officeIssuesResolved?: Prisma.OfficeIssueUncheckedUpdateManyWithoutResolvedByNestedInput
   leadAssignedTo?: Prisma.LeadAssignmentUncheckedUpdateManyWithoutAssignedToNestedInput
   leadAssignedBy?: Prisma.LeadAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
   registrations?: Prisma.RegistrationUncheckedUpdateManyWithoutRegisteredByNestedInput
@@ -8953,6 +10155,7 @@ export type UserUncheckedUpdateWithoutRefundsProcessedInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionUncheckedUpdateManyWithoutUserNestedInput
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutUpdatedByNestedInput
+  appSettingsUpdated?: Prisma.AppSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserCreateWithoutExpensesRecordedInput = {
@@ -8974,6 +10177,8 @@ export type UserCreateWithoutExpensesRecordedInput = {
   branchesDeactivated?: Prisma.BranchCreateNestedManyWithoutDeactivatedByInput
   filesUploaded?: Prisma.StoredFileCreateNestedManyWithoutUploadedByInput
   officeReportsCreated?: Prisma.OfficeDailyReportCreateNestedManyWithoutCreatedByInput
+  officeReportsEdited?: Prisma.OfficeDailyReportCreateNestedManyWithoutEditedByInput
+  officeIssuesResolved?: Prisma.OfficeIssueCreateNestedManyWithoutResolvedByInput
   leadAssignedTo?: Prisma.LeadAssignmentCreateNestedManyWithoutAssignedToInput
   leadAssignedBy?: Prisma.LeadAssignmentCreateNestedManyWithoutAssignedByInput
   registrations?: Prisma.RegistrationCreateNestedManyWithoutRegisteredByInput
@@ -9010,6 +10215,7 @@ export type UserCreateWithoutExpensesRecordedInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionCreateNestedManyWithoutUserInput
   credentialsCreated?: Prisma.ApplicationCredentialCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialCreateNestedManyWithoutUpdatedByInput
+  appSettingsUpdated?: Prisma.AppSettingCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserUncheckedCreateWithoutExpensesRecordedInput = {
@@ -9031,6 +10237,8 @@ export type UserUncheckedCreateWithoutExpensesRecordedInput = {
   branchesDeactivated?: Prisma.BranchUncheckedCreateNestedManyWithoutDeactivatedByInput
   filesUploaded?: Prisma.StoredFileUncheckedCreateNestedManyWithoutUploadedByInput
   officeReportsCreated?: Prisma.OfficeDailyReportUncheckedCreateNestedManyWithoutCreatedByInput
+  officeReportsEdited?: Prisma.OfficeDailyReportUncheckedCreateNestedManyWithoutEditedByInput
+  officeIssuesResolved?: Prisma.OfficeIssueUncheckedCreateNestedManyWithoutResolvedByInput
   leadAssignedTo?: Prisma.LeadAssignmentUncheckedCreateNestedManyWithoutAssignedToInput
   leadAssignedBy?: Prisma.LeadAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
   registrations?: Prisma.RegistrationUncheckedCreateNestedManyWithoutRegisteredByInput
@@ -9067,6 +10275,7 @@ export type UserUncheckedCreateWithoutExpensesRecordedInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionUncheckedCreateNestedManyWithoutUserInput
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutUpdatedByInput
+  appSettingsUpdated?: Prisma.AppSettingUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserCreateOrConnectWithoutExpensesRecordedInput = {
@@ -9093,6 +10302,8 @@ export type UserCreateWithoutExpensesVoidedInput = {
   branchesDeactivated?: Prisma.BranchCreateNestedManyWithoutDeactivatedByInput
   filesUploaded?: Prisma.StoredFileCreateNestedManyWithoutUploadedByInput
   officeReportsCreated?: Prisma.OfficeDailyReportCreateNestedManyWithoutCreatedByInput
+  officeReportsEdited?: Prisma.OfficeDailyReportCreateNestedManyWithoutEditedByInput
+  officeIssuesResolved?: Prisma.OfficeIssueCreateNestedManyWithoutResolvedByInput
   leadAssignedTo?: Prisma.LeadAssignmentCreateNestedManyWithoutAssignedToInput
   leadAssignedBy?: Prisma.LeadAssignmentCreateNestedManyWithoutAssignedByInput
   registrations?: Prisma.RegistrationCreateNestedManyWithoutRegisteredByInput
@@ -9129,6 +10340,7 @@ export type UserCreateWithoutExpensesVoidedInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionCreateNestedManyWithoutUserInput
   credentialsCreated?: Prisma.ApplicationCredentialCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialCreateNestedManyWithoutUpdatedByInput
+  appSettingsUpdated?: Prisma.AppSettingCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserUncheckedCreateWithoutExpensesVoidedInput = {
@@ -9150,6 +10362,8 @@ export type UserUncheckedCreateWithoutExpensesVoidedInput = {
   branchesDeactivated?: Prisma.BranchUncheckedCreateNestedManyWithoutDeactivatedByInput
   filesUploaded?: Prisma.StoredFileUncheckedCreateNestedManyWithoutUploadedByInput
   officeReportsCreated?: Prisma.OfficeDailyReportUncheckedCreateNestedManyWithoutCreatedByInput
+  officeReportsEdited?: Prisma.OfficeDailyReportUncheckedCreateNestedManyWithoutEditedByInput
+  officeIssuesResolved?: Prisma.OfficeIssueUncheckedCreateNestedManyWithoutResolvedByInput
   leadAssignedTo?: Prisma.LeadAssignmentUncheckedCreateNestedManyWithoutAssignedToInput
   leadAssignedBy?: Prisma.LeadAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
   registrations?: Prisma.RegistrationUncheckedCreateNestedManyWithoutRegisteredByInput
@@ -9186,6 +10400,7 @@ export type UserUncheckedCreateWithoutExpensesVoidedInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionUncheckedCreateNestedManyWithoutUserInput
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutUpdatedByInput
+  appSettingsUpdated?: Prisma.AppSettingUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserCreateOrConnectWithoutExpensesVoidedInput = {
@@ -9223,6 +10438,8 @@ export type UserUpdateWithoutExpensesRecordedInput = {
   branchesDeactivated?: Prisma.BranchUpdateManyWithoutDeactivatedByNestedInput
   filesUploaded?: Prisma.StoredFileUpdateManyWithoutUploadedByNestedInput
   officeReportsCreated?: Prisma.OfficeDailyReportUpdateManyWithoutCreatedByNestedInput
+  officeReportsEdited?: Prisma.OfficeDailyReportUpdateManyWithoutEditedByNestedInput
+  officeIssuesResolved?: Prisma.OfficeIssueUpdateManyWithoutResolvedByNestedInput
   leadAssignedTo?: Prisma.LeadAssignmentUpdateManyWithoutAssignedToNestedInput
   leadAssignedBy?: Prisma.LeadAssignmentUpdateManyWithoutAssignedByNestedInput
   registrations?: Prisma.RegistrationUpdateManyWithoutRegisteredByNestedInput
@@ -9259,6 +10476,7 @@ export type UserUpdateWithoutExpensesRecordedInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionUpdateManyWithoutUserNestedInput
   credentialsCreated?: Prisma.ApplicationCredentialUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUpdateManyWithoutUpdatedByNestedInput
+  appSettingsUpdated?: Prisma.AppSettingUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutExpensesRecordedInput = {
@@ -9280,6 +10498,8 @@ export type UserUncheckedUpdateWithoutExpensesRecordedInput = {
   branchesDeactivated?: Prisma.BranchUncheckedUpdateManyWithoutDeactivatedByNestedInput
   filesUploaded?: Prisma.StoredFileUncheckedUpdateManyWithoutUploadedByNestedInput
   officeReportsCreated?: Prisma.OfficeDailyReportUncheckedUpdateManyWithoutCreatedByNestedInput
+  officeReportsEdited?: Prisma.OfficeDailyReportUncheckedUpdateManyWithoutEditedByNestedInput
+  officeIssuesResolved?: Prisma.OfficeIssueUncheckedUpdateManyWithoutResolvedByNestedInput
   leadAssignedTo?: Prisma.LeadAssignmentUncheckedUpdateManyWithoutAssignedToNestedInput
   leadAssignedBy?: Prisma.LeadAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
   registrations?: Prisma.RegistrationUncheckedUpdateManyWithoutRegisteredByNestedInput
@@ -9316,6 +10536,7 @@ export type UserUncheckedUpdateWithoutExpensesRecordedInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionUncheckedUpdateManyWithoutUserNestedInput
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutUpdatedByNestedInput
+  appSettingsUpdated?: Prisma.AppSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUpsertWithoutExpensesVoidedInput = {
@@ -9348,6 +10569,8 @@ export type UserUpdateWithoutExpensesVoidedInput = {
   branchesDeactivated?: Prisma.BranchUpdateManyWithoutDeactivatedByNestedInput
   filesUploaded?: Prisma.StoredFileUpdateManyWithoutUploadedByNestedInput
   officeReportsCreated?: Prisma.OfficeDailyReportUpdateManyWithoutCreatedByNestedInput
+  officeReportsEdited?: Prisma.OfficeDailyReportUpdateManyWithoutEditedByNestedInput
+  officeIssuesResolved?: Prisma.OfficeIssueUpdateManyWithoutResolvedByNestedInput
   leadAssignedTo?: Prisma.LeadAssignmentUpdateManyWithoutAssignedToNestedInput
   leadAssignedBy?: Prisma.LeadAssignmentUpdateManyWithoutAssignedByNestedInput
   registrations?: Prisma.RegistrationUpdateManyWithoutRegisteredByNestedInput
@@ -9384,6 +10607,7 @@ export type UserUpdateWithoutExpensesVoidedInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionUpdateManyWithoutUserNestedInput
   credentialsCreated?: Prisma.ApplicationCredentialUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUpdateManyWithoutUpdatedByNestedInput
+  appSettingsUpdated?: Prisma.AppSettingUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutExpensesVoidedInput = {
@@ -9405,6 +10629,8 @@ export type UserUncheckedUpdateWithoutExpensesVoidedInput = {
   branchesDeactivated?: Prisma.BranchUncheckedUpdateManyWithoutDeactivatedByNestedInput
   filesUploaded?: Prisma.StoredFileUncheckedUpdateManyWithoutUploadedByNestedInput
   officeReportsCreated?: Prisma.OfficeDailyReportUncheckedUpdateManyWithoutCreatedByNestedInput
+  officeReportsEdited?: Prisma.OfficeDailyReportUncheckedUpdateManyWithoutEditedByNestedInput
+  officeIssuesResolved?: Prisma.OfficeIssueUncheckedUpdateManyWithoutResolvedByNestedInput
   leadAssignedTo?: Prisma.LeadAssignmentUncheckedUpdateManyWithoutAssignedToNestedInput
   leadAssignedBy?: Prisma.LeadAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
   registrations?: Prisma.RegistrationUncheckedUpdateManyWithoutRegisteredByNestedInput
@@ -9441,6 +10667,7 @@ export type UserUncheckedUpdateWithoutExpensesVoidedInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionUncheckedUpdateManyWithoutUserNestedInput
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutUpdatedByNestedInput
+  appSettingsUpdated?: Prisma.AppSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserCreateWithoutFinancialEntriesRecordedInput = {
@@ -9462,6 +10689,8 @@ export type UserCreateWithoutFinancialEntriesRecordedInput = {
   branchesDeactivated?: Prisma.BranchCreateNestedManyWithoutDeactivatedByInput
   filesUploaded?: Prisma.StoredFileCreateNestedManyWithoutUploadedByInput
   officeReportsCreated?: Prisma.OfficeDailyReportCreateNestedManyWithoutCreatedByInput
+  officeReportsEdited?: Prisma.OfficeDailyReportCreateNestedManyWithoutEditedByInput
+  officeIssuesResolved?: Prisma.OfficeIssueCreateNestedManyWithoutResolvedByInput
   leadAssignedTo?: Prisma.LeadAssignmentCreateNestedManyWithoutAssignedToInput
   leadAssignedBy?: Prisma.LeadAssignmentCreateNestedManyWithoutAssignedByInput
   registrations?: Prisma.RegistrationCreateNestedManyWithoutRegisteredByInput
@@ -9498,6 +10727,7 @@ export type UserCreateWithoutFinancialEntriesRecordedInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionCreateNestedManyWithoutUserInput
   credentialsCreated?: Prisma.ApplicationCredentialCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialCreateNestedManyWithoutUpdatedByInput
+  appSettingsUpdated?: Prisma.AppSettingCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserUncheckedCreateWithoutFinancialEntriesRecordedInput = {
@@ -9519,6 +10749,8 @@ export type UserUncheckedCreateWithoutFinancialEntriesRecordedInput = {
   branchesDeactivated?: Prisma.BranchUncheckedCreateNestedManyWithoutDeactivatedByInput
   filesUploaded?: Prisma.StoredFileUncheckedCreateNestedManyWithoutUploadedByInput
   officeReportsCreated?: Prisma.OfficeDailyReportUncheckedCreateNestedManyWithoutCreatedByInput
+  officeReportsEdited?: Prisma.OfficeDailyReportUncheckedCreateNestedManyWithoutEditedByInput
+  officeIssuesResolved?: Prisma.OfficeIssueUncheckedCreateNestedManyWithoutResolvedByInput
   leadAssignedTo?: Prisma.LeadAssignmentUncheckedCreateNestedManyWithoutAssignedToInput
   leadAssignedBy?: Prisma.LeadAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
   registrations?: Prisma.RegistrationUncheckedCreateNestedManyWithoutRegisteredByInput
@@ -9555,6 +10787,7 @@ export type UserUncheckedCreateWithoutFinancialEntriesRecordedInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionUncheckedCreateNestedManyWithoutUserInput
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutUpdatedByInput
+  appSettingsUpdated?: Prisma.AppSettingUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserCreateOrConnectWithoutFinancialEntriesRecordedInput = {
@@ -9581,6 +10814,8 @@ export type UserCreateWithoutFinancialEntriesVoidedInput = {
   branchesDeactivated?: Prisma.BranchCreateNestedManyWithoutDeactivatedByInput
   filesUploaded?: Prisma.StoredFileCreateNestedManyWithoutUploadedByInput
   officeReportsCreated?: Prisma.OfficeDailyReportCreateNestedManyWithoutCreatedByInput
+  officeReportsEdited?: Prisma.OfficeDailyReportCreateNestedManyWithoutEditedByInput
+  officeIssuesResolved?: Prisma.OfficeIssueCreateNestedManyWithoutResolvedByInput
   leadAssignedTo?: Prisma.LeadAssignmentCreateNestedManyWithoutAssignedToInput
   leadAssignedBy?: Prisma.LeadAssignmentCreateNestedManyWithoutAssignedByInput
   registrations?: Prisma.RegistrationCreateNestedManyWithoutRegisteredByInput
@@ -9617,6 +10852,7 @@ export type UserCreateWithoutFinancialEntriesVoidedInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionCreateNestedManyWithoutUserInput
   credentialsCreated?: Prisma.ApplicationCredentialCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialCreateNestedManyWithoutUpdatedByInput
+  appSettingsUpdated?: Prisma.AppSettingCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserUncheckedCreateWithoutFinancialEntriesVoidedInput = {
@@ -9638,6 +10874,8 @@ export type UserUncheckedCreateWithoutFinancialEntriesVoidedInput = {
   branchesDeactivated?: Prisma.BranchUncheckedCreateNestedManyWithoutDeactivatedByInput
   filesUploaded?: Prisma.StoredFileUncheckedCreateNestedManyWithoutUploadedByInput
   officeReportsCreated?: Prisma.OfficeDailyReportUncheckedCreateNestedManyWithoutCreatedByInput
+  officeReportsEdited?: Prisma.OfficeDailyReportUncheckedCreateNestedManyWithoutEditedByInput
+  officeIssuesResolved?: Prisma.OfficeIssueUncheckedCreateNestedManyWithoutResolvedByInput
   leadAssignedTo?: Prisma.LeadAssignmentUncheckedCreateNestedManyWithoutAssignedToInput
   leadAssignedBy?: Prisma.LeadAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
   registrations?: Prisma.RegistrationUncheckedCreateNestedManyWithoutRegisteredByInput
@@ -9674,6 +10912,7 @@ export type UserUncheckedCreateWithoutFinancialEntriesVoidedInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionUncheckedCreateNestedManyWithoutUserInput
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutUpdatedByInput
+  appSettingsUpdated?: Prisma.AppSettingUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserCreateOrConnectWithoutFinancialEntriesVoidedInput = {
@@ -9711,6 +10950,8 @@ export type UserUpdateWithoutFinancialEntriesRecordedInput = {
   branchesDeactivated?: Prisma.BranchUpdateManyWithoutDeactivatedByNestedInput
   filesUploaded?: Prisma.StoredFileUpdateManyWithoutUploadedByNestedInput
   officeReportsCreated?: Prisma.OfficeDailyReportUpdateManyWithoutCreatedByNestedInput
+  officeReportsEdited?: Prisma.OfficeDailyReportUpdateManyWithoutEditedByNestedInput
+  officeIssuesResolved?: Prisma.OfficeIssueUpdateManyWithoutResolvedByNestedInput
   leadAssignedTo?: Prisma.LeadAssignmentUpdateManyWithoutAssignedToNestedInput
   leadAssignedBy?: Prisma.LeadAssignmentUpdateManyWithoutAssignedByNestedInput
   registrations?: Prisma.RegistrationUpdateManyWithoutRegisteredByNestedInput
@@ -9747,6 +10988,7 @@ export type UserUpdateWithoutFinancialEntriesRecordedInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionUpdateManyWithoutUserNestedInput
   credentialsCreated?: Prisma.ApplicationCredentialUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUpdateManyWithoutUpdatedByNestedInput
+  appSettingsUpdated?: Prisma.AppSettingUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutFinancialEntriesRecordedInput = {
@@ -9768,6 +11010,8 @@ export type UserUncheckedUpdateWithoutFinancialEntriesRecordedInput = {
   branchesDeactivated?: Prisma.BranchUncheckedUpdateManyWithoutDeactivatedByNestedInput
   filesUploaded?: Prisma.StoredFileUncheckedUpdateManyWithoutUploadedByNestedInput
   officeReportsCreated?: Prisma.OfficeDailyReportUncheckedUpdateManyWithoutCreatedByNestedInput
+  officeReportsEdited?: Prisma.OfficeDailyReportUncheckedUpdateManyWithoutEditedByNestedInput
+  officeIssuesResolved?: Prisma.OfficeIssueUncheckedUpdateManyWithoutResolvedByNestedInput
   leadAssignedTo?: Prisma.LeadAssignmentUncheckedUpdateManyWithoutAssignedToNestedInput
   leadAssignedBy?: Prisma.LeadAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
   registrations?: Prisma.RegistrationUncheckedUpdateManyWithoutRegisteredByNestedInput
@@ -9804,6 +11048,7 @@ export type UserUncheckedUpdateWithoutFinancialEntriesRecordedInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionUncheckedUpdateManyWithoutUserNestedInput
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutUpdatedByNestedInput
+  appSettingsUpdated?: Prisma.AppSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUpsertWithoutFinancialEntriesVoidedInput = {
@@ -9836,6 +11081,8 @@ export type UserUpdateWithoutFinancialEntriesVoidedInput = {
   branchesDeactivated?: Prisma.BranchUpdateManyWithoutDeactivatedByNestedInput
   filesUploaded?: Prisma.StoredFileUpdateManyWithoutUploadedByNestedInput
   officeReportsCreated?: Prisma.OfficeDailyReportUpdateManyWithoutCreatedByNestedInput
+  officeReportsEdited?: Prisma.OfficeDailyReportUpdateManyWithoutEditedByNestedInput
+  officeIssuesResolved?: Prisma.OfficeIssueUpdateManyWithoutResolvedByNestedInput
   leadAssignedTo?: Prisma.LeadAssignmentUpdateManyWithoutAssignedToNestedInput
   leadAssignedBy?: Prisma.LeadAssignmentUpdateManyWithoutAssignedByNestedInput
   registrations?: Prisma.RegistrationUpdateManyWithoutRegisteredByNestedInput
@@ -9872,6 +11119,7 @@ export type UserUpdateWithoutFinancialEntriesVoidedInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionUpdateManyWithoutUserNestedInput
   credentialsCreated?: Prisma.ApplicationCredentialUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUpdateManyWithoutUpdatedByNestedInput
+  appSettingsUpdated?: Prisma.AppSettingUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutFinancialEntriesVoidedInput = {
@@ -9893,6 +11141,8 @@ export type UserUncheckedUpdateWithoutFinancialEntriesVoidedInput = {
   branchesDeactivated?: Prisma.BranchUncheckedUpdateManyWithoutDeactivatedByNestedInput
   filesUploaded?: Prisma.StoredFileUncheckedUpdateManyWithoutUploadedByNestedInput
   officeReportsCreated?: Prisma.OfficeDailyReportUncheckedUpdateManyWithoutCreatedByNestedInput
+  officeReportsEdited?: Prisma.OfficeDailyReportUncheckedUpdateManyWithoutEditedByNestedInput
+  officeIssuesResolved?: Prisma.OfficeIssueUncheckedUpdateManyWithoutResolvedByNestedInput
   leadAssignedTo?: Prisma.LeadAssignmentUncheckedUpdateManyWithoutAssignedToNestedInput
   leadAssignedBy?: Prisma.LeadAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
   registrations?: Prisma.RegistrationUncheckedUpdateManyWithoutRegisteredByNestedInput
@@ -9929,6 +11179,7 @@ export type UserUncheckedUpdateWithoutFinancialEntriesVoidedInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionUncheckedUpdateManyWithoutUserNestedInput
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutUpdatedByNestedInput
+  appSettingsUpdated?: Prisma.AppSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserCreateWithoutPostVisaTasksCompletedInput = {
@@ -9950,6 +11201,8 @@ export type UserCreateWithoutPostVisaTasksCompletedInput = {
   branchesDeactivated?: Prisma.BranchCreateNestedManyWithoutDeactivatedByInput
   filesUploaded?: Prisma.StoredFileCreateNestedManyWithoutUploadedByInput
   officeReportsCreated?: Prisma.OfficeDailyReportCreateNestedManyWithoutCreatedByInput
+  officeReportsEdited?: Prisma.OfficeDailyReportCreateNestedManyWithoutEditedByInput
+  officeIssuesResolved?: Prisma.OfficeIssueCreateNestedManyWithoutResolvedByInput
   leadAssignedTo?: Prisma.LeadAssignmentCreateNestedManyWithoutAssignedToInput
   leadAssignedBy?: Prisma.LeadAssignmentCreateNestedManyWithoutAssignedByInput
   registrations?: Prisma.RegistrationCreateNestedManyWithoutRegisteredByInput
@@ -9986,6 +11239,7 @@ export type UserCreateWithoutPostVisaTasksCompletedInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionCreateNestedManyWithoutUserInput
   credentialsCreated?: Prisma.ApplicationCredentialCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialCreateNestedManyWithoutUpdatedByInput
+  appSettingsUpdated?: Prisma.AppSettingCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserUncheckedCreateWithoutPostVisaTasksCompletedInput = {
@@ -10007,6 +11261,8 @@ export type UserUncheckedCreateWithoutPostVisaTasksCompletedInput = {
   branchesDeactivated?: Prisma.BranchUncheckedCreateNestedManyWithoutDeactivatedByInput
   filesUploaded?: Prisma.StoredFileUncheckedCreateNestedManyWithoutUploadedByInput
   officeReportsCreated?: Prisma.OfficeDailyReportUncheckedCreateNestedManyWithoutCreatedByInput
+  officeReportsEdited?: Prisma.OfficeDailyReportUncheckedCreateNestedManyWithoutEditedByInput
+  officeIssuesResolved?: Prisma.OfficeIssueUncheckedCreateNestedManyWithoutResolvedByInput
   leadAssignedTo?: Prisma.LeadAssignmentUncheckedCreateNestedManyWithoutAssignedToInput
   leadAssignedBy?: Prisma.LeadAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
   registrations?: Prisma.RegistrationUncheckedCreateNestedManyWithoutRegisteredByInput
@@ -10043,6 +11299,7 @@ export type UserUncheckedCreateWithoutPostVisaTasksCompletedInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionUncheckedCreateNestedManyWithoutUserInput
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutUpdatedByInput
+  appSettingsUpdated?: Prisma.AppSettingUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserCreateOrConnectWithoutPostVisaTasksCompletedInput = {
@@ -10080,6 +11337,8 @@ export type UserUpdateWithoutPostVisaTasksCompletedInput = {
   branchesDeactivated?: Prisma.BranchUpdateManyWithoutDeactivatedByNestedInput
   filesUploaded?: Prisma.StoredFileUpdateManyWithoutUploadedByNestedInput
   officeReportsCreated?: Prisma.OfficeDailyReportUpdateManyWithoutCreatedByNestedInput
+  officeReportsEdited?: Prisma.OfficeDailyReportUpdateManyWithoutEditedByNestedInput
+  officeIssuesResolved?: Prisma.OfficeIssueUpdateManyWithoutResolvedByNestedInput
   leadAssignedTo?: Prisma.LeadAssignmentUpdateManyWithoutAssignedToNestedInput
   leadAssignedBy?: Prisma.LeadAssignmentUpdateManyWithoutAssignedByNestedInput
   registrations?: Prisma.RegistrationUpdateManyWithoutRegisteredByNestedInput
@@ -10116,6 +11375,7 @@ export type UserUpdateWithoutPostVisaTasksCompletedInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionUpdateManyWithoutUserNestedInput
   credentialsCreated?: Prisma.ApplicationCredentialUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUpdateManyWithoutUpdatedByNestedInput
+  appSettingsUpdated?: Prisma.AppSettingUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutPostVisaTasksCompletedInput = {
@@ -10137,6 +11397,8 @@ export type UserUncheckedUpdateWithoutPostVisaTasksCompletedInput = {
   branchesDeactivated?: Prisma.BranchUncheckedUpdateManyWithoutDeactivatedByNestedInput
   filesUploaded?: Prisma.StoredFileUncheckedUpdateManyWithoutUploadedByNestedInput
   officeReportsCreated?: Prisma.OfficeDailyReportUncheckedUpdateManyWithoutCreatedByNestedInput
+  officeReportsEdited?: Prisma.OfficeDailyReportUncheckedUpdateManyWithoutEditedByNestedInput
+  officeIssuesResolved?: Prisma.OfficeIssueUncheckedUpdateManyWithoutResolvedByNestedInput
   leadAssignedTo?: Prisma.LeadAssignmentUncheckedUpdateManyWithoutAssignedToNestedInput
   leadAssignedBy?: Prisma.LeadAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
   registrations?: Prisma.RegistrationUncheckedUpdateManyWithoutRegisteredByNestedInput
@@ -10173,6 +11435,7 @@ export type UserUncheckedUpdateWithoutPostVisaTasksCompletedInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionUncheckedUpdateManyWithoutUserNestedInput
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutUpdatedByNestedInput
+  appSettingsUpdated?: Prisma.AppSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserCreateWithoutConversationsAssignedInput = {
@@ -10194,6 +11457,8 @@ export type UserCreateWithoutConversationsAssignedInput = {
   branchesDeactivated?: Prisma.BranchCreateNestedManyWithoutDeactivatedByInput
   filesUploaded?: Prisma.StoredFileCreateNestedManyWithoutUploadedByInput
   officeReportsCreated?: Prisma.OfficeDailyReportCreateNestedManyWithoutCreatedByInput
+  officeReportsEdited?: Prisma.OfficeDailyReportCreateNestedManyWithoutEditedByInput
+  officeIssuesResolved?: Prisma.OfficeIssueCreateNestedManyWithoutResolvedByInput
   leadAssignedTo?: Prisma.LeadAssignmentCreateNestedManyWithoutAssignedToInput
   leadAssignedBy?: Prisma.LeadAssignmentCreateNestedManyWithoutAssignedByInput
   registrations?: Prisma.RegistrationCreateNestedManyWithoutRegisteredByInput
@@ -10230,6 +11495,7 @@ export type UserCreateWithoutConversationsAssignedInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionCreateNestedManyWithoutUserInput
   credentialsCreated?: Prisma.ApplicationCredentialCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialCreateNestedManyWithoutUpdatedByInput
+  appSettingsUpdated?: Prisma.AppSettingCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserUncheckedCreateWithoutConversationsAssignedInput = {
@@ -10251,6 +11517,8 @@ export type UserUncheckedCreateWithoutConversationsAssignedInput = {
   branchesDeactivated?: Prisma.BranchUncheckedCreateNestedManyWithoutDeactivatedByInput
   filesUploaded?: Prisma.StoredFileUncheckedCreateNestedManyWithoutUploadedByInput
   officeReportsCreated?: Prisma.OfficeDailyReportUncheckedCreateNestedManyWithoutCreatedByInput
+  officeReportsEdited?: Prisma.OfficeDailyReportUncheckedCreateNestedManyWithoutEditedByInput
+  officeIssuesResolved?: Prisma.OfficeIssueUncheckedCreateNestedManyWithoutResolvedByInput
   leadAssignedTo?: Prisma.LeadAssignmentUncheckedCreateNestedManyWithoutAssignedToInput
   leadAssignedBy?: Prisma.LeadAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
   registrations?: Prisma.RegistrationUncheckedCreateNestedManyWithoutRegisteredByInput
@@ -10287,6 +11555,7 @@ export type UserUncheckedCreateWithoutConversationsAssignedInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionUncheckedCreateNestedManyWithoutUserInput
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutUpdatedByInput
+  appSettingsUpdated?: Prisma.AppSettingUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserCreateOrConnectWithoutConversationsAssignedInput = {
@@ -10313,6 +11582,8 @@ export type UserCreateWithoutConversationsClosedInput = {
   branchesDeactivated?: Prisma.BranchCreateNestedManyWithoutDeactivatedByInput
   filesUploaded?: Prisma.StoredFileCreateNestedManyWithoutUploadedByInput
   officeReportsCreated?: Prisma.OfficeDailyReportCreateNestedManyWithoutCreatedByInput
+  officeReportsEdited?: Prisma.OfficeDailyReportCreateNestedManyWithoutEditedByInput
+  officeIssuesResolved?: Prisma.OfficeIssueCreateNestedManyWithoutResolvedByInput
   leadAssignedTo?: Prisma.LeadAssignmentCreateNestedManyWithoutAssignedToInput
   leadAssignedBy?: Prisma.LeadAssignmentCreateNestedManyWithoutAssignedByInput
   registrations?: Prisma.RegistrationCreateNestedManyWithoutRegisteredByInput
@@ -10349,6 +11620,7 @@ export type UserCreateWithoutConversationsClosedInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionCreateNestedManyWithoutUserInput
   credentialsCreated?: Prisma.ApplicationCredentialCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialCreateNestedManyWithoutUpdatedByInput
+  appSettingsUpdated?: Prisma.AppSettingCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserUncheckedCreateWithoutConversationsClosedInput = {
@@ -10370,6 +11642,8 @@ export type UserUncheckedCreateWithoutConversationsClosedInput = {
   branchesDeactivated?: Prisma.BranchUncheckedCreateNestedManyWithoutDeactivatedByInput
   filesUploaded?: Prisma.StoredFileUncheckedCreateNestedManyWithoutUploadedByInput
   officeReportsCreated?: Prisma.OfficeDailyReportUncheckedCreateNestedManyWithoutCreatedByInput
+  officeReportsEdited?: Prisma.OfficeDailyReportUncheckedCreateNestedManyWithoutEditedByInput
+  officeIssuesResolved?: Prisma.OfficeIssueUncheckedCreateNestedManyWithoutResolvedByInput
   leadAssignedTo?: Prisma.LeadAssignmentUncheckedCreateNestedManyWithoutAssignedToInput
   leadAssignedBy?: Prisma.LeadAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
   registrations?: Prisma.RegistrationUncheckedCreateNestedManyWithoutRegisteredByInput
@@ -10406,6 +11680,7 @@ export type UserUncheckedCreateWithoutConversationsClosedInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionUncheckedCreateNestedManyWithoutUserInput
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutUpdatedByInput
+  appSettingsUpdated?: Prisma.AppSettingUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserCreateOrConnectWithoutConversationsClosedInput = {
@@ -10443,6 +11718,8 @@ export type UserUpdateWithoutConversationsAssignedInput = {
   branchesDeactivated?: Prisma.BranchUpdateManyWithoutDeactivatedByNestedInput
   filesUploaded?: Prisma.StoredFileUpdateManyWithoutUploadedByNestedInput
   officeReportsCreated?: Prisma.OfficeDailyReportUpdateManyWithoutCreatedByNestedInput
+  officeReportsEdited?: Prisma.OfficeDailyReportUpdateManyWithoutEditedByNestedInput
+  officeIssuesResolved?: Prisma.OfficeIssueUpdateManyWithoutResolvedByNestedInput
   leadAssignedTo?: Prisma.LeadAssignmentUpdateManyWithoutAssignedToNestedInput
   leadAssignedBy?: Prisma.LeadAssignmentUpdateManyWithoutAssignedByNestedInput
   registrations?: Prisma.RegistrationUpdateManyWithoutRegisteredByNestedInput
@@ -10479,6 +11756,7 @@ export type UserUpdateWithoutConversationsAssignedInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionUpdateManyWithoutUserNestedInput
   credentialsCreated?: Prisma.ApplicationCredentialUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUpdateManyWithoutUpdatedByNestedInput
+  appSettingsUpdated?: Prisma.AppSettingUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutConversationsAssignedInput = {
@@ -10500,6 +11778,8 @@ export type UserUncheckedUpdateWithoutConversationsAssignedInput = {
   branchesDeactivated?: Prisma.BranchUncheckedUpdateManyWithoutDeactivatedByNestedInput
   filesUploaded?: Prisma.StoredFileUncheckedUpdateManyWithoutUploadedByNestedInput
   officeReportsCreated?: Prisma.OfficeDailyReportUncheckedUpdateManyWithoutCreatedByNestedInput
+  officeReportsEdited?: Prisma.OfficeDailyReportUncheckedUpdateManyWithoutEditedByNestedInput
+  officeIssuesResolved?: Prisma.OfficeIssueUncheckedUpdateManyWithoutResolvedByNestedInput
   leadAssignedTo?: Prisma.LeadAssignmentUncheckedUpdateManyWithoutAssignedToNestedInput
   leadAssignedBy?: Prisma.LeadAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
   registrations?: Prisma.RegistrationUncheckedUpdateManyWithoutRegisteredByNestedInput
@@ -10536,6 +11816,7 @@ export type UserUncheckedUpdateWithoutConversationsAssignedInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionUncheckedUpdateManyWithoutUserNestedInput
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutUpdatedByNestedInput
+  appSettingsUpdated?: Prisma.AppSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUpsertWithoutConversationsClosedInput = {
@@ -10568,6 +11849,8 @@ export type UserUpdateWithoutConversationsClosedInput = {
   branchesDeactivated?: Prisma.BranchUpdateManyWithoutDeactivatedByNestedInput
   filesUploaded?: Prisma.StoredFileUpdateManyWithoutUploadedByNestedInput
   officeReportsCreated?: Prisma.OfficeDailyReportUpdateManyWithoutCreatedByNestedInput
+  officeReportsEdited?: Prisma.OfficeDailyReportUpdateManyWithoutEditedByNestedInput
+  officeIssuesResolved?: Prisma.OfficeIssueUpdateManyWithoutResolvedByNestedInput
   leadAssignedTo?: Prisma.LeadAssignmentUpdateManyWithoutAssignedToNestedInput
   leadAssignedBy?: Prisma.LeadAssignmentUpdateManyWithoutAssignedByNestedInput
   registrations?: Prisma.RegistrationUpdateManyWithoutRegisteredByNestedInput
@@ -10604,6 +11887,7 @@ export type UserUpdateWithoutConversationsClosedInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionUpdateManyWithoutUserNestedInput
   credentialsCreated?: Prisma.ApplicationCredentialUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUpdateManyWithoutUpdatedByNestedInput
+  appSettingsUpdated?: Prisma.AppSettingUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutConversationsClosedInput = {
@@ -10625,6 +11909,8 @@ export type UserUncheckedUpdateWithoutConversationsClosedInput = {
   branchesDeactivated?: Prisma.BranchUncheckedUpdateManyWithoutDeactivatedByNestedInput
   filesUploaded?: Prisma.StoredFileUncheckedUpdateManyWithoutUploadedByNestedInput
   officeReportsCreated?: Prisma.OfficeDailyReportUncheckedUpdateManyWithoutCreatedByNestedInput
+  officeReportsEdited?: Prisma.OfficeDailyReportUncheckedUpdateManyWithoutEditedByNestedInput
+  officeIssuesResolved?: Prisma.OfficeIssueUncheckedUpdateManyWithoutResolvedByNestedInput
   leadAssignedTo?: Prisma.LeadAssignmentUncheckedUpdateManyWithoutAssignedToNestedInput
   leadAssignedBy?: Prisma.LeadAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
   registrations?: Prisma.RegistrationUncheckedUpdateManyWithoutRegisteredByNestedInput
@@ -10661,6 +11947,7 @@ export type UserUncheckedUpdateWithoutConversationsClosedInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionUncheckedUpdateManyWithoutUserNestedInput
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutUpdatedByNestedInput
+  appSettingsUpdated?: Prisma.AppSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserCreateWithoutConversationMessagesSentInput = {
@@ -10682,6 +11969,8 @@ export type UserCreateWithoutConversationMessagesSentInput = {
   branchesDeactivated?: Prisma.BranchCreateNestedManyWithoutDeactivatedByInput
   filesUploaded?: Prisma.StoredFileCreateNestedManyWithoutUploadedByInput
   officeReportsCreated?: Prisma.OfficeDailyReportCreateNestedManyWithoutCreatedByInput
+  officeReportsEdited?: Prisma.OfficeDailyReportCreateNestedManyWithoutEditedByInput
+  officeIssuesResolved?: Prisma.OfficeIssueCreateNestedManyWithoutResolvedByInput
   leadAssignedTo?: Prisma.LeadAssignmentCreateNestedManyWithoutAssignedToInput
   leadAssignedBy?: Prisma.LeadAssignmentCreateNestedManyWithoutAssignedByInput
   registrations?: Prisma.RegistrationCreateNestedManyWithoutRegisteredByInput
@@ -10718,6 +12007,7 @@ export type UserCreateWithoutConversationMessagesSentInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionCreateNestedManyWithoutUserInput
   credentialsCreated?: Prisma.ApplicationCredentialCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialCreateNestedManyWithoutUpdatedByInput
+  appSettingsUpdated?: Prisma.AppSettingCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserUncheckedCreateWithoutConversationMessagesSentInput = {
@@ -10739,6 +12029,8 @@ export type UserUncheckedCreateWithoutConversationMessagesSentInput = {
   branchesDeactivated?: Prisma.BranchUncheckedCreateNestedManyWithoutDeactivatedByInput
   filesUploaded?: Prisma.StoredFileUncheckedCreateNestedManyWithoutUploadedByInput
   officeReportsCreated?: Prisma.OfficeDailyReportUncheckedCreateNestedManyWithoutCreatedByInput
+  officeReportsEdited?: Prisma.OfficeDailyReportUncheckedCreateNestedManyWithoutEditedByInput
+  officeIssuesResolved?: Prisma.OfficeIssueUncheckedCreateNestedManyWithoutResolvedByInput
   leadAssignedTo?: Prisma.LeadAssignmentUncheckedCreateNestedManyWithoutAssignedToInput
   leadAssignedBy?: Prisma.LeadAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
   registrations?: Prisma.RegistrationUncheckedCreateNestedManyWithoutRegisteredByInput
@@ -10775,6 +12067,7 @@ export type UserUncheckedCreateWithoutConversationMessagesSentInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionUncheckedCreateNestedManyWithoutUserInput
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutUpdatedByInput
+  appSettingsUpdated?: Prisma.AppSettingUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserCreateOrConnectWithoutConversationMessagesSentInput = {
@@ -10812,6 +12105,8 @@ export type UserUpdateWithoutConversationMessagesSentInput = {
   branchesDeactivated?: Prisma.BranchUpdateManyWithoutDeactivatedByNestedInput
   filesUploaded?: Prisma.StoredFileUpdateManyWithoutUploadedByNestedInput
   officeReportsCreated?: Prisma.OfficeDailyReportUpdateManyWithoutCreatedByNestedInput
+  officeReportsEdited?: Prisma.OfficeDailyReportUpdateManyWithoutEditedByNestedInput
+  officeIssuesResolved?: Prisma.OfficeIssueUpdateManyWithoutResolvedByNestedInput
   leadAssignedTo?: Prisma.LeadAssignmentUpdateManyWithoutAssignedToNestedInput
   leadAssignedBy?: Prisma.LeadAssignmentUpdateManyWithoutAssignedByNestedInput
   registrations?: Prisma.RegistrationUpdateManyWithoutRegisteredByNestedInput
@@ -10848,6 +12143,7 @@ export type UserUpdateWithoutConversationMessagesSentInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionUpdateManyWithoutUserNestedInput
   credentialsCreated?: Prisma.ApplicationCredentialUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUpdateManyWithoutUpdatedByNestedInput
+  appSettingsUpdated?: Prisma.AppSettingUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutConversationMessagesSentInput = {
@@ -10869,6 +12165,8 @@ export type UserUncheckedUpdateWithoutConversationMessagesSentInput = {
   branchesDeactivated?: Prisma.BranchUncheckedUpdateManyWithoutDeactivatedByNestedInput
   filesUploaded?: Prisma.StoredFileUncheckedUpdateManyWithoutUploadedByNestedInput
   officeReportsCreated?: Prisma.OfficeDailyReportUncheckedUpdateManyWithoutCreatedByNestedInput
+  officeReportsEdited?: Prisma.OfficeDailyReportUncheckedUpdateManyWithoutEditedByNestedInput
+  officeIssuesResolved?: Prisma.OfficeIssueUncheckedUpdateManyWithoutResolvedByNestedInput
   leadAssignedTo?: Prisma.LeadAssignmentUncheckedUpdateManyWithoutAssignedToNestedInput
   leadAssignedBy?: Prisma.LeadAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
   registrations?: Prisma.RegistrationUncheckedUpdateManyWithoutRegisteredByNestedInput
@@ -10905,6 +12203,7 @@ export type UserUncheckedUpdateWithoutConversationMessagesSentInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionUncheckedUpdateManyWithoutUserNestedInput
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutUpdatedByNestedInput
+  appSettingsUpdated?: Prisma.AppSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserCreateWithoutTeachingEnrollmentsInput = {
@@ -10926,6 +12225,8 @@ export type UserCreateWithoutTeachingEnrollmentsInput = {
   branchesDeactivated?: Prisma.BranchCreateNestedManyWithoutDeactivatedByInput
   filesUploaded?: Prisma.StoredFileCreateNestedManyWithoutUploadedByInput
   officeReportsCreated?: Prisma.OfficeDailyReportCreateNestedManyWithoutCreatedByInput
+  officeReportsEdited?: Prisma.OfficeDailyReportCreateNestedManyWithoutEditedByInput
+  officeIssuesResolved?: Prisma.OfficeIssueCreateNestedManyWithoutResolvedByInput
   leadAssignedTo?: Prisma.LeadAssignmentCreateNestedManyWithoutAssignedToInput
   leadAssignedBy?: Prisma.LeadAssignmentCreateNestedManyWithoutAssignedByInput
   registrations?: Prisma.RegistrationCreateNestedManyWithoutRegisteredByInput
@@ -10962,6 +12263,7 @@ export type UserCreateWithoutTeachingEnrollmentsInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionCreateNestedManyWithoutUserInput
   credentialsCreated?: Prisma.ApplicationCredentialCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialCreateNestedManyWithoutUpdatedByInput
+  appSettingsUpdated?: Prisma.AppSettingCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserUncheckedCreateWithoutTeachingEnrollmentsInput = {
@@ -10983,6 +12285,8 @@ export type UserUncheckedCreateWithoutTeachingEnrollmentsInput = {
   branchesDeactivated?: Prisma.BranchUncheckedCreateNestedManyWithoutDeactivatedByInput
   filesUploaded?: Prisma.StoredFileUncheckedCreateNestedManyWithoutUploadedByInput
   officeReportsCreated?: Prisma.OfficeDailyReportUncheckedCreateNestedManyWithoutCreatedByInput
+  officeReportsEdited?: Prisma.OfficeDailyReportUncheckedCreateNestedManyWithoutEditedByInput
+  officeIssuesResolved?: Prisma.OfficeIssueUncheckedCreateNestedManyWithoutResolvedByInput
   leadAssignedTo?: Prisma.LeadAssignmentUncheckedCreateNestedManyWithoutAssignedToInput
   leadAssignedBy?: Prisma.LeadAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
   registrations?: Prisma.RegistrationUncheckedCreateNestedManyWithoutRegisteredByInput
@@ -11019,6 +12323,7 @@ export type UserUncheckedCreateWithoutTeachingEnrollmentsInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionUncheckedCreateNestedManyWithoutUserInput
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutUpdatedByInput
+  appSettingsUpdated?: Prisma.AppSettingUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserCreateOrConnectWithoutTeachingEnrollmentsInput = {
@@ -11045,6 +12350,8 @@ export type UserCreateWithoutTeachingExamBookingsInput = {
   branchesDeactivated?: Prisma.BranchCreateNestedManyWithoutDeactivatedByInput
   filesUploaded?: Prisma.StoredFileCreateNestedManyWithoutUploadedByInput
   officeReportsCreated?: Prisma.OfficeDailyReportCreateNestedManyWithoutCreatedByInput
+  officeReportsEdited?: Prisma.OfficeDailyReportCreateNestedManyWithoutEditedByInput
+  officeIssuesResolved?: Prisma.OfficeIssueCreateNestedManyWithoutResolvedByInput
   leadAssignedTo?: Prisma.LeadAssignmentCreateNestedManyWithoutAssignedToInput
   leadAssignedBy?: Prisma.LeadAssignmentCreateNestedManyWithoutAssignedByInput
   registrations?: Prisma.RegistrationCreateNestedManyWithoutRegisteredByInput
@@ -11081,6 +12388,7 @@ export type UserCreateWithoutTeachingExamBookingsInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionCreateNestedManyWithoutUserInput
   credentialsCreated?: Prisma.ApplicationCredentialCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialCreateNestedManyWithoutUpdatedByInput
+  appSettingsUpdated?: Prisma.AppSettingCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserUncheckedCreateWithoutTeachingExamBookingsInput = {
@@ -11102,6 +12410,8 @@ export type UserUncheckedCreateWithoutTeachingExamBookingsInput = {
   branchesDeactivated?: Prisma.BranchUncheckedCreateNestedManyWithoutDeactivatedByInput
   filesUploaded?: Prisma.StoredFileUncheckedCreateNestedManyWithoutUploadedByInput
   officeReportsCreated?: Prisma.OfficeDailyReportUncheckedCreateNestedManyWithoutCreatedByInput
+  officeReportsEdited?: Prisma.OfficeDailyReportUncheckedCreateNestedManyWithoutEditedByInput
+  officeIssuesResolved?: Prisma.OfficeIssueUncheckedCreateNestedManyWithoutResolvedByInput
   leadAssignedTo?: Prisma.LeadAssignmentUncheckedCreateNestedManyWithoutAssignedToInput
   leadAssignedBy?: Prisma.LeadAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
   registrations?: Prisma.RegistrationUncheckedCreateNestedManyWithoutRegisteredByInput
@@ -11138,6 +12448,7 @@ export type UserUncheckedCreateWithoutTeachingExamBookingsInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionUncheckedCreateNestedManyWithoutUserInput
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutUpdatedByInput
+  appSettingsUpdated?: Prisma.AppSettingUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserCreateOrConnectWithoutTeachingExamBookingsInput = {
@@ -11175,6 +12486,8 @@ export type UserUpdateWithoutTeachingEnrollmentsInput = {
   branchesDeactivated?: Prisma.BranchUpdateManyWithoutDeactivatedByNestedInput
   filesUploaded?: Prisma.StoredFileUpdateManyWithoutUploadedByNestedInput
   officeReportsCreated?: Prisma.OfficeDailyReportUpdateManyWithoutCreatedByNestedInput
+  officeReportsEdited?: Prisma.OfficeDailyReportUpdateManyWithoutEditedByNestedInput
+  officeIssuesResolved?: Prisma.OfficeIssueUpdateManyWithoutResolvedByNestedInput
   leadAssignedTo?: Prisma.LeadAssignmentUpdateManyWithoutAssignedToNestedInput
   leadAssignedBy?: Prisma.LeadAssignmentUpdateManyWithoutAssignedByNestedInput
   registrations?: Prisma.RegistrationUpdateManyWithoutRegisteredByNestedInput
@@ -11211,6 +12524,7 @@ export type UserUpdateWithoutTeachingEnrollmentsInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionUpdateManyWithoutUserNestedInput
   credentialsCreated?: Prisma.ApplicationCredentialUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUpdateManyWithoutUpdatedByNestedInput
+  appSettingsUpdated?: Prisma.AppSettingUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutTeachingEnrollmentsInput = {
@@ -11232,6 +12546,8 @@ export type UserUncheckedUpdateWithoutTeachingEnrollmentsInput = {
   branchesDeactivated?: Prisma.BranchUncheckedUpdateManyWithoutDeactivatedByNestedInput
   filesUploaded?: Prisma.StoredFileUncheckedUpdateManyWithoutUploadedByNestedInput
   officeReportsCreated?: Prisma.OfficeDailyReportUncheckedUpdateManyWithoutCreatedByNestedInput
+  officeReportsEdited?: Prisma.OfficeDailyReportUncheckedUpdateManyWithoutEditedByNestedInput
+  officeIssuesResolved?: Prisma.OfficeIssueUncheckedUpdateManyWithoutResolvedByNestedInput
   leadAssignedTo?: Prisma.LeadAssignmentUncheckedUpdateManyWithoutAssignedToNestedInput
   leadAssignedBy?: Prisma.LeadAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
   registrations?: Prisma.RegistrationUncheckedUpdateManyWithoutRegisteredByNestedInput
@@ -11268,6 +12584,7 @@ export type UserUncheckedUpdateWithoutTeachingEnrollmentsInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionUncheckedUpdateManyWithoutUserNestedInput
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutUpdatedByNestedInput
+  appSettingsUpdated?: Prisma.AppSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUpsertWithoutTeachingExamBookingsInput = {
@@ -11300,6 +12617,8 @@ export type UserUpdateWithoutTeachingExamBookingsInput = {
   branchesDeactivated?: Prisma.BranchUpdateManyWithoutDeactivatedByNestedInput
   filesUploaded?: Prisma.StoredFileUpdateManyWithoutUploadedByNestedInput
   officeReportsCreated?: Prisma.OfficeDailyReportUpdateManyWithoutCreatedByNestedInput
+  officeReportsEdited?: Prisma.OfficeDailyReportUpdateManyWithoutEditedByNestedInput
+  officeIssuesResolved?: Prisma.OfficeIssueUpdateManyWithoutResolvedByNestedInput
   leadAssignedTo?: Prisma.LeadAssignmentUpdateManyWithoutAssignedToNestedInput
   leadAssignedBy?: Prisma.LeadAssignmentUpdateManyWithoutAssignedByNestedInput
   registrations?: Prisma.RegistrationUpdateManyWithoutRegisteredByNestedInput
@@ -11336,6 +12655,7 @@ export type UserUpdateWithoutTeachingExamBookingsInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionUpdateManyWithoutUserNestedInput
   credentialsCreated?: Prisma.ApplicationCredentialUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUpdateManyWithoutUpdatedByNestedInput
+  appSettingsUpdated?: Prisma.AppSettingUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutTeachingExamBookingsInput = {
@@ -11357,6 +12677,8 @@ export type UserUncheckedUpdateWithoutTeachingExamBookingsInput = {
   branchesDeactivated?: Prisma.BranchUncheckedUpdateManyWithoutDeactivatedByNestedInput
   filesUploaded?: Prisma.StoredFileUncheckedUpdateManyWithoutUploadedByNestedInput
   officeReportsCreated?: Prisma.OfficeDailyReportUncheckedUpdateManyWithoutCreatedByNestedInput
+  officeReportsEdited?: Prisma.OfficeDailyReportUncheckedUpdateManyWithoutEditedByNestedInput
+  officeIssuesResolved?: Prisma.OfficeIssueUncheckedUpdateManyWithoutResolvedByNestedInput
   leadAssignedTo?: Prisma.LeadAssignmentUncheckedUpdateManyWithoutAssignedToNestedInput
   leadAssignedBy?: Prisma.LeadAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
   registrations?: Prisma.RegistrationUncheckedUpdateManyWithoutRegisteredByNestedInput
@@ -11393,6 +12715,7 @@ export type UserUncheckedUpdateWithoutTeachingExamBookingsInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionUncheckedUpdateManyWithoutUserNestedInput
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutUpdatedByNestedInput
+  appSettingsUpdated?: Prisma.AppSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserCreateWithoutTeachingDailyRecordsInput = {
@@ -11414,6 +12737,8 @@ export type UserCreateWithoutTeachingDailyRecordsInput = {
   branchesDeactivated?: Prisma.BranchCreateNestedManyWithoutDeactivatedByInput
   filesUploaded?: Prisma.StoredFileCreateNestedManyWithoutUploadedByInput
   officeReportsCreated?: Prisma.OfficeDailyReportCreateNestedManyWithoutCreatedByInput
+  officeReportsEdited?: Prisma.OfficeDailyReportCreateNestedManyWithoutEditedByInput
+  officeIssuesResolved?: Prisma.OfficeIssueCreateNestedManyWithoutResolvedByInput
   leadAssignedTo?: Prisma.LeadAssignmentCreateNestedManyWithoutAssignedToInput
   leadAssignedBy?: Prisma.LeadAssignmentCreateNestedManyWithoutAssignedByInput
   registrations?: Prisma.RegistrationCreateNestedManyWithoutRegisteredByInput
@@ -11450,6 +12775,7 @@ export type UserCreateWithoutTeachingDailyRecordsInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionCreateNestedManyWithoutUserInput
   credentialsCreated?: Prisma.ApplicationCredentialCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialCreateNestedManyWithoutUpdatedByInput
+  appSettingsUpdated?: Prisma.AppSettingCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserUncheckedCreateWithoutTeachingDailyRecordsInput = {
@@ -11471,6 +12797,8 @@ export type UserUncheckedCreateWithoutTeachingDailyRecordsInput = {
   branchesDeactivated?: Prisma.BranchUncheckedCreateNestedManyWithoutDeactivatedByInput
   filesUploaded?: Prisma.StoredFileUncheckedCreateNestedManyWithoutUploadedByInput
   officeReportsCreated?: Prisma.OfficeDailyReportUncheckedCreateNestedManyWithoutCreatedByInput
+  officeReportsEdited?: Prisma.OfficeDailyReportUncheckedCreateNestedManyWithoutEditedByInput
+  officeIssuesResolved?: Prisma.OfficeIssueUncheckedCreateNestedManyWithoutResolvedByInput
   leadAssignedTo?: Prisma.LeadAssignmentUncheckedCreateNestedManyWithoutAssignedToInput
   leadAssignedBy?: Prisma.LeadAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
   registrations?: Prisma.RegistrationUncheckedCreateNestedManyWithoutRegisteredByInput
@@ -11507,6 +12835,7 @@ export type UserUncheckedCreateWithoutTeachingDailyRecordsInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionUncheckedCreateNestedManyWithoutUserInput
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutUpdatedByInput
+  appSettingsUpdated?: Prisma.AppSettingUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserCreateOrConnectWithoutTeachingDailyRecordsInput = {
@@ -11544,6 +12873,8 @@ export type UserUpdateWithoutTeachingDailyRecordsInput = {
   branchesDeactivated?: Prisma.BranchUpdateManyWithoutDeactivatedByNestedInput
   filesUploaded?: Prisma.StoredFileUpdateManyWithoutUploadedByNestedInput
   officeReportsCreated?: Prisma.OfficeDailyReportUpdateManyWithoutCreatedByNestedInput
+  officeReportsEdited?: Prisma.OfficeDailyReportUpdateManyWithoutEditedByNestedInput
+  officeIssuesResolved?: Prisma.OfficeIssueUpdateManyWithoutResolvedByNestedInput
   leadAssignedTo?: Prisma.LeadAssignmentUpdateManyWithoutAssignedToNestedInput
   leadAssignedBy?: Prisma.LeadAssignmentUpdateManyWithoutAssignedByNestedInput
   registrations?: Prisma.RegistrationUpdateManyWithoutRegisteredByNestedInput
@@ -11580,6 +12911,7 @@ export type UserUpdateWithoutTeachingDailyRecordsInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionUpdateManyWithoutUserNestedInput
   credentialsCreated?: Prisma.ApplicationCredentialUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUpdateManyWithoutUpdatedByNestedInput
+  appSettingsUpdated?: Prisma.AppSettingUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutTeachingDailyRecordsInput = {
@@ -11601,6 +12933,8 @@ export type UserUncheckedUpdateWithoutTeachingDailyRecordsInput = {
   branchesDeactivated?: Prisma.BranchUncheckedUpdateManyWithoutDeactivatedByNestedInput
   filesUploaded?: Prisma.StoredFileUncheckedUpdateManyWithoutUploadedByNestedInput
   officeReportsCreated?: Prisma.OfficeDailyReportUncheckedUpdateManyWithoutCreatedByNestedInput
+  officeReportsEdited?: Prisma.OfficeDailyReportUncheckedUpdateManyWithoutEditedByNestedInput
+  officeIssuesResolved?: Prisma.OfficeIssueUncheckedUpdateManyWithoutResolvedByNestedInput
   leadAssignedTo?: Prisma.LeadAssignmentUncheckedUpdateManyWithoutAssignedToNestedInput
   leadAssignedBy?: Prisma.LeadAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
   registrations?: Prisma.RegistrationUncheckedUpdateManyWithoutRegisteredByNestedInput
@@ -11637,6 +12971,7 @@ export type UserUncheckedUpdateWithoutTeachingDailyRecordsInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionUncheckedUpdateManyWithoutUserNestedInput
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutUpdatedByNestedInput
+  appSettingsUpdated?: Prisma.AppSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserCreateWithoutTeacherDailyProgressInput = {
@@ -11658,6 +12993,8 @@ export type UserCreateWithoutTeacherDailyProgressInput = {
   branchesDeactivated?: Prisma.BranchCreateNestedManyWithoutDeactivatedByInput
   filesUploaded?: Prisma.StoredFileCreateNestedManyWithoutUploadedByInput
   officeReportsCreated?: Prisma.OfficeDailyReportCreateNestedManyWithoutCreatedByInput
+  officeReportsEdited?: Prisma.OfficeDailyReportCreateNestedManyWithoutEditedByInput
+  officeIssuesResolved?: Prisma.OfficeIssueCreateNestedManyWithoutResolvedByInput
   leadAssignedTo?: Prisma.LeadAssignmentCreateNestedManyWithoutAssignedToInput
   leadAssignedBy?: Prisma.LeadAssignmentCreateNestedManyWithoutAssignedByInput
   registrations?: Prisma.RegistrationCreateNestedManyWithoutRegisteredByInput
@@ -11694,6 +13031,7 @@ export type UserCreateWithoutTeacherDailyProgressInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionCreateNestedManyWithoutUserInput
   credentialsCreated?: Prisma.ApplicationCredentialCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialCreateNestedManyWithoutUpdatedByInput
+  appSettingsUpdated?: Prisma.AppSettingCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserUncheckedCreateWithoutTeacherDailyProgressInput = {
@@ -11715,6 +13053,8 @@ export type UserUncheckedCreateWithoutTeacherDailyProgressInput = {
   branchesDeactivated?: Prisma.BranchUncheckedCreateNestedManyWithoutDeactivatedByInput
   filesUploaded?: Prisma.StoredFileUncheckedCreateNestedManyWithoutUploadedByInput
   officeReportsCreated?: Prisma.OfficeDailyReportUncheckedCreateNestedManyWithoutCreatedByInput
+  officeReportsEdited?: Prisma.OfficeDailyReportUncheckedCreateNestedManyWithoutEditedByInput
+  officeIssuesResolved?: Prisma.OfficeIssueUncheckedCreateNestedManyWithoutResolvedByInput
   leadAssignedTo?: Prisma.LeadAssignmentUncheckedCreateNestedManyWithoutAssignedToInput
   leadAssignedBy?: Prisma.LeadAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
   registrations?: Prisma.RegistrationUncheckedCreateNestedManyWithoutRegisteredByInput
@@ -11751,6 +13091,7 @@ export type UserUncheckedCreateWithoutTeacherDailyProgressInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionUncheckedCreateNestedManyWithoutUserInput
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutUpdatedByInput
+  appSettingsUpdated?: Prisma.AppSettingUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserCreateOrConnectWithoutTeacherDailyProgressInput = {
@@ -11788,6 +13129,8 @@ export type UserUpdateWithoutTeacherDailyProgressInput = {
   branchesDeactivated?: Prisma.BranchUpdateManyWithoutDeactivatedByNestedInput
   filesUploaded?: Prisma.StoredFileUpdateManyWithoutUploadedByNestedInput
   officeReportsCreated?: Prisma.OfficeDailyReportUpdateManyWithoutCreatedByNestedInput
+  officeReportsEdited?: Prisma.OfficeDailyReportUpdateManyWithoutEditedByNestedInput
+  officeIssuesResolved?: Prisma.OfficeIssueUpdateManyWithoutResolvedByNestedInput
   leadAssignedTo?: Prisma.LeadAssignmentUpdateManyWithoutAssignedToNestedInput
   leadAssignedBy?: Prisma.LeadAssignmentUpdateManyWithoutAssignedByNestedInput
   registrations?: Prisma.RegistrationUpdateManyWithoutRegisteredByNestedInput
@@ -11824,6 +13167,7 @@ export type UserUpdateWithoutTeacherDailyProgressInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionUpdateManyWithoutUserNestedInput
   credentialsCreated?: Prisma.ApplicationCredentialUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUpdateManyWithoutUpdatedByNestedInput
+  appSettingsUpdated?: Prisma.AppSettingUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutTeacherDailyProgressInput = {
@@ -11845,6 +13189,8 @@ export type UserUncheckedUpdateWithoutTeacherDailyProgressInput = {
   branchesDeactivated?: Prisma.BranchUncheckedUpdateManyWithoutDeactivatedByNestedInput
   filesUploaded?: Prisma.StoredFileUncheckedUpdateManyWithoutUploadedByNestedInput
   officeReportsCreated?: Prisma.OfficeDailyReportUncheckedUpdateManyWithoutCreatedByNestedInput
+  officeReportsEdited?: Prisma.OfficeDailyReportUncheckedUpdateManyWithoutEditedByNestedInput
+  officeIssuesResolved?: Prisma.OfficeIssueUncheckedUpdateManyWithoutResolvedByNestedInput
   leadAssignedTo?: Prisma.LeadAssignmentUncheckedUpdateManyWithoutAssignedToNestedInput
   leadAssignedBy?: Prisma.LeadAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
   registrations?: Prisma.RegistrationUncheckedUpdateManyWithoutRegisteredByNestedInput
@@ -11881,6 +13227,7 @@ export type UserUncheckedUpdateWithoutTeacherDailyProgressInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionUncheckedUpdateManyWithoutUserNestedInput
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutUpdatedByNestedInput
+  appSettingsUpdated?: Prisma.AppSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserCreateWithoutTouristPrepsCreatedInput = {
@@ -11902,6 +13249,8 @@ export type UserCreateWithoutTouristPrepsCreatedInput = {
   branchesDeactivated?: Prisma.BranchCreateNestedManyWithoutDeactivatedByInput
   filesUploaded?: Prisma.StoredFileCreateNestedManyWithoutUploadedByInput
   officeReportsCreated?: Prisma.OfficeDailyReportCreateNestedManyWithoutCreatedByInput
+  officeReportsEdited?: Prisma.OfficeDailyReportCreateNestedManyWithoutEditedByInput
+  officeIssuesResolved?: Prisma.OfficeIssueCreateNestedManyWithoutResolvedByInput
   leadAssignedTo?: Prisma.LeadAssignmentCreateNestedManyWithoutAssignedToInput
   leadAssignedBy?: Prisma.LeadAssignmentCreateNestedManyWithoutAssignedByInput
   registrations?: Prisma.RegistrationCreateNestedManyWithoutRegisteredByInput
@@ -11938,6 +13287,7 @@ export type UserCreateWithoutTouristPrepsCreatedInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionCreateNestedManyWithoutUserInput
   credentialsCreated?: Prisma.ApplicationCredentialCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialCreateNestedManyWithoutUpdatedByInput
+  appSettingsUpdated?: Prisma.AppSettingCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserUncheckedCreateWithoutTouristPrepsCreatedInput = {
@@ -11959,6 +13309,8 @@ export type UserUncheckedCreateWithoutTouristPrepsCreatedInput = {
   branchesDeactivated?: Prisma.BranchUncheckedCreateNestedManyWithoutDeactivatedByInput
   filesUploaded?: Prisma.StoredFileUncheckedCreateNestedManyWithoutUploadedByInput
   officeReportsCreated?: Prisma.OfficeDailyReportUncheckedCreateNestedManyWithoutCreatedByInput
+  officeReportsEdited?: Prisma.OfficeDailyReportUncheckedCreateNestedManyWithoutEditedByInput
+  officeIssuesResolved?: Prisma.OfficeIssueUncheckedCreateNestedManyWithoutResolvedByInput
   leadAssignedTo?: Prisma.LeadAssignmentUncheckedCreateNestedManyWithoutAssignedToInput
   leadAssignedBy?: Prisma.LeadAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
   registrations?: Prisma.RegistrationUncheckedCreateNestedManyWithoutRegisteredByInput
@@ -11995,6 +13347,7 @@ export type UserUncheckedCreateWithoutTouristPrepsCreatedInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionUncheckedCreateNestedManyWithoutUserInput
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutUpdatedByInput
+  appSettingsUpdated?: Prisma.AppSettingUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserCreateOrConnectWithoutTouristPrepsCreatedInput = {
@@ -12021,6 +13374,8 @@ export type UserCreateWithoutTouristPrepsCompletedInput = {
   branchesDeactivated?: Prisma.BranchCreateNestedManyWithoutDeactivatedByInput
   filesUploaded?: Prisma.StoredFileCreateNestedManyWithoutUploadedByInput
   officeReportsCreated?: Prisma.OfficeDailyReportCreateNestedManyWithoutCreatedByInput
+  officeReportsEdited?: Prisma.OfficeDailyReportCreateNestedManyWithoutEditedByInput
+  officeIssuesResolved?: Prisma.OfficeIssueCreateNestedManyWithoutResolvedByInput
   leadAssignedTo?: Prisma.LeadAssignmentCreateNestedManyWithoutAssignedToInput
   leadAssignedBy?: Prisma.LeadAssignmentCreateNestedManyWithoutAssignedByInput
   registrations?: Prisma.RegistrationCreateNestedManyWithoutRegisteredByInput
@@ -12057,6 +13412,7 @@ export type UserCreateWithoutTouristPrepsCompletedInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionCreateNestedManyWithoutUserInput
   credentialsCreated?: Prisma.ApplicationCredentialCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialCreateNestedManyWithoutUpdatedByInput
+  appSettingsUpdated?: Prisma.AppSettingCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserUncheckedCreateWithoutTouristPrepsCompletedInput = {
@@ -12078,6 +13434,8 @@ export type UserUncheckedCreateWithoutTouristPrepsCompletedInput = {
   branchesDeactivated?: Prisma.BranchUncheckedCreateNestedManyWithoutDeactivatedByInput
   filesUploaded?: Prisma.StoredFileUncheckedCreateNestedManyWithoutUploadedByInput
   officeReportsCreated?: Prisma.OfficeDailyReportUncheckedCreateNestedManyWithoutCreatedByInput
+  officeReportsEdited?: Prisma.OfficeDailyReportUncheckedCreateNestedManyWithoutEditedByInput
+  officeIssuesResolved?: Prisma.OfficeIssueUncheckedCreateNestedManyWithoutResolvedByInput
   leadAssignedTo?: Prisma.LeadAssignmentUncheckedCreateNestedManyWithoutAssignedToInput
   leadAssignedBy?: Prisma.LeadAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
   registrations?: Prisma.RegistrationUncheckedCreateNestedManyWithoutRegisteredByInput
@@ -12114,6 +13472,7 @@ export type UserUncheckedCreateWithoutTouristPrepsCompletedInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionUncheckedCreateNestedManyWithoutUserInput
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutUpdatedByInput
+  appSettingsUpdated?: Prisma.AppSettingUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserCreateOrConnectWithoutTouristPrepsCompletedInput = {
@@ -12151,6 +13510,8 @@ export type UserUpdateWithoutTouristPrepsCreatedInput = {
   branchesDeactivated?: Prisma.BranchUpdateManyWithoutDeactivatedByNestedInput
   filesUploaded?: Prisma.StoredFileUpdateManyWithoutUploadedByNestedInput
   officeReportsCreated?: Prisma.OfficeDailyReportUpdateManyWithoutCreatedByNestedInput
+  officeReportsEdited?: Prisma.OfficeDailyReportUpdateManyWithoutEditedByNestedInput
+  officeIssuesResolved?: Prisma.OfficeIssueUpdateManyWithoutResolvedByNestedInput
   leadAssignedTo?: Prisma.LeadAssignmentUpdateManyWithoutAssignedToNestedInput
   leadAssignedBy?: Prisma.LeadAssignmentUpdateManyWithoutAssignedByNestedInput
   registrations?: Prisma.RegistrationUpdateManyWithoutRegisteredByNestedInput
@@ -12187,6 +13548,7 @@ export type UserUpdateWithoutTouristPrepsCreatedInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionUpdateManyWithoutUserNestedInput
   credentialsCreated?: Prisma.ApplicationCredentialUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUpdateManyWithoutUpdatedByNestedInput
+  appSettingsUpdated?: Prisma.AppSettingUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutTouristPrepsCreatedInput = {
@@ -12208,6 +13570,8 @@ export type UserUncheckedUpdateWithoutTouristPrepsCreatedInput = {
   branchesDeactivated?: Prisma.BranchUncheckedUpdateManyWithoutDeactivatedByNestedInput
   filesUploaded?: Prisma.StoredFileUncheckedUpdateManyWithoutUploadedByNestedInput
   officeReportsCreated?: Prisma.OfficeDailyReportUncheckedUpdateManyWithoutCreatedByNestedInput
+  officeReportsEdited?: Prisma.OfficeDailyReportUncheckedUpdateManyWithoutEditedByNestedInput
+  officeIssuesResolved?: Prisma.OfficeIssueUncheckedUpdateManyWithoutResolvedByNestedInput
   leadAssignedTo?: Prisma.LeadAssignmentUncheckedUpdateManyWithoutAssignedToNestedInput
   leadAssignedBy?: Prisma.LeadAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
   registrations?: Prisma.RegistrationUncheckedUpdateManyWithoutRegisteredByNestedInput
@@ -12244,6 +13608,7 @@ export type UserUncheckedUpdateWithoutTouristPrepsCreatedInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionUncheckedUpdateManyWithoutUserNestedInput
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutUpdatedByNestedInput
+  appSettingsUpdated?: Prisma.AppSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUpsertWithoutTouristPrepsCompletedInput = {
@@ -12276,6 +13641,8 @@ export type UserUpdateWithoutTouristPrepsCompletedInput = {
   branchesDeactivated?: Prisma.BranchUpdateManyWithoutDeactivatedByNestedInput
   filesUploaded?: Prisma.StoredFileUpdateManyWithoutUploadedByNestedInput
   officeReportsCreated?: Prisma.OfficeDailyReportUpdateManyWithoutCreatedByNestedInput
+  officeReportsEdited?: Prisma.OfficeDailyReportUpdateManyWithoutEditedByNestedInput
+  officeIssuesResolved?: Prisma.OfficeIssueUpdateManyWithoutResolvedByNestedInput
   leadAssignedTo?: Prisma.LeadAssignmentUpdateManyWithoutAssignedToNestedInput
   leadAssignedBy?: Prisma.LeadAssignmentUpdateManyWithoutAssignedByNestedInput
   registrations?: Prisma.RegistrationUpdateManyWithoutRegisteredByNestedInput
@@ -12312,6 +13679,7 @@ export type UserUpdateWithoutTouristPrepsCompletedInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionUpdateManyWithoutUserNestedInput
   credentialsCreated?: Prisma.ApplicationCredentialUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUpdateManyWithoutUpdatedByNestedInput
+  appSettingsUpdated?: Prisma.AppSettingUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutTouristPrepsCompletedInput = {
@@ -12333,6 +13701,8 @@ export type UserUncheckedUpdateWithoutTouristPrepsCompletedInput = {
   branchesDeactivated?: Prisma.BranchUncheckedUpdateManyWithoutDeactivatedByNestedInput
   filesUploaded?: Prisma.StoredFileUncheckedUpdateManyWithoutUploadedByNestedInput
   officeReportsCreated?: Prisma.OfficeDailyReportUncheckedUpdateManyWithoutCreatedByNestedInput
+  officeReportsEdited?: Prisma.OfficeDailyReportUncheckedUpdateManyWithoutEditedByNestedInput
+  officeIssuesResolved?: Prisma.OfficeIssueUncheckedUpdateManyWithoutResolvedByNestedInput
   leadAssignedTo?: Prisma.LeadAssignmentUncheckedUpdateManyWithoutAssignedToNestedInput
   leadAssignedBy?: Prisma.LeadAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
   registrations?: Prisma.RegistrationUncheckedUpdateManyWithoutRegisteredByNestedInput
@@ -12369,6 +13739,7 @@ export type UserUncheckedUpdateWithoutTouristPrepsCompletedInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionUncheckedUpdateManyWithoutUserNestedInput
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutUpdatedByNestedInput
+  appSettingsUpdated?: Prisma.AppSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserCreateManyBranchInput = {
@@ -12402,6 +13773,8 @@ export type UserUpdateWithoutBranchInput = {
   branchesDeactivated?: Prisma.BranchUpdateManyWithoutDeactivatedByNestedInput
   filesUploaded?: Prisma.StoredFileUpdateManyWithoutUploadedByNestedInput
   officeReportsCreated?: Prisma.OfficeDailyReportUpdateManyWithoutCreatedByNestedInput
+  officeReportsEdited?: Prisma.OfficeDailyReportUpdateManyWithoutEditedByNestedInput
+  officeIssuesResolved?: Prisma.OfficeIssueUpdateManyWithoutResolvedByNestedInput
   leadAssignedTo?: Prisma.LeadAssignmentUpdateManyWithoutAssignedToNestedInput
   leadAssignedBy?: Prisma.LeadAssignmentUpdateManyWithoutAssignedByNestedInput
   registrations?: Prisma.RegistrationUpdateManyWithoutRegisteredByNestedInput
@@ -12439,6 +13812,7 @@ export type UserUpdateWithoutBranchInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionUpdateManyWithoutUserNestedInput
   credentialsCreated?: Prisma.ApplicationCredentialUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUpdateManyWithoutUpdatedByNestedInput
+  appSettingsUpdated?: Prisma.AppSettingUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutBranchInput = {
@@ -12459,6 +13833,8 @@ export type UserUncheckedUpdateWithoutBranchInput = {
   branchesDeactivated?: Prisma.BranchUncheckedUpdateManyWithoutDeactivatedByNestedInput
   filesUploaded?: Prisma.StoredFileUncheckedUpdateManyWithoutUploadedByNestedInput
   officeReportsCreated?: Prisma.OfficeDailyReportUncheckedUpdateManyWithoutCreatedByNestedInput
+  officeReportsEdited?: Prisma.OfficeDailyReportUncheckedUpdateManyWithoutEditedByNestedInput
+  officeIssuesResolved?: Prisma.OfficeIssueUncheckedUpdateManyWithoutResolvedByNestedInput
   leadAssignedTo?: Prisma.LeadAssignmentUncheckedUpdateManyWithoutAssignedToNestedInput
   leadAssignedBy?: Prisma.LeadAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
   registrations?: Prisma.RegistrationUncheckedUpdateManyWithoutRegisteredByNestedInput
@@ -12496,6 +13872,7 @@ export type UserUncheckedUpdateWithoutBranchInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionUncheckedUpdateManyWithoutUserNestedInput
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutUpdatedByNestedInput
+  appSettingsUpdated?: Prisma.AppSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUncheckedUpdateManyWithoutBranchInput = {
@@ -12523,6 +13900,8 @@ export type UserCountOutputType = {
   branchesDeactivated: number
   filesUploaded: number
   officeReportsCreated: number
+  officeReportsEdited: number
+  officeIssuesResolved: number
   leadAssignedTo: number
   leadAssignedBy: number
   registrations: number
@@ -12560,6 +13939,7 @@ export type UserCountOutputType = {
   clientNoteMentions: number
   credentialsCreated: number
   credentialsUpdated: number
+  appSettingsUpdated: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -12569,6 +13949,8 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   branchesDeactivated?: boolean | UserCountOutputTypeCountBranchesDeactivatedArgs
   filesUploaded?: boolean | UserCountOutputTypeCountFilesUploadedArgs
   officeReportsCreated?: boolean | UserCountOutputTypeCountOfficeReportsCreatedArgs
+  officeReportsEdited?: boolean | UserCountOutputTypeCountOfficeReportsEditedArgs
+  officeIssuesResolved?: boolean | UserCountOutputTypeCountOfficeIssuesResolvedArgs
   leadAssignedTo?: boolean | UserCountOutputTypeCountLeadAssignedToArgs
   leadAssignedBy?: boolean | UserCountOutputTypeCountLeadAssignedByArgs
   registrations?: boolean | UserCountOutputTypeCountRegistrationsArgs
@@ -12606,6 +13988,7 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   clientNoteMentions?: boolean | UserCountOutputTypeCountClientNoteMentionsArgs
   credentialsCreated?: boolean | UserCountOutputTypeCountCredentialsCreatedArgs
   credentialsUpdated?: boolean | UserCountOutputTypeCountCredentialsUpdatedArgs
+  appSettingsUpdated?: boolean | UserCountOutputTypeCountAppSettingsUpdatedArgs
 }
 
 /**
@@ -12658,6 +14041,20 @@ export type UserCountOutputTypeCountFilesUploadedArgs<ExtArgs extends runtime.Ty
  */
 export type UserCountOutputTypeCountOfficeReportsCreatedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.OfficeDailyReportWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountOfficeReportsEditedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.OfficeDailyReportWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountOfficeIssuesResolvedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.OfficeIssueWhereInput
 }
 
 /**
@@ -12919,6 +14316,13 @@ export type UserCountOutputTypeCountCredentialsUpdatedArgs<ExtArgs extends runti
   where?: Prisma.ApplicationCredentialWhereInput
 }
 
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountAppSettingsUpdatedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.AppSettingWhereInput
+}
+
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -12940,6 +14344,8 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   branchesDeactivated?: boolean | Prisma.User$branchesDeactivatedArgs<ExtArgs>
   filesUploaded?: boolean | Prisma.User$filesUploadedArgs<ExtArgs>
   officeReportsCreated?: boolean | Prisma.User$officeReportsCreatedArgs<ExtArgs>
+  officeReportsEdited?: boolean | Prisma.User$officeReportsEditedArgs<ExtArgs>
+  officeIssuesResolved?: boolean | Prisma.User$officeIssuesResolvedArgs<ExtArgs>
   leadAssignedTo?: boolean | Prisma.User$leadAssignedToArgs<ExtArgs>
   leadAssignedBy?: boolean | Prisma.User$leadAssignedByArgs<ExtArgs>
   registrations?: boolean | Prisma.User$registrationsArgs<ExtArgs>
@@ -12977,6 +14383,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   clientNoteMentions?: boolean | Prisma.User$clientNoteMentionsArgs<ExtArgs>
   credentialsCreated?: boolean | Prisma.User$credentialsCreatedArgs<ExtArgs>
   credentialsUpdated?: boolean | Prisma.User$credentialsUpdatedArgs<ExtArgs>
+  appSettingsUpdated?: boolean | Prisma.User$appSettingsUpdatedArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -13034,6 +14441,8 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   branchesDeactivated?: boolean | Prisma.User$branchesDeactivatedArgs<ExtArgs>
   filesUploaded?: boolean | Prisma.User$filesUploadedArgs<ExtArgs>
   officeReportsCreated?: boolean | Prisma.User$officeReportsCreatedArgs<ExtArgs>
+  officeReportsEdited?: boolean | Prisma.User$officeReportsEditedArgs<ExtArgs>
+  officeIssuesResolved?: boolean | Prisma.User$officeIssuesResolvedArgs<ExtArgs>
   leadAssignedTo?: boolean | Prisma.User$leadAssignedToArgs<ExtArgs>
   leadAssignedBy?: boolean | Prisma.User$leadAssignedByArgs<ExtArgs>
   registrations?: boolean | Prisma.User$registrationsArgs<ExtArgs>
@@ -13071,6 +14480,7 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   clientNoteMentions?: boolean | Prisma.User$clientNoteMentionsArgs<ExtArgs>
   credentialsCreated?: boolean | Prisma.User$credentialsCreatedArgs<ExtArgs>
   credentialsUpdated?: boolean | Prisma.User$credentialsUpdatedArgs<ExtArgs>
+  appSettingsUpdated?: boolean | Prisma.User$appSettingsUpdatedArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -13091,6 +14501,8 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     branchesDeactivated: Prisma.$BranchPayload<ExtArgs>[]
     filesUploaded: Prisma.$StoredFilePayload<ExtArgs>[]
     officeReportsCreated: Prisma.$OfficeDailyReportPayload<ExtArgs>[]
+    officeReportsEdited: Prisma.$OfficeDailyReportPayload<ExtArgs>[]
+    officeIssuesResolved: Prisma.$OfficeIssuePayload<ExtArgs>[]
     leadAssignedTo: Prisma.$LeadAssignmentPayload<ExtArgs>[]
     leadAssignedBy: Prisma.$LeadAssignmentPayload<ExtArgs>[]
     registrations: Prisma.$RegistrationPayload<ExtArgs>[]
@@ -13128,6 +14540,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     clientNoteMentions: Prisma.$ClientNoteMentionPayload<ExtArgs>[]
     credentialsCreated: Prisma.$ApplicationCredentialPayload<ExtArgs>[]
     credentialsUpdated: Prisma.$ApplicationCredentialPayload<ExtArgs>[]
+    appSettingsUpdated: Prisma.$AppSettingPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -13543,6 +14956,8 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   branchesDeactivated<T extends Prisma.User$branchesDeactivatedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$branchesDeactivatedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BranchPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   filesUploaded<T extends Prisma.User$filesUploadedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$filesUploadedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StoredFilePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   officeReportsCreated<T extends Prisma.User$officeReportsCreatedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$officeReportsCreatedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OfficeDailyReportPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  officeReportsEdited<T extends Prisma.User$officeReportsEditedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$officeReportsEditedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OfficeDailyReportPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  officeIssuesResolved<T extends Prisma.User$officeIssuesResolvedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$officeIssuesResolvedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OfficeIssuePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   leadAssignedTo<T extends Prisma.User$leadAssignedToArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$leadAssignedToArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LeadAssignmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   leadAssignedBy<T extends Prisma.User$leadAssignedByArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$leadAssignedByArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LeadAssignmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   registrations<T extends Prisma.User$registrationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$registrationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RegistrationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -13580,6 +14995,7 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   clientNoteMentions<T extends Prisma.User$clientNoteMentionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$clientNoteMentionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ClientNoteMentionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   credentialsCreated<T extends Prisma.User$credentialsCreatedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$credentialsCreatedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ApplicationCredentialPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   credentialsUpdated<T extends Prisma.User$credentialsUpdatedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$credentialsUpdatedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ApplicationCredentialPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  appSettingsUpdated<T extends Prisma.User$appSettingsUpdatedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$appSettingsUpdatedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AppSettingPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -14200,6 +15616,54 @@ export type User$officeReportsCreatedArgs<ExtArgs extends runtime.Types.Extensio
   take?: number
   skip?: number
   distinct?: Prisma.OfficeDailyReportScalarFieldEnum | Prisma.OfficeDailyReportScalarFieldEnum[]
+}
+
+/**
+ * User.officeReportsEdited
+ */
+export type User$officeReportsEditedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the OfficeDailyReport
+   */
+  select?: Prisma.OfficeDailyReportSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the OfficeDailyReport
+   */
+  omit?: Prisma.OfficeDailyReportOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.OfficeDailyReportInclude<ExtArgs> | null
+  where?: Prisma.OfficeDailyReportWhereInput
+  orderBy?: Prisma.OfficeDailyReportOrderByWithRelationInput | Prisma.OfficeDailyReportOrderByWithRelationInput[]
+  cursor?: Prisma.OfficeDailyReportWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.OfficeDailyReportScalarFieldEnum | Prisma.OfficeDailyReportScalarFieldEnum[]
+}
+
+/**
+ * User.officeIssuesResolved
+ */
+export type User$officeIssuesResolvedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the OfficeIssue
+   */
+  select?: Prisma.OfficeIssueSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the OfficeIssue
+   */
+  omit?: Prisma.OfficeIssueOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.OfficeIssueInclude<ExtArgs> | null
+  where?: Prisma.OfficeIssueWhereInput
+  orderBy?: Prisma.OfficeIssueOrderByWithRelationInput | Prisma.OfficeIssueOrderByWithRelationInput[]
+  cursor?: Prisma.OfficeIssueWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.OfficeIssueScalarFieldEnum | Prisma.OfficeIssueScalarFieldEnum[]
 }
 
 /**
@@ -15088,6 +16552,30 @@ export type User$credentialsUpdatedArgs<ExtArgs extends runtime.Types.Extensions
   take?: number
   skip?: number
   distinct?: Prisma.ApplicationCredentialScalarFieldEnum | Prisma.ApplicationCredentialScalarFieldEnum[]
+}
+
+/**
+ * User.appSettingsUpdated
+ */
+export type User$appSettingsUpdatedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the AppSetting
+   */
+  select?: Prisma.AppSettingSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the AppSetting
+   */
+  omit?: Prisma.AppSettingOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AppSettingInclude<ExtArgs> | null
+  where?: Prisma.AppSettingWhereInput
+  orderBy?: Prisma.AppSettingOrderByWithRelationInput | Prisma.AppSettingOrderByWithRelationInput[]
+  cursor?: Prisma.AppSettingWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.AppSettingScalarFieldEnum | Prisma.AppSettingScalarFieldEnum[]
 }
 
 /**

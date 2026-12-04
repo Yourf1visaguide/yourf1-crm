@@ -16,6 +16,8 @@ export type ProfileLead = {
   telecaller: ProfilePerson | null;
   counsellor: ProfilePerson | null;
   application: { id: string; status: string; type: string } | null;
+  // Open call back the telecaller promised (null = none).
+  callbackAt: string | null;
 };
 
 export type ProfileAddress = {
@@ -120,7 +122,7 @@ export type ProfileIdentity = {
   } | null;
 };
 
-export type ProfileNextAction = { kind: "visit" | "follow_up"; at: string; label: string; overdue: boolean } | null;
+export type ProfileNextAction = { kind: "visit" | "follow_up" | "callback"; at: string; label: string; overdue: boolean } | null;
 
 export type ClientProfile = {
   client: { id: string; clientCode: string; fullName: string; branchId: string | null; branchName: string | null; createdAt: string };

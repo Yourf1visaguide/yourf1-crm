@@ -29,6 +29,8 @@ type BranchFormProps = {
   submitLabel: string;
   disabled?: boolean;
   error?: string;
+  /** Extra section shown after the invoice details (e.g. settings source when creating). */
+  extra?: React.ReactNode;
 };
 
 export default function BranchForm({
@@ -38,6 +40,7 @@ export default function BranchForm({
   submitLabel,
   disabled = false,
   error,
+  extra,
 }: BranchFormProps) {
   const form = useForm<BranchFormValues>({
     resolver: zodResolver(branchFormSchema),
@@ -201,6 +204,13 @@ export default function BranchForm({
             />
           </div>
         </section>
+
+        {extra && (
+          <>
+            <Separator />
+            {extra}
+          </>
+        )}
 
         {error && (
           <div role="alert" className="rounded-md border border-destructive/30 bg-destructive/5 p-3 text-sm text-destructive">

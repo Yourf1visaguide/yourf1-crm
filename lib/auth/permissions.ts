@@ -92,6 +92,8 @@ export const PERMISSIONS = {
 
   // Change who receives which notification (Settings → Notifications). Admin only.
   NOTIFICATION_RULE_MANAGE: "NOTIFICATION_RULE_MANAGE",
+  // Company settings (Settings → General: office hours, call alerts, fees, commissions). Admin only.
+  SETTINGS_MANAGE: "SETTINGS_MANAGE",
 
   // Client profile. Which leads of the client a person sees is decided by the lead sections above
   // (Clients = branch, Telecalling/Counselling = assigned to me, Filing = converted in branch).

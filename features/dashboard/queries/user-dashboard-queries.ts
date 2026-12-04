@@ -40,15 +40,19 @@ export async function getUserDashboard({
 
   const previousToExclusive = from;
 
-  // Same rules as the employee table (employee-queries.ts), so cards and table agree:
-  // works in the selected branch (primary or additional access) AND the person's primary
-  // branch is one the viewer may see.
+  // Same rules as the employee table (employee-queries.ts), so cards and table always agree:
+  // - only people with an employee record (an account without one is not staff and not listed),
+  // - works in the selected branch (primary or additional access) AND their primary branch is
+  //   one the viewer may see,
+  // - account created within the selected dates (the page opens on "All time").
   const branchWhere: Prisma.UserWhereInput = {
     AND: [
+      { employee: { isNot: null } },
       branchId ? { OR: [{ branchId }, { branchAccesses: { some: { branchId } } }] } : {},
       accessibleBranchIds === null ? {} : { branchId: { in: accessibleBranchIds } },
     ],
   };
+  const inRange: Prisma.UserWhereInput = { ...branchWhere, createdAt: { gte: from, lt: toExclusive } };
 
   const [
     totalUsers,
@@ -58,19 +62,19 @@ export async function getUserDashboard({
     previousPeriodNewUsers,
   ] = await prisma.$transaction([
     prisma.user.count({
-      where: branchWhere,
+      where: inRange,
     }),
 
     prisma.user.count({
       where: {
-        ...branchWhere,
+        ...inRange,
         isActive: true,
       },
     }),
 
     prisma.user.count({
       where: {
-        ...branchWhere,
+        ...inRange,
         isActive: false,
       },
     }),

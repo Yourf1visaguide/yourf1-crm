@@ -31,6 +31,7 @@ export function sectionWhere(scope: ScopeInput): Prisma.LeadWhereInput {
 export function tabWhere(tab: LeadWorkTab): Prisma.LeadWhereInput {
   if (tab.leadStatus) return { status: { in: [...tab.leadStatus] } };
   if (tab.openVisit) return { leadVisits: { some: { status: { in: [...OPEN_VISIT_STATUSES] } } } };
+  if (tab.openCallback) return { callTasks: { some: { type: "LEAD_CALLBACK", status: { in: ["OPEN", "IN_PROGRESS"] } } } };
   if (tab.applicationStatus) return { originatedApplication: { is: { status: { in: [...tab.applicationStatus] } } } };
   return {};
 }

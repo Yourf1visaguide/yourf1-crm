@@ -15,6 +15,7 @@ import type { LeadStatus } from "@/prisma/generated/prisma/enums";
 import type { ROLES } from "@/prisma/generated/prisma/enums";
 import type { Permission } from "@/lib/auth/permissions";
 import { ROLE_PERMISSIONS } from "@/lib/auth/role-permission-mapping";
+import { CLOSED_LEAD_STATUSES } from "@/features/lead-work/views";
 
 export const PROFILE_SECTIONS = ["personal", "background", "identity", "documents", "credentials"] as const;
 export type ProfileSectionKey = (typeof PROFILE_SECTIONS)[number];
@@ -23,7 +24,8 @@ export type ProfileRules = {
   sections: Record<ProfileSectionKey, { view: boolean; edit: boolean }>;
   notes: { add: boolean; seeAll: boolean };
   actions: {
-    assign: boolean;
+    assign: boolean; // telecaller and counsellor (open leads)
+    changeCounsellor: boolean; // also on a converted lead, for an administrator
     startNewLead: boolean;
     logCall: boolean;
     scheduleVisit: boolean;
@@ -104,6 +106,9 @@ export function profileRules({ viewer, lead, branchWritable, newLeadBlockedReaso
   const write = (allowed: boolean) => branchWritable && allowed;
   const assignedAs = (type: "TELECALLING" | "COUNSELLING") => Boolean(lead?.assignments.some((row) => row.type === type && row.assignedToId === viewer.id));
   const worker = (type: "TELECALLING" | "COUNSELLING", section: Permission) => admin || (has(section) && assignedAs(type));
+  // Converted / rejected leads are closed: no calls, visits or reassignment (re-enquiry = new lead).
+  const open = lead !== null && !CLOSED_LEAD_STATUSES.includes(lead.status);
+  const assign = write(has("LEAD_ASSIGN") && open);
 
   return {
     sections: {
@@ -115,12 +120,13 @@ export function profileRules({ viewer, lead, branchWritable, newLeadBlockedReaso
     },
     notes: { add: write(has("CLIENT_NOTE_CREATE")), seeAll: admin },
     actions: {
-      assign: write(has("LEAD_ASSIGN") && lead !== null),
+      assign,
+      changeCounsellor: assign || write(admin && lead?.status === "CONVERTED"),
       startNewLead: write(has("LEAD_CREATE") && newLeadBlockedReason === null),
-      logCall: write(lead !== null && has("LEAD_UPDATE") && worker("TELECALLING", "TELECALLING_READ")),
-      scheduleVisit: write(lead !== null && has("LEAD_UPDATE") && worker("TELECALLING", "TELECALLING_READ")),
-      counselling: write(lead !== null && has("LEAD_UPDATE") && worker("COUNSELLING", "COUNSELLING_READ")),
-      convert: write(lead !== null && has("LEAD_CONVERT") && worker("COUNSELLING", "COUNSELLING_READ") && lead.status !== "CONVERTED"),
+      logCall: write(open && has("LEAD_UPDATE") && worker("TELECALLING", "TELECALLING_READ")),
+      scheduleVisit: write(open && has("LEAD_UPDATE") && worker("TELECALLING", "TELECALLING_READ")),
+      counselling: write(open && has("LEAD_UPDATE") && worker("COUNSELLING", "COUNSELLING_READ")),
+      convert: write(open && has("LEAD_CONVERT") && worker("COUNSELLING", "COUNSELLING_READ")),
       applicationStatus: write(lead?.status === "CONVERTED" && has("APPLICATION_UPDATE") && (admin || has("FILING_READ"))),
     },
   };
