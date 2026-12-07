@@ -40,7 +40,8 @@ export const leadSummarySchema = z
     total: z.number().int().nonnegative(),
     converted: z.number().int().nonnegative(),
     conversionRatePercent: z.number().nonnegative(),
-    unassigned: z.number().int().nonnegative(),
+    // Leads with no counsellor yet (rejected ones excluded). Admin + Reception.
+    counsellorUnassigned: z.number().int().nonnegative(),
   })
   .strict();
 

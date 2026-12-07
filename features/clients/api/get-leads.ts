@@ -13,6 +13,7 @@ export type GetLeadsParams = {
   applicationType?: LeadListQuery["applicationType"];
   preferredCountry?: LeadListQuery["preferredCountry"];
   assignmentScope?: LeadListQuery["assignmentScope"];
+  noCounsellor?: boolean;
   sortBy?: LeadListQuery["sortBy"];
   sortOrder?: LeadListQuery["sortOrder"];
 };
@@ -28,6 +29,7 @@ export async function getLeads({
   applicationType,
   preferredCountry,
   assignmentScope = "ALL",
+  noCounsellor = false,
   sortBy = "createdAt",
   sortOrder = "desc",
 }: GetLeadsParams, branchId: string): Promise<LeadListResponse> {
@@ -46,6 +48,7 @@ export async function getLeads({
   if (assignmentType) params.set("assignmentType", assignmentType);
   if (applicationType) params.set("applicationType", applicationType);
   if (preferredCountry) params.set("preferredCountry", preferredCountry);
+  if (noCounsellor) params.set("noCounsellor", "1");
 
   const response = await apiFetch<LeadListResponse>(`/api/leads/list?${params.toString()}`, {
     headers: branchHeaders(branchId),

@@ -178,6 +178,12 @@ function addAssignmentCondition(
   return where;
 }
 
+/** No counsellor yet (same rule as the "Counsellor unassigned" card). Rejected leads need nobody. */
+export const NO_COUNSELLOR_WHERE: Prisma.LeadWhereInput = {
+  status: { not: LeadStatus.REJECTED },
+  assignments: { none: { endedAt: null, type: "COUNSELLING" } },
+};
+
 function addStatusCondition(
   where: Prisma.LeadWhereInput,
   status: LeadListQuery["status"],
@@ -200,16 +206,18 @@ export async function getLeads(
     all: number;
     assigned: number;
     unassigned: number;
+    noCounsellor: number;
     status: Record<LeadStatus, number>;
   };
 }> {
   const commonWhere = buildCommonWhere(query, access);
 
-  const filteredWhere = addAssignmentCondition(
+  const assignmentFiltered = addAssignmentCondition(
     addStatusCondition(commonWhere, query.status),
     query.assignmentScope,
     query.assignmentType,
   );
+  const filteredWhere: Prisma.LeadWhereInput = query.noCounsellor ? { AND: [assignmentFiltered, NO_COUNSELLOR_WHERE] } : assignmentFiltered;
 
   const orderBy = getOrderBy(query.sortBy, query.sortOrder);
 
@@ -223,6 +231,7 @@ export async function getLeads(
     allCount,
     assignedCount,
     unassignedCount,
+    noCounsellorCount,
     statusGroups,
   ] = await prisma.$transaction([
     prisma.lead.findMany({
@@ -304,6 +313,8 @@ export async function getLeads(
       },
     }),
 
+    prisma.lead.count({ where: { AND: [commonWhere, NO_COUNSELLOR_WHERE] } }),
+
     prisma.lead.groupBy({
       by: ["status"],
       where: commonWhere,
@@ -367,6 +378,7 @@ export async function getLeads(
       all: allCount,
       assigned: assignedCount,
       unassigned: unassignedCount,
+      noCounsellor: noCounsellorCount,
       status: statusCountMap,
     },
   };

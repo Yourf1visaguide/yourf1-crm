@@ -96,7 +96,7 @@ export function LeadsSummaryCard({
         <DataShowingCard
           title="Unassigned"
           dateRange={dateRangeLabel}
-          value={data.unassigned.toLocaleString()}
+          value={data.counsellorUnassigned.toLocaleString()}
           change="Leads still waiting for ownership"
           icon={UserRoundX}
           variant="danger"

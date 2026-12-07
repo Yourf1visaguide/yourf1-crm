@@ -4,6 +4,8 @@ import { Prisma } from "@/prisma/generated/prisma/client";
 import { LeadStatus } from "@/prisma/generated/prisma/enums";
 import { prisma } from "@/lib/prisma";
 
+import { NO_COUNSELLOR_WHERE } from "./lead-queries";
+
 import type { LeadSummaryQuery } from "../schemas/lead-summary-schema";
 
 export type LeadSummaryAccess = {
@@ -58,37 +60,17 @@ export async function getLeadSummary(
     ...branchWhere,
     ...(accessWhere ?? {}),
   };
-const [total, converted, unassigned] = await prisma.$transaction(
-  async (tx) => {
-    const totalPromise = tx.lead.count({
-      where: baseWhere,
-    });
-
-    const convertedPromise = tx.lead.count({
-      where: {
-        AND: [baseWhere, { status: LeadStatus.CONVERTED }],
-      },
-    });
-
-    const unassignedPromise = access.canReadAll
-      ? tx.lead.count({
-          where: {
-            createdAt,
-            ...branchWhere,
-            assignments: {
-              none: { endedAt: null },
-            },
-          },
+  // Counsellor unassigned (Admin / Reception only): leads of this period that have no counsellor
+  // yet, so Reception can find them and assign one. Rejected leads need nobody, so they are left out.
+  const [total, converted, counsellorUnassigned] = await Promise.all([
+    prisma.lead.count({ where: baseWhere }),
+    prisma.lead.count({ where: { AND: [baseWhere, { status: LeadStatus.CONVERTED }] } }),
+    access.canReadAll
+      ? prisma.lead.count({
+          where: { createdAt, ...branchWhere, ...NO_COUNSELLOR_WHERE },
         })
-      : Promise.resolve(0);
-
-    return Promise.all([
-      totalPromise,
-      convertedPromise,
-      unassignedPromise,
-    ]);
-  },
-);
+      : Promise.resolve(0),
+  ]);
   const conversionRatePercent =
     total > 0 ? Number(((converted / total) * 100).toFixed(1)) : 0;
 
@@ -96,6 +78,6 @@ const [total, converted, unassigned] = await prisma.$transaction(
     total,
     converted,
     conversionRatePercent,
-    unassigned,
+    counsellorUnassigned,
   };
 }

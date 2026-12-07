@@ -3,7 +3,6 @@
 import {
   AlertCircle,
   BadgeCheck,
-  ChartNoAxesCombined,
   RefreshCw,
   UserRoundX,
   Users,
@@ -57,7 +56,7 @@ export function LeadsSummaryCard({
 
           <h3 className="text-sm font-semibold">Unable to load lead summary</h3>
           <p className="mt-1.5 text-sm leading-6 text-muted-foreground">
-            We couldn't retrieve the summary for the selected period.
+            We couldn&apos;t retrieve the summary for the selected period.
           </p>
 
           <Button
@@ -96,10 +95,10 @@ export function LeadsSummaryCard({
         />
 
         <DataShowingCard
-          title="Unassigned"
+          title="Counsellor unassigned"
           dateRange={dateRangeLabel}
-          value={data.unassigned.toLocaleString()}
-          change="Leads created in this period with no active assignment"
+          value={data.counsellorUnassigned.toLocaleString()}
+          change="Leads with no counsellor assigned yet (rejected leads not counted)"
           icon={UserRoundX}
           variant="danger"
         />

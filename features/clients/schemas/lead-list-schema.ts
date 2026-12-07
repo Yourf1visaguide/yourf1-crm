@@ -35,6 +35,8 @@ export const leadListQuerySchema = z
     applicationType: z.enum(ApplicationType).optional(),
     preferredCountry: z.enum(Country).optional(),
     assignmentScope: z.enum(["ALL", "ASSIGNED", "UNASSIGNED"]).default("ALL"),
+    // "Counsellor unassigned" tab: leads with no counsellor yet (rejected ones left out).
+    noCounsellor: z.enum(["1"]).optional(),
     sortBy: z
       .enum(["clientName", "phone", "status", "source", "createdAt"])
       .default("createdAt"),
@@ -91,6 +93,7 @@ export const leadListResponseSchema = z
         all: z.number(),
         assigned: z.number(),
         unassigned: z.number(),
+        noCounsellor: z.number(),
         status: z.record(z.enum(LeadStatus), z.number()),
       })
       .strict(),

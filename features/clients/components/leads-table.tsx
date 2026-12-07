@@ -25,7 +25,8 @@ import { leadsColumns } from "./leads-columns";
 import CountTab from "./count-tab";
 
 type AssignmentScope = "ALL" | "ASSIGNED" | "UNASSIGNED";
-type StatusFilter = "ALL" | LeadStatus;
+// "NO_COUNSELLOR" = leads with no counsellor yet (same rule as the "Counsellor unassigned" card).
+type StatusFilter = "ALL" | "NO_COUNSELLOR" | LeadStatus;
 type LeadSortBy =
   | "status"
   | "clientName"
@@ -34,7 +35,7 @@ type LeadSortBy =
   | "createdAt";
 
 const statusOptions: Array<{ value: LeadStatus; label: string }> = [
-  { value: LeadStatus.NEW, label: "New" },
+  // "New" is replaced by the "Counsellor unassigned" tab (manual leads are never New).
   { value: LeadStatus.TELECALLERASSIGNED, label: "Telecaller" },
   // { value: LeadStatus.NOT_PICKED, label: "Not Picked" },
   // { value: LeadStatus.NOT_INTERESTED, label: "Not Interested" },
@@ -59,7 +60,7 @@ export default function LeadsTable({ from, to }: { from: string; to: string }) {
   const [search, setSearch] = React.useState("");
   const [debouncedSearch, setDebouncedSearch] = React.useState("");
   const [status, setStatus] = React.useState<StatusFilter>("ALL");
-  const [assignmentScope, setAssignmentScope] = React.useState<AssignmentScope>("ALL");
+  const [assignmentScope] = React.useState<AssignmentScope>("ALL");
   const [assignmentType, setAssignmentType] = React.useState<"ALL" | LeadAssignmentType>("ALL");
   const [applicationType, setApplicationType] = React.useState<"ALL" | ApplicationType>("ALL");
   const [preferredCountry, setPreferredCountry] = React.useState<"ALL" | Country>("ALL");
@@ -69,9 +70,13 @@ export default function LeadsTable({ from, to }: { from: string; to: string }) {
     return () => window.clearTimeout(timer);
   }, [search]);
 
-  React.useEffect(() => {
+  // Any filter change goes back to page 1 (reset during render, not in an effect).
+  const filterKey = [from, to, status, assignmentScope, assignmentType, applicationType, preferredCountry, debouncedSearch].join("|");
+  const [lastFilterKey, setLastFilterKey] = React.useState(filterKey);
+  if (lastFilterKey !== filterKey) {
+    setLastFilterKey(filterKey);
     setPagination((previous) => ({ ...previous, pageIndex: 0 }));
-  }, [from, to, status, assignmentScope, assignmentType, applicationType, preferredCountry, debouncedSearch]);
+  }
 
 const sort = sorting[0];
 
@@ -97,7 +102,8 @@ const sortOrder = sort?.desc ? "desc" : "asc";
     pageIndex: pagination.pageIndex,
     pageSize: pagination.pageSize,
     search: debouncedSearch,
-    status: status === "ALL" ? undefined : status,
+    status: status === "ALL" || status === "NO_COUNSELLOR" ? undefined : status,
+    noCounsellor: status === "NO_COUNSELLOR",
     assignmentType: assignmentType === "ALL" ? undefined : assignmentType,
     applicationType: applicationType === "ALL" ? undefined : applicationType,
     preferredCountry: preferredCountry === "ALL" ? undefined : preferredCountry,
@@ -123,7 +129,7 @@ const sortOrder = sort?.desc ? "desc" : "asc";
             <AlertCircle className="size-5 text-destructive" />
           </div>
           <h3 className="text-sm font-semibold text-foreground">Unable to load leads</h3>
-          <p className="mt-1.5 text-sm leading-6 text-muted-foreground">We couldn't retrieve the leads. Please try again.</p>
+          <p className="mt-1.5 text-sm leading-6 text-muted-foreground">We couldn&apos;t retrieve the leads. Please try again.</p>
           <Button variant="outline" size="sm" className="mt-5" onClick={() => refetch()}>
             <RefreshCw className="mr-2 size-4" /> Try again
           </Button>
@@ -151,6 +157,7 @@ const sortOrder = sort?.desc ? "desc" : "asc";
         <div className="hidden overflow-x-auto lg:block">
           <div className="inline-flex min-w-full items-center gap-1 rounded-xl p-1">
             <CountTab active={status === "ALL"} label="All" count={counts?.all ?? 0} onClick={() => setStatus("ALL")} />
+            <CountTab active={status === "NO_COUNSELLOR"} label="Counsellor unassigned" count={counts?.noCounsellor ?? 0} onClick={() => setStatus("NO_COUNSELLOR")} />
             {statusOptions.map((option) => (
               <CountTab
                 key={option.value}
@@ -163,10 +170,15 @@ const sortOrder = sort?.desc ? "desc" : "asc";
           </div>
         </div>
         <div className="grid gap-2 lg:hidden">
-          <Select value={status} onValueChange={(value) => setStatus(value as StatusFilter)}>
+          <Select
+            value={status}
+            items={[{ value: "ALL", label: "All statuses" }, { value: "NO_COUNSELLOR", label: "Counsellor unassigned" }, ...statusOptions]}
+            onValueChange={(value) => setStatus(value as StatusFilter)}
+          >
             <SelectTrigger className="w-full"><SelectValue placeholder="Lead status" /></SelectTrigger>
             <SelectContent>
               <SelectItem value="ALL">All statuses · {counts?.all ?? 0}</SelectItem>
+              <SelectItem value="NO_COUNSELLOR">Counsellor unassigned · {counts?.noCounsellor ?? 0}</SelectItem>
               {statusOptions.map((option) => (
                 <SelectItem key={option.value} value={option.value}>
                   {option.label} · {counts?.status[option.value] ?? 0}
