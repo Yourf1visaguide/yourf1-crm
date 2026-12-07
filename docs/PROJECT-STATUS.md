@@ -1,6 +1,6 @@
 # YourF1 CRM — what is done, what is left
 
-Last updated: **3 Dec 2026**. Updated at the end of every phase.
+Last updated: **7 Dec 2026**. Updated at the end of every phase.
 
 **Sources:**
 1. **The owner's requirements** (Finance CRM, Customer Relations, Teaching, Filing), given 2 Dec 2026, quoted in short below.
@@ -18,7 +18,7 @@ Last updated: **3 Dec 2026**. Updated at the end of every phase.
 |---|---|---|
 | Foundations (sign-in, roles, branches, users, audit, notifications) | ✅ most | attendance/payroll, partner role |
 | Customer Relations (leads, intake, inbox, follow-ups, SLA, post-visa) | 🟡 | tablet intake, 48 h task, inbox routing, SLA, post-visa |
-| Filing | 🟡 | credential vault screens, documents, 5-day reminders, urgent prep |
+| Filing | 🟡 | student WhatsApp document reminders, Action center, urgent prep |
 | Teaching | ⬜ | everything (10-day sprint, attendance, flags, progress, exam, tourist prep) |
 | Finance (invoices, payments, commissions, expenses, partner dashboard) | ⬜ | everything |
 | HR payroll (biometric, salary) | ⬜ | everything |
@@ -45,6 +45,8 @@ Last updated: **3 Dec 2026**. Updated at the end of every phase.
 | Working time per person: weekly off → biometric attendance → own schedule → default shift | ✅ | Uses biometric punches automatically once attendance is connected |
 | **Partner role** (owner + partners only) | ⬜ | Needed for the Partner Dashboard; permission `PARTNER_PROFIT_READ` already exists |
 | Staff see only their own leads | ✅ | Telecaller/counsellor: assigned leads; Filing: converted leads of the branch |
+| **Action center** (7 Dec): one sidebar page + number for everything a person must do. Calls due (telecaller: own; Reception: escalated; Admin: all), Documents of converted clients (Reception: missing alert documents; Filing: + files to check; Admin: all), Follow-ups (own, "Done" button; Admin: everyone's), Office issues (Reception + Admin) | ✅ | Follows the branch selector; items leave the list when the work is done where it belongs. Later tabs: payments, teaching, post-visa, 48 h follow-up, SLA |
+| **Staff chat** (7 Dec): one-to-one with colleagues of the same branch (Admin with everyone); text, emoji, photo/PDF (10 MB), edit (24 h) / delete for both, seen ticks, online dot, unread number in the sidebar, sound + desktop pop-up (per device), @mentions highlighted, pasted client links show a card (only if the reader may open that client) | ✅ | Own **Socket.IO** server (`realtime/`, runs next to Next.js; see `realtime/README.md`). Database first; the socket only carries ids; without it chat refreshes every 3 minutes. Needs migration `staff_chat` + `REALTIME_SECRET` |
 
 ---
 
@@ -61,6 +63,9 @@ Last updated: **3 Dec 2026**. Updated at the end of every phase.
 | **Post-visa automation:** "Visa stamped" → auto **€1,100 invoice** (study visa) + checklist for **Flights, Forex, Accommodation** | ⬜ | `PostVisaTask` table exists. Needs the Finance invoices (EUR) |
 | Client profile: one shared record, per-role sections, notes & @mentions, follow-ups, timeline, re-enquiry | ✅ | Phase 4a |
 | **Call backs & visit confirmations the telecaller cannot ignore** | ✅ | Call back with date/time; "call due" bar on every page (clears only by logging the call, 2 short snoozes); "Due now" list + Call back tab in Telecalling; confirm-visit call the day before; missed visit → call to reschedule; **escalation to Reception + Admin after 1 working hour** of her shift (absent → at office opening). Biometric-ready |
+| **Call performance** (sidebar): telecaller sees own numbers; Admin sees team table → one telecaller. Cards: leads assigned, calls made, alerts sent to Admin; plus reached %, on-time %, first-call time, visits, sent to counsellor; lists of call alerts and calls | ✅ | Follows branch + dates. Needs migration `call_proof_and_source` |
+| **Call screenshot proof** when clearing a due alert (required on screen, optional in DB), opens in a popup, exact reused image flagged | ✅ | Later: phone call-log app / telephony can replace it |
+| Lead form: **Send to** Telecaller or Counsellor; new source **Call** (client phoned the office) | ✅ | |
 | Reception hands a walk-in to a counsellor | ✅ | Allowed without the telecaller's update; the telecaller is notified; her open calls are closed |
 | Notifications open the lead's profile | ✅ | Not a list |
 | "My follow-ups" page across all clients | ⬜ | Sidebar item is "soon" |
@@ -74,12 +79,13 @@ Last updated: **3 Dec 2026**. Updated at the end of every phase.
 | Requirement (owner) | Status | What exists / what is left |
 |---|---|---|
 | **Digital intake form** (tablet) with in-depth data incl. **past visa refusals**, synced to the profile | 🟡 | All sections are on the profile and editable by role. Left: the tablet intake form, and a **travel history** section |
-| **Credential vault**: student email + password, USA **CGI / DS-160**, other; Admin + Filing only | 🟡 | Database table and permissions ready. Left: encryption key, API and screen (hidden by default, reveal 30 s with every reveal audited, copy, add/edit/delete). **Next: 4b** |
+| **Credential vault**: student email + password, USA **CGI / DS-160**, other; Admin + Filing only | ✅ | Profile → Credentials: unlimited accounts per application, AES-256-GCM encrypted, reveal 30 s (no password prompt, every reveal audited, rate-limited), copy, add/edit/delete |
 | Application status (intake → … → visa stamped / denied / cancelled) | ✅ | |
-| **Missing document "Other" needs a reason** | ⬜ | Document checklist per application, statuses received / verified / missing / not required; "Other" forces an explanation. **4c** |
-| **5-day stagnation:** document still missing → WhatsApp reminder to student + internal alert to Filing every 5 days (interval configurable) | ⬜ | Needs documents (4c) + approved WhatsApp templates 🔒 |
+| **Document checklist** per visa type (Study / Tourist, not per country) | ✅ | **Settings → Documents** (Admin): list per visa type, add / edit / remove / switch off / reorder, "Alert when missing" toggle, suggested starting list. Every converted client gets a checklist (on convert; older ones when first opened or by the job). Profile → **Documents**: upload (PDF/JPG/PNG/WebP, 15 MB), view (image popup, PDF in a new tab), download, file history. Only **Filing (+Admin) verifies** / rejects with a reason / marks missing / not required (reason) / reopens |
+| **Missing document "Other" needs a reason** | ✅ | "Other document" asks what it is and why it is needed |
+| **5-day stagnation:** document still missing → WhatsApp reminder to student + internal alert to Filing every 5 days (interval configurable) | 🟡 | Internal alerts done: "Alert when missing" items still waiting → Filing (high priority, Filing badge), Reception and Admin, every N days (Settings → General → Documents, per branch), office hours only, one reminder per application. Left: the WhatsApp message to the student (needs approved templates 🔒) and the **Action center** Documents tab for Reception |
 | **Urgent prep ping** to Teaching when only the language score blocks submission | ⬜ | Teacher sees "Student is blocking file submission". Needs Teaching |
-| IELTS/PTE result: **exactly one file**; a new upload replaces the old one | 🟡 | Scores are stored. Left: the single-file rule (documents, 4c) |
+| IELTS/PTE result: **exactly one file**; a new upload replaces the old one | ✅ | A new upload becomes the current file; older ones stay only as history |
 
 ---
 
@@ -134,21 +140,19 @@ Last updated: **3 Dec 2026**. Updated at the end of every phase.
 
 ## 🔒 Before going live
 
-- [ ] Choose **hosting**, then the **scheduler** that calls `/api/internal/jobs/tick` every minute. Plan: Vercel **Hobby** → `vercel.json` cron must be once a day (e.g. `0 3 * * *`); **cron-job.org** calls the tick every minute with `Authorization: Bearer <CRON_SECRET>`.
-- [ ] **File storage on Vercel:** uploads and WhatsApp media are saved to a local `storage/` folder, which Vercel does not keep. Add a cloud storage driver (Vercel Blob, S3 or Cloudflare R2) before going live there.
+- [ ] **Hostinger VPS** (decided 7 Dec, replacing Vercel): Node + PM2 running `npm start` and `npm run realtime`; nginx with HTTPS forwarding `/socket.io/` to 127.0.0.1:3001 (port 3002 never exposed); system cron calling `/api/internal/jobs/tick` every minute with `Authorization: Bearer <CRON_SECRET>`; uploads stay in `storage/` (back it up). `vercel.json` can then be removed.
+- [ ] Production env: `REALTIME_SECRET`, `REALTIME_ALLOWED_ORIGINS=https://<crm domain>`, `REALTIME_TRUST_PROXY=1`, `REALTIME_PUBLIC_URL` empty.
 - [ ] **Meta setup:** business verification, Blue Tick WhatsApp number, app with WhatsApp + Lead Ads, approved templates.
 - [ ] New random **CRON_SECRET** on the server; rotate the **Sukam token** (both appeared in chat).
 - [ ] Change the admin credentials in `scripts/create-admin.ts` (they are in git) and reset the database.
 - [ ] Secrets only in the host's environment settings; database backups.
 - [ ] Clean-up: `app/test/page.tsx`, the old demo profile files (`features/clients/components/profile/`), and the older lint errors.
-- [ ] Optional: instant notifications (SSE or a managed service).
+- [ ] Optional: instant notifications (the chat's real-time server can carry them too).
 
 ---
 
 ## Suggested order from here
 
-1. **4b: Credential vault** (Filing)
-2. **4c: Documents**: checklist, "Other" reason, single result file, 5-day missing reminders
 3. **Finance core**: Partner role, ₹36k invoice with GST rule, partial payments and Due, **hidden commissions** (credit/reverse), payment reminders
 4. **Customer Relations automations**: tablet intake + routing, 48 h follow-up, inbox tags/routing, SLA escalation
 5. **Teaching**: sprint, attendance, flags, private log, exam booking; then **Tourist prep**; then the **urgent prep** ping

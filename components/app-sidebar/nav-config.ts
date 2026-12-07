@@ -8,14 +8,18 @@ import {
   CalendarDays,
   CalendarClock,
   CreditCard,
+  FileCheck2,
   FilePenLine,
   FolderKanban,
+  Gauge,
   Headset,
   HeadsetIcon,
   Inbox,
   LayoutDashboard,
+  ListTodo,
   Megaphone,
   MessageCircle,
+  MessagesSquare,
   Plug,
   Settings,
   ShieldCheck,
@@ -49,8 +53,9 @@ export type NavItem = {
   icon: ElementType;
   access: NavAccess;
   status: "ready" | "soon";
-  // Sidebar count: unread notifications of this section ("NOTIFICATIONS" = all unread).
-  badge?: NotificationSection | "NOTIFICATIONS";
+  // Sidebar count: unread notifications of this section ("NOTIFICATIONS" = all unread,
+  // "CHAT" = unread chat messages).
+  badge?: NotificationSection | "NOTIFICATIONS" | "CHAT";
 };
 
 export type NavSection =
@@ -63,12 +68,18 @@ export const NAVIGATION: NavSection[] = [
     label: "Workspace",
     items: [
       { title: "Dashboard", href: "/dashboard", icon: LayoutDashboard, access: "signed-in", status: "ready" },
+      // Everything I must do (calls due, documents, follow-ups, office issues). Admin: everyone's.
+      // { title: "Action center", href: "/action-center", icon: ListTodo, access: ["ACTION_CENTER_READ"], status: "soon" /* DEMO: hidden until reviewed; set back to "ready" */, badge: "ACTION_CENTER" },
       // Every lead (manual, WhatsApp, Facebook, IVR): Admin + Reception.
       { title: "Clients", href: "/clients", icon: UserRoundPlus, access: ["LEAD_READ_ALL"], status: "ready", badge: "CLIENTS" },
       { title: "Inbox", href: "/inbox", icon: MessageCircle, access: ["CONVERSATION_READ_ALL", "CONVERSATION_READ_ASSIGNED"], status: "soon", badge: "INBOX" },
       { title: "Notifications", href: "/notifications", icon: Bell, access: "signed-in", status: "ready", badge: "NOTIFICATIONS" },
+      // Staff chat: one-to-one with colleagues of the same branch (Admin with everyone).
+      // { title: "Chat", href: "/chat", icon: MessagesSquare, access: ["CHAT_USE"], status: "soon" /* DEMO: hidden until reviewed; set back to "ready" */, badge: "CHAT" },
       // Leads assigned to me for calling (any status).
       { title: "Telecalling", href: "/telecalling", icon: HeadsetIcon, access: ["TELECALLING_READ"], status: "ready", badge: "TELECALLING" },
+      // Telecaller: own calls and alerts. Admin: every telecaller (team table → one person).
+      // { title: "Call performance", href: "/call-performance", icon: Gauge, access: ["CALL_PERFORMANCE_READ_OWN", "CALL_PERFORMANCE_READ_ALL"], status: "soon" /* DEMO: hidden until reviewed; set back to "ready" */ },
       // Leads assigned to me for counselling.
       { title: "Counselling", href: "/counselling", icon: Speech, access: ["COUNSELLING_READ"], status: "ready", badge: "COUNSELLING" },
       // Converted leads in the filing process.
@@ -109,6 +120,7 @@ export const NAVIGATION: NavSection[] = [
     // Admin only (BRANCH_UPDATE). The header branch selector is separate and for everyone.
     items: [
       { title: "General", href: "/settings", icon: Settings, access: ["SETTINGS_MANAGE"], status: "ready" },
+      { title: "Documents", href: "/settings/documents", icon: FileCheck2, access: ["SETTINGS_MANAGE"], status: "soon" /* DEMO: hidden until reviewed; set back to "ready" */ },
       { title: "Branches", href: "/settings/branches", icon: Building2, access: ["BRANCH_UPDATE"], status: "ready" },
       { title: "Integrations", href: "/settings/integrations", icon: Plug, access: ["BRANCH_UPDATE"], status: "ready" },
       { title: "Inbound events", href: "/settings/integrations/events", icon: Inbox, access: ["BRANCH_UPDATE"], status: "ready" },

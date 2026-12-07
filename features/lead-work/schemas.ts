@@ -21,21 +21,27 @@ const rejectionReason = z.enum(REJECTION_REASONS.map((reason) => reason.value) a
 // Visit time from the browser (ISO with offset).
 const visitTime = z.iso.datetime({ offset: true });
 
+// Clearing a due alert: which alert, and the screenshot of the phone's call log (required on screen,
+// optional here so a phone-log integration can replace it later).
+const id = z.string().min(1).max(64);
+const alertProof = { taskId: id.optional(), proofFileId: id.optional() };
+
 /** Every action on a lead goes through one endpoint; the server checks who may do which. */
 export const leadActionSchema = z.discriminatedUnion("type", [
   // callbackAt: required for "Call back later", optional "try again at" for "Not picked".
   z
-    .object({ type: z.literal("log_call"), outcome: callOutcome, note, callbackAt: visitTime.optional() })
+    .object({ type: z.literal("log_call"), outcome: callOutcome, note, callbackAt: visitTime.optional(), ...alertProof })
     .refine((value) => value.outcome !== "CALLBACK_REQUESTED" || Boolean(value.callbackAt), {
       message: "Pick when to call back.",
       path: ["callbackAt"],
     }),
-  z.object({ type: z.literal("schedule_visit"), promisedAt: visitTime, note }),
+  z.object({ type: z.literal("schedule_visit"), promisedAt: visitTime, note, ...alertProof }),
   z.object({
     type: z.literal("update_visit"),
     visitId: z.string().min(1).max(64),
     change: z.enum(["confirm", "not_confirmed", "missed", "cancel"]),
     note,
+    ...alertProof,
   }),
   z.object({
     type: z.literal("assign"),

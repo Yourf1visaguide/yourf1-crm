@@ -178,6 +178,7 @@ function SettingRow({ setting, branchId }: { setting: SettingView; branchId: str
 const SUFFIX: Partial<Record<(typeof SETTINGS)[SettingKey]["kind"], string>> = {
   minutes: "min",
   hours: "hours",
+  days: "days",
   count: "times",
   percent: "%",
 };

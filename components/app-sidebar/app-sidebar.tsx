@@ -20,6 +20,7 @@ import { FullScreenLoader, LineLoader } from "@/components/resuable-components/l
 import { useSignOut } from "@/hooks/use-sign-out";
 import { useSessionUser } from "@/providers/permission-provider";
 import { useNotificationSummary } from "@/features/notifications/api/use-notifications";
+import { useChatUnread } from "@/features/chat/api/use-chat";
 
 import Brand from "./Brand";
 import { visibleNavigation, type NavItem } from "./nav-config";
@@ -37,8 +38,12 @@ export default function AppSidebar() {
 
   // Badges: unread notifications per section (+ conversations waiting for a reply on Inbox).
   const summary = useNotificationSummary().data;
-  const countFor = (item: NavItem) =>
-    !item.badge || !summary ? 0 : item.badge === "NOTIFICATIONS" ? summary.unread : (summary.sections[item.badge] ?? 0);
+  // Chat has its own count (updated by real-time events; every 3 minutes without them).
+  const chatUnread = useChatUnread(roles.length > 0).data?.unread ?? 0;
+  const countFor = (item: NavItem) => {
+    if (item.badge === "CHAT") return chatUnread;
+    return !item.badge || !summary ? 0 : item.badge === "NOTIFICATIONS" ? summary.unread : (summary.sections[item.badge] ?? 0);
+  };
 
   return (
     <Sidebar collapsible="icon" variant="sidebar">

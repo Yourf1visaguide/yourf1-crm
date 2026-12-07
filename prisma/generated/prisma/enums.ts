@@ -178,6 +178,7 @@ export type Country = (typeof Country)[keyof typeof Country]
 
 export const LeadSource = {
   IVR: 'IVR',
+  CALL: 'CALL',
   WALK_IN: 'WALK_IN',
   WHATSAPP: 'WHATSAPP',
   REFERRAL: 'REFERRAL',
@@ -374,15 +375,11 @@ export type ApplicationStatus = (typeof ApplicationStatus)[keyof typeof Applicat
 
 export const ApplicationCredentialType = {
   STUDENT_EMAIL: 'STUDENT_EMAIL',
-  STUDENT_EMAIL_PASSWORD: 'STUDENT_EMAIL_PASSWORD',
-  VFS_PASSWORD: 'VFS_PASSWORD',
-  VISA_FORM_PASSWORD: 'VISA_FORM_PASSWORD',
-  CGI_USERNAME: 'CGI_USERNAME',
-  CGI_PASSWORD: 'CGI_PASSWORD',
-  DS160_USERNAME: 'DS160_USERNAME',
-  DS160_PASSWORD: 'DS160_PASSWORD',
-  EMAIL_2: 'EMAIL_2',
-  EMAIL_3: 'EMAIL_3',
+  UNIVERSITY_PORTAL: 'UNIVERSITY_PORTAL',
+  VFS: 'VFS',
+  VISA_FORM: 'VISA_FORM',
+  CGI: 'CGI',
+  DS160: 'DS160',
   OTHER: 'OTHER'
 } as const
 

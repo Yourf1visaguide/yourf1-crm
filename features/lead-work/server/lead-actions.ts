@@ -19,6 +19,7 @@ import type { Permission } from "@/lib/auth/permissions";
 import { requirePermission } from "@/lib/auth/require-permission";
 import { notify } from "@/lib/notifications/notify";
 import { leadProfileLink } from "@/features/client-profile/links";
+import { ensureChecklist } from "@/features/documents/server/checklist";
 import { prisma } from "@/lib/prisma";
 import { generateRecordCode } from "@/lib/record-code";
 
@@ -34,7 +35,7 @@ import {
   REJECTION_REASONS,
   TELECALLING_PHASE,
 } from "../views";
-import { closeCallTasks, createCallback, createVisitConfirmation, reassignCallTasks } from "./call-tasks";
+import { alertCallProof, closeCallTasks, createCallback, createVisitConfirmation, reassignCallTasks } from "./call-tasks";
 
 type Tx = Prisma.TransactionClient;
 type Actor = Awaited<ReturnType<typeof requirePermission>>;
@@ -173,6 +174,24 @@ async function clearVisitReminders(tx: Tx, visitId: string) {
 
 // ------------------------------------------------------------------------------------- telecalling
 
+/**
+ * A visit action done from a due alert is itself a call: record it (with the screenshot) so it
+ * counts in Call performance. Nothing is recorded for a visit change made without an alert.
+ */
+async function recordAlertCall(
+  tx: Tx,
+  actor: Actor,
+  lead: Lead,
+  input: { taskId?: string; proofFileId?: string },
+  outcome: LeadCallOutcome,
+  note: string | null,
+) {
+  if (!input.taskId && !input.proofFileId) return null;
+  const proof = await alertCallProof(tx, { leadId: lead.id, actor, taskId: input.taskId, proofFileId: input.proofFileId });
+  await tx.leadCallAttempt.create({ data: { leadId: lead.id, attemptedById: actor.id, outcome, notes: note, ...proof } });
+  return proof;
+}
+
 /** Converted / rejected leads are closed: their calls, visits and telecaller no longer change. */
 function assertOpen(lead: Lead) {
   if (CLOSED_LEAD_STATUSES.includes(lead.status)) {
@@ -198,12 +217,16 @@ async function logCall(tx: Tx, actor: Actor, lead: Lead, input: Extract<LeadActi
     }
   }
 
+  // Clearing a due alert: which one, plus the screenshot of the phone's call log.
+  const proof = await alertCallProof(tx, { leadId: lead.id, actor, taskId: input.taskId, proofFileId: input.proofFileId });
   await tx.leadCallAttempt.create({
-    data: { leadId: lead.id, attemptedById: actor.id, outcome: input.outcome as LeadCallOutcome, notes: note },
+    data: { leadId: lead.id, attemptedById: actor.id, outcome: input.outcome as LeadCallOutcome, notes: note, ...proof },
   });
 
-  // The call was made: any call back that was due is done. A new one replaces it if asked for.
+  // The call was made: any call back that was due is done (and the alert it was made for). A new
+  // call back replaces it if asked for.
   await closeCallTasks(tx, { leadId: lead.id, types: ["LEAD_CALLBACK"] }, "COMPLETED");
+  if (proof.taskId) await closeCallTasks(tx, { leadId: lead.id, taskId: proof.taskId }, "COMPLETED");
   if (callbackAt && TELECALLING_PHASE.includes(lead.status)) {
     await createCallback(tx, {
       lead,
@@ -227,7 +250,15 @@ async function logCall(tx: Tx, actor: Actor, lead: Lead, input: Extract<LeadActi
     action: "LEAD_CALL_LOGGED",
     entityType: "Lead",
     entityId: lead.id,
-    metadata: { leadCode: lead.leadCode, outcome: input.outcome, fromStatus: lead.status, toStatus, callbackAt: callbackAt?.toISOString() ?? null },
+    metadata: {
+      leadCode: lead.leadCode,
+      outcome: input.outcome,
+      fromStatus: lead.status,
+      toStatus,
+      callbackAt: callbackAt?.toISOString() ?? null,
+      ...(proof.taskId ? { alertCleared: true } : {}),
+      ...(proof.proofFileId ? { proof: true, proofReused: proof.proofReused } : {}),
+    },
   });
   return { leadId: lead.id, status: toStatus };
 }
@@ -288,8 +319,12 @@ async function scheduleVisit(tx: Tx, actor: Actor, lead: Lead, input: Extract<Le
     await setStatus(tx, lead, toStatus, actor.id, open ? "Visit rescheduled" : "Visit booked");
   }
 
+  // Booked from a due alert (e.g. "visit missed: call to reschedule"): that call is recorded with its proof.
+  const proof = await recordAlertCall(tx, actor, lead, input, "ANSWERED", note);
+
   // She has spoken to them (call backs done) and the new visit needs its own confirmation call.
   await closeCallTasks(tx, { leadId: lead.id, types: ["LEAD_CALLBACK"] }, "COMPLETED");
+  if (proof?.taskId) await closeCallTasks(tx, { leadId: lead.id, taskId: proof.taskId }, "COMPLETED");
   await createVisitConfirmation(tx, {
     lead,
     visit: { id: visitId, promisedAt },
@@ -340,8 +375,12 @@ async function updateVisit(tx: Tx, actor: Actor, lead: Lead, input: Extract<Lead
     data: { visitId: visit.id, eventType: change.event, previousStatus: visit.status, newStatus: change.status, note, changedById: actor.id },
   });
   if (input.change === "missed" || input.change === "cancel") await clearVisitReminders(tx, visit.id);
+  // Done from a due alert: the call is recorded with its proof (not reachable = not picked).
+  const proof = await recordAlertCall(tx, actor, lead, input, input.change === "not_confirmed" ? "NOT_PICKED" : "ANSWERED", note);
+
   // Confirmed / not reachable / didn't come / cancelled: the confirmation call is handled.
   await closeCallTasks(tx, { leadId: lead.id, types: ["VISIT_CONFIRMATION"], visitId: visit.id }, "COMPLETED");
+  if (proof?.taskId) await closeCallTasks(tx, { leadId: lead.id, taskId: proof.taskId }, "COMPLETED");
   // A cancelled visit needs no "call to reschedule" either.
   if (input.change === "cancel") await closeCallTasks(tx, { leadId: lead.id, types: ["LEAD_CALLBACK"], visitId: visit.id }, "CANCELLED");
 
@@ -535,6 +574,8 @@ async function convertLead(tx: Tx, actor: Actor, lead: Lead, input: Extract<Lead
     const application = await createApplication(tx, lead, input.applicationType, registration.id);
     applicationId = application.id;
   }
+  // Document checklist for Filing / Reception (from Settings → Documents for this visa type).
+  await ensureChecklist(tx, applicationId);
 
   const note = clean(input.note);
   await setStatus(tx, lead, "CONVERTED", actor.id, note ? `Converted - ${note}` : "Converted");

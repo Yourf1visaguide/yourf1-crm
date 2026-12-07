@@ -95,9 +95,14 @@ model StoredFile {
   createdAt DateTime @default(now())
 
   branchLetterhead Branch? @relation("BranchLetterhead")
+  callProof        LeadCallAttempt? @relation("LeadCallProof")
+  documentVersion  ApplicationDocumentVersion? @relation("DocumentVersionFile")
+  chatMessage      ChatMessage?                @relation("ChatMessageFile")
 
   @@index([purpose])
   @@index([attachedAt, createdAt])
+  // Finding the same file uploaded again (e.g. a reused call screenshot).
+  @@index([purpose, sha256])
 }
 
 model UserBranchAccess {
@@ -191,7 +196,9 @@ model User {
 
   notificationRulesUpdated NotificationRule[] @relation("NotificationRuleUpdatedBy")
   auditLogs AuditLog[] @relation("AuditLogActor")
-  applicationDocumentsUploaded ApplicationDocument[] @relation("ApplicationDocumentUploadedBy")
+  applicationDocumentsVerified ApplicationDocument[]        @relation("ApplicationDocumentVerifiedBy")
+  documentVersionsUploaded     ApplicationDocumentVersion[] @relation("DocumentVersionUploadedBy")
+  documentVersionsRejected     ApplicationDocumentVersion[] @relation("DocumentVersionRejectedBy")
   expensesRecorded             Expense[]             @relation("ExpenseRecordedBy")
   expensesVoided               Expense[]             @relation("ExpenseVoidedBy")
   financialEntriesRecorded     FinancialEntry[]      @relation("FinancialEntryRecordedBy")
@@ -225,6 +232,10 @@ model User {
   credentialsUpdated   ApplicationCredential[] @relation("CredentialUpdatedBy")
 
   appSettingsUpdated AppSetting[] @relation("AppSettingUpdatedBy")
+
+  chatConversationsAsA ChatConversation[] @relation("ChatConversationUserA")
+  chatConversationsAsB ChatConversation[] @relation("ChatConversationUserB")
+  chatMessagesSent     ChatMessage[]      @relation("ChatMessageSender")
 
   @@unique([username])
   @@map("user")
@@ -616,6 +627,8 @@ enum Country {
 
 enum LeadSource {
   IVR
+  // The client phoned the office directly (not via the IVR number or any ad/channel).
+  CALL
   WALK_IN
   WHATSAPP
   REFERRAL
@@ -870,11 +883,23 @@ model LeadCallAttempt {
   outcome     LeadCallOutcome
   notes       String?
 
+  // The due alert (call back / confirm visit / missed visit) this call cleared, if any.
+  taskId String?
+  task   Task?   @relation("TaskCallAttempts", fields: [taskId], references: [id], onDelete: SetNull)
+
+  // Screenshot of the phone's call log as proof. Required on screen when clearing a due alert,
+  // optional here so a phone-log integration can replace it later without a migration.
+  proofFileId String?     @unique
+  proofFile   StoredFile? @relation("LeadCallProof", fields: [proofFileId], references: [id], onDelete: SetNull)
+  // The exact same image (same fingerprint) was already used as proof for another call.
+  proofReused Boolean     @default(false)
+
   createdAt DateTime @default(now())
 
   @@index([leadId, attemptedAt])
   @@index([attemptedById, attemptedAt])
   @@index([outcome, attemptedAt])
+  @@index([taskId])
 }
 
 enum LeadVisitStatus {
@@ -1203,22 +1228,16 @@ model Application {
   @@index([clientId, type])
 }
 
+// One value per kind of account. Each credential row holds BOTH the username/e-mail and the
+// password of that account, so there is no separate "…_USERNAME" / "…_PASSWORD". OTHER = the
+// name is typed in `label` (e.g. "UCAS portal"). Which kinds a visa type offers: features/applications/visa-types.ts.
 enum ApplicationCredentialType {
   STUDENT_EMAIL
-  STUDENT_EMAIL_PASSWORD
-
-  VFS_PASSWORD
-  VISA_FORM_PASSWORD
-
-  CGI_USERNAME
-  CGI_PASSWORD
-
-  DS160_USERNAME
-  DS160_PASSWORD
-
-  EMAIL_2
-  EMAIL_3
-
+  UNIVERSITY_PORTAL
+  VFS
+  VISA_FORM
+  CGI // USA visa appointment portal
+  DS160 // USA online visa form
   OTHER
 }
 
@@ -1418,6 +1437,9 @@ model Task {
   visitId String?
   visit   LeadVisit? @relation("TaskVisit", fields: [visitId], references: [id], onDelete: SetNull)
 
+  // Calls logged against this alert (with their proof screenshot).
+  callAttempts LeadCallAttempt[] @relation("TaskCallAttempts")
+
   // Call tasks: snooze (limited) and escalation to Reception/Admin when not handled in time.
   snoozedUntil DateTime?
   snoozeCount  Int       @default(0)
@@ -1589,6 +1611,9 @@ model AuditLog {
   @@index([createdAt])
 }
 
+// The document list per visa type (Settings → Documents, Admin). Not per country (owner's choice).
+// Nothing is "required" (an application is never blocked); `alertWhenMissing` documents are
+// chased: Filing, Reception and Admin are alerted every N days (Settings → General) until received.
 model DocumentRequirement {
   id String @id @default(cuid())
 
@@ -1597,11 +1622,11 @@ model DocumentRequirement {
   description String?
   purpose     String?
 
-  applicationType ApplicationType?
-  country         Country?
+  applicationType ApplicationType
 
-  reminderEveryDays Int @default(5)
+  alertWhenMissing Boolean @default(false)
 
+  // Switched off = no longer added to new applications (existing checklists keep it).
   isActive  Boolean @default(true)
   sortOrder Int     @default(0)
 
@@ -1609,6 +1634,8 @@ model DocumentRequirement {
   updatedAt DateTime @updatedAt
 
   applicationDocuments ApplicationDocument[]
+
+  @@index([applicationType, isActive, sortOrder])
 }
 
 enum ApplicationDocumentStatus {
@@ -1619,10 +1646,13 @@ enum ApplicationDocumentStatus {
   NOT_REQUIRED
 }
 
+// One item of an application's checklist (copied from DocumentRequirement when the checklist is
+// created, or an "Other" document added by hand). Its files are versions (never overwritten).
 model ApplicationDocument {
   id            String @id @default(cuid())
   applicationId String
 
+  // null = an "Other" document added by hand (needs `otherDetails`).
   requirementId String?
 
   documentKey String
@@ -1630,28 +1660,23 @@ model ApplicationDocument {
   description String?
   purpose     String?
 
+  // PENDING = not uploaded yet · RECEIVED = uploaded, waiting for Filing · VERIFIED = checked by
+  // Filing · MISSING = chased, student has not given it · NOT_REQUIRED = not needed (with a reason).
   status ApplicationDocumentStatus @default(PENDING)
+  // Why NOT_REQUIRED / MISSING, or the latest rejection reason.
+  statusNote String?
 
-  // Reminder configuration copied from DocumentRequirement
-  reminderEveryDays Int
-
-  // Reminder tracking
+  // Missing-document alerts (period from Settings → General).
   trackingStartedAt DateTime  @default(now())
   lastReminderAt    DateTime?
   nextReminderAt    DateTime?
 
-  // "Other" document explanation
+  // "Other" document: what it is and why it is needed (owner's rule).
   otherDetails String?
 
-  // Current uploaded file
-  storageKey String?
-  fileName   String?
-  mimeType   String?
-  sizeBytes  Int?
-  checksum   String?
-
-  uploadedById String?
-  uploadedAt   DateTime?
+  verifiedAt   DateTime?
+  verifiedById String?
+  verifiedBy   User?     @relation("ApplicationDocumentVerifiedBy", fields: [verifiedById], references: [id], onDelete: SetNull)
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -1660,11 +1685,95 @@ model ApplicationDocument {
 
   requirement DocumentRequirement? @relation(fields: [requirementId], references: [id], onDelete: SetNull)
 
-  uploadedBy User? @relation("ApplicationDocumentUploadedBy", fields: [uploadedById], references: [id], onDelete: Restrict)
+  versions ApplicationDocumentVersion[]
 
+  @@unique([applicationId, documentKey])
   @@index([applicationId])
   @@index([applicationId, status])
   @@index([nextReminderAt])
+}
+
+// Every file ever uploaded for a checklist item. The highest versionNo is the current file; older
+// ones stay as history (who uploaded, and why Filing rejected it).
+model ApplicationDocumentVersion {
+  id String @id @default(cuid())
+
+  documentId String
+  document   ApplicationDocument @relation(fields: [documentId], references: [id], onDelete: Cascade)
+
+  versionNo Int
+
+  fileId String     @unique
+  file   StoredFile @relation("DocumentVersionFile", fields: [fileId], references: [id], onDelete: Restrict)
+
+  uploadedById String?
+  uploadedBy   User?    @relation("DocumentVersionUploadedBy", fields: [uploadedById], references: [id], onDelete: SetNull)
+  uploadedAt   DateTime @default(now())
+
+  // Filing rejected this file (e.g. "blurry", "expired") — a new version is needed.
+  rejectedAt      DateTime?
+  rejectedById    String?
+  rejectedBy      User?     @relation("DocumentVersionRejectedBy", fields: [rejectedById], references: [id], onDelete: SetNull)
+  rejectionReason String?
+
+  @@unique([documentId, versionNo])
+  @@index([documentId])
+}
+
+// ------------------------------------------------------------------------------- staff chat
+// One-to-one chat between colleagues of the same branch (Admin with everyone). The database is the
+// source of truth: the real-time server (realtime/server.ts) only tells browsers "something new",
+// carrying ids, never message text.
+
+// One conversation per pair of people. userAId < userBId (sorted), so a pair can never have two.
+model ChatConversation {
+  id String @id @default(cuid())
+
+  userAId String
+  userA   User   @relation("ChatConversationUserA", fields: [userAId], references: [id], onDelete: Restrict)
+  userBId String
+  userB   User   @relation("ChatConversationUserB", fields: [userBId], references: [id], onDelete: Restrict)
+
+  // Read up to here (seen ticks + unread counts). One field per person.
+  userALastReadAt DateTime?
+  userBLastReadAt DateTime?
+
+  // Newest message (sorts the chat list).
+  lastMessageAt DateTime?
+
+  createdAt DateTime @default(now())
+
+  messages ChatMessage[]
+
+  @@unique([userAId, userBId])
+  @@index([userAId, lastMessageAt])
+  @@index([userBId, lastMessageAt])
+}
+
+model ChatMessage {
+  // Made by the browser (UUID) before sending, so a retried send can never create a duplicate.
+  id String @id
+
+  conversationId String
+  conversation   ChatConversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+
+  senderId String
+  sender   User   @relation("ChatMessageSender", fields: [senderId], references: [id], onDelete: Restrict)
+
+  body String @default("")
+
+  // One image or document per message (optional).
+  fileId String?     @unique
+  file   StoredFile? @relation("ChatMessageFile", fields: [fileId], references: [id], onDelete: SetNull)
+
+  editedAt  DateTime?
+  // Deleted by the sender: text and file are removed, the row stays ("This message was deleted").
+  deletedAt DateTime?
+
+  createdAt DateTime @default(now())
+
+  @@index([conversationId, createdAt])
+  @@index([senderId])
 }
 
 enum InvoiceType {

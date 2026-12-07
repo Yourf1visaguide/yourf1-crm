@@ -138,9 +138,9 @@ export function useNotificationAction() {
         if (!summary || !(body.action === "read" || body.action === "clear")) continue;
         const sections = { ...summary.sections };
         if (body.all) {
-          // Everything read: only the work counts stay (Inbox replies, open office issues).
+          // Everything read: only the work counts stay (Inbox replies, open office issues, actions).
           for (const section of Object.keys(sections) as (keyof typeof sections)[]) {
-            if (section !== "INBOX" && section !== "OFFICE_REPORTS") delete sections[section];
+            if (section !== "INBOX" && section !== "OFFICE_REPORTS" && section !== "ACTION_CENTER") delete sections[section];
           }
           queryClient.setQueryData<NotificationSummary>(key, { ...summary, unread: 0, sections });
         } else {

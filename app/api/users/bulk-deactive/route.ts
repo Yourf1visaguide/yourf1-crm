@@ -11,6 +11,7 @@ import { ApiError } from "@/lib/api-error";
 import { requirePermission } from "@/lib/auth/require-permission";
 import { prisma } from "@/lib/prisma";
 import { writeAudit } from "@/lib/audit/audit";
+import { kickUser } from "@/lib/realtime/publish";
 import { isAdmin } from "@/lib/auth/admin-guard";
 import { assertEmployeesInActorBranches } from "@/features/users/services/employee-access";
 
@@ -169,11 +170,15 @@ export async function POST(request: NextRequest) {
 
         return {
           count: activeEmployees.length,
+          userIds: activeUserIds,
         };
       },
     );
 
-    return successResponse(result, {
+    // Close their live chat connections now (after the commit).
+    await Promise.all((result.userIds ?? []).map((userId) => kickUser(userId)));
+
+    return successResponse({ count: result.count }, {
       message: `${result.count} employee${
         result.count === 1 ? "" : "s"
       } deactivated successfully.`,

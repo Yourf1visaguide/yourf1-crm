@@ -5,6 +5,7 @@ import { LeadSource } from "@/prisma/generated/prisma/enums";
 
 import type { LeadInsightsQuery } from "../schemas/lead-insights-schema";
 import type { LeadListAccess } from "./lead-queries";
+import { leadSourceLabel } from "../lead-sources";
 
 function officeDateStart(value: string) {
   return new Date(`${value}T00:00:00.000+05:30`);
@@ -35,7 +36,7 @@ function getCountryLabel(
 }
 
 function getSourceLabel(source: LeadSource) {
-  return enumLabel(source);
+  return leadSourceLabel(source);
 }
 
 export async function getLeadInsights(

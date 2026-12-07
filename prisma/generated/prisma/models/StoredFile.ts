@@ -266,6 +266,9 @@ export type StoredFileWhereInput = {
   createdAt?: Prisma.DateTimeFilter<"StoredFile"> | Date | string
   uploadedBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   branchLetterhead?: Prisma.XOR<Prisma.BranchNullableScalarRelationFilter, Prisma.BranchWhereInput> | null
+  callProof?: Prisma.XOR<Prisma.LeadCallAttemptNullableScalarRelationFilter, Prisma.LeadCallAttemptWhereInput> | null
+  documentVersion?: Prisma.XOR<Prisma.ApplicationDocumentVersionNullableScalarRelationFilter, Prisma.ApplicationDocumentVersionWhereInput> | null
+  chatMessage?: Prisma.XOR<Prisma.ChatMessageNullableScalarRelationFilter, Prisma.ChatMessageWhereInput> | null
 }
 
 export type StoredFileOrderByWithRelationInput = {
@@ -282,6 +285,9 @@ export type StoredFileOrderByWithRelationInput = {
   createdAt?: Prisma.SortOrder
   uploadedBy?: Prisma.UserOrderByWithRelationInput
   branchLetterhead?: Prisma.BranchOrderByWithRelationInput
+  callProof?: Prisma.LeadCallAttemptOrderByWithRelationInput
+  documentVersion?: Prisma.ApplicationDocumentVersionOrderByWithRelationInput
+  chatMessage?: Prisma.ChatMessageOrderByWithRelationInput
 }
 
 export type StoredFileWhereUniqueInput = Prisma.AtLeast<{
@@ -301,6 +307,9 @@ export type StoredFileWhereUniqueInput = Prisma.AtLeast<{
   createdAt?: Prisma.DateTimeFilter<"StoredFile"> | Date | string
   uploadedBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   branchLetterhead?: Prisma.XOR<Prisma.BranchNullableScalarRelationFilter, Prisma.BranchWhereInput> | null
+  callProof?: Prisma.XOR<Prisma.LeadCallAttemptNullableScalarRelationFilter, Prisma.LeadCallAttemptWhereInput> | null
+  documentVersion?: Prisma.XOR<Prisma.ApplicationDocumentVersionNullableScalarRelationFilter, Prisma.ApplicationDocumentVersionWhereInput> | null
+  chatMessage?: Prisma.XOR<Prisma.ChatMessageNullableScalarRelationFilter, Prisma.ChatMessageWhereInput> | null
 }, "id" | "storageKey">
 
 export type StoredFileOrderByWithAggregationInput = {
@@ -352,6 +361,9 @@ export type StoredFileCreateInput = {
   createdAt?: Date | string
   uploadedBy?: Prisma.UserCreateNestedOneWithoutFilesUploadedInput
   branchLetterhead?: Prisma.BranchCreateNestedOneWithoutLetterheadFileInput
+  callProof?: Prisma.LeadCallAttemptCreateNestedOneWithoutProofFileInput
+  documentVersion?: Prisma.ApplicationDocumentVersionCreateNestedOneWithoutFileInput
+  chatMessage?: Prisma.ChatMessageCreateNestedOneWithoutFileInput
 }
 
 export type StoredFileUncheckedCreateInput = {
@@ -367,6 +379,9 @@ export type StoredFileUncheckedCreateInput = {
   attachedAt?: Date | string | null
   createdAt?: Date | string
   branchLetterhead?: Prisma.BranchUncheckedCreateNestedOneWithoutLetterheadFileInput
+  callProof?: Prisma.LeadCallAttemptUncheckedCreateNestedOneWithoutProofFileInput
+  documentVersion?: Prisma.ApplicationDocumentVersionUncheckedCreateNestedOneWithoutFileInput
+  chatMessage?: Prisma.ChatMessageUncheckedCreateNestedOneWithoutFileInput
 }
 
 export type StoredFileUpdateInput = {
@@ -382,6 +397,9 @@ export type StoredFileUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   uploadedBy?: Prisma.UserUpdateOneWithoutFilesUploadedNestedInput
   branchLetterhead?: Prisma.BranchUpdateOneWithoutLetterheadFileNestedInput
+  callProof?: Prisma.LeadCallAttemptUpdateOneWithoutProofFileNestedInput
+  documentVersion?: Prisma.ApplicationDocumentVersionUpdateOneWithoutFileNestedInput
+  chatMessage?: Prisma.ChatMessageUpdateOneWithoutFileNestedInput
 }
 
 export type StoredFileUncheckedUpdateInput = {
@@ -397,6 +415,9 @@ export type StoredFileUncheckedUpdateInput = {
   attachedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   branchLetterhead?: Prisma.BranchUncheckedUpdateOneWithoutLetterheadFileNestedInput
+  callProof?: Prisma.LeadCallAttemptUncheckedUpdateOneWithoutProofFileNestedInput
+  documentVersion?: Prisma.ApplicationDocumentVersionUncheckedUpdateOneWithoutFileNestedInput
+  chatMessage?: Prisma.ChatMessageUncheckedUpdateOneWithoutFileNestedInput
 }
 
 export type StoredFileCreateManyInput = {
@@ -505,6 +526,11 @@ export type StoredFileOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
 }
 
+export type StoredFileScalarRelationFilter = {
+  is?: Prisma.StoredFileWhereInput
+  isNot?: Prisma.StoredFileWhereInput
+}
+
 export type StoredFileCreateNestedOneWithoutBranchLetterheadInput = {
   create?: Prisma.XOR<Prisma.StoredFileCreateWithoutBranchLetterheadInput, Prisma.StoredFileUncheckedCreateWithoutBranchLetterheadInput>
   connectOrCreate?: Prisma.StoredFileCreateOrConnectWithoutBranchLetterheadInput
@@ -571,6 +597,52 @@ export type StoredFileUncheckedUpdateManyWithoutUploadedByNestedInput = {
   deleteMany?: Prisma.StoredFileScalarWhereInput | Prisma.StoredFileScalarWhereInput[]
 }
 
+export type StoredFileCreateNestedOneWithoutCallProofInput = {
+  create?: Prisma.XOR<Prisma.StoredFileCreateWithoutCallProofInput, Prisma.StoredFileUncheckedCreateWithoutCallProofInput>
+  connectOrCreate?: Prisma.StoredFileCreateOrConnectWithoutCallProofInput
+  connect?: Prisma.StoredFileWhereUniqueInput
+}
+
+export type StoredFileUpdateOneWithoutCallProofNestedInput = {
+  create?: Prisma.XOR<Prisma.StoredFileCreateWithoutCallProofInput, Prisma.StoredFileUncheckedCreateWithoutCallProofInput>
+  connectOrCreate?: Prisma.StoredFileCreateOrConnectWithoutCallProofInput
+  upsert?: Prisma.StoredFileUpsertWithoutCallProofInput
+  disconnect?: Prisma.StoredFileWhereInput | boolean
+  delete?: Prisma.StoredFileWhereInput | boolean
+  connect?: Prisma.StoredFileWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.StoredFileUpdateToOneWithWhereWithoutCallProofInput, Prisma.StoredFileUpdateWithoutCallProofInput>, Prisma.StoredFileUncheckedUpdateWithoutCallProofInput>
+}
+
+export type StoredFileCreateNestedOneWithoutDocumentVersionInput = {
+  create?: Prisma.XOR<Prisma.StoredFileCreateWithoutDocumentVersionInput, Prisma.StoredFileUncheckedCreateWithoutDocumentVersionInput>
+  connectOrCreate?: Prisma.StoredFileCreateOrConnectWithoutDocumentVersionInput
+  connect?: Prisma.StoredFileWhereUniqueInput
+}
+
+export type StoredFileUpdateOneRequiredWithoutDocumentVersionNestedInput = {
+  create?: Prisma.XOR<Prisma.StoredFileCreateWithoutDocumentVersionInput, Prisma.StoredFileUncheckedCreateWithoutDocumentVersionInput>
+  connectOrCreate?: Prisma.StoredFileCreateOrConnectWithoutDocumentVersionInput
+  upsert?: Prisma.StoredFileUpsertWithoutDocumentVersionInput
+  connect?: Prisma.StoredFileWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.StoredFileUpdateToOneWithWhereWithoutDocumentVersionInput, Prisma.StoredFileUpdateWithoutDocumentVersionInput>, Prisma.StoredFileUncheckedUpdateWithoutDocumentVersionInput>
+}
+
+export type StoredFileCreateNestedOneWithoutChatMessageInput = {
+  create?: Prisma.XOR<Prisma.StoredFileCreateWithoutChatMessageInput, Prisma.StoredFileUncheckedCreateWithoutChatMessageInput>
+  connectOrCreate?: Prisma.StoredFileCreateOrConnectWithoutChatMessageInput
+  connect?: Prisma.StoredFileWhereUniqueInput
+}
+
+export type StoredFileUpdateOneWithoutChatMessageNestedInput = {
+  create?: Prisma.XOR<Prisma.StoredFileCreateWithoutChatMessageInput, Prisma.StoredFileUncheckedCreateWithoutChatMessageInput>
+  connectOrCreate?: Prisma.StoredFileCreateOrConnectWithoutChatMessageInput
+  upsert?: Prisma.StoredFileUpsertWithoutChatMessageInput
+  disconnect?: Prisma.StoredFileWhereInput | boolean
+  delete?: Prisma.StoredFileWhereInput | boolean
+  connect?: Prisma.StoredFileWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.StoredFileUpdateToOneWithWhereWithoutChatMessageInput, Prisma.StoredFileUpdateWithoutChatMessageInput>, Prisma.StoredFileUncheckedUpdateWithoutChatMessageInput>
+}
+
 export type StoredFileCreateWithoutBranchLetterheadInput = {
   id?: string
   driver: string
@@ -583,6 +655,9 @@ export type StoredFileCreateWithoutBranchLetterheadInput = {
   attachedAt?: Date | string | null
   createdAt?: Date | string
   uploadedBy?: Prisma.UserCreateNestedOneWithoutFilesUploadedInput
+  callProof?: Prisma.LeadCallAttemptCreateNestedOneWithoutProofFileInput
+  documentVersion?: Prisma.ApplicationDocumentVersionCreateNestedOneWithoutFileInput
+  chatMessage?: Prisma.ChatMessageCreateNestedOneWithoutFileInput
 }
 
 export type StoredFileUncheckedCreateWithoutBranchLetterheadInput = {
@@ -597,6 +672,9 @@ export type StoredFileUncheckedCreateWithoutBranchLetterheadInput = {
   uploadedById?: string | null
   attachedAt?: Date | string | null
   createdAt?: Date | string
+  callProof?: Prisma.LeadCallAttemptUncheckedCreateNestedOneWithoutProofFileInput
+  documentVersion?: Prisma.ApplicationDocumentVersionUncheckedCreateNestedOneWithoutFileInput
+  chatMessage?: Prisma.ChatMessageUncheckedCreateNestedOneWithoutFileInput
 }
 
 export type StoredFileCreateOrConnectWithoutBranchLetterheadInput = {
@@ -627,6 +705,9 @@ export type StoredFileUpdateWithoutBranchLetterheadInput = {
   attachedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   uploadedBy?: Prisma.UserUpdateOneWithoutFilesUploadedNestedInput
+  callProof?: Prisma.LeadCallAttemptUpdateOneWithoutProofFileNestedInput
+  documentVersion?: Prisma.ApplicationDocumentVersionUpdateOneWithoutFileNestedInput
+  chatMessage?: Prisma.ChatMessageUpdateOneWithoutFileNestedInput
 }
 
 export type StoredFileUncheckedUpdateWithoutBranchLetterheadInput = {
@@ -641,6 +722,9 @@ export type StoredFileUncheckedUpdateWithoutBranchLetterheadInput = {
   uploadedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   attachedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  callProof?: Prisma.LeadCallAttemptUncheckedUpdateOneWithoutProofFileNestedInput
+  documentVersion?: Prisma.ApplicationDocumentVersionUncheckedUpdateOneWithoutFileNestedInput
+  chatMessage?: Prisma.ChatMessageUncheckedUpdateOneWithoutFileNestedInput
 }
 
 export type StoredFileCreateWithoutUploadedByInput = {
@@ -655,6 +739,9 @@ export type StoredFileCreateWithoutUploadedByInput = {
   attachedAt?: Date | string | null
   createdAt?: Date | string
   branchLetterhead?: Prisma.BranchCreateNestedOneWithoutLetterheadFileInput
+  callProof?: Prisma.LeadCallAttemptCreateNestedOneWithoutProofFileInput
+  documentVersion?: Prisma.ApplicationDocumentVersionCreateNestedOneWithoutFileInput
+  chatMessage?: Prisma.ChatMessageCreateNestedOneWithoutFileInput
 }
 
 export type StoredFileUncheckedCreateWithoutUploadedByInput = {
@@ -669,6 +756,9 @@ export type StoredFileUncheckedCreateWithoutUploadedByInput = {
   attachedAt?: Date | string | null
   createdAt?: Date | string
   branchLetterhead?: Prisma.BranchUncheckedCreateNestedOneWithoutLetterheadFileInput
+  callProof?: Prisma.LeadCallAttemptUncheckedCreateNestedOneWithoutProofFileInput
+  documentVersion?: Prisma.ApplicationDocumentVersionUncheckedCreateNestedOneWithoutFileInput
+  chatMessage?: Prisma.ChatMessageUncheckedCreateNestedOneWithoutFileInput
 }
 
 export type StoredFileCreateOrConnectWithoutUploadedByInput = {
@@ -714,6 +804,258 @@ export type StoredFileScalarWhereInput = {
   createdAt?: Prisma.DateTimeFilter<"StoredFile"> | Date | string
 }
 
+export type StoredFileCreateWithoutCallProofInput = {
+  id?: string
+  driver: string
+  storageKey: string
+  purpose: string
+  originalName: string
+  mimeType: string
+  sizeBytes: number
+  sha256: string
+  attachedAt?: Date | string | null
+  createdAt?: Date | string
+  uploadedBy?: Prisma.UserCreateNestedOneWithoutFilesUploadedInput
+  branchLetterhead?: Prisma.BranchCreateNestedOneWithoutLetterheadFileInput
+  documentVersion?: Prisma.ApplicationDocumentVersionCreateNestedOneWithoutFileInput
+  chatMessage?: Prisma.ChatMessageCreateNestedOneWithoutFileInput
+}
+
+export type StoredFileUncheckedCreateWithoutCallProofInput = {
+  id?: string
+  driver: string
+  storageKey: string
+  purpose: string
+  originalName: string
+  mimeType: string
+  sizeBytes: number
+  sha256: string
+  uploadedById?: string | null
+  attachedAt?: Date | string | null
+  createdAt?: Date | string
+  branchLetterhead?: Prisma.BranchUncheckedCreateNestedOneWithoutLetterheadFileInput
+  documentVersion?: Prisma.ApplicationDocumentVersionUncheckedCreateNestedOneWithoutFileInput
+  chatMessage?: Prisma.ChatMessageUncheckedCreateNestedOneWithoutFileInput
+}
+
+export type StoredFileCreateOrConnectWithoutCallProofInput = {
+  where: Prisma.StoredFileWhereUniqueInput
+  create: Prisma.XOR<Prisma.StoredFileCreateWithoutCallProofInput, Prisma.StoredFileUncheckedCreateWithoutCallProofInput>
+}
+
+export type StoredFileUpsertWithoutCallProofInput = {
+  update: Prisma.XOR<Prisma.StoredFileUpdateWithoutCallProofInput, Prisma.StoredFileUncheckedUpdateWithoutCallProofInput>
+  create: Prisma.XOR<Prisma.StoredFileCreateWithoutCallProofInput, Prisma.StoredFileUncheckedCreateWithoutCallProofInput>
+  where?: Prisma.StoredFileWhereInput
+}
+
+export type StoredFileUpdateToOneWithWhereWithoutCallProofInput = {
+  where?: Prisma.StoredFileWhereInput
+  data: Prisma.XOR<Prisma.StoredFileUpdateWithoutCallProofInput, Prisma.StoredFileUncheckedUpdateWithoutCallProofInput>
+}
+
+export type StoredFileUpdateWithoutCallProofInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  driver?: Prisma.StringFieldUpdateOperationsInput | string
+  storageKey?: Prisma.StringFieldUpdateOperationsInput | string
+  purpose?: Prisma.StringFieldUpdateOperationsInput | string
+  originalName?: Prisma.StringFieldUpdateOperationsInput | string
+  mimeType?: Prisma.StringFieldUpdateOperationsInput | string
+  sizeBytes?: Prisma.IntFieldUpdateOperationsInput | number
+  sha256?: Prisma.StringFieldUpdateOperationsInput | string
+  attachedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  uploadedBy?: Prisma.UserUpdateOneWithoutFilesUploadedNestedInput
+  branchLetterhead?: Prisma.BranchUpdateOneWithoutLetterheadFileNestedInput
+  documentVersion?: Prisma.ApplicationDocumentVersionUpdateOneWithoutFileNestedInput
+  chatMessage?: Prisma.ChatMessageUpdateOneWithoutFileNestedInput
+}
+
+export type StoredFileUncheckedUpdateWithoutCallProofInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  driver?: Prisma.StringFieldUpdateOperationsInput | string
+  storageKey?: Prisma.StringFieldUpdateOperationsInput | string
+  purpose?: Prisma.StringFieldUpdateOperationsInput | string
+  originalName?: Prisma.StringFieldUpdateOperationsInput | string
+  mimeType?: Prisma.StringFieldUpdateOperationsInput | string
+  sizeBytes?: Prisma.IntFieldUpdateOperationsInput | number
+  sha256?: Prisma.StringFieldUpdateOperationsInput | string
+  uploadedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  attachedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  branchLetterhead?: Prisma.BranchUncheckedUpdateOneWithoutLetterheadFileNestedInput
+  documentVersion?: Prisma.ApplicationDocumentVersionUncheckedUpdateOneWithoutFileNestedInput
+  chatMessage?: Prisma.ChatMessageUncheckedUpdateOneWithoutFileNestedInput
+}
+
+export type StoredFileCreateWithoutDocumentVersionInput = {
+  id?: string
+  driver: string
+  storageKey: string
+  purpose: string
+  originalName: string
+  mimeType: string
+  sizeBytes: number
+  sha256: string
+  attachedAt?: Date | string | null
+  createdAt?: Date | string
+  uploadedBy?: Prisma.UserCreateNestedOneWithoutFilesUploadedInput
+  branchLetterhead?: Prisma.BranchCreateNestedOneWithoutLetterheadFileInput
+  callProof?: Prisma.LeadCallAttemptCreateNestedOneWithoutProofFileInput
+  chatMessage?: Prisma.ChatMessageCreateNestedOneWithoutFileInput
+}
+
+export type StoredFileUncheckedCreateWithoutDocumentVersionInput = {
+  id?: string
+  driver: string
+  storageKey: string
+  purpose: string
+  originalName: string
+  mimeType: string
+  sizeBytes: number
+  sha256: string
+  uploadedById?: string | null
+  attachedAt?: Date | string | null
+  createdAt?: Date | string
+  branchLetterhead?: Prisma.BranchUncheckedCreateNestedOneWithoutLetterheadFileInput
+  callProof?: Prisma.LeadCallAttemptUncheckedCreateNestedOneWithoutProofFileInput
+  chatMessage?: Prisma.ChatMessageUncheckedCreateNestedOneWithoutFileInput
+}
+
+export type StoredFileCreateOrConnectWithoutDocumentVersionInput = {
+  where: Prisma.StoredFileWhereUniqueInput
+  create: Prisma.XOR<Prisma.StoredFileCreateWithoutDocumentVersionInput, Prisma.StoredFileUncheckedCreateWithoutDocumentVersionInput>
+}
+
+export type StoredFileUpsertWithoutDocumentVersionInput = {
+  update: Prisma.XOR<Prisma.StoredFileUpdateWithoutDocumentVersionInput, Prisma.StoredFileUncheckedUpdateWithoutDocumentVersionInput>
+  create: Prisma.XOR<Prisma.StoredFileCreateWithoutDocumentVersionInput, Prisma.StoredFileUncheckedCreateWithoutDocumentVersionInput>
+  where?: Prisma.StoredFileWhereInput
+}
+
+export type StoredFileUpdateToOneWithWhereWithoutDocumentVersionInput = {
+  where?: Prisma.StoredFileWhereInput
+  data: Prisma.XOR<Prisma.StoredFileUpdateWithoutDocumentVersionInput, Prisma.StoredFileUncheckedUpdateWithoutDocumentVersionInput>
+}
+
+export type StoredFileUpdateWithoutDocumentVersionInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  driver?: Prisma.StringFieldUpdateOperationsInput | string
+  storageKey?: Prisma.StringFieldUpdateOperationsInput | string
+  purpose?: Prisma.StringFieldUpdateOperationsInput | string
+  originalName?: Prisma.StringFieldUpdateOperationsInput | string
+  mimeType?: Prisma.StringFieldUpdateOperationsInput | string
+  sizeBytes?: Prisma.IntFieldUpdateOperationsInput | number
+  sha256?: Prisma.StringFieldUpdateOperationsInput | string
+  attachedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  uploadedBy?: Prisma.UserUpdateOneWithoutFilesUploadedNestedInput
+  branchLetterhead?: Prisma.BranchUpdateOneWithoutLetterheadFileNestedInput
+  callProof?: Prisma.LeadCallAttemptUpdateOneWithoutProofFileNestedInput
+  chatMessage?: Prisma.ChatMessageUpdateOneWithoutFileNestedInput
+}
+
+export type StoredFileUncheckedUpdateWithoutDocumentVersionInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  driver?: Prisma.StringFieldUpdateOperationsInput | string
+  storageKey?: Prisma.StringFieldUpdateOperationsInput | string
+  purpose?: Prisma.StringFieldUpdateOperationsInput | string
+  originalName?: Prisma.StringFieldUpdateOperationsInput | string
+  mimeType?: Prisma.StringFieldUpdateOperationsInput | string
+  sizeBytes?: Prisma.IntFieldUpdateOperationsInput | number
+  sha256?: Prisma.StringFieldUpdateOperationsInput | string
+  uploadedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  attachedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  branchLetterhead?: Prisma.BranchUncheckedUpdateOneWithoutLetterheadFileNestedInput
+  callProof?: Prisma.LeadCallAttemptUncheckedUpdateOneWithoutProofFileNestedInput
+  chatMessage?: Prisma.ChatMessageUncheckedUpdateOneWithoutFileNestedInput
+}
+
+export type StoredFileCreateWithoutChatMessageInput = {
+  id?: string
+  driver: string
+  storageKey: string
+  purpose: string
+  originalName: string
+  mimeType: string
+  sizeBytes: number
+  sha256: string
+  attachedAt?: Date | string | null
+  createdAt?: Date | string
+  uploadedBy?: Prisma.UserCreateNestedOneWithoutFilesUploadedInput
+  branchLetterhead?: Prisma.BranchCreateNestedOneWithoutLetterheadFileInput
+  callProof?: Prisma.LeadCallAttemptCreateNestedOneWithoutProofFileInput
+  documentVersion?: Prisma.ApplicationDocumentVersionCreateNestedOneWithoutFileInput
+}
+
+export type StoredFileUncheckedCreateWithoutChatMessageInput = {
+  id?: string
+  driver: string
+  storageKey: string
+  purpose: string
+  originalName: string
+  mimeType: string
+  sizeBytes: number
+  sha256: string
+  uploadedById?: string | null
+  attachedAt?: Date | string | null
+  createdAt?: Date | string
+  branchLetterhead?: Prisma.BranchUncheckedCreateNestedOneWithoutLetterheadFileInput
+  callProof?: Prisma.LeadCallAttemptUncheckedCreateNestedOneWithoutProofFileInput
+  documentVersion?: Prisma.ApplicationDocumentVersionUncheckedCreateNestedOneWithoutFileInput
+}
+
+export type StoredFileCreateOrConnectWithoutChatMessageInput = {
+  where: Prisma.StoredFileWhereUniqueInput
+  create: Prisma.XOR<Prisma.StoredFileCreateWithoutChatMessageInput, Prisma.StoredFileUncheckedCreateWithoutChatMessageInput>
+}
+
+export type StoredFileUpsertWithoutChatMessageInput = {
+  update: Prisma.XOR<Prisma.StoredFileUpdateWithoutChatMessageInput, Prisma.StoredFileUncheckedUpdateWithoutChatMessageInput>
+  create: Prisma.XOR<Prisma.StoredFileCreateWithoutChatMessageInput, Prisma.StoredFileUncheckedCreateWithoutChatMessageInput>
+  where?: Prisma.StoredFileWhereInput
+}
+
+export type StoredFileUpdateToOneWithWhereWithoutChatMessageInput = {
+  where?: Prisma.StoredFileWhereInput
+  data: Prisma.XOR<Prisma.StoredFileUpdateWithoutChatMessageInput, Prisma.StoredFileUncheckedUpdateWithoutChatMessageInput>
+}
+
+export type StoredFileUpdateWithoutChatMessageInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  driver?: Prisma.StringFieldUpdateOperationsInput | string
+  storageKey?: Prisma.StringFieldUpdateOperationsInput | string
+  purpose?: Prisma.StringFieldUpdateOperationsInput | string
+  originalName?: Prisma.StringFieldUpdateOperationsInput | string
+  mimeType?: Prisma.StringFieldUpdateOperationsInput | string
+  sizeBytes?: Prisma.IntFieldUpdateOperationsInput | number
+  sha256?: Prisma.StringFieldUpdateOperationsInput | string
+  attachedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  uploadedBy?: Prisma.UserUpdateOneWithoutFilesUploadedNestedInput
+  branchLetterhead?: Prisma.BranchUpdateOneWithoutLetterheadFileNestedInput
+  callProof?: Prisma.LeadCallAttemptUpdateOneWithoutProofFileNestedInput
+  documentVersion?: Prisma.ApplicationDocumentVersionUpdateOneWithoutFileNestedInput
+}
+
+export type StoredFileUncheckedUpdateWithoutChatMessageInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  driver?: Prisma.StringFieldUpdateOperationsInput | string
+  storageKey?: Prisma.StringFieldUpdateOperationsInput | string
+  purpose?: Prisma.StringFieldUpdateOperationsInput | string
+  originalName?: Prisma.StringFieldUpdateOperationsInput | string
+  mimeType?: Prisma.StringFieldUpdateOperationsInput | string
+  sizeBytes?: Prisma.IntFieldUpdateOperationsInput | number
+  sha256?: Prisma.StringFieldUpdateOperationsInput | string
+  uploadedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  attachedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  branchLetterhead?: Prisma.BranchUncheckedUpdateOneWithoutLetterheadFileNestedInput
+  callProof?: Prisma.LeadCallAttemptUncheckedUpdateOneWithoutProofFileNestedInput
+  documentVersion?: Prisma.ApplicationDocumentVersionUncheckedUpdateOneWithoutFileNestedInput
+}
+
 export type StoredFileCreateManyUploadedByInput = {
   id?: string
   driver: string
@@ -739,6 +1081,9 @@ export type StoredFileUpdateWithoutUploadedByInput = {
   attachedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   branchLetterhead?: Prisma.BranchUpdateOneWithoutLetterheadFileNestedInput
+  callProof?: Prisma.LeadCallAttemptUpdateOneWithoutProofFileNestedInput
+  documentVersion?: Prisma.ApplicationDocumentVersionUpdateOneWithoutFileNestedInput
+  chatMessage?: Prisma.ChatMessageUpdateOneWithoutFileNestedInput
 }
 
 export type StoredFileUncheckedUpdateWithoutUploadedByInput = {
@@ -753,6 +1098,9 @@ export type StoredFileUncheckedUpdateWithoutUploadedByInput = {
   attachedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   branchLetterhead?: Prisma.BranchUncheckedUpdateOneWithoutLetterheadFileNestedInput
+  callProof?: Prisma.LeadCallAttemptUncheckedUpdateOneWithoutProofFileNestedInput
+  documentVersion?: Prisma.ApplicationDocumentVersionUncheckedUpdateOneWithoutFileNestedInput
+  chatMessage?: Prisma.ChatMessageUncheckedUpdateOneWithoutFileNestedInput
 }
 
 export type StoredFileUncheckedUpdateManyWithoutUploadedByInput = {
@@ -784,6 +1132,9 @@ export type StoredFileSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   createdAt?: boolean
   uploadedBy?: boolean | Prisma.StoredFile$uploadedByArgs<ExtArgs>
   branchLetterhead?: boolean | Prisma.StoredFile$branchLetterheadArgs<ExtArgs>
+  callProof?: boolean | Prisma.StoredFile$callProofArgs<ExtArgs>
+  documentVersion?: boolean | Prisma.StoredFile$documentVersionArgs<ExtArgs>
+  chatMessage?: boolean | Prisma.StoredFile$chatMessageArgs<ExtArgs>
 }, ExtArgs["result"]["storedFile"]>
 
 export type StoredFileSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -834,6 +1185,9 @@ export type StoredFileOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs
 export type StoredFileInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   uploadedBy?: boolean | Prisma.StoredFile$uploadedByArgs<ExtArgs>
   branchLetterhead?: boolean | Prisma.StoredFile$branchLetterheadArgs<ExtArgs>
+  callProof?: boolean | Prisma.StoredFile$callProofArgs<ExtArgs>
+  documentVersion?: boolean | Prisma.StoredFile$documentVersionArgs<ExtArgs>
+  chatMessage?: boolean | Prisma.StoredFile$chatMessageArgs<ExtArgs>
 }
 export type StoredFileIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   uploadedBy?: boolean | Prisma.StoredFile$uploadedByArgs<ExtArgs>
@@ -847,6 +1201,9 @@ export type $StoredFilePayload<ExtArgs extends runtime.Types.Extensions.Internal
   objects: {
     uploadedBy: Prisma.$UserPayload<ExtArgs> | null
     branchLetterhead: Prisma.$BranchPayload<ExtArgs> | null
+    callProof: Prisma.$LeadCallAttemptPayload<ExtArgs> | null
+    documentVersion: Prisma.$ApplicationDocumentVersionPayload<ExtArgs> | null
+    chatMessage: Prisma.$ChatMessagePayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1256,6 +1613,9 @@ export interface Prisma__StoredFileClient<T, Null = never, ExtArgs extends runti
   readonly [Symbol.toStringTag]: "PrismaPromise"
   uploadedBy<T extends Prisma.StoredFile$uploadedByArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.StoredFile$uploadedByArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   branchLetterhead<T extends Prisma.StoredFile$branchLetterheadArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.StoredFile$branchLetterheadArgs<ExtArgs>>): Prisma.Prisma__BranchClient<runtime.Types.Result.GetResult<Prisma.$BranchPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  callProof<T extends Prisma.StoredFile$callProofArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.StoredFile$callProofArgs<ExtArgs>>): Prisma.Prisma__LeadCallAttemptClient<runtime.Types.Result.GetResult<Prisma.$LeadCallAttemptPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  documentVersion<T extends Prisma.StoredFile$documentVersionArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.StoredFile$documentVersionArgs<ExtArgs>>): Prisma.Prisma__ApplicationDocumentVersionClient<runtime.Types.Result.GetResult<Prisma.$ApplicationDocumentVersionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  chatMessage<T extends Prisma.StoredFile$chatMessageArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.StoredFile$chatMessageArgs<ExtArgs>>): Prisma.Prisma__ChatMessageClient<runtime.Types.Result.GetResult<Prisma.$ChatMessagePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1732,6 +2092,63 @@ export type StoredFile$branchLetterheadArgs<ExtArgs extends runtime.Types.Extens
    */
   include?: Prisma.BranchInclude<ExtArgs> | null
   where?: Prisma.BranchWhereInput
+}
+
+/**
+ * StoredFile.callProof
+ */
+export type StoredFile$callProofArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the LeadCallAttempt
+   */
+  select?: Prisma.LeadCallAttemptSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the LeadCallAttempt
+   */
+  omit?: Prisma.LeadCallAttemptOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.LeadCallAttemptInclude<ExtArgs> | null
+  where?: Prisma.LeadCallAttemptWhereInput
+}
+
+/**
+ * StoredFile.documentVersion
+ */
+export type StoredFile$documentVersionArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ApplicationDocumentVersion
+   */
+  select?: Prisma.ApplicationDocumentVersionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ApplicationDocumentVersion
+   */
+  omit?: Prisma.ApplicationDocumentVersionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ApplicationDocumentVersionInclude<ExtArgs> | null
+  where?: Prisma.ApplicationDocumentVersionWhereInput
+}
+
+/**
+ * StoredFile.chatMessage
+ */
+export type StoredFile$chatMessageArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ChatMessage
+   */
+  select?: Prisma.ChatMessageSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ChatMessage
+   */
+  omit?: Prisma.ChatMessageOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ChatMessageInclude<ExtArgs> | null
+  where?: Prisma.ChatMessageWhereInput
 }
 
 /**

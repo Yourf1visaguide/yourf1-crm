@@ -47,7 +47,12 @@ async function record(action: string, userId: string | null, metadata: Record<st
 export const authAuditBefore = createAuthMiddleware(async (ctx) => {
   if (ctx.path !== "/sign-out") return;
   const session = await getSessionFromCtx(ctx).catch(() => null);
-  if (session?.user?.id) await record("LOGOUT", session.user.id, clientInfo(ctx));
+  if (session?.user?.id) {
+    await record("LOGOUT", session.user.id, clientInfo(ctx));
+    // Close their live chat connections now (other signed-in devices reconnect with a new ticket).
+    const { kickUser } = await import("@/lib/realtime/publish");
+    await kickUser(session.user.id);
+  }
 });
 
 /** After: sign-in succeeded / failed, password changed. */

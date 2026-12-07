@@ -228,6 +228,21 @@ export type DocumentRequirement = Prisma.DocumentRequirementModel
  */
 export type ApplicationDocument = Prisma.ApplicationDocumentModel
 /**
+ * Model ApplicationDocumentVersion
+ * 
+ */
+export type ApplicationDocumentVersion = Prisma.ApplicationDocumentVersionModel
+/**
+ * Model ChatConversation
+ * 
+ */
+export type ChatConversation = Prisma.ChatConversationModel
+/**
+ * Model ChatMessage
+ * 
+ */
+export type ChatMessage = Prisma.ChatMessageModel
+/**
  * Model Invoice
  * 
  */

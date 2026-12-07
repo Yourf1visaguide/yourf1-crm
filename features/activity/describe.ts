@@ -5,6 +5,8 @@
  * still show, as a readable version of their code.
  */
 
+import { credentialTitle } from "@/features/applications/visa-types";
+
 export type ActivityGroup = "LEADS" | "APPLICATIONS" | "PEOPLE" | "SIGN_IN" | "MESSAGES" | "SETTINGS" | "OFFICE";
 export type ActivitySeverity = "normal" | "sensitive" | "failed";
 
@@ -36,11 +38,25 @@ const ACTIONS: Record<string, ActionInfo> = {
   },
   CLIENT_PROFILE_UPDATED: { group: "LEADS", title: "Updated client profile", text: (m, t) => `updated the ${typeof m.sectionLabel === "string" ? m.sectionLabel : "details"} of ${t}` },
   CLIENT_IDENTITY_UPDATED: { group: "LEADS", title: "Updated passport / ID", severity: "sensitive", text: (_m, t) => `updated the passport & ID details of ${t}` },
+  CREDENTIAL_CREATED: { group: "LEADS", title: "Added a credential", severity: "sensitive", text: (m, t) => `added the ${credentialName(m)} credential for ${t}` },
+  CREDENTIAL_UPDATED: {
+    group: "LEADS",
+    title: "Changed a credential",
+    severity: "sensitive",
+    text: (m, t) => `changed the ${credentialName(m)} credential for ${t}${m.passwordChanged ? " (new password)" : ""}`,
+  },
+  CREDENTIAL_DELETED: { group: "LEADS", title: "Deleted a credential", severity: "sensitive", text: (m, t) => `deleted the ${credentialName(m)} credential of ${t}` },
+  CREDENTIAL_REVEALED: { group: "LEADS", title: "Revealed a password", severity: "sensitive", text: (m, t) => `revealed the ${credentialName(m)} password of ${t}` },
   CLIENT_NOTE_ADDED: { group: "LEADS", title: "Added a note", text: (m, t) => `added a note on ${t}${Number(m.mentions) > 0 ? ` mentioning ${m.mentions} colleague(s)` : ""}${m.followUpAssigneeId ? " with a follow-up" : ""}` },
   CLIENT_NOTE_HIDDEN: { group: "LEADS", title: "Removed a note", text: (_m, t) => `removed a note on ${t}` },
   FOLLOW_UP_COMPLETED: { group: "LEADS", title: "Finished a follow-up", text: (_m, t) => `finished a follow-up on ${t}` },
   FOLLOW_UP_REOPENED: { group: "LEADS", title: "Reopened a follow-up", text: (_m, t) => `reopened a follow-up on ${t}` },
-  LEAD_CALL_LOGGED: { group: "LEADS", title: "Logged a call", text: (m, t) => `logged a call on ${t}: ${words(m.outcome)}${statusChange(m)}${m.callbackAt ? `, call back${when(m.callbackAt)}` : ""}` },
+  LEAD_CALL_LOGGED: {
+    group: "LEADS",
+    title: "Logged a call",
+    text: (m, t) =>
+      `logged a call on ${t}: ${words(m.outcome)}${statusChange(m)}${m.callbackAt ? `, call back${when(m.callbackAt)}` : ""}${m.proof ? (m.proofReused ? " (screenshot reused from an earlier call)" : " (with screenshot)") : ""}`,
+  },
   CALL_TASK_SNOOZED: { group: "LEADS", title: "Snoozed a due call", text: (m, t) => `snoozed a due call on ${t}${Number(m.snoozeCount) > 1 ? ` (${m.snoozeCount} times)` : ""}` },
   CALL_TASK_ESCALATED: {
     group: "LEADS",
@@ -60,6 +76,18 @@ const ACTIONS: Record<string, ActionInfo> = {
 
   // Applications
   APPLICATION_STATUS_CHANGED: { group: "APPLICATIONS", title: "Changed application status", text: (m, t) => `moved the application of ${t}${statusChange(m)}` },
+  DOCUMENT_UPLOADED: {
+    group: "APPLICATIONS",
+    title: "Uploaded a document",
+    text: (m, t) => `uploaded ${documentName(m)} for ${t}${Number(m.versionNo) > 1 ? ` (version ${m.versionNo})` : ""}`,
+  },
+  DOCUMENT_VERIFIED: { group: "APPLICATIONS", title: "Verified a document", text: (m, t) => `verified ${documentName(m)} of ${t}` },
+  DOCUMENT_REJECTED: { group: "APPLICATIONS", title: "Rejected a document", text: (m, t) => `rejected ${documentName(m)} of ${t}${reasonText(m)}` },
+  DOCUMENT_MARKED_MISSING: { group: "APPLICATIONS", title: "Marked a document missing", text: (m, t) => `marked ${documentName(m)} of ${t} as missing${reasonText(m)}` },
+  DOCUMENT_NOT_REQUIRED: { group: "APPLICATIONS", title: "Marked a document not required", text: (m, t) => `marked ${documentName(m)} of ${t} as not required${reasonText(m)}` },
+  DOCUMENT_REOPENED: { group: "APPLICATIONS", title: "Reopened a document", text: (m, t) => `reopened ${documentName(m)} of ${t}` },
+  DOCUMENT_OTHER_ADDED: { group: "APPLICATIONS", title: "Added another document", text: (m, t) => `added ${documentName(m)} to the checklist of ${t}${reasonText(m)}` },
+  DOCUMENTS_ADDED_FROM_LIST: { group: "APPLICATIONS", title: "Added documents from the list", text: (m, t) => `added ${m.added ?? "?"} document(s) from the list to ${t}` },
 
   // Employees
   EMPLOYEE_CREATED: { group: "PEOPLE", title: "Created employee", severity: "sensitive", text: (_m, t) => `created the account of ${t}` },
@@ -81,6 +109,9 @@ const ACTIONS: Record<string, ActionInfo> = {
   WHATSAPP_MESSAGE_SENT: { group: "MESSAGES", title: "Sent WhatsApp message", text: (m, t) => `sent a WhatsApp ${words(m.contentType)} message to ${t}${m.automatic ? " (automatic)" : ""}` },
   CONVERSATION_CLOSED: { group: "MESSAGES", title: "Closed conversation", text: (_m, t) => `closed the conversation with ${t}` },
   CONVERSATION_REOPENED: { group: "MESSAGES", title: "Reopened conversation", text: (_m, t) => `reopened the conversation with ${t}` },
+  // Staff chat: only the fact is recorded, never the message text (chats are private).
+  CHAT_MESSAGE_EDITED: { group: "MESSAGES", title: "Edited a chat message", text: () => "edited one of their chat messages" },
+  CHAT_MESSAGE_DELETED: { group: "MESSAGES", title: "Deleted a chat message", text: (m) => `deleted one of their chat messages${m.hadFile ? " (with a file)" : ""}` },
   FILE_UPLOADED: { group: "MESSAGES", title: "Uploaded a file", text: (m) => `uploaded a file (${words(m.purpose)})` },
   FILE_DELETED: { group: "MESSAGES", title: "Deleted a file", severity: "sensitive", text: (m) => `deleted a file (${words(m.purpose)})` },
 
@@ -105,6 +136,11 @@ const ACTIONS: Record<string, ActionInfo> = {
     },
   },
   INBOUND_EVENT_REPROCESSED: { group: "SETTINGS", title: "Reprocessed inbound event", text: () => "reprocessed an inbound event" },
+  DOCUMENT_LIST_ITEM_ADDED: { group: "SETTINGS", title: "Added a document to the list", text: (m) => `added "${m.name ?? "?"}" to the ${m.visaType ?? ""} document list${m.alertWhenMissing ? " (alert when missing)" : ""}` },
+  DOCUMENT_LIST_ITEM_UPDATED: { group: "SETTINGS", title: "Changed a listed document", text: (m) => `changed "${m.name ?? "?"}" in the ${m.visaType ?? ""} document list (${changedFields(m)})` },
+  DOCUMENT_LIST_ITEM_DELETED: { group: "SETTINGS", title: "Removed a listed document", severity: "sensitive", text: (m) => `removed "${m.name ?? "?"}" from the ${m.visaType ?? ""} document list` },
+  DOCUMENT_LIST_REORDERED: { group: "SETTINGS", title: "Reordered the document list", text: (m) => `reordered the ${m.visaType ?? ""} document list` },
+  DOCUMENT_LIST_LOADED: { group: "SETTINGS", title: "Loaded suggested documents", text: (m) => `added ${m.added ?? 0} suggested document(s) to the ${m.visaType ?? ""} list` },
   NOTIFICATION_RULE_UPDATED: { group: "SETTINGS", title: "Changed notification rule", severity: "sensitive", text: (_m, t) => `changed the notification rule "${t}"` },
 
   // Office
@@ -146,6 +182,22 @@ function statusChange(meta: Meta) {
 
 function formatIst(date: Date) {
   return date.toLocaleString("en-IN", { timeZone: "Asia/Kolkata", day: "numeric", month: "short", year: "numeric", hour: "numeric", minute: "2-digit" });
+}
+
+/** "VFS Global" / "UCAS portal": the account named in a credential audit row (never a secret). */
+function credentialName(meta: Meta) {
+  const kind = typeof meta.kind === "string" ? meta.kind : "OTHER";
+  const label = typeof meta.label === "string" ? meta.label : "";
+  return credentialTitle(kind as Parameters<typeof credentialTitle>[0], label);
+}
+
+/** "the Passport" for document audit rows. */
+function documentName(meta: Meta) {
+  return typeof meta.document === "string" ? `"${meta.document}"` : "a document";
+}
+
+function reasonText(meta: Meta) {
+  return typeof meta.reason === "string" && meta.reason ? ` (${meta.reason})` : "";
 }
 
 function when(value: unknown) {

@@ -20,20 +20,8 @@ export type ApplicationDocumentModel = runtime.Types.Result.DefaultSelection<Pri
 
 export type AggregateApplicationDocument = {
   _count: ApplicationDocumentCountAggregateOutputType | null
-  _avg: ApplicationDocumentAvgAggregateOutputType | null
-  _sum: ApplicationDocumentSumAggregateOutputType | null
   _min: ApplicationDocumentMinAggregateOutputType | null
   _max: ApplicationDocumentMaxAggregateOutputType | null
-}
-
-export type ApplicationDocumentAvgAggregateOutputType = {
-  reminderEveryDays: number | null
-  sizeBytes: number | null
-}
-
-export type ApplicationDocumentSumAggregateOutputType = {
-  reminderEveryDays: number | null
-  sizeBytes: number | null
 }
 
 export type ApplicationDocumentMinAggregateOutputType = {
@@ -45,18 +33,13 @@ export type ApplicationDocumentMinAggregateOutputType = {
   description: string | null
   purpose: string | null
   status: $Enums.ApplicationDocumentStatus | null
-  reminderEveryDays: number | null
+  statusNote: string | null
   trackingStartedAt: Date | null
   lastReminderAt: Date | null
   nextReminderAt: Date | null
   otherDetails: string | null
-  storageKey: string | null
-  fileName: string | null
-  mimeType: string | null
-  sizeBytes: number | null
-  checksum: string | null
-  uploadedById: string | null
-  uploadedAt: Date | null
+  verifiedAt: Date | null
+  verifiedById: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -70,18 +53,13 @@ export type ApplicationDocumentMaxAggregateOutputType = {
   description: string | null
   purpose: string | null
   status: $Enums.ApplicationDocumentStatus | null
-  reminderEveryDays: number | null
+  statusNote: string | null
   trackingStartedAt: Date | null
   lastReminderAt: Date | null
   nextReminderAt: Date | null
   otherDetails: string | null
-  storageKey: string | null
-  fileName: string | null
-  mimeType: string | null
-  sizeBytes: number | null
-  checksum: string | null
-  uploadedById: string | null
-  uploadedAt: Date | null
+  verifiedAt: Date | null
+  verifiedById: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -95,33 +73,18 @@ export type ApplicationDocumentCountAggregateOutputType = {
   description: number
   purpose: number
   status: number
-  reminderEveryDays: number
+  statusNote: number
   trackingStartedAt: number
   lastReminderAt: number
   nextReminderAt: number
   otherDetails: number
-  storageKey: number
-  fileName: number
-  mimeType: number
-  sizeBytes: number
-  checksum: number
-  uploadedById: number
-  uploadedAt: number
+  verifiedAt: number
+  verifiedById: number
   createdAt: number
   updatedAt: number
   _all: number
 }
 
-
-export type ApplicationDocumentAvgAggregateInputType = {
-  reminderEveryDays?: true
-  sizeBytes?: true
-}
-
-export type ApplicationDocumentSumAggregateInputType = {
-  reminderEveryDays?: true
-  sizeBytes?: true
-}
 
 export type ApplicationDocumentMinAggregateInputType = {
   id?: true
@@ -132,18 +95,13 @@ export type ApplicationDocumentMinAggregateInputType = {
   description?: true
   purpose?: true
   status?: true
-  reminderEveryDays?: true
+  statusNote?: true
   trackingStartedAt?: true
   lastReminderAt?: true
   nextReminderAt?: true
   otherDetails?: true
-  storageKey?: true
-  fileName?: true
-  mimeType?: true
-  sizeBytes?: true
-  checksum?: true
-  uploadedById?: true
-  uploadedAt?: true
+  verifiedAt?: true
+  verifiedById?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -157,18 +115,13 @@ export type ApplicationDocumentMaxAggregateInputType = {
   description?: true
   purpose?: true
   status?: true
-  reminderEveryDays?: true
+  statusNote?: true
   trackingStartedAt?: true
   lastReminderAt?: true
   nextReminderAt?: true
   otherDetails?: true
-  storageKey?: true
-  fileName?: true
-  mimeType?: true
-  sizeBytes?: true
-  checksum?: true
-  uploadedById?: true
-  uploadedAt?: true
+  verifiedAt?: true
+  verifiedById?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -182,18 +135,13 @@ export type ApplicationDocumentCountAggregateInputType = {
   description?: true
   purpose?: true
   status?: true
-  reminderEveryDays?: true
+  statusNote?: true
   trackingStartedAt?: true
   lastReminderAt?: true
   nextReminderAt?: true
   otherDetails?: true
-  storageKey?: true
-  fileName?: true
-  mimeType?: true
-  sizeBytes?: true
-  checksum?: true
-  uploadedById?: true
-  uploadedAt?: true
+  verifiedAt?: true
+  verifiedById?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -237,18 +185,6 @@ export type ApplicationDocumentAggregateArgs<ExtArgs extends runtime.Types.Exten
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
    * 
-   * Select which fields to average
-  **/
-  _avg?: ApplicationDocumentAvgAggregateInputType
-  /**
-   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-   * 
-   * Select which fields to sum
-  **/
-  _sum?: ApplicationDocumentSumAggregateInputType
-  /**
-   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-   * 
    * Select which fields to find the minimum value
   **/
   _min?: ApplicationDocumentMinAggregateInputType
@@ -279,8 +215,6 @@ export type ApplicationDocumentGroupByArgs<ExtArgs extends runtime.Types.Extensi
   take?: number
   skip?: number
   _count?: ApplicationDocumentCountAggregateInputType | true
-  _avg?: ApplicationDocumentAvgAggregateInputType
-  _sum?: ApplicationDocumentSumAggregateInputType
   _min?: ApplicationDocumentMinAggregateInputType
   _max?: ApplicationDocumentMaxAggregateInputType
 }
@@ -294,23 +228,16 @@ export type ApplicationDocumentGroupByOutputType = {
   description: string | null
   purpose: string | null
   status: $Enums.ApplicationDocumentStatus
-  reminderEveryDays: number
+  statusNote: string | null
   trackingStartedAt: Date
   lastReminderAt: Date | null
   nextReminderAt: Date | null
   otherDetails: string | null
-  storageKey: string | null
-  fileName: string | null
-  mimeType: string | null
-  sizeBytes: number | null
-  checksum: string | null
-  uploadedById: string | null
-  uploadedAt: Date | null
+  verifiedAt: Date | null
+  verifiedById: string | null
   createdAt: Date
   updatedAt: Date
   _count: ApplicationDocumentCountAggregateOutputType | null
-  _avg: ApplicationDocumentAvgAggregateOutputType | null
-  _sum: ApplicationDocumentSumAggregateOutputType | null
   _min: ApplicationDocumentMinAggregateOutputType | null
   _max: ApplicationDocumentMaxAggregateOutputType | null
 }
@@ -342,23 +269,19 @@ export type ApplicationDocumentWhereInput = {
   description?: Prisma.StringNullableFilter<"ApplicationDocument"> | string | null
   purpose?: Prisma.StringNullableFilter<"ApplicationDocument"> | string | null
   status?: Prisma.EnumApplicationDocumentStatusFilter<"ApplicationDocument"> | $Enums.ApplicationDocumentStatus
-  reminderEveryDays?: Prisma.IntFilter<"ApplicationDocument"> | number
+  statusNote?: Prisma.StringNullableFilter<"ApplicationDocument"> | string | null
   trackingStartedAt?: Prisma.DateTimeFilter<"ApplicationDocument"> | Date | string
   lastReminderAt?: Prisma.DateTimeNullableFilter<"ApplicationDocument"> | Date | string | null
   nextReminderAt?: Prisma.DateTimeNullableFilter<"ApplicationDocument"> | Date | string | null
   otherDetails?: Prisma.StringNullableFilter<"ApplicationDocument"> | string | null
-  storageKey?: Prisma.StringNullableFilter<"ApplicationDocument"> | string | null
-  fileName?: Prisma.StringNullableFilter<"ApplicationDocument"> | string | null
-  mimeType?: Prisma.StringNullableFilter<"ApplicationDocument"> | string | null
-  sizeBytes?: Prisma.IntNullableFilter<"ApplicationDocument"> | number | null
-  checksum?: Prisma.StringNullableFilter<"ApplicationDocument"> | string | null
-  uploadedById?: Prisma.StringNullableFilter<"ApplicationDocument"> | string | null
-  uploadedAt?: Prisma.DateTimeNullableFilter<"ApplicationDocument"> | Date | string | null
+  verifiedAt?: Prisma.DateTimeNullableFilter<"ApplicationDocument"> | Date | string | null
+  verifiedById?: Prisma.StringNullableFilter<"ApplicationDocument"> | string | null
   createdAt?: Prisma.DateTimeFilter<"ApplicationDocument"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"ApplicationDocument"> | Date | string
+  verifiedBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   application?: Prisma.XOR<Prisma.ApplicationScalarRelationFilter, Prisma.ApplicationWhereInput>
   requirement?: Prisma.XOR<Prisma.DocumentRequirementNullableScalarRelationFilter, Prisma.DocumentRequirementWhereInput> | null
-  uploadedBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
+  versions?: Prisma.ApplicationDocumentVersionListRelationFilter
 }
 
 export type ApplicationDocumentOrderByWithRelationInput = {
@@ -370,27 +293,24 @@ export type ApplicationDocumentOrderByWithRelationInput = {
   description?: Prisma.SortOrderInput | Prisma.SortOrder
   purpose?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
-  reminderEveryDays?: Prisma.SortOrder
+  statusNote?: Prisma.SortOrderInput | Prisma.SortOrder
   trackingStartedAt?: Prisma.SortOrder
   lastReminderAt?: Prisma.SortOrderInput | Prisma.SortOrder
   nextReminderAt?: Prisma.SortOrderInput | Prisma.SortOrder
   otherDetails?: Prisma.SortOrderInput | Prisma.SortOrder
-  storageKey?: Prisma.SortOrderInput | Prisma.SortOrder
-  fileName?: Prisma.SortOrderInput | Prisma.SortOrder
-  mimeType?: Prisma.SortOrderInput | Prisma.SortOrder
-  sizeBytes?: Prisma.SortOrderInput | Prisma.SortOrder
-  checksum?: Prisma.SortOrderInput | Prisma.SortOrder
-  uploadedById?: Prisma.SortOrderInput | Prisma.SortOrder
-  uploadedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  verifiedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  verifiedById?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  verifiedBy?: Prisma.UserOrderByWithRelationInput
   application?: Prisma.ApplicationOrderByWithRelationInput
   requirement?: Prisma.DocumentRequirementOrderByWithRelationInput
-  uploadedBy?: Prisma.UserOrderByWithRelationInput
+  versions?: Prisma.ApplicationDocumentVersionOrderByRelationAggregateInput
 }
 
 export type ApplicationDocumentWhereUniqueInput = Prisma.AtLeast<{
   id?: string
+  applicationId_documentKey?: Prisma.ApplicationDocumentApplicationIdDocumentKeyCompoundUniqueInput
   AND?: Prisma.ApplicationDocumentWhereInput | Prisma.ApplicationDocumentWhereInput[]
   OR?: Prisma.ApplicationDocumentWhereInput[]
   NOT?: Prisma.ApplicationDocumentWhereInput | Prisma.ApplicationDocumentWhereInput[]
@@ -401,24 +321,20 @@ export type ApplicationDocumentWhereUniqueInput = Prisma.AtLeast<{
   description?: Prisma.StringNullableFilter<"ApplicationDocument"> | string | null
   purpose?: Prisma.StringNullableFilter<"ApplicationDocument"> | string | null
   status?: Prisma.EnumApplicationDocumentStatusFilter<"ApplicationDocument"> | $Enums.ApplicationDocumentStatus
-  reminderEveryDays?: Prisma.IntFilter<"ApplicationDocument"> | number
+  statusNote?: Prisma.StringNullableFilter<"ApplicationDocument"> | string | null
   trackingStartedAt?: Prisma.DateTimeFilter<"ApplicationDocument"> | Date | string
   lastReminderAt?: Prisma.DateTimeNullableFilter<"ApplicationDocument"> | Date | string | null
   nextReminderAt?: Prisma.DateTimeNullableFilter<"ApplicationDocument"> | Date | string | null
   otherDetails?: Prisma.StringNullableFilter<"ApplicationDocument"> | string | null
-  storageKey?: Prisma.StringNullableFilter<"ApplicationDocument"> | string | null
-  fileName?: Prisma.StringNullableFilter<"ApplicationDocument"> | string | null
-  mimeType?: Prisma.StringNullableFilter<"ApplicationDocument"> | string | null
-  sizeBytes?: Prisma.IntNullableFilter<"ApplicationDocument"> | number | null
-  checksum?: Prisma.StringNullableFilter<"ApplicationDocument"> | string | null
-  uploadedById?: Prisma.StringNullableFilter<"ApplicationDocument"> | string | null
-  uploadedAt?: Prisma.DateTimeNullableFilter<"ApplicationDocument"> | Date | string | null
+  verifiedAt?: Prisma.DateTimeNullableFilter<"ApplicationDocument"> | Date | string | null
+  verifiedById?: Prisma.StringNullableFilter<"ApplicationDocument"> | string | null
   createdAt?: Prisma.DateTimeFilter<"ApplicationDocument"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"ApplicationDocument"> | Date | string
+  verifiedBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   application?: Prisma.XOR<Prisma.ApplicationScalarRelationFilter, Prisma.ApplicationWhereInput>
   requirement?: Prisma.XOR<Prisma.DocumentRequirementNullableScalarRelationFilter, Prisma.DocumentRequirementWhereInput> | null
-  uploadedBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
-}, "id">
+  versions?: Prisma.ApplicationDocumentVersionListRelationFilter
+}, "id" | "applicationId_documentKey">
 
 export type ApplicationDocumentOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
@@ -429,25 +345,18 @@ export type ApplicationDocumentOrderByWithAggregationInput = {
   description?: Prisma.SortOrderInput | Prisma.SortOrder
   purpose?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
-  reminderEveryDays?: Prisma.SortOrder
+  statusNote?: Prisma.SortOrderInput | Prisma.SortOrder
   trackingStartedAt?: Prisma.SortOrder
   lastReminderAt?: Prisma.SortOrderInput | Prisma.SortOrder
   nextReminderAt?: Prisma.SortOrderInput | Prisma.SortOrder
   otherDetails?: Prisma.SortOrderInput | Prisma.SortOrder
-  storageKey?: Prisma.SortOrderInput | Prisma.SortOrder
-  fileName?: Prisma.SortOrderInput | Prisma.SortOrder
-  mimeType?: Prisma.SortOrderInput | Prisma.SortOrder
-  sizeBytes?: Prisma.SortOrderInput | Prisma.SortOrder
-  checksum?: Prisma.SortOrderInput | Prisma.SortOrder
-  uploadedById?: Prisma.SortOrderInput | Prisma.SortOrder
-  uploadedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  verifiedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  verifiedById?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.ApplicationDocumentCountOrderByAggregateInput
-  _avg?: Prisma.ApplicationDocumentAvgOrderByAggregateInput
   _max?: Prisma.ApplicationDocumentMaxOrderByAggregateInput
   _min?: Prisma.ApplicationDocumentMinOrderByAggregateInput
-  _sum?: Prisma.ApplicationDocumentSumOrderByAggregateInput
 }
 
 export type ApplicationDocumentScalarWhereWithAggregatesInput = {
@@ -462,18 +371,13 @@ export type ApplicationDocumentScalarWhereWithAggregatesInput = {
   description?: Prisma.StringNullableWithAggregatesFilter<"ApplicationDocument"> | string | null
   purpose?: Prisma.StringNullableWithAggregatesFilter<"ApplicationDocument"> | string | null
   status?: Prisma.EnumApplicationDocumentStatusWithAggregatesFilter<"ApplicationDocument"> | $Enums.ApplicationDocumentStatus
-  reminderEveryDays?: Prisma.IntWithAggregatesFilter<"ApplicationDocument"> | number
+  statusNote?: Prisma.StringNullableWithAggregatesFilter<"ApplicationDocument"> | string | null
   trackingStartedAt?: Prisma.DateTimeWithAggregatesFilter<"ApplicationDocument"> | Date | string
   lastReminderAt?: Prisma.DateTimeNullableWithAggregatesFilter<"ApplicationDocument"> | Date | string | null
   nextReminderAt?: Prisma.DateTimeNullableWithAggregatesFilter<"ApplicationDocument"> | Date | string | null
   otherDetails?: Prisma.StringNullableWithAggregatesFilter<"ApplicationDocument"> | string | null
-  storageKey?: Prisma.StringNullableWithAggregatesFilter<"ApplicationDocument"> | string | null
-  fileName?: Prisma.StringNullableWithAggregatesFilter<"ApplicationDocument"> | string | null
-  mimeType?: Prisma.StringNullableWithAggregatesFilter<"ApplicationDocument"> | string | null
-  sizeBytes?: Prisma.IntNullableWithAggregatesFilter<"ApplicationDocument"> | number | null
-  checksum?: Prisma.StringNullableWithAggregatesFilter<"ApplicationDocument"> | string | null
-  uploadedById?: Prisma.StringNullableWithAggregatesFilter<"ApplicationDocument"> | string | null
-  uploadedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"ApplicationDocument"> | Date | string | null
+  verifiedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"ApplicationDocument"> | Date | string | null
+  verifiedById?: Prisma.StringNullableWithAggregatesFilter<"ApplicationDocument"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"ApplicationDocument"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"ApplicationDocument"> | Date | string
 }
@@ -485,22 +389,18 @@ export type ApplicationDocumentCreateInput = {
   description?: string | null
   purpose?: string | null
   status?: $Enums.ApplicationDocumentStatus
-  reminderEveryDays: number
+  statusNote?: string | null
   trackingStartedAt?: Date | string
   lastReminderAt?: Date | string | null
   nextReminderAt?: Date | string | null
   otherDetails?: string | null
-  storageKey?: string | null
-  fileName?: string | null
-  mimeType?: string | null
-  sizeBytes?: number | null
-  checksum?: string | null
-  uploadedAt?: Date | string | null
+  verifiedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  verifiedBy?: Prisma.UserCreateNestedOneWithoutApplicationDocumentsVerifiedInput
   application: Prisma.ApplicationCreateNestedOneWithoutDocumentsInput
   requirement?: Prisma.DocumentRequirementCreateNestedOneWithoutApplicationDocumentsInput
-  uploadedBy?: Prisma.UserCreateNestedOneWithoutApplicationDocumentsUploadedInput
+  versions?: Prisma.ApplicationDocumentVersionCreateNestedManyWithoutDocumentInput
 }
 
 export type ApplicationDocumentUncheckedCreateInput = {
@@ -512,20 +412,16 @@ export type ApplicationDocumentUncheckedCreateInput = {
   description?: string | null
   purpose?: string | null
   status?: $Enums.ApplicationDocumentStatus
-  reminderEveryDays: number
+  statusNote?: string | null
   trackingStartedAt?: Date | string
   lastReminderAt?: Date | string | null
   nextReminderAt?: Date | string | null
   otherDetails?: string | null
-  storageKey?: string | null
-  fileName?: string | null
-  mimeType?: string | null
-  sizeBytes?: number | null
-  checksum?: string | null
-  uploadedById?: string | null
-  uploadedAt?: Date | string | null
+  verifiedAt?: Date | string | null
+  verifiedById?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  versions?: Prisma.ApplicationDocumentVersionUncheckedCreateNestedManyWithoutDocumentInput
 }
 
 export type ApplicationDocumentUpdateInput = {
@@ -535,22 +431,18 @@ export type ApplicationDocumentUpdateInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   purpose?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumApplicationDocumentStatusFieldUpdateOperationsInput | $Enums.ApplicationDocumentStatus
-  reminderEveryDays?: Prisma.IntFieldUpdateOperationsInput | number
+  statusNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   trackingStartedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lastReminderAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   nextReminderAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   otherDetails?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  storageKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  fileName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  mimeType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  sizeBytes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  checksum?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  uploadedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  verifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  verifiedBy?: Prisma.UserUpdateOneWithoutApplicationDocumentsVerifiedNestedInput
   application?: Prisma.ApplicationUpdateOneRequiredWithoutDocumentsNestedInput
   requirement?: Prisma.DocumentRequirementUpdateOneWithoutApplicationDocumentsNestedInput
-  uploadedBy?: Prisma.UserUpdateOneWithoutApplicationDocumentsUploadedNestedInput
+  versions?: Prisma.ApplicationDocumentVersionUpdateManyWithoutDocumentNestedInput
 }
 
 export type ApplicationDocumentUncheckedUpdateInput = {
@@ -562,20 +454,16 @@ export type ApplicationDocumentUncheckedUpdateInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   purpose?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumApplicationDocumentStatusFieldUpdateOperationsInput | $Enums.ApplicationDocumentStatus
-  reminderEveryDays?: Prisma.IntFieldUpdateOperationsInput | number
+  statusNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   trackingStartedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lastReminderAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   nextReminderAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   otherDetails?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  storageKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  fileName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  mimeType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  sizeBytes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  checksum?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  uploadedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  uploadedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  verifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  verifiedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  versions?: Prisma.ApplicationDocumentVersionUncheckedUpdateManyWithoutDocumentNestedInput
 }
 
 export type ApplicationDocumentCreateManyInput = {
@@ -587,18 +475,13 @@ export type ApplicationDocumentCreateManyInput = {
   description?: string | null
   purpose?: string | null
   status?: $Enums.ApplicationDocumentStatus
-  reminderEveryDays: number
+  statusNote?: string | null
   trackingStartedAt?: Date | string
   lastReminderAt?: Date | string | null
   nextReminderAt?: Date | string | null
   otherDetails?: string | null
-  storageKey?: string | null
-  fileName?: string | null
-  mimeType?: string | null
-  sizeBytes?: number | null
-  checksum?: string | null
-  uploadedById?: string | null
-  uploadedAt?: Date | string | null
+  verifiedAt?: Date | string | null
+  verifiedById?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -610,17 +493,12 @@ export type ApplicationDocumentUpdateManyMutationInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   purpose?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumApplicationDocumentStatusFieldUpdateOperationsInput | $Enums.ApplicationDocumentStatus
-  reminderEveryDays?: Prisma.IntFieldUpdateOperationsInput | number
+  statusNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   trackingStartedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lastReminderAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   nextReminderAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   otherDetails?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  storageKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  fileName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  mimeType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  sizeBytes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  checksum?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  uploadedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  verifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -634,18 +512,13 @@ export type ApplicationDocumentUncheckedUpdateManyInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   purpose?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumApplicationDocumentStatusFieldUpdateOperationsInput | $Enums.ApplicationDocumentStatus
-  reminderEveryDays?: Prisma.IntFieldUpdateOperationsInput | number
+  statusNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   trackingStartedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lastReminderAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   nextReminderAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   otherDetails?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  storageKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  fileName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  mimeType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  sizeBytes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  checksum?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  uploadedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  uploadedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  verifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  verifiedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -660,6 +533,11 @@ export type ApplicationDocumentOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
 }
 
+export type ApplicationDocumentApplicationIdDocumentKeyCompoundUniqueInput = {
+  applicationId: string
+  documentKey: string
+}
+
 export type ApplicationDocumentCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   applicationId?: Prisma.SortOrder
@@ -669,25 +547,15 @@ export type ApplicationDocumentCountOrderByAggregateInput = {
   description?: Prisma.SortOrder
   purpose?: Prisma.SortOrder
   status?: Prisma.SortOrder
-  reminderEveryDays?: Prisma.SortOrder
+  statusNote?: Prisma.SortOrder
   trackingStartedAt?: Prisma.SortOrder
   lastReminderAt?: Prisma.SortOrder
   nextReminderAt?: Prisma.SortOrder
   otherDetails?: Prisma.SortOrder
-  storageKey?: Prisma.SortOrder
-  fileName?: Prisma.SortOrder
-  mimeType?: Prisma.SortOrder
-  sizeBytes?: Prisma.SortOrder
-  checksum?: Prisma.SortOrder
-  uploadedById?: Prisma.SortOrder
-  uploadedAt?: Prisma.SortOrder
+  verifiedAt?: Prisma.SortOrder
+  verifiedById?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
-}
-
-export type ApplicationDocumentAvgOrderByAggregateInput = {
-  reminderEveryDays?: Prisma.SortOrder
-  sizeBytes?: Prisma.SortOrder
 }
 
 export type ApplicationDocumentMaxOrderByAggregateInput = {
@@ -699,18 +567,13 @@ export type ApplicationDocumentMaxOrderByAggregateInput = {
   description?: Prisma.SortOrder
   purpose?: Prisma.SortOrder
   status?: Prisma.SortOrder
-  reminderEveryDays?: Prisma.SortOrder
+  statusNote?: Prisma.SortOrder
   trackingStartedAt?: Prisma.SortOrder
   lastReminderAt?: Prisma.SortOrder
   nextReminderAt?: Prisma.SortOrder
   otherDetails?: Prisma.SortOrder
-  storageKey?: Prisma.SortOrder
-  fileName?: Prisma.SortOrder
-  mimeType?: Prisma.SortOrder
-  sizeBytes?: Prisma.SortOrder
-  checksum?: Prisma.SortOrder
-  uploadedById?: Prisma.SortOrder
-  uploadedAt?: Prisma.SortOrder
+  verifiedAt?: Prisma.SortOrder
+  verifiedById?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -724,66 +587,61 @@ export type ApplicationDocumentMinOrderByAggregateInput = {
   description?: Prisma.SortOrder
   purpose?: Prisma.SortOrder
   status?: Prisma.SortOrder
-  reminderEveryDays?: Prisma.SortOrder
+  statusNote?: Prisma.SortOrder
   trackingStartedAt?: Prisma.SortOrder
   lastReminderAt?: Prisma.SortOrder
   nextReminderAt?: Prisma.SortOrder
   otherDetails?: Prisma.SortOrder
-  storageKey?: Prisma.SortOrder
-  fileName?: Prisma.SortOrder
-  mimeType?: Prisma.SortOrder
-  sizeBytes?: Prisma.SortOrder
-  checksum?: Prisma.SortOrder
-  uploadedById?: Prisma.SortOrder
-  uploadedAt?: Prisma.SortOrder
+  verifiedAt?: Prisma.SortOrder
+  verifiedById?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
 
-export type ApplicationDocumentSumOrderByAggregateInput = {
-  reminderEveryDays?: Prisma.SortOrder
-  sizeBytes?: Prisma.SortOrder
+export type ApplicationDocumentScalarRelationFilter = {
+  is?: Prisma.ApplicationDocumentWhereInput
+  isNot?: Prisma.ApplicationDocumentWhereInput
 }
 
-export type ApplicationDocumentCreateNestedManyWithoutUploadedByInput = {
-  create?: Prisma.XOR<Prisma.ApplicationDocumentCreateWithoutUploadedByInput, Prisma.ApplicationDocumentUncheckedCreateWithoutUploadedByInput> | Prisma.ApplicationDocumentCreateWithoutUploadedByInput[] | Prisma.ApplicationDocumentUncheckedCreateWithoutUploadedByInput[]
-  connectOrCreate?: Prisma.ApplicationDocumentCreateOrConnectWithoutUploadedByInput | Prisma.ApplicationDocumentCreateOrConnectWithoutUploadedByInput[]
-  createMany?: Prisma.ApplicationDocumentCreateManyUploadedByInputEnvelope
+export type ApplicationDocumentCreateNestedManyWithoutVerifiedByInput = {
+  create?: Prisma.XOR<Prisma.ApplicationDocumentCreateWithoutVerifiedByInput, Prisma.ApplicationDocumentUncheckedCreateWithoutVerifiedByInput> | Prisma.ApplicationDocumentCreateWithoutVerifiedByInput[] | Prisma.ApplicationDocumentUncheckedCreateWithoutVerifiedByInput[]
+  connectOrCreate?: Prisma.ApplicationDocumentCreateOrConnectWithoutVerifiedByInput | Prisma.ApplicationDocumentCreateOrConnectWithoutVerifiedByInput[]
+  createMany?: Prisma.ApplicationDocumentCreateManyVerifiedByInputEnvelope
   connect?: Prisma.ApplicationDocumentWhereUniqueInput | Prisma.ApplicationDocumentWhereUniqueInput[]
 }
 
-export type ApplicationDocumentUncheckedCreateNestedManyWithoutUploadedByInput = {
-  create?: Prisma.XOR<Prisma.ApplicationDocumentCreateWithoutUploadedByInput, Prisma.ApplicationDocumentUncheckedCreateWithoutUploadedByInput> | Prisma.ApplicationDocumentCreateWithoutUploadedByInput[] | Prisma.ApplicationDocumentUncheckedCreateWithoutUploadedByInput[]
-  connectOrCreate?: Prisma.ApplicationDocumentCreateOrConnectWithoutUploadedByInput | Prisma.ApplicationDocumentCreateOrConnectWithoutUploadedByInput[]
-  createMany?: Prisma.ApplicationDocumentCreateManyUploadedByInputEnvelope
+export type ApplicationDocumentUncheckedCreateNestedManyWithoutVerifiedByInput = {
+  create?: Prisma.XOR<Prisma.ApplicationDocumentCreateWithoutVerifiedByInput, Prisma.ApplicationDocumentUncheckedCreateWithoutVerifiedByInput> | Prisma.ApplicationDocumentCreateWithoutVerifiedByInput[] | Prisma.ApplicationDocumentUncheckedCreateWithoutVerifiedByInput[]
+  connectOrCreate?: Prisma.ApplicationDocumentCreateOrConnectWithoutVerifiedByInput | Prisma.ApplicationDocumentCreateOrConnectWithoutVerifiedByInput[]
+  createMany?: Prisma.ApplicationDocumentCreateManyVerifiedByInputEnvelope
   connect?: Prisma.ApplicationDocumentWhereUniqueInput | Prisma.ApplicationDocumentWhereUniqueInput[]
 }
 
-export type ApplicationDocumentUpdateManyWithoutUploadedByNestedInput = {
-  create?: Prisma.XOR<Prisma.ApplicationDocumentCreateWithoutUploadedByInput, Prisma.ApplicationDocumentUncheckedCreateWithoutUploadedByInput> | Prisma.ApplicationDocumentCreateWithoutUploadedByInput[] | Prisma.ApplicationDocumentUncheckedCreateWithoutUploadedByInput[]
-  connectOrCreate?: Prisma.ApplicationDocumentCreateOrConnectWithoutUploadedByInput | Prisma.ApplicationDocumentCreateOrConnectWithoutUploadedByInput[]
-  upsert?: Prisma.ApplicationDocumentUpsertWithWhereUniqueWithoutUploadedByInput | Prisma.ApplicationDocumentUpsertWithWhereUniqueWithoutUploadedByInput[]
-  createMany?: Prisma.ApplicationDocumentCreateManyUploadedByInputEnvelope
+export type ApplicationDocumentUpdateManyWithoutVerifiedByNestedInput = {
+  create?: Prisma.XOR<Prisma.ApplicationDocumentCreateWithoutVerifiedByInput, Prisma.ApplicationDocumentUncheckedCreateWithoutVerifiedByInput> | Prisma.ApplicationDocumentCreateWithoutVerifiedByInput[] | Prisma.ApplicationDocumentUncheckedCreateWithoutVerifiedByInput[]
+  connectOrCreate?: Prisma.ApplicationDocumentCreateOrConnectWithoutVerifiedByInput | Prisma.ApplicationDocumentCreateOrConnectWithoutVerifiedByInput[]
+  upsert?: Prisma.ApplicationDocumentUpsertWithWhereUniqueWithoutVerifiedByInput | Prisma.ApplicationDocumentUpsertWithWhereUniqueWithoutVerifiedByInput[]
+  createMany?: Prisma.ApplicationDocumentCreateManyVerifiedByInputEnvelope
   set?: Prisma.ApplicationDocumentWhereUniqueInput | Prisma.ApplicationDocumentWhereUniqueInput[]
   disconnect?: Prisma.ApplicationDocumentWhereUniqueInput | Prisma.ApplicationDocumentWhereUniqueInput[]
   delete?: Prisma.ApplicationDocumentWhereUniqueInput | Prisma.ApplicationDocumentWhereUniqueInput[]
   connect?: Prisma.ApplicationDocumentWhereUniqueInput | Prisma.ApplicationDocumentWhereUniqueInput[]
-  update?: Prisma.ApplicationDocumentUpdateWithWhereUniqueWithoutUploadedByInput | Prisma.ApplicationDocumentUpdateWithWhereUniqueWithoutUploadedByInput[]
-  updateMany?: Prisma.ApplicationDocumentUpdateManyWithWhereWithoutUploadedByInput | Prisma.ApplicationDocumentUpdateManyWithWhereWithoutUploadedByInput[]
+  update?: Prisma.ApplicationDocumentUpdateWithWhereUniqueWithoutVerifiedByInput | Prisma.ApplicationDocumentUpdateWithWhereUniqueWithoutVerifiedByInput[]
+  updateMany?: Prisma.ApplicationDocumentUpdateManyWithWhereWithoutVerifiedByInput | Prisma.ApplicationDocumentUpdateManyWithWhereWithoutVerifiedByInput[]
   deleteMany?: Prisma.ApplicationDocumentScalarWhereInput | Prisma.ApplicationDocumentScalarWhereInput[]
 }
 
-export type ApplicationDocumentUncheckedUpdateManyWithoutUploadedByNestedInput = {
-  create?: Prisma.XOR<Prisma.ApplicationDocumentCreateWithoutUploadedByInput, Prisma.ApplicationDocumentUncheckedCreateWithoutUploadedByInput> | Prisma.ApplicationDocumentCreateWithoutUploadedByInput[] | Prisma.ApplicationDocumentUncheckedCreateWithoutUploadedByInput[]
-  connectOrCreate?: Prisma.ApplicationDocumentCreateOrConnectWithoutUploadedByInput | Prisma.ApplicationDocumentCreateOrConnectWithoutUploadedByInput[]
-  upsert?: Prisma.ApplicationDocumentUpsertWithWhereUniqueWithoutUploadedByInput | Prisma.ApplicationDocumentUpsertWithWhereUniqueWithoutUploadedByInput[]
-  createMany?: Prisma.ApplicationDocumentCreateManyUploadedByInputEnvelope
+export type ApplicationDocumentUncheckedUpdateManyWithoutVerifiedByNestedInput = {
+  create?: Prisma.XOR<Prisma.ApplicationDocumentCreateWithoutVerifiedByInput, Prisma.ApplicationDocumentUncheckedCreateWithoutVerifiedByInput> | Prisma.ApplicationDocumentCreateWithoutVerifiedByInput[] | Prisma.ApplicationDocumentUncheckedCreateWithoutVerifiedByInput[]
+  connectOrCreate?: Prisma.ApplicationDocumentCreateOrConnectWithoutVerifiedByInput | Prisma.ApplicationDocumentCreateOrConnectWithoutVerifiedByInput[]
+  upsert?: Prisma.ApplicationDocumentUpsertWithWhereUniqueWithoutVerifiedByInput | Prisma.ApplicationDocumentUpsertWithWhereUniqueWithoutVerifiedByInput[]
+  createMany?: Prisma.ApplicationDocumentCreateManyVerifiedByInputEnvelope
   set?: Prisma.ApplicationDocumentWhereUniqueInput | Prisma.ApplicationDocumentWhereUniqueInput[]
   disconnect?: Prisma.ApplicationDocumentWhereUniqueInput | Prisma.ApplicationDocumentWhereUniqueInput[]
   delete?: Prisma.ApplicationDocumentWhereUniqueInput | Prisma.ApplicationDocumentWhereUniqueInput[]
   connect?: Prisma.ApplicationDocumentWhereUniqueInput | Prisma.ApplicationDocumentWhereUniqueInput[]
-  update?: Prisma.ApplicationDocumentUpdateWithWhereUniqueWithoutUploadedByInput | Prisma.ApplicationDocumentUpdateWithWhereUniqueWithoutUploadedByInput[]
-  updateMany?: Prisma.ApplicationDocumentUpdateManyWithWhereWithoutUploadedByInput | Prisma.ApplicationDocumentUpdateManyWithWhereWithoutUploadedByInput[]
+  update?: Prisma.ApplicationDocumentUpdateWithWhereUniqueWithoutVerifiedByInput | Prisma.ApplicationDocumentUpdateWithWhereUniqueWithoutVerifiedByInput[]
+  updateMany?: Prisma.ApplicationDocumentUpdateManyWithWhereWithoutVerifiedByInput | Prisma.ApplicationDocumentUpdateManyWithWhereWithoutVerifiedByInput[]
   deleteMany?: Prisma.ApplicationDocumentScalarWhereInput | Prisma.ApplicationDocumentScalarWhereInput[]
 }
 
@@ -875,31 +733,41 @@ export type EnumApplicationDocumentStatusFieldUpdateOperationsInput = {
   set?: $Enums.ApplicationDocumentStatus
 }
 
-export type ApplicationDocumentCreateWithoutUploadedByInput = {
+export type ApplicationDocumentCreateNestedOneWithoutVersionsInput = {
+  create?: Prisma.XOR<Prisma.ApplicationDocumentCreateWithoutVersionsInput, Prisma.ApplicationDocumentUncheckedCreateWithoutVersionsInput>
+  connectOrCreate?: Prisma.ApplicationDocumentCreateOrConnectWithoutVersionsInput
+  connect?: Prisma.ApplicationDocumentWhereUniqueInput
+}
+
+export type ApplicationDocumentUpdateOneRequiredWithoutVersionsNestedInput = {
+  create?: Prisma.XOR<Prisma.ApplicationDocumentCreateWithoutVersionsInput, Prisma.ApplicationDocumentUncheckedCreateWithoutVersionsInput>
+  connectOrCreate?: Prisma.ApplicationDocumentCreateOrConnectWithoutVersionsInput
+  upsert?: Prisma.ApplicationDocumentUpsertWithoutVersionsInput
+  connect?: Prisma.ApplicationDocumentWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ApplicationDocumentUpdateToOneWithWhereWithoutVersionsInput, Prisma.ApplicationDocumentUpdateWithoutVersionsInput>, Prisma.ApplicationDocumentUncheckedUpdateWithoutVersionsInput>
+}
+
+export type ApplicationDocumentCreateWithoutVerifiedByInput = {
   id?: string
   documentKey: string
   name: string
   description?: string | null
   purpose?: string | null
   status?: $Enums.ApplicationDocumentStatus
-  reminderEveryDays: number
+  statusNote?: string | null
   trackingStartedAt?: Date | string
   lastReminderAt?: Date | string | null
   nextReminderAt?: Date | string | null
   otherDetails?: string | null
-  storageKey?: string | null
-  fileName?: string | null
-  mimeType?: string | null
-  sizeBytes?: number | null
-  checksum?: string | null
-  uploadedAt?: Date | string | null
+  verifiedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   application: Prisma.ApplicationCreateNestedOneWithoutDocumentsInput
   requirement?: Prisma.DocumentRequirementCreateNestedOneWithoutApplicationDocumentsInput
+  versions?: Prisma.ApplicationDocumentVersionCreateNestedManyWithoutDocumentInput
 }
 
-export type ApplicationDocumentUncheckedCreateWithoutUploadedByInput = {
+export type ApplicationDocumentUncheckedCreateWithoutVerifiedByInput = {
   id?: string
   applicationId: string
   requirementId?: string | null
@@ -908,45 +776,41 @@ export type ApplicationDocumentUncheckedCreateWithoutUploadedByInput = {
   description?: string | null
   purpose?: string | null
   status?: $Enums.ApplicationDocumentStatus
-  reminderEveryDays: number
+  statusNote?: string | null
   trackingStartedAt?: Date | string
   lastReminderAt?: Date | string | null
   nextReminderAt?: Date | string | null
   otherDetails?: string | null
-  storageKey?: string | null
-  fileName?: string | null
-  mimeType?: string | null
-  sizeBytes?: number | null
-  checksum?: string | null
-  uploadedAt?: Date | string | null
+  verifiedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  versions?: Prisma.ApplicationDocumentVersionUncheckedCreateNestedManyWithoutDocumentInput
 }
 
-export type ApplicationDocumentCreateOrConnectWithoutUploadedByInput = {
+export type ApplicationDocumentCreateOrConnectWithoutVerifiedByInput = {
   where: Prisma.ApplicationDocumentWhereUniqueInput
-  create: Prisma.XOR<Prisma.ApplicationDocumentCreateWithoutUploadedByInput, Prisma.ApplicationDocumentUncheckedCreateWithoutUploadedByInput>
+  create: Prisma.XOR<Prisma.ApplicationDocumentCreateWithoutVerifiedByInput, Prisma.ApplicationDocumentUncheckedCreateWithoutVerifiedByInput>
 }
 
-export type ApplicationDocumentCreateManyUploadedByInputEnvelope = {
-  data: Prisma.ApplicationDocumentCreateManyUploadedByInput | Prisma.ApplicationDocumentCreateManyUploadedByInput[]
+export type ApplicationDocumentCreateManyVerifiedByInputEnvelope = {
+  data: Prisma.ApplicationDocumentCreateManyVerifiedByInput | Prisma.ApplicationDocumentCreateManyVerifiedByInput[]
   skipDuplicates?: boolean
 }
 
-export type ApplicationDocumentUpsertWithWhereUniqueWithoutUploadedByInput = {
+export type ApplicationDocumentUpsertWithWhereUniqueWithoutVerifiedByInput = {
   where: Prisma.ApplicationDocumentWhereUniqueInput
-  update: Prisma.XOR<Prisma.ApplicationDocumentUpdateWithoutUploadedByInput, Prisma.ApplicationDocumentUncheckedUpdateWithoutUploadedByInput>
-  create: Prisma.XOR<Prisma.ApplicationDocumentCreateWithoutUploadedByInput, Prisma.ApplicationDocumentUncheckedCreateWithoutUploadedByInput>
+  update: Prisma.XOR<Prisma.ApplicationDocumentUpdateWithoutVerifiedByInput, Prisma.ApplicationDocumentUncheckedUpdateWithoutVerifiedByInput>
+  create: Prisma.XOR<Prisma.ApplicationDocumentCreateWithoutVerifiedByInput, Prisma.ApplicationDocumentUncheckedCreateWithoutVerifiedByInput>
 }
 
-export type ApplicationDocumentUpdateWithWhereUniqueWithoutUploadedByInput = {
+export type ApplicationDocumentUpdateWithWhereUniqueWithoutVerifiedByInput = {
   where: Prisma.ApplicationDocumentWhereUniqueInput
-  data: Prisma.XOR<Prisma.ApplicationDocumentUpdateWithoutUploadedByInput, Prisma.ApplicationDocumentUncheckedUpdateWithoutUploadedByInput>
+  data: Prisma.XOR<Prisma.ApplicationDocumentUpdateWithoutVerifiedByInput, Prisma.ApplicationDocumentUncheckedUpdateWithoutVerifiedByInput>
 }
 
-export type ApplicationDocumentUpdateManyWithWhereWithoutUploadedByInput = {
+export type ApplicationDocumentUpdateManyWithWhereWithoutVerifiedByInput = {
   where: Prisma.ApplicationDocumentScalarWhereInput
-  data: Prisma.XOR<Prisma.ApplicationDocumentUpdateManyMutationInput, Prisma.ApplicationDocumentUncheckedUpdateManyWithoutUploadedByInput>
+  data: Prisma.XOR<Prisma.ApplicationDocumentUpdateManyMutationInput, Prisma.ApplicationDocumentUncheckedUpdateManyWithoutVerifiedByInput>
 }
 
 export type ApplicationDocumentScalarWhereInput = {
@@ -961,18 +825,13 @@ export type ApplicationDocumentScalarWhereInput = {
   description?: Prisma.StringNullableFilter<"ApplicationDocument"> | string | null
   purpose?: Prisma.StringNullableFilter<"ApplicationDocument"> | string | null
   status?: Prisma.EnumApplicationDocumentStatusFilter<"ApplicationDocument"> | $Enums.ApplicationDocumentStatus
-  reminderEveryDays?: Prisma.IntFilter<"ApplicationDocument"> | number
+  statusNote?: Prisma.StringNullableFilter<"ApplicationDocument"> | string | null
   trackingStartedAt?: Prisma.DateTimeFilter<"ApplicationDocument"> | Date | string
   lastReminderAt?: Prisma.DateTimeNullableFilter<"ApplicationDocument"> | Date | string | null
   nextReminderAt?: Prisma.DateTimeNullableFilter<"ApplicationDocument"> | Date | string | null
   otherDetails?: Prisma.StringNullableFilter<"ApplicationDocument"> | string | null
-  storageKey?: Prisma.StringNullableFilter<"ApplicationDocument"> | string | null
-  fileName?: Prisma.StringNullableFilter<"ApplicationDocument"> | string | null
-  mimeType?: Prisma.StringNullableFilter<"ApplicationDocument"> | string | null
-  sizeBytes?: Prisma.IntNullableFilter<"ApplicationDocument"> | number | null
-  checksum?: Prisma.StringNullableFilter<"ApplicationDocument"> | string | null
-  uploadedById?: Prisma.StringNullableFilter<"ApplicationDocument"> | string | null
-  uploadedAt?: Prisma.DateTimeNullableFilter<"ApplicationDocument"> | Date | string | null
+  verifiedAt?: Prisma.DateTimeNullableFilter<"ApplicationDocument"> | Date | string | null
+  verifiedById?: Prisma.StringNullableFilter<"ApplicationDocument"> | string | null
   createdAt?: Prisma.DateTimeFilter<"ApplicationDocument"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"ApplicationDocument"> | Date | string
 }
@@ -984,21 +843,17 @@ export type ApplicationDocumentCreateWithoutApplicationInput = {
   description?: string | null
   purpose?: string | null
   status?: $Enums.ApplicationDocumentStatus
-  reminderEveryDays: number
+  statusNote?: string | null
   trackingStartedAt?: Date | string
   lastReminderAt?: Date | string | null
   nextReminderAt?: Date | string | null
   otherDetails?: string | null
-  storageKey?: string | null
-  fileName?: string | null
-  mimeType?: string | null
-  sizeBytes?: number | null
-  checksum?: string | null
-  uploadedAt?: Date | string | null
+  verifiedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  verifiedBy?: Prisma.UserCreateNestedOneWithoutApplicationDocumentsVerifiedInput
   requirement?: Prisma.DocumentRequirementCreateNestedOneWithoutApplicationDocumentsInput
-  uploadedBy?: Prisma.UserCreateNestedOneWithoutApplicationDocumentsUploadedInput
+  versions?: Prisma.ApplicationDocumentVersionCreateNestedManyWithoutDocumentInput
 }
 
 export type ApplicationDocumentUncheckedCreateWithoutApplicationInput = {
@@ -1009,20 +864,16 @@ export type ApplicationDocumentUncheckedCreateWithoutApplicationInput = {
   description?: string | null
   purpose?: string | null
   status?: $Enums.ApplicationDocumentStatus
-  reminderEveryDays: number
+  statusNote?: string | null
   trackingStartedAt?: Date | string
   lastReminderAt?: Date | string | null
   nextReminderAt?: Date | string | null
   otherDetails?: string | null
-  storageKey?: string | null
-  fileName?: string | null
-  mimeType?: string | null
-  sizeBytes?: number | null
-  checksum?: string | null
-  uploadedById?: string | null
-  uploadedAt?: Date | string | null
+  verifiedAt?: Date | string | null
+  verifiedById?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  versions?: Prisma.ApplicationDocumentVersionUncheckedCreateNestedManyWithoutDocumentInput
 }
 
 export type ApplicationDocumentCreateOrConnectWithoutApplicationInput = {
@@ -1058,21 +909,17 @@ export type ApplicationDocumentCreateWithoutRequirementInput = {
   description?: string | null
   purpose?: string | null
   status?: $Enums.ApplicationDocumentStatus
-  reminderEveryDays: number
+  statusNote?: string | null
   trackingStartedAt?: Date | string
   lastReminderAt?: Date | string | null
   nextReminderAt?: Date | string | null
   otherDetails?: string | null
-  storageKey?: string | null
-  fileName?: string | null
-  mimeType?: string | null
-  sizeBytes?: number | null
-  checksum?: string | null
-  uploadedAt?: Date | string | null
+  verifiedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  verifiedBy?: Prisma.UserCreateNestedOneWithoutApplicationDocumentsVerifiedInput
   application: Prisma.ApplicationCreateNestedOneWithoutDocumentsInput
-  uploadedBy?: Prisma.UserCreateNestedOneWithoutApplicationDocumentsUploadedInput
+  versions?: Prisma.ApplicationDocumentVersionCreateNestedManyWithoutDocumentInput
 }
 
 export type ApplicationDocumentUncheckedCreateWithoutRequirementInput = {
@@ -1083,20 +930,16 @@ export type ApplicationDocumentUncheckedCreateWithoutRequirementInput = {
   description?: string | null
   purpose?: string | null
   status?: $Enums.ApplicationDocumentStatus
-  reminderEveryDays: number
+  statusNote?: string | null
   trackingStartedAt?: Date | string
   lastReminderAt?: Date | string | null
   nextReminderAt?: Date | string | null
   otherDetails?: string | null
-  storageKey?: string | null
-  fileName?: string | null
-  mimeType?: string | null
-  sizeBytes?: number | null
-  checksum?: string | null
-  uploadedById?: string | null
-  uploadedAt?: Date | string | null
+  verifiedAt?: Date | string | null
+  verifiedById?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  versions?: Prisma.ApplicationDocumentVersionUncheckedCreateNestedManyWithoutDocumentInput
 }
 
 export type ApplicationDocumentCreateOrConnectWithoutRequirementInput = {
@@ -1125,7 +968,27 @@ export type ApplicationDocumentUpdateManyWithWhereWithoutRequirementInput = {
   data: Prisma.XOR<Prisma.ApplicationDocumentUpdateManyMutationInput, Prisma.ApplicationDocumentUncheckedUpdateManyWithoutRequirementInput>
 }
 
-export type ApplicationDocumentCreateManyUploadedByInput = {
+export type ApplicationDocumentCreateWithoutVersionsInput = {
+  id?: string
+  documentKey: string
+  name: string
+  description?: string | null
+  purpose?: string | null
+  status?: $Enums.ApplicationDocumentStatus
+  statusNote?: string | null
+  trackingStartedAt?: Date | string
+  lastReminderAt?: Date | string | null
+  nextReminderAt?: Date | string | null
+  otherDetails?: string | null
+  verifiedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  verifiedBy?: Prisma.UserCreateNestedOneWithoutApplicationDocumentsVerifiedInput
+  application: Prisma.ApplicationCreateNestedOneWithoutDocumentsInput
+  requirement?: Prisma.DocumentRequirementCreateNestedOneWithoutApplicationDocumentsInput
+}
+
+export type ApplicationDocumentUncheckedCreateWithoutVersionsInput = {
   id?: string
   applicationId: string
   requirementId?: string | null
@@ -1134,46 +997,54 @@ export type ApplicationDocumentCreateManyUploadedByInput = {
   description?: string | null
   purpose?: string | null
   status?: $Enums.ApplicationDocumentStatus
-  reminderEveryDays: number
+  statusNote?: string | null
   trackingStartedAt?: Date | string
   lastReminderAt?: Date | string | null
   nextReminderAt?: Date | string | null
   otherDetails?: string | null
-  storageKey?: string | null
-  fileName?: string | null
-  mimeType?: string | null
-  sizeBytes?: number | null
-  checksum?: string | null
-  uploadedAt?: Date | string | null
+  verifiedAt?: Date | string | null
+  verifiedById?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
 
-export type ApplicationDocumentUpdateWithoutUploadedByInput = {
+export type ApplicationDocumentCreateOrConnectWithoutVersionsInput = {
+  where: Prisma.ApplicationDocumentWhereUniqueInput
+  create: Prisma.XOR<Prisma.ApplicationDocumentCreateWithoutVersionsInput, Prisma.ApplicationDocumentUncheckedCreateWithoutVersionsInput>
+}
+
+export type ApplicationDocumentUpsertWithoutVersionsInput = {
+  update: Prisma.XOR<Prisma.ApplicationDocumentUpdateWithoutVersionsInput, Prisma.ApplicationDocumentUncheckedUpdateWithoutVersionsInput>
+  create: Prisma.XOR<Prisma.ApplicationDocumentCreateWithoutVersionsInput, Prisma.ApplicationDocumentUncheckedCreateWithoutVersionsInput>
+  where?: Prisma.ApplicationDocumentWhereInput
+}
+
+export type ApplicationDocumentUpdateToOneWithWhereWithoutVersionsInput = {
+  where?: Prisma.ApplicationDocumentWhereInput
+  data: Prisma.XOR<Prisma.ApplicationDocumentUpdateWithoutVersionsInput, Prisma.ApplicationDocumentUncheckedUpdateWithoutVersionsInput>
+}
+
+export type ApplicationDocumentUpdateWithoutVersionsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   documentKey?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   purpose?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumApplicationDocumentStatusFieldUpdateOperationsInput | $Enums.ApplicationDocumentStatus
-  reminderEveryDays?: Prisma.IntFieldUpdateOperationsInput | number
+  statusNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   trackingStartedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lastReminderAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   nextReminderAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   otherDetails?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  storageKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  fileName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  mimeType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  sizeBytes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  checksum?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  uploadedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  verifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  verifiedBy?: Prisma.UserUpdateOneWithoutApplicationDocumentsVerifiedNestedInput
   application?: Prisma.ApplicationUpdateOneRequiredWithoutDocumentsNestedInput
   requirement?: Prisma.DocumentRequirementUpdateOneWithoutApplicationDocumentsNestedInput
 }
 
-export type ApplicationDocumentUncheckedUpdateWithoutUploadedByInput = {
+export type ApplicationDocumentUncheckedUpdateWithoutVersionsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   applicationId?: Prisma.StringFieldUpdateOperationsInput | string
   requirementId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1182,22 +1053,57 @@ export type ApplicationDocumentUncheckedUpdateWithoutUploadedByInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   purpose?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumApplicationDocumentStatusFieldUpdateOperationsInput | $Enums.ApplicationDocumentStatus
-  reminderEveryDays?: Prisma.IntFieldUpdateOperationsInput | number
+  statusNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   trackingStartedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lastReminderAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   nextReminderAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   otherDetails?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  storageKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  fileName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  mimeType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  sizeBytes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  checksum?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  uploadedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  verifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  verifiedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
-export type ApplicationDocumentUncheckedUpdateManyWithoutUploadedByInput = {
+export type ApplicationDocumentCreateManyVerifiedByInput = {
+  id?: string
+  applicationId: string
+  requirementId?: string | null
+  documentKey: string
+  name: string
+  description?: string | null
+  purpose?: string | null
+  status?: $Enums.ApplicationDocumentStatus
+  statusNote?: string | null
+  trackingStartedAt?: Date | string
+  lastReminderAt?: Date | string | null
+  nextReminderAt?: Date | string | null
+  otherDetails?: string | null
+  verifiedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type ApplicationDocumentUpdateWithoutVerifiedByInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  documentKey?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  purpose?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumApplicationDocumentStatusFieldUpdateOperationsInput | $Enums.ApplicationDocumentStatus
+  statusNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  trackingStartedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  lastReminderAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  nextReminderAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  otherDetails?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  application?: Prisma.ApplicationUpdateOneRequiredWithoutDocumentsNestedInput
+  requirement?: Prisma.DocumentRequirementUpdateOneWithoutApplicationDocumentsNestedInput
+  versions?: Prisma.ApplicationDocumentVersionUpdateManyWithoutDocumentNestedInput
+}
+
+export type ApplicationDocumentUncheckedUpdateWithoutVerifiedByInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   applicationId?: Prisma.StringFieldUpdateOperationsInput | string
   requirementId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1206,17 +1112,32 @@ export type ApplicationDocumentUncheckedUpdateManyWithoutUploadedByInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   purpose?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumApplicationDocumentStatusFieldUpdateOperationsInput | $Enums.ApplicationDocumentStatus
-  reminderEveryDays?: Prisma.IntFieldUpdateOperationsInput | number
+  statusNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   trackingStartedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lastReminderAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   nextReminderAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   otherDetails?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  storageKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  fileName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  mimeType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  sizeBytes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  checksum?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  uploadedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  verifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  versions?: Prisma.ApplicationDocumentVersionUncheckedUpdateManyWithoutDocumentNestedInput
+}
+
+export type ApplicationDocumentUncheckedUpdateManyWithoutVerifiedByInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  applicationId?: Prisma.StringFieldUpdateOperationsInput | string
+  requirementId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  documentKey?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  purpose?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumApplicationDocumentStatusFieldUpdateOperationsInput | $Enums.ApplicationDocumentStatus
+  statusNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  trackingStartedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  lastReminderAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  nextReminderAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  otherDetails?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1229,18 +1150,13 @@ export type ApplicationDocumentCreateManyApplicationInput = {
   description?: string | null
   purpose?: string | null
   status?: $Enums.ApplicationDocumentStatus
-  reminderEveryDays: number
+  statusNote?: string | null
   trackingStartedAt?: Date | string
   lastReminderAt?: Date | string | null
   nextReminderAt?: Date | string | null
   otherDetails?: string | null
-  storageKey?: string | null
-  fileName?: string | null
-  mimeType?: string | null
-  sizeBytes?: number | null
-  checksum?: string | null
-  uploadedById?: string | null
-  uploadedAt?: Date | string | null
+  verifiedAt?: Date | string | null
+  verifiedById?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -1252,21 +1168,17 @@ export type ApplicationDocumentUpdateWithoutApplicationInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   purpose?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumApplicationDocumentStatusFieldUpdateOperationsInput | $Enums.ApplicationDocumentStatus
-  reminderEveryDays?: Prisma.IntFieldUpdateOperationsInput | number
+  statusNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   trackingStartedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lastReminderAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   nextReminderAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   otherDetails?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  storageKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  fileName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  mimeType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  sizeBytes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  checksum?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  uploadedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  verifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  verifiedBy?: Prisma.UserUpdateOneWithoutApplicationDocumentsVerifiedNestedInput
   requirement?: Prisma.DocumentRequirementUpdateOneWithoutApplicationDocumentsNestedInput
-  uploadedBy?: Prisma.UserUpdateOneWithoutApplicationDocumentsUploadedNestedInput
+  versions?: Prisma.ApplicationDocumentVersionUpdateManyWithoutDocumentNestedInput
 }
 
 export type ApplicationDocumentUncheckedUpdateWithoutApplicationInput = {
@@ -1277,20 +1189,16 @@ export type ApplicationDocumentUncheckedUpdateWithoutApplicationInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   purpose?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumApplicationDocumentStatusFieldUpdateOperationsInput | $Enums.ApplicationDocumentStatus
-  reminderEveryDays?: Prisma.IntFieldUpdateOperationsInput | number
+  statusNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   trackingStartedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lastReminderAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   nextReminderAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   otherDetails?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  storageKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  fileName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  mimeType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  sizeBytes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  checksum?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  uploadedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  uploadedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  verifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  verifiedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  versions?: Prisma.ApplicationDocumentVersionUncheckedUpdateManyWithoutDocumentNestedInput
 }
 
 export type ApplicationDocumentUncheckedUpdateManyWithoutApplicationInput = {
@@ -1301,18 +1209,13 @@ export type ApplicationDocumentUncheckedUpdateManyWithoutApplicationInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   purpose?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumApplicationDocumentStatusFieldUpdateOperationsInput | $Enums.ApplicationDocumentStatus
-  reminderEveryDays?: Prisma.IntFieldUpdateOperationsInput | number
+  statusNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   trackingStartedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lastReminderAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   nextReminderAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   otherDetails?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  storageKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  fileName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  mimeType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  sizeBytes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  checksum?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  uploadedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  uploadedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  verifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  verifiedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1325,18 +1228,13 @@ export type ApplicationDocumentCreateManyRequirementInput = {
   description?: string | null
   purpose?: string | null
   status?: $Enums.ApplicationDocumentStatus
-  reminderEveryDays: number
+  statusNote?: string | null
   trackingStartedAt?: Date | string
   lastReminderAt?: Date | string | null
   nextReminderAt?: Date | string | null
   otherDetails?: string | null
-  storageKey?: string | null
-  fileName?: string | null
-  mimeType?: string | null
-  sizeBytes?: number | null
-  checksum?: string | null
-  uploadedById?: string | null
-  uploadedAt?: Date | string | null
+  verifiedAt?: Date | string | null
+  verifiedById?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -1348,21 +1246,17 @@ export type ApplicationDocumentUpdateWithoutRequirementInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   purpose?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumApplicationDocumentStatusFieldUpdateOperationsInput | $Enums.ApplicationDocumentStatus
-  reminderEveryDays?: Prisma.IntFieldUpdateOperationsInput | number
+  statusNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   trackingStartedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lastReminderAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   nextReminderAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   otherDetails?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  storageKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  fileName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  mimeType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  sizeBytes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  checksum?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  uploadedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  verifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  verifiedBy?: Prisma.UserUpdateOneWithoutApplicationDocumentsVerifiedNestedInput
   application?: Prisma.ApplicationUpdateOneRequiredWithoutDocumentsNestedInput
-  uploadedBy?: Prisma.UserUpdateOneWithoutApplicationDocumentsUploadedNestedInput
+  versions?: Prisma.ApplicationDocumentVersionUpdateManyWithoutDocumentNestedInput
 }
 
 export type ApplicationDocumentUncheckedUpdateWithoutRequirementInput = {
@@ -1373,20 +1267,16 @@ export type ApplicationDocumentUncheckedUpdateWithoutRequirementInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   purpose?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumApplicationDocumentStatusFieldUpdateOperationsInput | $Enums.ApplicationDocumentStatus
-  reminderEveryDays?: Prisma.IntFieldUpdateOperationsInput | number
+  statusNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   trackingStartedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lastReminderAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   nextReminderAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   otherDetails?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  storageKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  fileName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  mimeType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  sizeBytes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  checksum?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  uploadedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  uploadedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  verifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  verifiedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  versions?: Prisma.ApplicationDocumentVersionUncheckedUpdateManyWithoutDocumentNestedInput
 }
 
 export type ApplicationDocumentUncheckedUpdateManyWithoutRequirementInput = {
@@ -1397,22 +1287,46 @@ export type ApplicationDocumentUncheckedUpdateManyWithoutRequirementInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   purpose?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumApplicationDocumentStatusFieldUpdateOperationsInput | $Enums.ApplicationDocumentStatus
-  reminderEveryDays?: Prisma.IntFieldUpdateOperationsInput | number
+  statusNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   trackingStartedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lastReminderAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   nextReminderAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   otherDetails?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  storageKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  fileName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  mimeType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  sizeBytes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  checksum?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  uploadedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  uploadedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  verifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  verifiedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
+
+/**
+ * Count Type ApplicationDocumentCountOutputType
+ */
+
+export type ApplicationDocumentCountOutputType = {
+  versions: number
+}
+
+export type ApplicationDocumentCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  versions?: boolean | ApplicationDocumentCountOutputTypeCountVersionsArgs
+}
+
+/**
+ * ApplicationDocumentCountOutputType without action
+ */
+export type ApplicationDocumentCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ApplicationDocumentCountOutputType
+   */
+  select?: Prisma.ApplicationDocumentCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * ApplicationDocumentCountOutputType without action
+ */
+export type ApplicationDocumentCountOutputTypeCountVersionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ApplicationDocumentVersionWhereInput
+}
 
 
 export type ApplicationDocumentSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -1424,23 +1338,20 @@ export type ApplicationDocumentSelect<ExtArgs extends runtime.Types.Extensions.I
   description?: boolean
   purpose?: boolean
   status?: boolean
-  reminderEveryDays?: boolean
+  statusNote?: boolean
   trackingStartedAt?: boolean
   lastReminderAt?: boolean
   nextReminderAt?: boolean
   otherDetails?: boolean
-  storageKey?: boolean
-  fileName?: boolean
-  mimeType?: boolean
-  sizeBytes?: boolean
-  checksum?: boolean
-  uploadedById?: boolean
-  uploadedAt?: boolean
+  verifiedAt?: boolean
+  verifiedById?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  verifiedBy?: boolean | Prisma.ApplicationDocument$verifiedByArgs<ExtArgs>
   application?: boolean | Prisma.ApplicationDefaultArgs<ExtArgs>
   requirement?: boolean | Prisma.ApplicationDocument$requirementArgs<ExtArgs>
-  uploadedBy?: boolean | Prisma.ApplicationDocument$uploadedByArgs<ExtArgs>
+  versions?: boolean | Prisma.ApplicationDocument$versionsArgs<ExtArgs>
+  _count?: boolean | Prisma.ApplicationDocumentCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["applicationDocument"]>
 
 export type ApplicationDocumentSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -1452,23 +1363,18 @@ export type ApplicationDocumentSelectCreateManyAndReturn<ExtArgs extends runtime
   description?: boolean
   purpose?: boolean
   status?: boolean
-  reminderEveryDays?: boolean
+  statusNote?: boolean
   trackingStartedAt?: boolean
   lastReminderAt?: boolean
   nextReminderAt?: boolean
   otherDetails?: boolean
-  storageKey?: boolean
-  fileName?: boolean
-  mimeType?: boolean
-  sizeBytes?: boolean
-  checksum?: boolean
-  uploadedById?: boolean
-  uploadedAt?: boolean
+  verifiedAt?: boolean
+  verifiedById?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  verifiedBy?: boolean | Prisma.ApplicationDocument$verifiedByArgs<ExtArgs>
   application?: boolean | Prisma.ApplicationDefaultArgs<ExtArgs>
   requirement?: boolean | Prisma.ApplicationDocument$requirementArgs<ExtArgs>
-  uploadedBy?: boolean | Prisma.ApplicationDocument$uploadedByArgs<ExtArgs>
 }, ExtArgs["result"]["applicationDocument"]>
 
 export type ApplicationDocumentSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -1480,23 +1386,18 @@ export type ApplicationDocumentSelectUpdateManyAndReturn<ExtArgs extends runtime
   description?: boolean
   purpose?: boolean
   status?: boolean
-  reminderEveryDays?: boolean
+  statusNote?: boolean
   trackingStartedAt?: boolean
   lastReminderAt?: boolean
   nextReminderAt?: boolean
   otherDetails?: boolean
-  storageKey?: boolean
-  fileName?: boolean
-  mimeType?: boolean
-  sizeBytes?: boolean
-  checksum?: boolean
-  uploadedById?: boolean
-  uploadedAt?: boolean
+  verifiedAt?: boolean
+  verifiedById?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  verifiedBy?: boolean | Prisma.ApplicationDocument$verifiedByArgs<ExtArgs>
   application?: boolean | Prisma.ApplicationDefaultArgs<ExtArgs>
   requirement?: boolean | Prisma.ApplicationDocument$requirementArgs<ExtArgs>
-  uploadedBy?: boolean | Prisma.ApplicationDocument$uploadedByArgs<ExtArgs>
 }, ExtArgs["result"]["applicationDocument"]>
 
 export type ApplicationDocumentSelectScalar = {
@@ -1508,45 +1409,43 @@ export type ApplicationDocumentSelectScalar = {
   description?: boolean
   purpose?: boolean
   status?: boolean
-  reminderEveryDays?: boolean
+  statusNote?: boolean
   trackingStartedAt?: boolean
   lastReminderAt?: boolean
   nextReminderAt?: boolean
   otherDetails?: boolean
-  storageKey?: boolean
-  fileName?: boolean
-  mimeType?: boolean
-  sizeBytes?: boolean
-  checksum?: boolean
-  uploadedById?: boolean
-  uploadedAt?: boolean
+  verifiedAt?: boolean
+  verifiedById?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type ApplicationDocumentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "applicationId" | "requirementId" | "documentKey" | "name" | "description" | "purpose" | "status" | "reminderEveryDays" | "trackingStartedAt" | "lastReminderAt" | "nextReminderAt" | "otherDetails" | "storageKey" | "fileName" | "mimeType" | "sizeBytes" | "checksum" | "uploadedById" | "uploadedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["applicationDocument"]>
+export type ApplicationDocumentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "applicationId" | "requirementId" | "documentKey" | "name" | "description" | "purpose" | "status" | "statusNote" | "trackingStartedAt" | "lastReminderAt" | "nextReminderAt" | "otherDetails" | "verifiedAt" | "verifiedById" | "createdAt" | "updatedAt", ExtArgs["result"]["applicationDocument"]>
 export type ApplicationDocumentInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  verifiedBy?: boolean | Prisma.ApplicationDocument$verifiedByArgs<ExtArgs>
   application?: boolean | Prisma.ApplicationDefaultArgs<ExtArgs>
   requirement?: boolean | Prisma.ApplicationDocument$requirementArgs<ExtArgs>
-  uploadedBy?: boolean | Prisma.ApplicationDocument$uploadedByArgs<ExtArgs>
+  versions?: boolean | Prisma.ApplicationDocument$versionsArgs<ExtArgs>
+  _count?: boolean | Prisma.ApplicationDocumentCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type ApplicationDocumentIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  verifiedBy?: boolean | Prisma.ApplicationDocument$verifiedByArgs<ExtArgs>
   application?: boolean | Prisma.ApplicationDefaultArgs<ExtArgs>
   requirement?: boolean | Prisma.ApplicationDocument$requirementArgs<ExtArgs>
-  uploadedBy?: boolean | Prisma.ApplicationDocument$uploadedByArgs<ExtArgs>
 }
 export type ApplicationDocumentIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  verifiedBy?: boolean | Prisma.ApplicationDocument$verifiedByArgs<ExtArgs>
   application?: boolean | Prisma.ApplicationDefaultArgs<ExtArgs>
   requirement?: boolean | Prisma.ApplicationDocument$requirementArgs<ExtArgs>
-  uploadedBy?: boolean | Prisma.ApplicationDocument$uploadedByArgs<ExtArgs>
 }
 
 export type $ApplicationDocumentPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "ApplicationDocument"
   objects: {
+    verifiedBy: Prisma.$UserPayload<ExtArgs> | null
     application: Prisma.$ApplicationPayload<ExtArgs>
     requirement: Prisma.$DocumentRequirementPayload<ExtArgs> | null
-    uploadedBy: Prisma.$UserPayload<ExtArgs> | null
+    versions: Prisma.$ApplicationDocumentVersionPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1557,18 +1456,13 @@ export type $ApplicationDocumentPayload<ExtArgs extends runtime.Types.Extensions
     description: string | null
     purpose: string | null
     status: $Enums.ApplicationDocumentStatus
-    reminderEveryDays: number
+    statusNote: string | null
     trackingStartedAt: Date
     lastReminderAt: Date | null
     nextReminderAt: Date | null
     otherDetails: string | null
-    storageKey: string | null
-    fileName: string | null
-    mimeType: string | null
-    sizeBytes: number | null
-    checksum: string | null
-    uploadedById: string | null
-    uploadedAt: Date | null
+    verifiedAt: Date | null
+    verifiedById: string | null
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["applicationDocument"]>
@@ -1965,9 +1859,10 @@ readonly fields: ApplicationDocumentFieldRefs;
  */
 export interface Prisma__ApplicationDocumentClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  verifiedBy<T extends Prisma.ApplicationDocument$verifiedByArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ApplicationDocument$verifiedByArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   application<T extends Prisma.ApplicationDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ApplicationDefaultArgs<ExtArgs>>): Prisma.Prisma__ApplicationClient<runtime.Types.Result.GetResult<Prisma.$ApplicationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   requirement<T extends Prisma.ApplicationDocument$requirementArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ApplicationDocument$requirementArgs<ExtArgs>>): Prisma.Prisma__DocumentRequirementClient<runtime.Types.Result.GetResult<Prisma.$DocumentRequirementPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
-  uploadedBy<T extends Prisma.ApplicationDocument$uploadedByArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ApplicationDocument$uploadedByArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  versions<T extends Prisma.ApplicationDocument$versionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ApplicationDocument$versionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ApplicationDocumentVersionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2005,18 +1900,13 @@ export interface ApplicationDocumentFieldRefs {
   readonly description: Prisma.FieldRef<"ApplicationDocument", 'String'>
   readonly purpose: Prisma.FieldRef<"ApplicationDocument", 'String'>
   readonly status: Prisma.FieldRef<"ApplicationDocument", 'ApplicationDocumentStatus'>
-  readonly reminderEveryDays: Prisma.FieldRef<"ApplicationDocument", 'Int'>
+  readonly statusNote: Prisma.FieldRef<"ApplicationDocument", 'String'>
   readonly trackingStartedAt: Prisma.FieldRef<"ApplicationDocument", 'DateTime'>
   readonly lastReminderAt: Prisma.FieldRef<"ApplicationDocument", 'DateTime'>
   readonly nextReminderAt: Prisma.FieldRef<"ApplicationDocument", 'DateTime'>
   readonly otherDetails: Prisma.FieldRef<"ApplicationDocument", 'String'>
-  readonly storageKey: Prisma.FieldRef<"ApplicationDocument", 'String'>
-  readonly fileName: Prisma.FieldRef<"ApplicationDocument", 'String'>
-  readonly mimeType: Prisma.FieldRef<"ApplicationDocument", 'String'>
-  readonly sizeBytes: Prisma.FieldRef<"ApplicationDocument", 'Int'>
-  readonly checksum: Prisma.FieldRef<"ApplicationDocument", 'String'>
-  readonly uploadedById: Prisma.FieldRef<"ApplicationDocument", 'String'>
-  readonly uploadedAt: Prisma.FieldRef<"ApplicationDocument", 'DateTime'>
+  readonly verifiedAt: Prisma.FieldRef<"ApplicationDocument", 'DateTime'>
+  readonly verifiedById: Prisma.FieldRef<"ApplicationDocument", 'String'>
   readonly createdAt: Prisma.FieldRef<"ApplicationDocument", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"ApplicationDocument", 'DateTime'>
 }
@@ -2420,6 +2310,25 @@ export type ApplicationDocumentDeleteManyArgs<ExtArgs extends runtime.Types.Exte
 }
 
 /**
+ * ApplicationDocument.verifiedBy
+ */
+export type ApplicationDocument$verifiedByArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the User
+   */
+  select?: Prisma.UserSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the User
+   */
+  omit?: Prisma.UserOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserInclude<ExtArgs> | null
+  where?: Prisma.UserWhereInput
+}
+
+/**
  * ApplicationDocument.requirement
  */
 export type ApplicationDocument$requirementArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2439,22 +2348,27 @@ export type ApplicationDocument$requirementArgs<ExtArgs extends runtime.Types.Ex
 }
 
 /**
- * ApplicationDocument.uploadedBy
+ * ApplicationDocument.versions
  */
-export type ApplicationDocument$uploadedByArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type ApplicationDocument$versionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Select specific fields to fetch from the User
+   * Select specific fields to fetch from the ApplicationDocumentVersion
    */
-  select?: Prisma.UserSelect<ExtArgs> | null
+  select?: Prisma.ApplicationDocumentVersionSelect<ExtArgs> | null
   /**
-   * Omit specific fields from the User
+   * Omit specific fields from the ApplicationDocumentVersion
    */
-  omit?: Prisma.UserOmit<ExtArgs> | null
+  omit?: Prisma.ApplicationDocumentVersionOmit<ExtArgs> | null
   /**
    * Choose, which related nodes to fetch as well
    */
-  include?: Prisma.UserInclude<ExtArgs> | null
-  where?: Prisma.UserWhereInput
+  include?: Prisma.ApplicationDocumentVersionInclude<ExtArgs> | null
+  where?: Prisma.ApplicationDocumentVersionWhereInput
+  orderBy?: Prisma.ApplicationDocumentVersionOrderByWithRelationInput | Prisma.ApplicationDocumentVersionOrderByWithRelationInput[]
+  cursor?: Prisma.ApplicationDocumentVersionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ApplicationDocumentVersionScalarFieldEnum | Prisma.ApplicationDocumentVersionScalarFieldEnum[]
 }
 
 /**

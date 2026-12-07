@@ -42,6 +42,7 @@ import { todayLocalDate } from "@/lib/utils";
 
 import { useBranchContext } from "@/providers/branch-provider";
 import { useLeadAssignees } from "../api/use-lead-assignees";
+import { leadSourceLabel } from "../lead-sources";
 import {
   createLeadSchema,
   type CreateLeadInput,
@@ -70,17 +71,11 @@ const applicationOptions = [
   },
 ] as const;
 
-const sourceLabels: Record<LeadSource, string> = {
-  IVR: "IVR",
-  WALK_IN: "Walk-in",
-  WHATSAPP: "WhatsApp",
-  REFERRAL: "Referral",
-  WEBSITE: "Website",
-  INSTAGRAM: "Instagram",
-  FACEBOOK: "Facebook",
-  PARTNER: "Partner",
-  OTHER: "Other",
-};
+// Who takes the new lead first.
+const SEND_TO = [
+  { value: LeadAssignmentType.TELECALLING, label: "Telecaller (calls first)" },
+  { value: LeadAssignmentType.COUNSELLING, label: "Counsellor (client is here)" },
+] as const;
 
 const educationLabels: Record<ClientEducationLevel, string> = {
   TENTH: "10th",
@@ -459,7 +454,43 @@ export default function LeadForm({
                       <SelectContent>
                         {Object.values(LeadSource).map((item) => (
                           <SelectItem key={item} value={item}>
-                            {sourceLabels[item]}
+                            {leadSourceLabel(item)}
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                  )}
+                />
+              </Field>
+
+              {/* Telecaller: they call the client first (e.g. a direct call or a lead from an ad).
+                  Counsellor: the client is in the office now. */}
+              <Field
+                label="Send to *"
+                error={errorText(errors.assignmentType?.message)}
+              >
+                <Controller
+                  control={control}
+                  name="assignmentType"
+                  render={({ field }) => (
+                    <Select
+                      items={SEND_TO}
+                      value={field.value}
+                      onValueChange={(value) => {
+                        if (!value) return;
+                        field.onChange(value);
+                        // A different team: pick the person again.
+                        setValue("assignedToId", "");
+                      }}
+                      disabled={isDisabled}
+                    >
+                      <SelectTrigger className="w-full">
+                        <SelectValue />
+                      </SelectTrigger>
+                      <SelectContent>
+                        {SEND_TO.map((option) => (
+                          <SelectItem key={option.value} value={option.value}>
+                            {option.label}
                           </SelectItem>
                         ))}
                       </SelectContent>

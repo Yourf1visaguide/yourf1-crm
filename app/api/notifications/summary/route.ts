@@ -8,6 +8,7 @@ import { countOpenIssues } from "@/features/office-reports/services/office-repor
 import { getNotificationSummary, requireNotificationUser } from "@/features/notifications/server/notification-service";
 import { requireConversationListAccess } from "@/features/conversations/server/conversation-access";
 import { countConversationsNeedingReply } from "@/features/conversations/server/conversation-queries";
+import { countActions } from "@/features/action-center/server/action-center";
 
 /**
  * GET /api/notifications/summary — bell count + sidebar badges (polled by the client).
@@ -34,6 +35,16 @@ export async function GET(request: NextRequest) {
       try {
         const branchContext = await resolveRequestBranchContext(request, user);
         summary.sections.OFFICE_REPORTS = await countOpenIssues({ branchId: branchContext.branchId, accessibleBranchIds: getAccessibleBranchIds(user) });
+      } catch (error) {
+        if (!(error instanceof ApiError)) throw error;
+      }
+    }
+
+    // Action center badge = open required actions of this person (same branch selector).
+    if (hasPermission(user.roles, "ACTION_CENTER_READ")) {
+      try {
+        const branchContext = await resolveRequestBranchContext(request, user);
+        summary.sections.ACTION_CENTER = await countActions(user, { branchIds: branchContext.branchIds });
       } catch (error) {
         if (!(error instanceof ApiError)) throw error;
       }

@@ -33,6 +33,12 @@ export const PERMISSIONS = {
   DOCUMENT_READ: "DOCUMENT_READ",
   DOCUMENT_UPLOAD: "DOCUMENT_UPLOAD",
   DOCUMENT_DELETE: "DOCUMENT_DELETE",
+  // Check application documents: verify / reject / mark missing or not required (Filing + Admin).
+  DOCUMENT_VERIFY: "DOCUMENT_VERIFY",
+  // Staff chat (one-to-one with colleagues of the same branch; Admin with everyone). Every role.
+  CHAT_USE: "CHAT_USE",
+  // Action center: my required actions (what is inside depends on the other permissions). Every role.
+  ACTION_CENTER_READ: "ACTION_CENTER_READ",
 
   // Finance
   INVOICE_READ: "INVOICE_READ",
@@ -94,6 +100,10 @@ export const PERMISSIONS = {
   NOTIFICATION_RULE_MANAGE: "NOTIFICATION_RULE_MANAGE",
   // Company settings (Settings → General: office hours, call alerts, fees, commissions). Admin only.
   SETTINGS_MANAGE: "SETTINGS_MANAGE",
+
+  // Call performance: a telecaller sees their own; Admin sees every telecaller (team table).
+  CALL_PERFORMANCE_READ_OWN: "CALL_PERFORMANCE_READ_OWN",
+  CALL_PERFORMANCE_READ_ALL: "CALL_PERFORMANCE_READ_ALL",
 
   // Client profile. Which leads of the client a person sees is decided by the lead sections above
   // (Clients = branch, Telecalling/Counselling = assigned to me, Filing = converted in branch).

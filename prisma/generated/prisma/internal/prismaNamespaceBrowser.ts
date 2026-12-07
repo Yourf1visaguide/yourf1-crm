@@ -93,6 +93,9 @@ export const ModelName = {
   AuditLog: 'AuditLog',
   DocumentRequirement: 'DocumentRequirement',
   ApplicationDocument: 'ApplicationDocument',
+  ApplicationDocumentVersion: 'ApplicationDocumentVersion',
+  ChatConversation: 'ChatConversation',
+  ChatMessage: 'ChatMessage',
   Invoice: 'Invoice',
   Payment: 'Payment',
   Refund: 'Refund',
@@ -468,6 +471,9 @@ export const LeadCallAttemptScalarFieldEnum = {
   attemptedAt: 'attemptedAt',
   outcome: 'outcome',
   notes: 'notes',
+  taskId: 'taskId',
+  proofFileId: 'proofFileId',
+  proofReused: 'proofReused',
   createdAt: 'createdAt'
 } as const
 
@@ -828,8 +834,7 @@ export const DocumentRequirementScalarFieldEnum = {
   description: 'description',
   purpose: 'purpose',
   applicationType: 'applicationType',
-  country: 'country',
-  reminderEveryDays: 'reminderEveryDays',
+  alertWhenMissing: 'alertWhenMissing',
   isActive: 'isActive',
   sortOrder: 'sortOrder',
   createdAt: 'createdAt',
@@ -848,23 +853,60 @@ export const ApplicationDocumentScalarFieldEnum = {
   description: 'description',
   purpose: 'purpose',
   status: 'status',
-  reminderEveryDays: 'reminderEveryDays',
+  statusNote: 'statusNote',
   trackingStartedAt: 'trackingStartedAt',
   lastReminderAt: 'lastReminderAt',
   nextReminderAt: 'nextReminderAt',
   otherDetails: 'otherDetails',
-  storageKey: 'storageKey',
-  fileName: 'fileName',
-  mimeType: 'mimeType',
-  sizeBytes: 'sizeBytes',
-  checksum: 'checksum',
-  uploadedById: 'uploadedById',
-  uploadedAt: 'uploadedAt',
+  verifiedAt: 'verifiedAt',
+  verifiedById: 'verifiedById',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
 
 export type ApplicationDocumentScalarFieldEnum = (typeof ApplicationDocumentScalarFieldEnum)[keyof typeof ApplicationDocumentScalarFieldEnum]
+
+
+export const ApplicationDocumentVersionScalarFieldEnum = {
+  id: 'id',
+  documentId: 'documentId',
+  versionNo: 'versionNo',
+  fileId: 'fileId',
+  uploadedById: 'uploadedById',
+  uploadedAt: 'uploadedAt',
+  rejectedAt: 'rejectedAt',
+  rejectedById: 'rejectedById',
+  rejectionReason: 'rejectionReason'
+} as const
+
+export type ApplicationDocumentVersionScalarFieldEnum = (typeof ApplicationDocumentVersionScalarFieldEnum)[keyof typeof ApplicationDocumentVersionScalarFieldEnum]
+
+
+export const ChatConversationScalarFieldEnum = {
+  id: 'id',
+  userAId: 'userAId',
+  userBId: 'userBId',
+  userALastReadAt: 'userALastReadAt',
+  userBLastReadAt: 'userBLastReadAt',
+  lastMessageAt: 'lastMessageAt',
+  createdAt: 'createdAt'
+} as const
+
+export type ChatConversationScalarFieldEnum = (typeof ChatConversationScalarFieldEnum)[keyof typeof ChatConversationScalarFieldEnum]
+
+
+export const ChatMessageScalarFieldEnum = {
+  id: 'id',
+  conversationId: 'conversationId',
+  senderId: 'senderId',
+  body: 'body',
+  fileId: 'fileId',
+  editedAt: 'editedAt',
+  deletedAt: 'deletedAt',
+  createdAt: 'createdAt'
+} as const
+
+export type ChatMessageScalarFieldEnum = (typeof ChatMessageScalarFieldEnum)[keyof typeof ChatMessageScalarFieldEnum]
 
 
 export const InvoiceScalarFieldEnum = {

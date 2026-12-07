@@ -6,6 +6,7 @@ import { pollSukamCalls } from "@/features/integrations/providers/sukam-ivr/suka
 import { mirrorPendingInboundMedia } from "@/features/messaging/inbound-media";
 import { runCallTaskJobs } from "@/features/lead-work/server/call-task-jobs";
 import { sendFollowUpReminders } from "@/features/client-profile/server/follow-up-reminders";
+import { sendDocumentReminders } from "@/features/documents/server/document-reminders";
 import { tidyNotifications } from "@/features/notifications/server/notification-service";
 import { clientIp, safeEqual, webhookResponse } from "@/features/integrations/core/webhook-security";
 
@@ -38,8 +39,13 @@ async function handle(request: Request) {
     const callTasks = await runCallTaskJobs();
     // Profile follow-ups due within the hour / overdue (each reminder sent once).
     const followUpReminders = await sendFollowUpReminders();
+    // Missing documents of converted clients (every N days, office hours) + missing checklists.
+    const documents = await sendDocumentReminders();
 
-    return Response.json({ ok: true, polledCalls, processed, mediaCopied, purged, notifications, callTasks, followUpReminders }, { headers: { "Cache-Control": "no-store" } });
+    return Response.json(
+      { ok: true, polledCalls, processed, mediaCopied, purged, notifications, callTasks, followUpReminders, documents },
+      { headers: { "Cache-Control": "no-store" } },
+    );
   } catch (error) {
     console.error("[jobs] tick failed:", error instanceof Error ? error.message : error);
     return webhookResponse(500);

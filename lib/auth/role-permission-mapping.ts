@@ -14,6 +14,8 @@ export const ROLE_PERMISSIONS: Record<ROLES, readonly Permission[]> = {
   [ROLES.ADMIN]: Object.values(PERMISSIONS),
 
   [ROLES.RECEPTION]: [
+    PERMISSIONS.CHAT_USE, // staff chat (every role)
+    PERMISSIONS.ACTION_CENTER_READ, // my required actions (every role)
     // Clients section: every lead (manual, WhatsApp, Facebook, IVR); manual entry.
     PERMISSIONS.LEAD_READ_ALL,
     PERMISSIONS.LEAD_CREATE,
@@ -43,8 +45,12 @@ export const ROLE_PERMISSIONS: Record<ROLES, readonly Permission[]> = {
   ],
 
   [ROLES.TELECALLER]: [
+    PERMISSIONS.CHAT_USE, // staff chat (every role)
+    PERMISSIONS.ACTION_CENTER_READ, // my required actions (every role)
     // Telecalling section: leads assigned to them (any status).
     PERMISSIONS.TELECALLING_READ,
+    // Their own call numbers (Call performance). Admin sees everyone's.
+    PERMISSIONS.CALL_PERFORMANCE_READ_OWN,
     PERMISSIONS.LEAD_UPDATE,
     PERMISSIONS.BRANCH_READ,
 
@@ -61,6 +67,8 @@ export const ROLE_PERMISSIONS: Record<ROLES, readonly Permission[]> = {
   ],
 
   [ROLES.COUNSELOR]: [
+    PERMISSIONS.CHAT_USE, // staff chat (every role)
+    PERMISSIONS.ACTION_CENTER_READ, // my required actions (every role)
     // Counselling section: leads assigned to them.
     PERMISSIONS.COUNSELLING_READ,
     PERMISSIONS.LEAD_UPDATE,
@@ -80,18 +88,24 @@ export const ROLE_PERMISSIONS: Record<ROLES, readonly Permission[]> = {
   ],
 
   [ROLES.TEACHER]: [
+    PERMISSIONS.CHAT_USE, // staff chat (every role)
+    PERMISSIONS.ACTION_CENTER_READ, // my required actions (every role)
     PERMISSIONS.TEACHING_READ,
     PERMISSIONS.APPLICATION_READ_ASSIGNED,
     PERMISSIONS.APPLICATION_UPDATE,
   ],
 
   [ROLES.FILING]: [
+    PERMISSIONS.CHAT_USE, // staff chat (every role)
+    PERMISSIONS.ACTION_CENTER_READ, // my required actions (every role)
     // Filing section: converted leads.
     PERMISSIONS.FILING_READ,
     PERMISSIONS.APPLICATION_READ_ASSIGNED,
     PERMISSIONS.APPLICATION_UPDATE,
     PERMISSIONS.DOCUMENT_READ,
     PERMISSIONS.DOCUMENT_UPLOAD,
+    // Only Filing (and Admin) verifies / rejects documents; Reception uploads.
+    PERMISSIONS.DOCUMENT_VERIFY,
     PERMISSIONS.CREDENTIAL_READ,
     PERMISSIONS.BRANCH_READ,
 
@@ -106,6 +120,8 @@ export const ROLE_PERMISSIONS: Record<ROLES, readonly Permission[]> = {
   ],
 
   [ROLES.FINANCE]: [
+    PERMISSIONS.CHAT_USE, // staff chat (every role)
+    PERMISSIONS.ACTION_CENTER_READ, // my required actions (every role)
     PERMISSIONS.INVOICE_READ,
     PERMISSIONS.INVOICE_CREATE,
     PERMISSIONS.INVOICE_UPDATE,
@@ -121,12 +137,16 @@ export const ROLE_PERMISSIONS: Record<ROLES, readonly Permission[]> = {
   ],
 
   [ROLES.MARKETING]: [
+    PERMISSIONS.CHAT_USE, // staff chat (every role)
+    PERMISSIONS.ACTION_CENTER_READ, // my required actions (every role)
     // No leads or inbox: only success / conversion rates by source (Marketing section).
     PERMISSIONS.MARKETING_REPORT_READ,
     PERMISSIONS.BRANCH_READ,
   ],
 
   [ROLES.HR]: [
+    PERMISSIONS.CHAT_USE, // staff chat (every role)
+    PERMISSIONS.ACTION_CENTER_READ, // my required actions (every role)
     // Users (employees): read, add, edit, deactivate, roles.
     PERMISSIONS.EMPLOYEE_READ,
     PERMISSIONS.EMPLOYEE_CREATE,

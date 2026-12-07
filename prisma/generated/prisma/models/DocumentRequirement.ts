@@ -27,12 +27,10 @@ export type AggregateDocumentRequirement = {
 }
 
 export type DocumentRequirementAvgAggregateOutputType = {
-  reminderEveryDays: number | null
   sortOrder: number | null
 }
 
 export type DocumentRequirementSumAggregateOutputType = {
-  reminderEveryDays: number | null
   sortOrder: number | null
 }
 
@@ -43,8 +41,7 @@ export type DocumentRequirementMinAggregateOutputType = {
   description: string | null
   purpose: string | null
   applicationType: $Enums.ApplicationType | null
-  country: $Enums.Country | null
-  reminderEveryDays: number | null
+  alertWhenMissing: boolean | null
   isActive: boolean | null
   sortOrder: number | null
   createdAt: Date | null
@@ -58,8 +55,7 @@ export type DocumentRequirementMaxAggregateOutputType = {
   description: string | null
   purpose: string | null
   applicationType: $Enums.ApplicationType | null
-  country: $Enums.Country | null
-  reminderEveryDays: number | null
+  alertWhenMissing: boolean | null
   isActive: boolean | null
   sortOrder: number | null
   createdAt: Date | null
@@ -73,8 +69,7 @@ export type DocumentRequirementCountAggregateOutputType = {
   description: number
   purpose: number
   applicationType: number
-  country: number
-  reminderEveryDays: number
+  alertWhenMissing: number
   isActive: number
   sortOrder: number
   createdAt: number
@@ -84,12 +79,10 @@ export type DocumentRequirementCountAggregateOutputType = {
 
 
 export type DocumentRequirementAvgAggregateInputType = {
-  reminderEveryDays?: true
   sortOrder?: true
 }
 
 export type DocumentRequirementSumAggregateInputType = {
-  reminderEveryDays?: true
   sortOrder?: true
 }
 
@@ -100,8 +93,7 @@ export type DocumentRequirementMinAggregateInputType = {
   description?: true
   purpose?: true
   applicationType?: true
-  country?: true
-  reminderEveryDays?: true
+  alertWhenMissing?: true
   isActive?: true
   sortOrder?: true
   createdAt?: true
@@ -115,8 +107,7 @@ export type DocumentRequirementMaxAggregateInputType = {
   description?: true
   purpose?: true
   applicationType?: true
-  country?: true
-  reminderEveryDays?: true
+  alertWhenMissing?: true
   isActive?: true
   sortOrder?: true
   createdAt?: true
@@ -130,8 +121,7 @@ export type DocumentRequirementCountAggregateInputType = {
   description?: true
   purpose?: true
   applicationType?: true
-  country?: true
-  reminderEveryDays?: true
+  alertWhenMissing?: true
   isActive?: true
   sortOrder?: true
   createdAt?: true
@@ -231,9 +221,8 @@ export type DocumentRequirementGroupByOutputType = {
   name: string
   description: string | null
   purpose: string | null
-  applicationType: $Enums.ApplicationType | null
-  country: $Enums.Country | null
-  reminderEveryDays: number
+  applicationType: $Enums.ApplicationType
+  alertWhenMissing: boolean
   isActive: boolean
   sortOrder: number
   createdAt: Date
@@ -269,9 +258,8 @@ export type DocumentRequirementWhereInput = {
   name?: Prisma.StringFilter<"DocumentRequirement"> | string
   description?: Prisma.StringNullableFilter<"DocumentRequirement"> | string | null
   purpose?: Prisma.StringNullableFilter<"DocumentRequirement"> | string | null
-  applicationType?: Prisma.EnumApplicationTypeNullableFilter<"DocumentRequirement"> | $Enums.ApplicationType | null
-  country?: Prisma.EnumCountryNullableFilter<"DocumentRequirement"> | $Enums.Country | null
-  reminderEveryDays?: Prisma.IntFilter<"DocumentRequirement"> | number
+  applicationType?: Prisma.EnumApplicationTypeFilter<"DocumentRequirement"> | $Enums.ApplicationType
+  alertWhenMissing?: Prisma.BoolFilter<"DocumentRequirement"> | boolean
   isActive?: Prisma.BoolFilter<"DocumentRequirement"> | boolean
   sortOrder?: Prisma.IntFilter<"DocumentRequirement"> | number
   createdAt?: Prisma.DateTimeFilter<"DocumentRequirement"> | Date | string
@@ -285,9 +273,8 @@ export type DocumentRequirementOrderByWithRelationInput = {
   name?: Prisma.SortOrder
   description?: Prisma.SortOrderInput | Prisma.SortOrder
   purpose?: Prisma.SortOrderInput | Prisma.SortOrder
-  applicationType?: Prisma.SortOrderInput | Prisma.SortOrder
-  country?: Prisma.SortOrderInput | Prisma.SortOrder
-  reminderEveryDays?: Prisma.SortOrder
+  applicationType?: Prisma.SortOrder
+  alertWhenMissing?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   sortOrder?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -304,9 +291,8 @@ export type DocumentRequirementWhereUniqueInput = Prisma.AtLeast<{
   name?: Prisma.StringFilter<"DocumentRequirement"> | string
   description?: Prisma.StringNullableFilter<"DocumentRequirement"> | string | null
   purpose?: Prisma.StringNullableFilter<"DocumentRequirement"> | string | null
-  applicationType?: Prisma.EnumApplicationTypeNullableFilter<"DocumentRequirement"> | $Enums.ApplicationType | null
-  country?: Prisma.EnumCountryNullableFilter<"DocumentRequirement"> | $Enums.Country | null
-  reminderEveryDays?: Prisma.IntFilter<"DocumentRequirement"> | number
+  applicationType?: Prisma.EnumApplicationTypeFilter<"DocumentRequirement"> | $Enums.ApplicationType
+  alertWhenMissing?: Prisma.BoolFilter<"DocumentRequirement"> | boolean
   isActive?: Prisma.BoolFilter<"DocumentRequirement"> | boolean
   sortOrder?: Prisma.IntFilter<"DocumentRequirement"> | number
   createdAt?: Prisma.DateTimeFilter<"DocumentRequirement"> | Date | string
@@ -320,9 +306,8 @@ export type DocumentRequirementOrderByWithAggregationInput = {
   name?: Prisma.SortOrder
   description?: Prisma.SortOrderInput | Prisma.SortOrder
   purpose?: Prisma.SortOrderInput | Prisma.SortOrder
-  applicationType?: Prisma.SortOrderInput | Prisma.SortOrder
-  country?: Prisma.SortOrderInput | Prisma.SortOrder
-  reminderEveryDays?: Prisma.SortOrder
+  applicationType?: Prisma.SortOrder
+  alertWhenMissing?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   sortOrder?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -343,9 +328,8 @@ export type DocumentRequirementScalarWhereWithAggregatesInput = {
   name?: Prisma.StringWithAggregatesFilter<"DocumentRequirement"> | string
   description?: Prisma.StringNullableWithAggregatesFilter<"DocumentRequirement"> | string | null
   purpose?: Prisma.StringNullableWithAggregatesFilter<"DocumentRequirement"> | string | null
-  applicationType?: Prisma.EnumApplicationTypeNullableWithAggregatesFilter<"DocumentRequirement"> | $Enums.ApplicationType | null
-  country?: Prisma.EnumCountryNullableWithAggregatesFilter<"DocumentRequirement"> | $Enums.Country | null
-  reminderEveryDays?: Prisma.IntWithAggregatesFilter<"DocumentRequirement"> | number
+  applicationType?: Prisma.EnumApplicationTypeWithAggregatesFilter<"DocumentRequirement"> | $Enums.ApplicationType
+  alertWhenMissing?: Prisma.BoolWithAggregatesFilter<"DocumentRequirement"> | boolean
   isActive?: Prisma.BoolWithAggregatesFilter<"DocumentRequirement"> | boolean
   sortOrder?: Prisma.IntWithAggregatesFilter<"DocumentRequirement"> | number
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"DocumentRequirement"> | Date | string
@@ -358,9 +342,8 @@ export type DocumentRequirementCreateInput = {
   name: string
   description?: string | null
   purpose?: string | null
-  applicationType?: $Enums.ApplicationType | null
-  country?: $Enums.Country | null
-  reminderEveryDays?: number
+  applicationType: $Enums.ApplicationType
+  alertWhenMissing?: boolean
   isActive?: boolean
   sortOrder?: number
   createdAt?: Date | string
@@ -374,9 +357,8 @@ export type DocumentRequirementUncheckedCreateInput = {
   name: string
   description?: string | null
   purpose?: string | null
-  applicationType?: $Enums.ApplicationType | null
-  country?: $Enums.Country | null
-  reminderEveryDays?: number
+  applicationType: $Enums.ApplicationType
+  alertWhenMissing?: boolean
   isActive?: boolean
   sortOrder?: number
   createdAt?: Date | string
@@ -390,9 +372,8 @@ export type DocumentRequirementUpdateInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   purpose?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  applicationType?: Prisma.NullableEnumApplicationTypeFieldUpdateOperationsInput | $Enums.ApplicationType | null
-  country?: Prisma.NullableEnumCountryFieldUpdateOperationsInput | $Enums.Country | null
-  reminderEveryDays?: Prisma.IntFieldUpdateOperationsInput | number
+  applicationType?: Prisma.EnumApplicationTypeFieldUpdateOperationsInput | $Enums.ApplicationType
+  alertWhenMissing?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -406,9 +387,8 @@ export type DocumentRequirementUncheckedUpdateInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   purpose?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  applicationType?: Prisma.NullableEnumApplicationTypeFieldUpdateOperationsInput | $Enums.ApplicationType | null
-  country?: Prisma.NullableEnumCountryFieldUpdateOperationsInput | $Enums.Country | null
-  reminderEveryDays?: Prisma.IntFieldUpdateOperationsInput | number
+  applicationType?: Prisma.EnumApplicationTypeFieldUpdateOperationsInput | $Enums.ApplicationType
+  alertWhenMissing?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -422,9 +402,8 @@ export type DocumentRequirementCreateManyInput = {
   name: string
   description?: string | null
   purpose?: string | null
-  applicationType?: $Enums.ApplicationType | null
-  country?: $Enums.Country | null
-  reminderEveryDays?: number
+  applicationType: $Enums.ApplicationType
+  alertWhenMissing?: boolean
   isActive?: boolean
   sortOrder?: number
   createdAt?: Date | string
@@ -437,9 +416,8 @@ export type DocumentRequirementUpdateManyMutationInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   purpose?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  applicationType?: Prisma.NullableEnumApplicationTypeFieldUpdateOperationsInput | $Enums.ApplicationType | null
-  country?: Prisma.NullableEnumCountryFieldUpdateOperationsInput | $Enums.Country | null
-  reminderEveryDays?: Prisma.IntFieldUpdateOperationsInput | number
+  applicationType?: Prisma.EnumApplicationTypeFieldUpdateOperationsInput | $Enums.ApplicationType
+  alertWhenMissing?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -452,9 +430,8 @@ export type DocumentRequirementUncheckedUpdateManyInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   purpose?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  applicationType?: Prisma.NullableEnumApplicationTypeFieldUpdateOperationsInput | $Enums.ApplicationType | null
-  country?: Prisma.NullableEnumCountryFieldUpdateOperationsInput | $Enums.Country | null
-  reminderEveryDays?: Prisma.IntFieldUpdateOperationsInput | number
+  applicationType?: Prisma.EnumApplicationTypeFieldUpdateOperationsInput | $Enums.ApplicationType
+  alertWhenMissing?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -468,8 +445,7 @@ export type DocumentRequirementCountOrderByAggregateInput = {
   description?: Prisma.SortOrder
   purpose?: Prisma.SortOrder
   applicationType?: Prisma.SortOrder
-  country?: Prisma.SortOrder
-  reminderEveryDays?: Prisma.SortOrder
+  alertWhenMissing?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   sortOrder?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -477,7 +453,6 @@ export type DocumentRequirementCountOrderByAggregateInput = {
 }
 
 export type DocumentRequirementAvgOrderByAggregateInput = {
-  reminderEveryDays?: Prisma.SortOrder
   sortOrder?: Prisma.SortOrder
 }
 
@@ -488,8 +463,7 @@ export type DocumentRequirementMaxOrderByAggregateInput = {
   description?: Prisma.SortOrder
   purpose?: Prisma.SortOrder
   applicationType?: Prisma.SortOrder
-  country?: Prisma.SortOrder
-  reminderEveryDays?: Prisma.SortOrder
+  alertWhenMissing?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   sortOrder?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -503,8 +477,7 @@ export type DocumentRequirementMinOrderByAggregateInput = {
   description?: Prisma.SortOrder
   purpose?: Prisma.SortOrder
   applicationType?: Prisma.SortOrder
-  country?: Prisma.SortOrder
-  reminderEveryDays?: Prisma.SortOrder
+  alertWhenMissing?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   sortOrder?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -512,17 +485,12 @@ export type DocumentRequirementMinOrderByAggregateInput = {
 }
 
 export type DocumentRequirementSumOrderByAggregateInput = {
-  reminderEveryDays?: Prisma.SortOrder
   sortOrder?: Prisma.SortOrder
 }
 
 export type DocumentRequirementNullableScalarRelationFilter = {
   is?: Prisma.DocumentRequirementWhereInput | null
   isNot?: Prisma.DocumentRequirementWhereInput | null
-}
-
-export type NullableEnumApplicationTypeFieldUpdateOperationsInput = {
-  set?: $Enums.ApplicationType | null
 }
 
 export type DocumentRequirementCreateNestedOneWithoutApplicationDocumentsInput = {
@@ -547,9 +515,8 @@ export type DocumentRequirementCreateWithoutApplicationDocumentsInput = {
   name: string
   description?: string | null
   purpose?: string | null
-  applicationType?: $Enums.ApplicationType | null
-  country?: $Enums.Country | null
-  reminderEveryDays?: number
+  applicationType: $Enums.ApplicationType
+  alertWhenMissing?: boolean
   isActive?: boolean
   sortOrder?: number
   createdAt?: Date | string
@@ -562,9 +529,8 @@ export type DocumentRequirementUncheckedCreateWithoutApplicationDocumentsInput =
   name: string
   description?: string | null
   purpose?: string | null
-  applicationType?: $Enums.ApplicationType | null
-  country?: $Enums.Country | null
-  reminderEveryDays?: number
+  applicationType: $Enums.ApplicationType
+  alertWhenMissing?: boolean
   isActive?: boolean
   sortOrder?: number
   createdAt?: Date | string
@@ -593,9 +559,8 @@ export type DocumentRequirementUpdateWithoutApplicationDocumentsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   purpose?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  applicationType?: Prisma.NullableEnumApplicationTypeFieldUpdateOperationsInput | $Enums.ApplicationType | null
-  country?: Prisma.NullableEnumCountryFieldUpdateOperationsInput | $Enums.Country | null
-  reminderEveryDays?: Prisma.IntFieldUpdateOperationsInput | number
+  applicationType?: Prisma.EnumApplicationTypeFieldUpdateOperationsInput | $Enums.ApplicationType
+  alertWhenMissing?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -608,9 +573,8 @@ export type DocumentRequirementUncheckedUpdateWithoutApplicationDocumentsInput =
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   purpose?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  applicationType?: Prisma.NullableEnumApplicationTypeFieldUpdateOperationsInput | $Enums.ApplicationType | null
-  country?: Prisma.NullableEnumCountryFieldUpdateOperationsInput | $Enums.Country | null
-  reminderEveryDays?: Prisma.IntFieldUpdateOperationsInput | number
+  applicationType?: Prisma.EnumApplicationTypeFieldUpdateOperationsInput | $Enums.ApplicationType
+  alertWhenMissing?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -655,8 +619,7 @@ export type DocumentRequirementSelect<ExtArgs extends runtime.Types.Extensions.I
   description?: boolean
   purpose?: boolean
   applicationType?: boolean
-  country?: boolean
-  reminderEveryDays?: boolean
+  alertWhenMissing?: boolean
   isActive?: boolean
   sortOrder?: boolean
   createdAt?: boolean
@@ -672,8 +635,7 @@ export type DocumentRequirementSelectCreateManyAndReturn<ExtArgs extends runtime
   description?: boolean
   purpose?: boolean
   applicationType?: boolean
-  country?: boolean
-  reminderEveryDays?: boolean
+  alertWhenMissing?: boolean
   isActive?: boolean
   sortOrder?: boolean
   createdAt?: boolean
@@ -687,8 +649,7 @@ export type DocumentRequirementSelectUpdateManyAndReturn<ExtArgs extends runtime
   description?: boolean
   purpose?: boolean
   applicationType?: boolean
-  country?: boolean
-  reminderEveryDays?: boolean
+  alertWhenMissing?: boolean
   isActive?: boolean
   sortOrder?: boolean
   createdAt?: boolean
@@ -702,15 +663,14 @@ export type DocumentRequirementSelectScalar = {
   description?: boolean
   purpose?: boolean
   applicationType?: boolean
-  country?: boolean
-  reminderEveryDays?: boolean
+  alertWhenMissing?: boolean
   isActive?: boolean
   sortOrder?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type DocumentRequirementOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "key" | "name" | "description" | "purpose" | "applicationType" | "country" | "reminderEveryDays" | "isActive" | "sortOrder" | "createdAt" | "updatedAt", ExtArgs["result"]["documentRequirement"]>
+export type DocumentRequirementOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "key" | "name" | "description" | "purpose" | "applicationType" | "alertWhenMissing" | "isActive" | "sortOrder" | "createdAt" | "updatedAt", ExtArgs["result"]["documentRequirement"]>
 export type DocumentRequirementInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   applicationDocuments?: boolean | Prisma.DocumentRequirement$applicationDocumentsArgs<ExtArgs>
   _count?: boolean | Prisma.DocumentRequirementCountOutputTypeDefaultArgs<ExtArgs>
@@ -729,9 +689,8 @@ export type $DocumentRequirementPayload<ExtArgs extends runtime.Types.Extensions
     name: string
     description: string | null
     purpose: string | null
-    applicationType: $Enums.ApplicationType | null
-    country: $Enums.Country | null
-    reminderEveryDays: number
+    applicationType: $Enums.ApplicationType
+    alertWhenMissing: boolean
     isActive: boolean
     sortOrder: number
     createdAt: Date
@@ -1166,8 +1125,7 @@ export interface DocumentRequirementFieldRefs {
   readonly description: Prisma.FieldRef<"DocumentRequirement", 'String'>
   readonly purpose: Prisma.FieldRef<"DocumentRequirement", 'String'>
   readonly applicationType: Prisma.FieldRef<"DocumentRequirement", 'ApplicationType'>
-  readonly country: Prisma.FieldRef<"DocumentRequirement", 'Country'>
-  readonly reminderEveryDays: Prisma.FieldRef<"DocumentRequirement", 'Int'>
+  readonly alertWhenMissing: Prisma.FieldRef<"DocumentRequirement", 'Boolean'>
   readonly isActive: Prisma.FieldRef<"DocumentRequirement", 'Boolean'>
   readonly sortOrder: Prisma.FieldRef<"DocumentRequirement", 'Int'>
   readonly createdAt: Prisma.FieldRef<"DocumentRequirement", 'DateTime'>

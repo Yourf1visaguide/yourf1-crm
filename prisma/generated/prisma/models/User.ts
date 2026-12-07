@@ -249,7 +249,9 @@ export type UserWhereInput = {
   notificationsResolved?: Prisma.NotificationListRelationFilter
   notificationRulesUpdated?: Prisma.NotificationRuleListRelationFilter
   auditLogs?: Prisma.AuditLogListRelationFilter
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentListRelationFilter
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentListRelationFilter
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionListRelationFilter
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionListRelationFilter
   expensesRecorded?: Prisma.ExpenseListRelationFilter
   expensesVoided?: Prisma.ExpenseListRelationFilter
   financialEntriesRecorded?: Prisma.FinancialEntryListRelationFilter
@@ -274,6 +276,9 @@ export type UserWhereInput = {
   credentialsCreated?: Prisma.ApplicationCredentialListRelationFilter
   credentialsUpdated?: Prisma.ApplicationCredentialListRelationFilter
   appSettingsUpdated?: Prisma.AppSettingListRelationFilter
+  chatConversationsAsA?: Prisma.ChatConversationListRelationFilter
+  chatConversationsAsB?: Prisma.ChatConversationListRelationFilter
+  chatMessagesSent?: Prisma.ChatMessageListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
@@ -311,7 +316,9 @@ export type UserOrderByWithRelationInput = {
   notificationsResolved?: Prisma.NotificationOrderByRelationAggregateInput
   notificationRulesUpdated?: Prisma.NotificationRuleOrderByRelationAggregateInput
   auditLogs?: Prisma.AuditLogOrderByRelationAggregateInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentOrderByRelationAggregateInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentOrderByRelationAggregateInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionOrderByRelationAggregateInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionOrderByRelationAggregateInput
   expensesRecorded?: Prisma.ExpenseOrderByRelationAggregateInput
   expensesVoided?: Prisma.ExpenseOrderByRelationAggregateInput
   financialEntriesRecorded?: Prisma.FinancialEntryOrderByRelationAggregateInput
@@ -336,6 +343,9 @@ export type UserOrderByWithRelationInput = {
   credentialsCreated?: Prisma.ApplicationCredentialOrderByRelationAggregateInput
   credentialsUpdated?: Prisma.ApplicationCredentialOrderByRelationAggregateInput
   appSettingsUpdated?: Prisma.AppSettingOrderByRelationAggregateInput
+  chatConversationsAsA?: Prisma.ChatConversationOrderByRelationAggregateInput
+  chatConversationsAsB?: Prisma.ChatConversationOrderByRelationAggregateInput
+  chatMessagesSent?: Prisma.ChatMessageOrderByRelationAggregateInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -376,7 +386,9 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   notificationsResolved?: Prisma.NotificationListRelationFilter
   notificationRulesUpdated?: Prisma.NotificationRuleListRelationFilter
   auditLogs?: Prisma.AuditLogListRelationFilter
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentListRelationFilter
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentListRelationFilter
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionListRelationFilter
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionListRelationFilter
   expensesRecorded?: Prisma.ExpenseListRelationFilter
   expensesVoided?: Prisma.ExpenseListRelationFilter
   financialEntriesRecorded?: Prisma.FinancialEntryListRelationFilter
@@ -401,6 +413,9 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   credentialsCreated?: Prisma.ApplicationCredentialListRelationFilter
   credentialsUpdated?: Prisma.ApplicationCredentialListRelationFilter
   appSettingsUpdated?: Prisma.AppSettingListRelationFilter
+  chatConversationsAsA?: Prisma.ChatConversationListRelationFilter
+  chatConversationsAsB?: Prisma.ChatConversationListRelationFilter
+  chatMessagesSent?: Prisma.ChatMessageListRelationFilter
 }, "id" | "email" | "username">
 
 export type UserOrderByWithAggregationInput = {
@@ -471,7 +486,9 @@ export type UserCreateInput = {
   notificationsResolved?: Prisma.NotificationCreateNestedManyWithoutResolvedByInput
   notificationRulesUpdated?: Prisma.NotificationRuleCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentCreateNestedManyWithoutUploadedByInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentCreateNestedManyWithoutVerifiedByInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionCreateNestedManyWithoutUploadedByInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionCreateNestedManyWithoutRejectedByInput
   expensesRecorded?: Prisma.ExpenseCreateNestedManyWithoutRecordedByInput
   expensesVoided?: Prisma.ExpenseCreateNestedManyWithoutVoidedByInput
   financialEntriesRecorded?: Prisma.FinancialEntryCreateNestedManyWithoutRecordedByInput
@@ -496,6 +513,9 @@ export type UserCreateInput = {
   credentialsCreated?: Prisma.ApplicationCredentialCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialCreateNestedManyWithoutUpdatedByInput
   appSettingsUpdated?: Prisma.AppSettingCreateNestedManyWithoutUpdatedByInput
+  chatConversationsAsA?: Prisma.ChatConversationCreateNestedManyWithoutUserAInput
+  chatConversationsAsB?: Prisma.ChatConversationCreateNestedManyWithoutUserBInput
+  chatMessagesSent?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -532,7 +552,9 @@ export type UserUncheckedCreateInput = {
   notificationsResolved?: Prisma.NotificationUncheckedCreateNestedManyWithoutResolvedByInput
   notificationRulesUpdated?: Prisma.NotificationRuleUncheckedCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentUncheckedCreateNestedManyWithoutUploadedByInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentUncheckedCreateNestedManyWithoutVerifiedByInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionUncheckedCreateNestedManyWithoutUploadedByInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionUncheckedCreateNestedManyWithoutRejectedByInput
   expensesRecorded?: Prisma.ExpenseUncheckedCreateNestedManyWithoutRecordedByInput
   expensesVoided?: Prisma.ExpenseUncheckedCreateNestedManyWithoutVoidedByInput
   financialEntriesRecorded?: Prisma.FinancialEntryUncheckedCreateNestedManyWithoutRecordedByInput
@@ -557,6 +579,9 @@ export type UserUncheckedCreateInput = {
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutUpdatedByInput
   appSettingsUpdated?: Prisma.AppSettingUncheckedCreateNestedManyWithoutUpdatedByInput
+  chatConversationsAsA?: Prisma.ChatConversationUncheckedCreateNestedManyWithoutUserAInput
+  chatConversationsAsB?: Prisma.ChatConversationUncheckedCreateNestedManyWithoutUserBInput
+  chatMessagesSent?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
 }
 
 export type UserUpdateInput = {
@@ -593,7 +618,9 @@ export type UserUpdateInput = {
   notificationsResolved?: Prisma.NotificationUpdateManyWithoutResolvedByNestedInput
   notificationRulesUpdated?: Prisma.NotificationRuleUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentUpdateManyWithoutUploadedByNestedInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentUpdateManyWithoutVerifiedByNestedInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionUpdateManyWithoutUploadedByNestedInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionUpdateManyWithoutRejectedByNestedInput
   expensesRecorded?: Prisma.ExpenseUpdateManyWithoutRecordedByNestedInput
   expensesVoided?: Prisma.ExpenseUpdateManyWithoutVoidedByNestedInput
   financialEntriesRecorded?: Prisma.FinancialEntryUpdateManyWithoutRecordedByNestedInput
@@ -618,6 +645,9 @@ export type UserUpdateInput = {
   credentialsCreated?: Prisma.ApplicationCredentialUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUpdateManyWithoutUpdatedByNestedInput
   appSettingsUpdated?: Prisma.AppSettingUpdateManyWithoutUpdatedByNestedInput
+  chatConversationsAsA?: Prisma.ChatConversationUpdateManyWithoutUserANestedInput
+  chatConversationsAsB?: Prisma.ChatConversationUpdateManyWithoutUserBNestedInput
+  chatMessagesSent?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -654,7 +684,9 @@ export type UserUncheckedUpdateInput = {
   notificationsResolved?: Prisma.NotificationUncheckedUpdateManyWithoutResolvedByNestedInput
   notificationRulesUpdated?: Prisma.NotificationRuleUncheckedUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentUncheckedUpdateManyWithoutVerifiedByNestedInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionUncheckedUpdateManyWithoutUploadedByNestedInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionUncheckedUpdateManyWithoutRejectedByNestedInput
   expensesRecorded?: Prisma.ExpenseUncheckedUpdateManyWithoutRecordedByNestedInput
   expensesVoided?: Prisma.ExpenseUncheckedUpdateManyWithoutVoidedByNestedInput
   financialEntriesRecorded?: Prisma.FinancialEntryUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -679,6 +711,9 @@ export type UserUncheckedUpdateInput = {
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutUpdatedByNestedInput
   appSettingsUpdated?: Prisma.AppSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
+  chatConversationsAsA?: Prisma.ChatConversationUncheckedUpdateManyWithoutUserANestedInput
+  chatConversationsAsB?: Prisma.ChatConversationUncheckedUpdateManyWithoutUserBNestedInput
+  chatMessagesSent?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -1291,20 +1326,94 @@ export type UserUpdateOneWithoutAuditLogsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutAuditLogsInput, Prisma.UserUpdateWithoutAuditLogsInput>, Prisma.UserUncheckedUpdateWithoutAuditLogsInput>
 }
 
-export type UserCreateNestedOneWithoutApplicationDocumentsUploadedInput = {
-  create?: Prisma.XOR<Prisma.UserCreateWithoutApplicationDocumentsUploadedInput, Prisma.UserUncheckedCreateWithoutApplicationDocumentsUploadedInput>
-  connectOrCreate?: Prisma.UserCreateOrConnectWithoutApplicationDocumentsUploadedInput
+export type UserCreateNestedOneWithoutApplicationDocumentsVerifiedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutApplicationDocumentsVerifiedInput, Prisma.UserUncheckedCreateWithoutApplicationDocumentsVerifiedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutApplicationDocumentsVerifiedInput
   connect?: Prisma.UserWhereUniqueInput
 }
 
-export type UserUpdateOneWithoutApplicationDocumentsUploadedNestedInput = {
-  create?: Prisma.XOR<Prisma.UserCreateWithoutApplicationDocumentsUploadedInput, Prisma.UserUncheckedCreateWithoutApplicationDocumentsUploadedInput>
-  connectOrCreate?: Prisma.UserCreateOrConnectWithoutApplicationDocumentsUploadedInput
-  upsert?: Prisma.UserUpsertWithoutApplicationDocumentsUploadedInput
+export type UserUpdateOneWithoutApplicationDocumentsVerifiedNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutApplicationDocumentsVerifiedInput, Prisma.UserUncheckedCreateWithoutApplicationDocumentsVerifiedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutApplicationDocumentsVerifiedInput
+  upsert?: Prisma.UserUpsertWithoutApplicationDocumentsVerifiedInput
   disconnect?: Prisma.UserWhereInput | boolean
   delete?: Prisma.UserWhereInput | boolean
   connect?: Prisma.UserWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutApplicationDocumentsUploadedInput, Prisma.UserUpdateWithoutApplicationDocumentsUploadedInput>, Prisma.UserUncheckedUpdateWithoutApplicationDocumentsUploadedInput>
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutApplicationDocumentsVerifiedInput, Prisma.UserUpdateWithoutApplicationDocumentsVerifiedInput>, Prisma.UserUncheckedUpdateWithoutApplicationDocumentsVerifiedInput>
+}
+
+export type UserCreateNestedOneWithoutDocumentVersionsUploadedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutDocumentVersionsUploadedInput, Prisma.UserUncheckedCreateWithoutDocumentVersionsUploadedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutDocumentVersionsUploadedInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserCreateNestedOneWithoutDocumentVersionsRejectedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutDocumentVersionsRejectedInput, Prisma.UserUncheckedCreateWithoutDocumentVersionsRejectedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutDocumentVersionsRejectedInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneWithoutDocumentVersionsUploadedNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutDocumentVersionsUploadedInput, Prisma.UserUncheckedCreateWithoutDocumentVersionsUploadedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutDocumentVersionsUploadedInput
+  upsert?: Prisma.UserUpsertWithoutDocumentVersionsUploadedInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutDocumentVersionsUploadedInput, Prisma.UserUpdateWithoutDocumentVersionsUploadedInput>, Prisma.UserUncheckedUpdateWithoutDocumentVersionsUploadedInput>
+}
+
+export type UserUpdateOneWithoutDocumentVersionsRejectedNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutDocumentVersionsRejectedInput, Prisma.UserUncheckedCreateWithoutDocumentVersionsRejectedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutDocumentVersionsRejectedInput
+  upsert?: Prisma.UserUpsertWithoutDocumentVersionsRejectedInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutDocumentVersionsRejectedInput, Prisma.UserUpdateWithoutDocumentVersionsRejectedInput>, Prisma.UserUncheckedUpdateWithoutDocumentVersionsRejectedInput>
+}
+
+export type UserCreateNestedOneWithoutChatConversationsAsAInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutChatConversationsAsAInput, Prisma.UserUncheckedCreateWithoutChatConversationsAsAInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutChatConversationsAsAInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserCreateNestedOneWithoutChatConversationsAsBInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutChatConversationsAsBInput, Prisma.UserUncheckedCreateWithoutChatConversationsAsBInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutChatConversationsAsBInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutChatConversationsAsANestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutChatConversationsAsAInput, Prisma.UserUncheckedCreateWithoutChatConversationsAsAInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutChatConversationsAsAInput
+  upsert?: Prisma.UserUpsertWithoutChatConversationsAsAInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutChatConversationsAsAInput, Prisma.UserUpdateWithoutChatConversationsAsAInput>, Prisma.UserUncheckedUpdateWithoutChatConversationsAsAInput>
+}
+
+export type UserUpdateOneRequiredWithoutChatConversationsAsBNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutChatConversationsAsBInput, Prisma.UserUncheckedCreateWithoutChatConversationsAsBInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutChatConversationsAsBInput
+  upsert?: Prisma.UserUpsertWithoutChatConversationsAsBInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutChatConversationsAsBInput, Prisma.UserUpdateWithoutChatConversationsAsBInput>, Prisma.UserUncheckedUpdateWithoutChatConversationsAsBInput>
+}
+
+export type UserCreateNestedOneWithoutChatMessagesSentInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutChatMessagesSentInput, Prisma.UserUncheckedCreateWithoutChatMessagesSentInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutChatMessagesSentInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutChatMessagesSentNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutChatMessagesSentInput, Prisma.UserUncheckedCreateWithoutChatMessagesSentInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutChatMessagesSentInput
+  upsert?: Prisma.UserUpsertWithoutChatMessagesSentInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutChatMessagesSentInput, Prisma.UserUpdateWithoutChatMessagesSentInput>, Prisma.UserUncheckedUpdateWithoutChatMessagesSentInput>
 }
 
 export type UserCreateNestedOneWithoutPaymentsReceivedInput = {
@@ -1580,7 +1689,9 @@ export type UserCreateWithoutBranchesDeactivatedInput = {
   notificationsResolved?: Prisma.NotificationCreateNestedManyWithoutResolvedByInput
   notificationRulesUpdated?: Prisma.NotificationRuleCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentCreateNestedManyWithoutUploadedByInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentCreateNestedManyWithoutVerifiedByInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionCreateNestedManyWithoutUploadedByInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionCreateNestedManyWithoutRejectedByInput
   expensesRecorded?: Prisma.ExpenseCreateNestedManyWithoutRecordedByInput
   expensesVoided?: Prisma.ExpenseCreateNestedManyWithoutVoidedByInput
   financialEntriesRecorded?: Prisma.FinancialEntryCreateNestedManyWithoutRecordedByInput
@@ -1605,6 +1716,9 @@ export type UserCreateWithoutBranchesDeactivatedInput = {
   credentialsCreated?: Prisma.ApplicationCredentialCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialCreateNestedManyWithoutUpdatedByInput
   appSettingsUpdated?: Prisma.AppSettingCreateNestedManyWithoutUpdatedByInput
+  chatConversationsAsA?: Prisma.ChatConversationCreateNestedManyWithoutUserAInput
+  chatConversationsAsB?: Prisma.ChatConversationCreateNestedManyWithoutUserBInput
+  chatMessagesSent?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
 }
 
 export type UserUncheckedCreateWithoutBranchesDeactivatedInput = {
@@ -1640,7 +1754,9 @@ export type UserUncheckedCreateWithoutBranchesDeactivatedInput = {
   notificationsResolved?: Prisma.NotificationUncheckedCreateNestedManyWithoutResolvedByInput
   notificationRulesUpdated?: Prisma.NotificationRuleUncheckedCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentUncheckedCreateNestedManyWithoutUploadedByInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentUncheckedCreateNestedManyWithoutVerifiedByInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionUncheckedCreateNestedManyWithoutUploadedByInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionUncheckedCreateNestedManyWithoutRejectedByInput
   expensesRecorded?: Prisma.ExpenseUncheckedCreateNestedManyWithoutRecordedByInput
   expensesVoided?: Prisma.ExpenseUncheckedCreateNestedManyWithoutVoidedByInput
   financialEntriesRecorded?: Prisma.FinancialEntryUncheckedCreateNestedManyWithoutRecordedByInput
@@ -1665,6 +1781,9 @@ export type UserUncheckedCreateWithoutBranchesDeactivatedInput = {
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutUpdatedByInput
   appSettingsUpdated?: Prisma.AppSettingUncheckedCreateNestedManyWithoutUpdatedByInput
+  chatConversationsAsA?: Prisma.ChatConversationUncheckedCreateNestedManyWithoutUserAInput
+  chatConversationsAsB?: Prisma.ChatConversationUncheckedCreateNestedManyWithoutUserBInput
+  chatMessagesSent?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
 }
 
 export type UserCreateOrConnectWithoutBranchesDeactivatedInput = {
@@ -1705,7 +1824,9 @@ export type UserCreateWithoutBranchInput = {
   notificationsResolved?: Prisma.NotificationCreateNestedManyWithoutResolvedByInput
   notificationRulesUpdated?: Prisma.NotificationRuleCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentCreateNestedManyWithoutUploadedByInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentCreateNestedManyWithoutVerifiedByInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionCreateNestedManyWithoutUploadedByInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionCreateNestedManyWithoutRejectedByInput
   expensesRecorded?: Prisma.ExpenseCreateNestedManyWithoutRecordedByInput
   expensesVoided?: Prisma.ExpenseCreateNestedManyWithoutVoidedByInput
   financialEntriesRecorded?: Prisma.FinancialEntryCreateNestedManyWithoutRecordedByInput
@@ -1730,6 +1851,9 @@ export type UserCreateWithoutBranchInput = {
   credentialsCreated?: Prisma.ApplicationCredentialCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialCreateNestedManyWithoutUpdatedByInput
   appSettingsUpdated?: Prisma.AppSettingCreateNestedManyWithoutUpdatedByInput
+  chatConversationsAsA?: Prisma.ChatConversationCreateNestedManyWithoutUserAInput
+  chatConversationsAsB?: Prisma.ChatConversationCreateNestedManyWithoutUserBInput
+  chatMessagesSent?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
 }
 
 export type UserUncheckedCreateWithoutBranchInput = {
@@ -1765,7 +1889,9 @@ export type UserUncheckedCreateWithoutBranchInput = {
   notificationsResolved?: Prisma.NotificationUncheckedCreateNestedManyWithoutResolvedByInput
   notificationRulesUpdated?: Prisma.NotificationRuleUncheckedCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentUncheckedCreateNestedManyWithoutUploadedByInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentUncheckedCreateNestedManyWithoutVerifiedByInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionUncheckedCreateNestedManyWithoutUploadedByInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionUncheckedCreateNestedManyWithoutRejectedByInput
   expensesRecorded?: Prisma.ExpenseUncheckedCreateNestedManyWithoutRecordedByInput
   expensesVoided?: Prisma.ExpenseUncheckedCreateNestedManyWithoutVoidedByInput
   financialEntriesRecorded?: Prisma.FinancialEntryUncheckedCreateNestedManyWithoutRecordedByInput
@@ -1790,6 +1916,9 @@ export type UserUncheckedCreateWithoutBranchInput = {
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutUpdatedByInput
   appSettingsUpdated?: Prisma.AppSettingUncheckedCreateNestedManyWithoutUpdatedByInput
+  chatConversationsAsA?: Prisma.ChatConversationUncheckedCreateNestedManyWithoutUserAInput
+  chatConversationsAsB?: Prisma.ChatConversationUncheckedCreateNestedManyWithoutUserBInput
+  chatMessagesSent?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
 }
 
 export type UserCreateOrConnectWithoutBranchInput = {
@@ -1846,7 +1975,9 @@ export type UserUpdateWithoutBranchesDeactivatedInput = {
   notificationsResolved?: Prisma.NotificationUpdateManyWithoutResolvedByNestedInput
   notificationRulesUpdated?: Prisma.NotificationRuleUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentUpdateManyWithoutUploadedByNestedInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentUpdateManyWithoutVerifiedByNestedInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionUpdateManyWithoutUploadedByNestedInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionUpdateManyWithoutRejectedByNestedInput
   expensesRecorded?: Prisma.ExpenseUpdateManyWithoutRecordedByNestedInput
   expensesVoided?: Prisma.ExpenseUpdateManyWithoutVoidedByNestedInput
   financialEntriesRecorded?: Prisma.FinancialEntryUpdateManyWithoutRecordedByNestedInput
@@ -1871,6 +2002,9 @@ export type UserUpdateWithoutBranchesDeactivatedInput = {
   credentialsCreated?: Prisma.ApplicationCredentialUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUpdateManyWithoutUpdatedByNestedInput
   appSettingsUpdated?: Prisma.AppSettingUpdateManyWithoutUpdatedByNestedInput
+  chatConversationsAsA?: Prisma.ChatConversationUpdateManyWithoutUserANestedInput
+  chatConversationsAsB?: Prisma.ChatConversationUpdateManyWithoutUserBNestedInput
+  chatMessagesSent?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
 }
 
 export type UserUncheckedUpdateWithoutBranchesDeactivatedInput = {
@@ -1906,7 +2040,9 @@ export type UserUncheckedUpdateWithoutBranchesDeactivatedInput = {
   notificationsResolved?: Prisma.NotificationUncheckedUpdateManyWithoutResolvedByNestedInput
   notificationRulesUpdated?: Prisma.NotificationRuleUncheckedUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentUncheckedUpdateManyWithoutVerifiedByNestedInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionUncheckedUpdateManyWithoutUploadedByNestedInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionUncheckedUpdateManyWithoutRejectedByNestedInput
   expensesRecorded?: Prisma.ExpenseUncheckedUpdateManyWithoutRecordedByNestedInput
   expensesVoided?: Prisma.ExpenseUncheckedUpdateManyWithoutVoidedByNestedInput
   financialEntriesRecorded?: Prisma.FinancialEntryUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -1931,6 +2067,9 @@ export type UserUncheckedUpdateWithoutBranchesDeactivatedInput = {
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutUpdatedByNestedInput
   appSettingsUpdated?: Prisma.AppSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
+  chatConversationsAsA?: Prisma.ChatConversationUncheckedUpdateManyWithoutUserANestedInput
+  chatConversationsAsB?: Prisma.ChatConversationUncheckedUpdateManyWithoutUserBNestedInput
+  chatMessagesSent?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
 }
 
 export type UserUpsertWithWhereUniqueWithoutBranchInput = {
@@ -1999,7 +2138,9 @@ export type UserCreateWithoutFilesUploadedInput = {
   notificationsResolved?: Prisma.NotificationCreateNestedManyWithoutResolvedByInput
   notificationRulesUpdated?: Prisma.NotificationRuleCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentCreateNestedManyWithoutUploadedByInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentCreateNestedManyWithoutVerifiedByInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionCreateNestedManyWithoutUploadedByInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionCreateNestedManyWithoutRejectedByInput
   expensesRecorded?: Prisma.ExpenseCreateNestedManyWithoutRecordedByInput
   expensesVoided?: Prisma.ExpenseCreateNestedManyWithoutVoidedByInput
   financialEntriesRecorded?: Prisma.FinancialEntryCreateNestedManyWithoutRecordedByInput
@@ -2024,6 +2165,9 @@ export type UserCreateWithoutFilesUploadedInput = {
   credentialsCreated?: Prisma.ApplicationCredentialCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialCreateNestedManyWithoutUpdatedByInput
   appSettingsUpdated?: Prisma.AppSettingCreateNestedManyWithoutUpdatedByInput
+  chatConversationsAsA?: Prisma.ChatConversationCreateNestedManyWithoutUserAInput
+  chatConversationsAsB?: Prisma.ChatConversationCreateNestedManyWithoutUserBInput
+  chatMessagesSent?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
 }
 
 export type UserUncheckedCreateWithoutFilesUploadedInput = {
@@ -2059,7 +2203,9 @@ export type UserUncheckedCreateWithoutFilesUploadedInput = {
   notificationsResolved?: Prisma.NotificationUncheckedCreateNestedManyWithoutResolvedByInput
   notificationRulesUpdated?: Prisma.NotificationRuleUncheckedCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentUncheckedCreateNestedManyWithoutUploadedByInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentUncheckedCreateNestedManyWithoutVerifiedByInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionUncheckedCreateNestedManyWithoutUploadedByInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionUncheckedCreateNestedManyWithoutRejectedByInput
   expensesRecorded?: Prisma.ExpenseUncheckedCreateNestedManyWithoutRecordedByInput
   expensesVoided?: Prisma.ExpenseUncheckedCreateNestedManyWithoutVoidedByInput
   financialEntriesRecorded?: Prisma.FinancialEntryUncheckedCreateNestedManyWithoutRecordedByInput
@@ -2084,6 +2230,9 @@ export type UserUncheckedCreateWithoutFilesUploadedInput = {
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutUpdatedByInput
   appSettingsUpdated?: Prisma.AppSettingUncheckedCreateNestedManyWithoutUpdatedByInput
+  chatConversationsAsA?: Prisma.ChatConversationUncheckedCreateNestedManyWithoutUserAInput
+  chatConversationsAsB?: Prisma.ChatConversationUncheckedCreateNestedManyWithoutUserBInput
+  chatMessagesSent?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
 }
 
 export type UserCreateOrConnectWithoutFilesUploadedInput = {
@@ -2135,7 +2284,9 @@ export type UserUpdateWithoutFilesUploadedInput = {
   notificationsResolved?: Prisma.NotificationUpdateManyWithoutResolvedByNestedInput
   notificationRulesUpdated?: Prisma.NotificationRuleUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentUpdateManyWithoutUploadedByNestedInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentUpdateManyWithoutVerifiedByNestedInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionUpdateManyWithoutUploadedByNestedInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionUpdateManyWithoutRejectedByNestedInput
   expensesRecorded?: Prisma.ExpenseUpdateManyWithoutRecordedByNestedInput
   expensesVoided?: Prisma.ExpenseUpdateManyWithoutVoidedByNestedInput
   financialEntriesRecorded?: Prisma.FinancialEntryUpdateManyWithoutRecordedByNestedInput
@@ -2160,6 +2311,9 @@ export type UserUpdateWithoutFilesUploadedInput = {
   credentialsCreated?: Prisma.ApplicationCredentialUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUpdateManyWithoutUpdatedByNestedInput
   appSettingsUpdated?: Prisma.AppSettingUpdateManyWithoutUpdatedByNestedInput
+  chatConversationsAsA?: Prisma.ChatConversationUpdateManyWithoutUserANestedInput
+  chatConversationsAsB?: Prisma.ChatConversationUpdateManyWithoutUserBNestedInput
+  chatMessagesSent?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
 }
 
 export type UserUncheckedUpdateWithoutFilesUploadedInput = {
@@ -2195,7 +2349,9 @@ export type UserUncheckedUpdateWithoutFilesUploadedInput = {
   notificationsResolved?: Prisma.NotificationUncheckedUpdateManyWithoutResolvedByNestedInput
   notificationRulesUpdated?: Prisma.NotificationRuleUncheckedUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentUncheckedUpdateManyWithoutVerifiedByNestedInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionUncheckedUpdateManyWithoutUploadedByNestedInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionUncheckedUpdateManyWithoutRejectedByNestedInput
   expensesRecorded?: Prisma.ExpenseUncheckedUpdateManyWithoutRecordedByNestedInput
   expensesVoided?: Prisma.ExpenseUncheckedUpdateManyWithoutVoidedByNestedInput
   financialEntriesRecorded?: Prisma.FinancialEntryUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -2220,6 +2376,9 @@ export type UserUncheckedUpdateWithoutFilesUploadedInput = {
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutUpdatedByNestedInput
   appSettingsUpdated?: Prisma.AppSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
+  chatConversationsAsA?: Prisma.ChatConversationUncheckedUpdateManyWithoutUserANestedInput
+  chatConversationsAsB?: Prisma.ChatConversationUncheckedUpdateManyWithoutUserBNestedInput
+  chatMessagesSent?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
 }
 
 export type UserCreateWithoutBranchAccessesInput = {
@@ -2255,7 +2414,9 @@ export type UserCreateWithoutBranchAccessesInput = {
   notificationsResolved?: Prisma.NotificationCreateNestedManyWithoutResolvedByInput
   notificationRulesUpdated?: Prisma.NotificationRuleCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentCreateNestedManyWithoutUploadedByInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentCreateNestedManyWithoutVerifiedByInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionCreateNestedManyWithoutUploadedByInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionCreateNestedManyWithoutRejectedByInput
   expensesRecorded?: Prisma.ExpenseCreateNestedManyWithoutRecordedByInput
   expensesVoided?: Prisma.ExpenseCreateNestedManyWithoutVoidedByInput
   financialEntriesRecorded?: Prisma.FinancialEntryCreateNestedManyWithoutRecordedByInput
@@ -2280,6 +2441,9 @@ export type UserCreateWithoutBranchAccessesInput = {
   credentialsCreated?: Prisma.ApplicationCredentialCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialCreateNestedManyWithoutUpdatedByInput
   appSettingsUpdated?: Prisma.AppSettingCreateNestedManyWithoutUpdatedByInput
+  chatConversationsAsA?: Prisma.ChatConversationCreateNestedManyWithoutUserAInput
+  chatConversationsAsB?: Prisma.ChatConversationCreateNestedManyWithoutUserBInput
+  chatMessagesSent?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
 }
 
 export type UserUncheckedCreateWithoutBranchAccessesInput = {
@@ -2315,7 +2479,9 @@ export type UserUncheckedCreateWithoutBranchAccessesInput = {
   notificationsResolved?: Prisma.NotificationUncheckedCreateNestedManyWithoutResolvedByInput
   notificationRulesUpdated?: Prisma.NotificationRuleUncheckedCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentUncheckedCreateNestedManyWithoutUploadedByInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentUncheckedCreateNestedManyWithoutVerifiedByInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionUncheckedCreateNestedManyWithoutUploadedByInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionUncheckedCreateNestedManyWithoutRejectedByInput
   expensesRecorded?: Prisma.ExpenseUncheckedCreateNestedManyWithoutRecordedByInput
   expensesVoided?: Prisma.ExpenseUncheckedCreateNestedManyWithoutVoidedByInput
   financialEntriesRecorded?: Prisma.FinancialEntryUncheckedCreateNestedManyWithoutRecordedByInput
@@ -2340,6 +2506,9 @@ export type UserUncheckedCreateWithoutBranchAccessesInput = {
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutUpdatedByInput
   appSettingsUpdated?: Prisma.AppSettingUncheckedCreateNestedManyWithoutUpdatedByInput
+  chatConversationsAsA?: Prisma.ChatConversationUncheckedCreateNestedManyWithoutUserAInput
+  chatConversationsAsB?: Prisma.ChatConversationUncheckedCreateNestedManyWithoutUserBInput
+  chatMessagesSent?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
 }
 
 export type UserCreateOrConnectWithoutBranchAccessesInput = {
@@ -2391,7 +2560,9 @@ export type UserUpdateWithoutBranchAccessesInput = {
   notificationsResolved?: Prisma.NotificationUpdateManyWithoutResolvedByNestedInput
   notificationRulesUpdated?: Prisma.NotificationRuleUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentUpdateManyWithoutUploadedByNestedInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentUpdateManyWithoutVerifiedByNestedInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionUpdateManyWithoutUploadedByNestedInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionUpdateManyWithoutRejectedByNestedInput
   expensesRecorded?: Prisma.ExpenseUpdateManyWithoutRecordedByNestedInput
   expensesVoided?: Prisma.ExpenseUpdateManyWithoutVoidedByNestedInput
   financialEntriesRecorded?: Prisma.FinancialEntryUpdateManyWithoutRecordedByNestedInput
@@ -2416,6 +2587,9 @@ export type UserUpdateWithoutBranchAccessesInput = {
   credentialsCreated?: Prisma.ApplicationCredentialUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUpdateManyWithoutUpdatedByNestedInput
   appSettingsUpdated?: Prisma.AppSettingUpdateManyWithoutUpdatedByNestedInput
+  chatConversationsAsA?: Prisma.ChatConversationUpdateManyWithoutUserANestedInput
+  chatConversationsAsB?: Prisma.ChatConversationUpdateManyWithoutUserBNestedInput
+  chatMessagesSent?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
 }
 
 export type UserUncheckedUpdateWithoutBranchAccessesInput = {
@@ -2451,7 +2625,9 @@ export type UserUncheckedUpdateWithoutBranchAccessesInput = {
   notificationsResolved?: Prisma.NotificationUncheckedUpdateManyWithoutResolvedByNestedInput
   notificationRulesUpdated?: Prisma.NotificationRuleUncheckedUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentUncheckedUpdateManyWithoutVerifiedByNestedInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionUncheckedUpdateManyWithoutUploadedByNestedInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionUncheckedUpdateManyWithoutRejectedByNestedInput
   expensesRecorded?: Prisma.ExpenseUncheckedUpdateManyWithoutRecordedByNestedInput
   expensesVoided?: Prisma.ExpenseUncheckedUpdateManyWithoutVoidedByNestedInput
   financialEntriesRecorded?: Prisma.FinancialEntryUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -2476,6 +2652,9 @@ export type UserUncheckedUpdateWithoutBranchAccessesInput = {
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutUpdatedByNestedInput
   appSettingsUpdated?: Prisma.AppSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
+  chatConversationsAsA?: Prisma.ChatConversationUncheckedUpdateManyWithoutUserANestedInput
+  chatConversationsAsB?: Prisma.ChatConversationUncheckedUpdateManyWithoutUserBNestedInput
+  chatMessagesSent?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
 }
 
 export type UserCreateWithoutSessionsInput = {
@@ -2511,7 +2690,9 @@ export type UserCreateWithoutSessionsInput = {
   notificationsResolved?: Prisma.NotificationCreateNestedManyWithoutResolvedByInput
   notificationRulesUpdated?: Prisma.NotificationRuleCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentCreateNestedManyWithoutUploadedByInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentCreateNestedManyWithoutVerifiedByInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionCreateNestedManyWithoutUploadedByInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionCreateNestedManyWithoutRejectedByInput
   expensesRecorded?: Prisma.ExpenseCreateNestedManyWithoutRecordedByInput
   expensesVoided?: Prisma.ExpenseCreateNestedManyWithoutVoidedByInput
   financialEntriesRecorded?: Prisma.FinancialEntryCreateNestedManyWithoutRecordedByInput
@@ -2536,6 +2717,9 @@ export type UserCreateWithoutSessionsInput = {
   credentialsCreated?: Prisma.ApplicationCredentialCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialCreateNestedManyWithoutUpdatedByInput
   appSettingsUpdated?: Prisma.AppSettingCreateNestedManyWithoutUpdatedByInput
+  chatConversationsAsA?: Prisma.ChatConversationCreateNestedManyWithoutUserAInput
+  chatConversationsAsB?: Prisma.ChatConversationCreateNestedManyWithoutUserBInput
+  chatMessagesSent?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
 }
 
 export type UserUncheckedCreateWithoutSessionsInput = {
@@ -2571,7 +2755,9 @@ export type UserUncheckedCreateWithoutSessionsInput = {
   notificationsResolved?: Prisma.NotificationUncheckedCreateNestedManyWithoutResolvedByInput
   notificationRulesUpdated?: Prisma.NotificationRuleUncheckedCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentUncheckedCreateNestedManyWithoutUploadedByInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentUncheckedCreateNestedManyWithoutVerifiedByInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionUncheckedCreateNestedManyWithoutUploadedByInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionUncheckedCreateNestedManyWithoutRejectedByInput
   expensesRecorded?: Prisma.ExpenseUncheckedCreateNestedManyWithoutRecordedByInput
   expensesVoided?: Prisma.ExpenseUncheckedCreateNestedManyWithoutVoidedByInput
   financialEntriesRecorded?: Prisma.FinancialEntryUncheckedCreateNestedManyWithoutRecordedByInput
@@ -2596,6 +2782,9 @@ export type UserUncheckedCreateWithoutSessionsInput = {
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutUpdatedByInput
   appSettingsUpdated?: Prisma.AppSettingUncheckedCreateNestedManyWithoutUpdatedByInput
+  chatConversationsAsA?: Prisma.ChatConversationUncheckedCreateNestedManyWithoutUserAInput
+  chatConversationsAsB?: Prisma.ChatConversationUncheckedCreateNestedManyWithoutUserBInput
+  chatMessagesSent?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
 }
 
 export type UserCreateOrConnectWithoutSessionsInput = {
@@ -2647,7 +2836,9 @@ export type UserUpdateWithoutSessionsInput = {
   notificationsResolved?: Prisma.NotificationUpdateManyWithoutResolvedByNestedInput
   notificationRulesUpdated?: Prisma.NotificationRuleUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentUpdateManyWithoutUploadedByNestedInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentUpdateManyWithoutVerifiedByNestedInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionUpdateManyWithoutUploadedByNestedInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionUpdateManyWithoutRejectedByNestedInput
   expensesRecorded?: Prisma.ExpenseUpdateManyWithoutRecordedByNestedInput
   expensesVoided?: Prisma.ExpenseUpdateManyWithoutVoidedByNestedInput
   financialEntriesRecorded?: Prisma.FinancialEntryUpdateManyWithoutRecordedByNestedInput
@@ -2672,6 +2863,9 @@ export type UserUpdateWithoutSessionsInput = {
   credentialsCreated?: Prisma.ApplicationCredentialUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUpdateManyWithoutUpdatedByNestedInput
   appSettingsUpdated?: Prisma.AppSettingUpdateManyWithoutUpdatedByNestedInput
+  chatConversationsAsA?: Prisma.ChatConversationUpdateManyWithoutUserANestedInput
+  chatConversationsAsB?: Prisma.ChatConversationUpdateManyWithoutUserBNestedInput
+  chatMessagesSent?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSessionsInput = {
@@ -2707,7 +2901,9 @@ export type UserUncheckedUpdateWithoutSessionsInput = {
   notificationsResolved?: Prisma.NotificationUncheckedUpdateManyWithoutResolvedByNestedInput
   notificationRulesUpdated?: Prisma.NotificationRuleUncheckedUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentUncheckedUpdateManyWithoutVerifiedByNestedInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionUncheckedUpdateManyWithoutUploadedByNestedInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionUncheckedUpdateManyWithoutRejectedByNestedInput
   expensesRecorded?: Prisma.ExpenseUncheckedUpdateManyWithoutRecordedByNestedInput
   expensesVoided?: Prisma.ExpenseUncheckedUpdateManyWithoutVoidedByNestedInput
   financialEntriesRecorded?: Prisma.FinancialEntryUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -2732,6 +2928,9 @@ export type UserUncheckedUpdateWithoutSessionsInput = {
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutUpdatedByNestedInput
   appSettingsUpdated?: Prisma.AppSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
+  chatConversationsAsA?: Prisma.ChatConversationUncheckedUpdateManyWithoutUserANestedInput
+  chatConversationsAsB?: Prisma.ChatConversationUncheckedUpdateManyWithoutUserBNestedInput
+  chatMessagesSent?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
 }
 
 export type UserCreateWithoutAccountsInput = {
@@ -2767,7 +2966,9 @@ export type UserCreateWithoutAccountsInput = {
   notificationsResolved?: Prisma.NotificationCreateNestedManyWithoutResolvedByInput
   notificationRulesUpdated?: Prisma.NotificationRuleCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentCreateNestedManyWithoutUploadedByInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentCreateNestedManyWithoutVerifiedByInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionCreateNestedManyWithoutUploadedByInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionCreateNestedManyWithoutRejectedByInput
   expensesRecorded?: Prisma.ExpenseCreateNestedManyWithoutRecordedByInput
   expensesVoided?: Prisma.ExpenseCreateNestedManyWithoutVoidedByInput
   financialEntriesRecorded?: Prisma.FinancialEntryCreateNestedManyWithoutRecordedByInput
@@ -2792,6 +2993,9 @@ export type UserCreateWithoutAccountsInput = {
   credentialsCreated?: Prisma.ApplicationCredentialCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialCreateNestedManyWithoutUpdatedByInput
   appSettingsUpdated?: Prisma.AppSettingCreateNestedManyWithoutUpdatedByInput
+  chatConversationsAsA?: Prisma.ChatConversationCreateNestedManyWithoutUserAInput
+  chatConversationsAsB?: Prisma.ChatConversationCreateNestedManyWithoutUserBInput
+  chatMessagesSent?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
 }
 
 export type UserUncheckedCreateWithoutAccountsInput = {
@@ -2827,7 +3031,9 @@ export type UserUncheckedCreateWithoutAccountsInput = {
   notificationsResolved?: Prisma.NotificationUncheckedCreateNestedManyWithoutResolvedByInput
   notificationRulesUpdated?: Prisma.NotificationRuleUncheckedCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentUncheckedCreateNestedManyWithoutUploadedByInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentUncheckedCreateNestedManyWithoutVerifiedByInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionUncheckedCreateNestedManyWithoutUploadedByInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionUncheckedCreateNestedManyWithoutRejectedByInput
   expensesRecorded?: Prisma.ExpenseUncheckedCreateNestedManyWithoutRecordedByInput
   expensesVoided?: Prisma.ExpenseUncheckedCreateNestedManyWithoutVoidedByInput
   financialEntriesRecorded?: Prisma.FinancialEntryUncheckedCreateNestedManyWithoutRecordedByInput
@@ -2852,6 +3058,9 @@ export type UserUncheckedCreateWithoutAccountsInput = {
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutUpdatedByInput
   appSettingsUpdated?: Prisma.AppSettingUncheckedCreateNestedManyWithoutUpdatedByInput
+  chatConversationsAsA?: Prisma.ChatConversationUncheckedCreateNestedManyWithoutUserAInput
+  chatConversationsAsB?: Prisma.ChatConversationUncheckedCreateNestedManyWithoutUserBInput
+  chatMessagesSent?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
 }
 
 export type UserCreateOrConnectWithoutAccountsInput = {
@@ -2903,7 +3112,9 @@ export type UserUpdateWithoutAccountsInput = {
   notificationsResolved?: Prisma.NotificationUpdateManyWithoutResolvedByNestedInput
   notificationRulesUpdated?: Prisma.NotificationRuleUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentUpdateManyWithoutUploadedByNestedInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentUpdateManyWithoutVerifiedByNestedInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionUpdateManyWithoutUploadedByNestedInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionUpdateManyWithoutRejectedByNestedInput
   expensesRecorded?: Prisma.ExpenseUpdateManyWithoutRecordedByNestedInput
   expensesVoided?: Prisma.ExpenseUpdateManyWithoutVoidedByNestedInput
   financialEntriesRecorded?: Prisma.FinancialEntryUpdateManyWithoutRecordedByNestedInput
@@ -2928,6 +3139,9 @@ export type UserUpdateWithoutAccountsInput = {
   credentialsCreated?: Prisma.ApplicationCredentialUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUpdateManyWithoutUpdatedByNestedInput
   appSettingsUpdated?: Prisma.AppSettingUpdateManyWithoutUpdatedByNestedInput
+  chatConversationsAsA?: Prisma.ChatConversationUpdateManyWithoutUserANestedInput
+  chatConversationsAsB?: Prisma.ChatConversationUpdateManyWithoutUserBNestedInput
+  chatMessagesSent?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAccountsInput = {
@@ -2963,7 +3177,9 @@ export type UserUncheckedUpdateWithoutAccountsInput = {
   notificationsResolved?: Prisma.NotificationUncheckedUpdateManyWithoutResolvedByNestedInput
   notificationRulesUpdated?: Prisma.NotificationRuleUncheckedUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentUncheckedUpdateManyWithoutVerifiedByNestedInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionUncheckedUpdateManyWithoutUploadedByNestedInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionUncheckedUpdateManyWithoutRejectedByNestedInput
   expensesRecorded?: Prisma.ExpenseUncheckedUpdateManyWithoutRecordedByNestedInput
   expensesVoided?: Prisma.ExpenseUncheckedUpdateManyWithoutVoidedByNestedInput
   financialEntriesRecorded?: Prisma.FinancialEntryUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -2988,6 +3204,9 @@ export type UserUncheckedUpdateWithoutAccountsInput = {
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutUpdatedByNestedInput
   appSettingsUpdated?: Prisma.AppSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
+  chatConversationsAsA?: Prisma.ChatConversationUncheckedUpdateManyWithoutUserANestedInput
+  chatConversationsAsB?: Prisma.ChatConversationUncheckedUpdateManyWithoutUserBNestedInput
+  chatMessagesSent?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
 }
 
 export type UserCreateWithoutEmployeeInput = {
@@ -3023,7 +3242,9 @@ export type UserCreateWithoutEmployeeInput = {
   notificationsResolved?: Prisma.NotificationCreateNestedManyWithoutResolvedByInput
   notificationRulesUpdated?: Prisma.NotificationRuleCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentCreateNestedManyWithoutUploadedByInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentCreateNestedManyWithoutVerifiedByInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionCreateNestedManyWithoutUploadedByInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionCreateNestedManyWithoutRejectedByInput
   expensesRecorded?: Prisma.ExpenseCreateNestedManyWithoutRecordedByInput
   expensesVoided?: Prisma.ExpenseCreateNestedManyWithoutVoidedByInput
   financialEntriesRecorded?: Prisma.FinancialEntryCreateNestedManyWithoutRecordedByInput
@@ -3048,6 +3269,9 @@ export type UserCreateWithoutEmployeeInput = {
   credentialsCreated?: Prisma.ApplicationCredentialCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialCreateNestedManyWithoutUpdatedByInput
   appSettingsUpdated?: Prisma.AppSettingCreateNestedManyWithoutUpdatedByInput
+  chatConversationsAsA?: Prisma.ChatConversationCreateNestedManyWithoutUserAInput
+  chatConversationsAsB?: Prisma.ChatConversationCreateNestedManyWithoutUserBInput
+  chatMessagesSent?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
 }
 
 export type UserUncheckedCreateWithoutEmployeeInput = {
@@ -3083,7 +3307,9 @@ export type UserUncheckedCreateWithoutEmployeeInput = {
   notificationsResolved?: Prisma.NotificationUncheckedCreateNestedManyWithoutResolvedByInput
   notificationRulesUpdated?: Prisma.NotificationRuleUncheckedCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentUncheckedCreateNestedManyWithoutUploadedByInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentUncheckedCreateNestedManyWithoutVerifiedByInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionUncheckedCreateNestedManyWithoutUploadedByInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionUncheckedCreateNestedManyWithoutRejectedByInput
   expensesRecorded?: Prisma.ExpenseUncheckedCreateNestedManyWithoutRecordedByInput
   expensesVoided?: Prisma.ExpenseUncheckedCreateNestedManyWithoutVoidedByInput
   financialEntriesRecorded?: Prisma.FinancialEntryUncheckedCreateNestedManyWithoutRecordedByInput
@@ -3108,6 +3334,9 @@ export type UserUncheckedCreateWithoutEmployeeInput = {
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutUpdatedByInput
   appSettingsUpdated?: Prisma.AppSettingUncheckedCreateNestedManyWithoutUpdatedByInput
+  chatConversationsAsA?: Prisma.ChatConversationUncheckedCreateNestedManyWithoutUserAInput
+  chatConversationsAsB?: Prisma.ChatConversationUncheckedCreateNestedManyWithoutUserBInput
+  chatMessagesSent?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
 }
 
 export type UserCreateOrConnectWithoutEmployeeInput = {
@@ -3159,7 +3388,9 @@ export type UserUpdateWithoutEmployeeInput = {
   notificationsResolved?: Prisma.NotificationUpdateManyWithoutResolvedByNestedInput
   notificationRulesUpdated?: Prisma.NotificationRuleUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentUpdateManyWithoutUploadedByNestedInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentUpdateManyWithoutVerifiedByNestedInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionUpdateManyWithoutUploadedByNestedInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionUpdateManyWithoutRejectedByNestedInput
   expensesRecorded?: Prisma.ExpenseUpdateManyWithoutRecordedByNestedInput
   expensesVoided?: Prisma.ExpenseUpdateManyWithoutVoidedByNestedInput
   financialEntriesRecorded?: Prisma.FinancialEntryUpdateManyWithoutRecordedByNestedInput
@@ -3184,6 +3415,9 @@ export type UserUpdateWithoutEmployeeInput = {
   credentialsCreated?: Prisma.ApplicationCredentialUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUpdateManyWithoutUpdatedByNestedInput
   appSettingsUpdated?: Prisma.AppSettingUpdateManyWithoutUpdatedByNestedInput
+  chatConversationsAsA?: Prisma.ChatConversationUpdateManyWithoutUserANestedInput
+  chatConversationsAsB?: Prisma.ChatConversationUpdateManyWithoutUserBNestedInput
+  chatMessagesSent?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
 }
 
 export type UserUncheckedUpdateWithoutEmployeeInput = {
@@ -3219,7 +3453,9 @@ export type UserUncheckedUpdateWithoutEmployeeInput = {
   notificationsResolved?: Prisma.NotificationUncheckedUpdateManyWithoutResolvedByNestedInput
   notificationRulesUpdated?: Prisma.NotificationRuleUncheckedUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentUncheckedUpdateManyWithoutVerifiedByNestedInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionUncheckedUpdateManyWithoutUploadedByNestedInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionUncheckedUpdateManyWithoutRejectedByNestedInput
   expensesRecorded?: Prisma.ExpenseUncheckedUpdateManyWithoutRecordedByNestedInput
   expensesVoided?: Prisma.ExpenseUncheckedUpdateManyWithoutVoidedByNestedInput
   financialEntriesRecorded?: Prisma.FinancialEntryUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -3244,6 +3480,9 @@ export type UserUncheckedUpdateWithoutEmployeeInput = {
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutUpdatedByNestedInput
   appSettingsUpdated?: Prisma.AppSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
+  chatConversationsAsA?: Prisma.ChatConversationUncheckedUpdateManyWithoutUserANestedInput
+  chatConversationsAsB?: Prisma.ChatConversationUncheckedUpdateManyWithoutUserBNestedInput
+  chatMessagesSent?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
 }
 
 export type UserCreateWithoutEmployeeAttendancesRecordedInput = {
@@ -3280,7 +3519,9 @@ export type UserCreateWithoutEmployeeAttendancesRecordedInput = {
   notificationsResolved?: Prisma.NotificationCreateNestedManyWithoutResolvedByInput
   notificationRulesUpdated?: Prisma.NotificationRuleCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentCreateNestedManyWithoutUploadedByInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentCreateNestedManyWithoutVerifiedByInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionCreateNestedManyWithoutUploadedByInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionCreateNestedManyWithoutRejectedByInput
   expensesRecorded?: Prisma.ExpenseCreateNestedManyWithoutRecordedByInput
   expensesVoided?: Prisma.ExpenseCreateNestedManyWithoutVoidedByInput
   financialEntriesRecorded?: Prisma.FinancialEntryCreateNestedManyWithoutRecordedByInput
@@ -3304,6 +3545,9 @@ export type UserCreateWithoutEmployeeAttendancesRecordedInput = {
   credentialsCreated?: Prisma.ApplicationCredentialCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialCreateNestedManyWithoutUpdatedByInput
   appSettingsUpdated?: Prisma.AppSettingCreateNestedManyWithoutUpdatedByInput
+  chatConversationsAsA?: Prisma.ChatConversationCreateNestedManyWithoutUserAInput
+  chatConversationsAsB?: Prisma.ChatConversationCreateNestedManyWithoutUserBInput
+  chatMessagesSent?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
 }
 
 export type UserUncheckedCreateWithoutEmployeeAttendancesRecordedInput = {
@@ -3340,7 +3584,9 @@ export type UserUncheckedCreateWithoutEmployeeAttendancesRecordedInput = {
   notificationsResolved?: Prisma.NotificationUncheckedCreateNestedManyWithoutResolvedByInput
   notificationRulesUpdated?: Prisma.NotificationRuleUncheckedCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentUncheckedCreateNestedManyWithoutUploadedByInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentUncheckedCreateNestedManyWithoutVerifiedByInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionUncheckedCreateNestedManyWithoutUploadedByInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionUncheckedCreateNestedManyWithoutRejectedByInput
   expensesRecorded?: Prisma.ExpenseUncheckedCreateNestedManyWithoutRecordedByInput
   expensesVoided?: Prisma.ExpenseUncheckedCreateNestedManyWithoutVoidedByInput
   financialEntriesRecorded?: Prisma.FinancialEntryUncheckedCreateNestedManyWithoutRecordedByInput
@@ -3364,6 +3610,9 @@ export type UserUncheckedCreateWithoutEmployeeAttendancesRecordedInput = {
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutUpdatedByInput
   appSettingsUpdated?: Prisma.AppSettingUncheckedCreateNestedManyWithoutUpdatedByInput
+  chatConversationsAsA?: Prisma.ChatConversationUncheckedCreateNestedManyWithoutUserAInput
+  chatConversationsAsB?: Prisma.ChatConversationUncheckedCreateNestedManyWithoutUserBInput
+  chatMessagesSent?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
 }
 
 export type UserCreateOrConnectWithoutEmployeeAttendancesRecordedInput = {
@@ -3416,7 +3665,9 @@ export type UserUpdateWithoutEmployeeAttendancesRecordedInput = {
   notificationsResolved?: Prisma.NotificationUpdateManyWithoutResolvedByNestedInput
   notificationRulesUpdated?: Prisma.NotificationRuleUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentUpdateManyWithoutUploadedByNestedInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentUpdateManyWithoutVerifiedByNestedInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionUpdateManyWithoutUploadedByNestedInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionUpdateManyWithoutRejectedByNestedInput
   expensesRecorded?: Prisma.ExpenseUpdateManyWithoutRecordedByNestedInput
   expensesVoided?: Prisma.ExpenseUpdateManyWithoutVoidedByNestedInput
   financialEntriesRecorded?: Prisma.FinancialEntryUpdateManyWithoutRecordedByNestedInput
@@ -3440,6 +3691,9 @@ export type UserUpdateWithoutEmployeeAttendancesRecordedInput = {
   credentialsCreated?: Prisma.ApplicationCredentialUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUpdateManyWithoutUpdatedByNestedInput
   appSettingsUpdated?: Prisma.AppSettingUpdateManyWithoutUpdatedByNestedInput
+  chatConversationsAsA?: Prisma.ChatConversationUpdateManyWithoutUserANestedInput
+  chatConversationsAsB?: Prisma.ChatConversationUpdateManyWithoutUserBNestedInput
+  chatMessagesSent?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
 }
 
 export type UserUncheckedUpdateWithoutEmployeeAttendancesRecordedInput = {
@@ -3476,7 +3730,9 @@ export type UserUncheckedUpdateWithoutEmployeeAttendancesRecordedInput = {
   notificationsResolved?: Prisma.NotificationUncheckedUpdateManyWithoutResolvedByNestedInput
   notificationRulesUpdated?: Prisma.NotificationRuleUncheckedUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentUncheckedUpdateManyWithoutVerifiedByNestedInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionUncheckedUpdateManyWithoutUploadedByNestedInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionUncheckedUpdateManyWithoutRejectedByNestedInput
   expensesRecorded?: Prisma.ExpenseUncheckedUpdateManyWithoutRecordedByNestedInput
   expensesVoided?: Prisma.ExpenseUncheckedUpdateManyWithoutVoidedByNestedInput
   financialEntriesRecorded?: Prisma.FinancialEntryUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -3500,6 +3756,9 @@ export type UserUncheckedUpdateWithoutEmployeeAttendancesRecordedInput = {
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutUpdatedByNestedInput
   appSettingsUpdated?: Prisma.AppSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
+  chatConversationsAsA?: Prisma.ChatConversationUncheckedUpdateManyWithoutUserANestedInput
+  chatConversationsAsB?: Prisma.ChatConversationUncheckedUpdateManyWithoutUserBNestedInput
+  chatMessagesSent?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
 }
 
 export type UserCreateWithoutSalaryAdvancesRecordedInput = {
@@ -3536,7 +3795,9 @@ export type UserCreateWithoutSalaryAdvancesRecordedInput = {
   notificationsResolved?: Prisma.NotificationCreateNestedManyWithoutResolvedByInput
   notificationRulesUpdated?: Prisma.NotificationRuleCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentCreateNestedManyWithoutUploadedByInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentCreateNestedManyWithoutVerifiedByInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionCreateNestedManyWithoutUploadedByInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionCreateNestedManyWithoutRejectedByInput
   expensesRecorded?: Prisma.ExpenseCreateNestedManyWithoutRecordedByInput
   expensesVoided?: Prisma.ExpenseCreateNestedManyWithoutVoidedByInput
   financialEntriesRecorded?: Prisma.FinancialEntryCreateNestedManyWithoutRecordedByInput
@@ -3560,6 +3821,9 @@ export type UserCreateWithoutSalaryAdvancesRecordedInput = {
   credentialsCreated?: Prisma.ApplicationCredentialCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialCreateNestedManyWithoutUpdatedByInput
   appSettingsUpdated?: Prisma.AppSettingCreateNestedManyWithoutUpdatedByInput
+  chatConversationsAsA?: Prisma.ChatConversationCreateNestedManyWithoutUserAInput
+  chatConversationsAsB?: Prisma.ChatConversationCreateNestedManyWithoutUserBInput
+  chatMessagesSent?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
 }
 
 export type UserUncheckedCreateWithoutSalaryAdvancesRecordedInput = {
@@ -3596,7 +3860,9 @@ export type UserUncheckedCreateWithoutSalaryAdvancesRecordedInput = {
   notificationsResolved?: Prisma.NotificationUncheckedCreateNestedManyWithoutResolvedByInput
   notificationRulesUpdated?: Prisma.NotificationRuleUncheckedCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentUncheckedCreateNestedManyWithoutUploadedByInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentUncheckedCreateNestedManyWithoutVerifiedByInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionUncheckedCreateNestedManyWithoutUploadedByInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionUncheckedCreateNestedManyWithoutRejectedByInput
   expensesRecorded?: Prisma.ExpenseUncheckedCreateNestedManyWithoutRecordedByInput
   expensesVoided?: Prisma.ExpenseUncheckedCreateNestedManyWithoutVoidedByInput
   financialEntriesRecorded?: Prisma.FinancialEntryUncheckedCreateNestedManyWithoutRecordedByInput
@@ -3620,6 +3886,9 @@ export type UserUncheckedCreateWithoutSalaryAdvancesRecordedInput = {
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutUpdatedByInput
   appSettingsUpdated?: Prisma.AppSettingUncheckedCreateNestedManyWithoutUpdatedByInput
+  chatConversationsAsA?: Prisma.ChatConversationUncheckedCreateNestedManyWithoutUserAInput
+  chatConversationsAsB?: Prisma.ChatConversationUncheckedCreateNestedManyWithoutUserBInput
+  chatMessagesSent?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
 }
 
 export type UserCreateOrConnectWithoutSalaryAdvancesRecordedInput = {
@@ -3672,7 +3941,9 @@ export type UserUpdateWithoutSalaryAdvancesRecordedInput = {
   notificationsResolved?: Prisma.NotificationUpdateManyWithoutResolvedByNestedInput
   notificationRulesUpdated?: Prisma.NotificationRuleUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentUpdateManyWithoutUploadedByNestedInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentUpdateManyWithoutVerifiedByNestedInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionUpdateManyWithoutUploadedByNestedInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionUpdateManyWithoutRejectedByNestedInput
   expensesRecorded?: Prisma.ExpenseUpdateManyWithoutRecordedByNestedInput
   expensesVoided?: Prisma.ExpenseUpdateManyWithoutVoidedByNestedInput
   financialEntriesRecorded?: Prisma.FinancialEntryUpdateManyWithoutRecordedByNestedInput
@@ -3696,6 +3967,9 @@ export type UserUpdateWithoutSalaryAdvancesRecordedInput = {
   credentialsCreated?: Prisma.ApplicationCredentialUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUpdateManyWithoutUpdatedByNestedInput
   appSettingsUpdated?: Prisma.AppSettingUpdateManyWithoutUpdatedByNestedInput
+  chatConversationsAsA?: Prisma.ChatConversationUpdateManyWithoutUserANestedInput
+  chatConversationsAsB?: Prisma.ChatConversationUpdateManyWithoutUserBNestedInput
+  chatMessagesSent?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSalaryAdvancesRecordedInput = {
@@ -3732,7 +4006,9 @@ export type UserUncheckedUpdateWithoutSalaryAdvancesRecordedInput = {
   notificationsResolved?: Prisma.NotificationUncheckedUpdateManyWithoutResolvedByNestedInput
   notificationRulesUpdated?: Prisma.NotificationRuleUncheckedUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentUncheckedUpdateManyWithoutVerifiedByNestedInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionUncheckedUpdateManyWithoutUploadedByNestedInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionUncheckedUpdateManyWithoutRejectedByNestedInput
   expensesRecorded?: Prisma.ExpenseUncheckedUpdateManyWithoutRecordedByNestedInput
   expensesVoided?: Prisma.ExpenseUncheckedUpdateManyWithoutVoidedByNestedInput
   financialEntriesRecorded?: Prisma.FinancialEntryUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -3756,6 +4032,9 @@ export type UserUncheckedUpdateWithoutSalaryAdvancesRecordedInput = {
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutUpdatedByNestedInput
   appSettingsUpdated?: Prisma.AppSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
+  chatConversationsAsA?: Prisma.ChatConversationUncheckedUpdateManyWithoutUserANestedInput
+  chatConversationsAsB?: Prisma.ChatConversationUncheckedUpdateManyWithoutUserBNestedInput
+  chatMessagesSent?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
 }
 
 export type UserCreateWithoutOfficeReportsCreatedInput = {
@@ -3791,7 +4070,9 @@ export type UserCreateWithoutOfficeReportsCreatedInput = {
   notificationsResolved?: Prisma.NotificationCreateNestedManyWithoutResolvedByInput
   notificationRulesUpdated?: Prisma.NotificationRuleCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentCreateNestedManyWithoutUploadedByInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentCreateNestedManyWithoutVerifiedByInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionCreateNestedManyWithoutUploadedByInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionCreateNestedManyWithoutRejectedByInput
   expensesRecorded?: Prisma.ExpenseCreateNestedManyWithoutRecordedByInput
   expensesVoided?: Prisma.ExpenseCreateNestedManyWithoutVoidedByInput
   financialEntriesRecorded?: Prisma.FinancialEntryCreateNestedManyWithoutRecordedByInput
@@ -3816,6 +4097,9 @@ export type UserCreateWithoutOfficeReportsCreatedInput = {
   credentialsCreated?: Prisma.ApplicationCredentialCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialCreateNestedManyWithoutUpdatedByInput
   appSettingsUpdated?: Prisma.AppSettingCreateNestedManyWithoutUpdatedByInput
+  chatConversationsAsA?: Prisma.ChatConversationCreateNestedManyWithoutUserAInput
+  chatConversationsAsB?: Prisma.ChatConversationCreateNestedManyWithoutUserBInput
+  chatMessagesSent?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
 }
 
 export type UserUncheckedCreateWithoutOfficeReportsCreatedInput = {
@@ -3851,7 +4135,9 @@ export type UserUncheckedCreateWithoutOfficeReportsCreatedInput = {
   notificationsResolved?: Prisma.NotificationUncheckedCreateNestedManyWithoutResolvedByInput
   notificationRulesUpdated?: Prisma.NotificationRuleUncheckedCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentUncheckedCreateNestedManyWithoutUploadedByInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentUncheckedCreateNestedManyWithoutVerifiedByInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionUncheckedCreateNestedManyWithoutUploadedByInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionUncheckedCreateNestedManyWithoutRejectedByInput
   expensesRecorded?: Prisma.ExpenseUncheckedCreateNestedManyWithoutRecordedByInput
   expensesVoided?: Prisma.ExpenseUncheckedCreateNestedManyWithoutVoidedByInput
   financialEntriesRecorded?: Prisma.FinancialEntryUncheckedCreateNestedManyWithoutRecordedByInput
@@ -3876,6 +4162,9 @@ export type UserUncheckedCreateWithoutOfficeReportsCreatedInput = {
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutUpdatedByInput
   appSettingsUpdated?: Prisma.AppSettingUncheckedCreateNestedManyWithoutUpdatedByInput
+  chatConversationsAsA?: Prisma.ChatConversationUncheckedCreateNestedManyWithoutUserAInput
+  chatConversationsAsB?: Prisma.ChatConversationUncheckedCreateNestedManyWithoutUserBInput
+  chatMessagesSent?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
 }
 
 export type UserCreateOrConnectWithoutOfficeReportsCreatedInput = {
@@ -3916,7 +4205,9 @@ export type UserCreateWithoutOfficeReportsEditedInput = {
   notificationsResolved?: Prisma.NotificationCreateNestedManyWithoutResolvedByInput
   notificationRulesUpdated?: Prisma.NotificationRuleCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentCreateNestedManyWithoutUploadedByInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentCreateNestedManyWithoutVerifiedByInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionCreateNestedManyWithoutUploadedByInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionCreateNestedManyWithoutRejectedByInput
   expensesRecorded?: Prisma.ExpenseCreateNestedManyWithoutRecordedByInput
   expensesVoided?: Prisma.ExpenseCreateNestedManyWithoutVoidedByInput
   financialEntriesRecorded?: Prisma.FinancialEntryCreateNestedManyWithoutRecordedByInput
@@ -3941,6 +4232,9 @@ export type UserCreateWithoutOfficeReportsEditedInput = {
   credentialsCreated?: Prisma.ApplicationCredentialCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialCreateNestedManyWithoutUpdatedByInput
   appSettingsUpdated?: Prisma.AppSettingCreateNestedManyWithoutUpdatedByInput
+  chatConversationsAsA?: Prisma.ChatConversationCreateNestedManyWithoutUserAInput
+  chatConversationsAsB?: Prisma.ChatConversationCreateNestedManyWithoutUserBInput
+  chatMessagesSent?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
 }
 
 export type UserUncheckedCreateWithoutOfficeReportsEditedInput = {
@@ -3976,7 +4270,9 @@ export type UserUncheckedCreateWithoutOfficeReportsEditedInput = {
   notificationsResolved?: Prisma.NotificationUncheckedCreateNestedManyWithoutResolvedByInput
   notificationRulesUpdated?: Prisma.NotificationRuleUncheckedCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentUncheckedCreateNestedManyWithoutUploadedByInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentUncheckedCreateNestedManyWithoutVerifiedByInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionUncheckedCreateNestedManyWithoutUploadedByInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionUncheckedCreateNestedManyWithoutRejectedByInput
   expensesRecorded?: Prisma.ExpenseUncheckedCreateNestedManyWithoutRecordedByInput
   expensesVoided?: Prisma.ExpenseUncheckedCreateNestedManyWithoutVoidedByInput
   financialEntriesRecorded?: Prisma.FinancialEntryUncheckedCreateNestedManyWithoutRecordedByInput
@@ -4001,6 +4297,9 @@ export type UserUncheckedCreateWithoutOfficeReportsEditedInput = {
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutUpdatedByInput
   appSettingsUpdated?: Prisma.AppSettingUncheckedCreateNestedManyWithoutUpdatedByInput
+  chatConversationsAsA?: Prisma.ChatConversationUncheckedCreateNestedManyWithoutUserAInput
+  chatConversationsAsB?: Prisma.ChatConversationUncheckedCreateNestedManyWithoutUserBInput
+  chatMessagesSent?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
 }
 
 export type UserCreateOrConnectWithoutOfficeReportsEditedInput = {
@@ -4052,7 +4351,9 @@ export type UserUpdateWithoutOfficeReportsCreatedInput = {
   notificationsResolved?: Prisma.NotificationUpdateManyWithoutResolvedByNestedInput
   notificationRulesUpdated?: Prisma.NotificationRuleUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentUpdateManyWithoutUploadedByNestedInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentUpdateManyWithoutVerifiedByNestedInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionUpdateManyWithoutUploadedByNestedInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionUpdateManyWithoutRejectedByNestedInput
   expensesRecorded?: Prisma.ExpenseUpdateManyWithoutRecordedByNestedInput
   expensesVoided?: Prisma.ExpenseUpdateManyWithoutVoidedByNestedInput
   financialEntriesRecorded?: Prisma.FinancialEntryUpdateManyWithoutRecordedByNestedInput
@@ -4077,6 +4378,9 @@ export type UserUpdateWithoutOfficeReportsCreatedInput = {
   credentialsCreated?: Prisma.ApplicationCredentialUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUpdateManyWithoutUpdatedByNestedInput
   appSettingsUpdated?: Prisma.AppSettingUpdateManyWithoutUpdatedByNestedInput
+  chatConversationsAsA?: Prisma.ChatConversationUpdateManyWithoutUserANestedInput
+  chatConversationsAsB?: Prisma.ChatConversationUpdateManyWithoutUserBNestedInput
+  chatMessagesSent?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
 }
 
 export type UserUncheckedUpdateWithoutOfficeReportsCreatedInput = {
@@ -4112,7 +4416,9 @@ export type UserUncheckedUpdateWithoutOfficeReportsCreatedInput = {
   notificationsResolved?: Prisma.NotificationUncheckedUpdateManyWithoutResolvedByNestedInput
   notificationRulesUpdated?: Prisma.NotificationRuleUncheckedUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentUncheckedUpdateManyWithoutVerifiedByNestedInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionUncheckedUpdateManyWithoutUploadedByNestedInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionUncheckedUpdateManyWithoutRejectedByNestedInput
   expensesRecorded?: Prisma.ExpenseUncheckedUpdateManyWithoutRecordedByNestedInput
   expensesVoided?: Prisma.ExpenseUncheckedUpdateManyWithoutVoidedByNestedInput
   financialEntriesRecorded?: Prisma.FinancialEntryUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -4137,6 +4443,9 @@ export type UserUncheckedUpdateWithoutOfficeReportsCreatedInput = {
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutUpdatedByNestedInput
   appSettingsUpdated?: Prisma.AppSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
+  chatConversationsAsA?: Prisma.ChatConversationUncheckedUpdateManyWithoutUserANestedInput
+  chatConversationsAsB?: Prisma.ChatConversationUncheckedUpdateManyWithoutUserBNestedInput
+  chatMessagesSent?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
 }
 
 export type UserUpsertWithoutOfficeReportsEditedInput = {
@@ -4183,7 +4492,9 @@ export type UserUpdateWithoutOfficeReportsEditedInput = {
   notificationsResolved?: Prisma.NotificationUpdateManyWithoutResolvedByNestedInput
   notificationRulesUpdated?: Prisma.NotificationRuleUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentUpdateManyWithoutUploadedByNestedInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentUpdateManyWithoutVerifiedByNestedInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionUpdateManyWithoutUploadedByNestedInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionUpdateManyWithoutRejectedByNestedInput
   expensesRecorded?: Prisma.ExpenseUpdateManyWithoutRecordedByNestedInput
   expensesVoided?: Prisma.ExpenseUpdateManyWithoutVoidedByNestedInput
   financialEntriesRecorded?: Prisma.FinancialEntryUpdateManyWithoutRecordedByNestedInput
@@ -4208,6 +4519,9 @@ export type UserUpdateWithoutOfficeReportsEditedInput = {
   credentialsCreated?: Prisma.ApplicationCredentialUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUpdateManyWithoutUpdatedByNestedInput
   appSettingsUpdated?: Prisma.AppSettingUpdateManyWithoutUpdatedByNestedInput
+  chatConversationsAsA?: Prisma.ChatConversationUpdateManyWithoutUserANestedInput
+  chatConversationsAsB?: Prisma.ChatConversationUpdateManyWithoutUserBNestedInput
+  chatMessagesSent?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
 }
 
 export type UserUncheckedUpdateWithoutOfficeReportsEditedInput = {
@@ -4243,7 +4557,9 @@ export type UserUncheckedUpdateWithoutOfficeReportsEditedInput = {
   notificationsResolved?: Prisma.NotificationUncheckedUpdateManyWithoutResolvedByNestedInput
   notificationRulesUpdated?: Prisma.NotificationRuleUncheckedUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentUncheckedUpdateManyWithoutVerifiedByNestedInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionUncheckedUpdateManyWithoutUploadedByNestedInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionUncheckedUpdateManyWithoutRejectedByNestedInput
   expensesRecorded?: Prisma.ExpenseUncheckedUpdateManyWithoutRecordedByNestedInput
   expensesVoided?: Prisma.ExpenseUncheckedUpdateManyWithoutVoidedByNestedInput
   financialEntriesRecorded?: Prisma.FinancialEntryUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -4268,6 +4584,9 @@ export type UserUncheckedUpdateWithoutOfficeReportsEditedInput = {
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutUpdatedByNestedInput
   appSettingsUpdated?: Prisma.AppSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
+  chatConversationsAsA?: Prisma.ChatConversationUncheckedUpdateManyWithoutUserANestedInput
+  chatConversationsAsB?: Prisma.ChatConversationUncheckedUpdateManyWithoutUserBNestedInput
+  chatMessagesSent?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
 }
 
 export type UserCreateWithoutOfficeIssuesResolvedInput = {
@@ -4303,7 +4622,9 @@ export type UserCreateWithoutOfficeIssuesResolvedInput = {
   notificationsResolved?: Prisma.NotificationCreateNestedManyWithoutResolvedByInput
   notificationRulesUpdated?: Prisma.NotificationRuleCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentCreateNestedManyWithoutUploadedByInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentCreateNestedManyWithoutVerifiedByInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionCreateNestedManyWithoutUploadedByInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionCreateNestedManyWithoutRejectedByInput
   expensesRecorded?: Prisma.ExpenseCreateNestedManyWithoutRecordedByInput
   expensesVoided?: Prisma.ExpenseCreateNestedManyWithoutVoidedByInput
   financialEntriesRecorded?: Prisma.FinancialEntryCreateNestedManyWithoutRecordedByInput
@@ -4328,6 +4649,9 @@ export type UserCreateWithoutOfficeIssuesResolvedInput = {
   credentialsCreated?: Prisma.ApplicationCredentialCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialCreateNestedManyWithoutUpdatedByInput
   appSettingsUpdated?: Prisma.AppSettingCreateNestedManyWithoutUpdatedByInput
+  chatConversationsAsA?: Prisma.ChatConversationCreateNestedManyWithoutUserAInput
+  chatConversationsAsB?: Prisma.ChatConversationCreateNestedManyWithoutUserBInput
+  chatMessagesSent?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
 }
 
 export type UserUncheckedCreateWithoutOfficeIssuesResolvedInput = {
@@ -4363,7 +4687,9 @@ export type UserUncheckedCreateWithoutOfficeIssuesResolvedInput = {
   notificationsResolved?: Prisma.NotificationUncheckedCreateNestedManyWithoutResolvedByInput
   notificationRulesUpdated?: Prisma.NotificationRuleUncheckedCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentUncheckedCreateNestedManyWithoutUploadedByInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentUncheckedCreateNestedManyWithoutVerifiedByInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionUncheckedCreateNestedManyWithoutUploadedByInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionUncheckedCreateNestedManyWithoutRejectedByInput
   expensesRecorded?: Prisma.ExpenseUncheckedCreateNestedManyWithoutRecordedByInput
   expensesVoided?: Prisma.ExpenseUncheckedCreateNestedManyWithoutVoidedByInput
   financialEntriesRecorded?: Prisma.FinancialEntryUncheckedCreateNestedManyWithoutRecordedByInput
@@ -4388,6 +4714,9 @@ export type UserUncheckedCreateWithoutOfficeIssuesResolvedInput = {
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutUpdatedByInput
   appSettingsUpdated?: Prisma.AppSettingUncheckedCreateNestedManyWithoutUpdatedByInput
+  chatConversationsAsA?: Prisma.ChatConversationUncheckedCreateNestedManyWithoutUserAInput
+  chatConversationsAsB?: Prisma.ChatConversationUncheckedCreateNestedManyWithoutUserBInput
+  chatMessagesSent?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
 }
 
 export type UserCreateOrConnectWithoutOfficeIssuesResolvedInput = {
@@ -4439,7 +4768,9 @@ export type UserUpdateWithoutOfficeIssuesResolvedInput = {
   notificationsResolved?: Prisma.NotificationUpdateManyWithoutResolvedByNestedInput
   notificationRulesUpdated?: Prisma.NotificationRuleUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentUpdateManyWithoutUploadedByNestedInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentUpdateManyWithoutVerifiedByNestedInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionUpdateManyWithoutUploadedByNestedInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionUpdateManyWithoutRejectedByNestedInput
   expensesRecorded?: Prisma.ExpenseUpdateManyWithoutRecordedByNestedInput
   expensesVoided?: Prisma.ExpenseUpdateManyWithoutVoidedByNestedInput
   financialEntriesRecorded?: Prisma.FinancialEntryUpdateManyWithoutRecordedByNestedInput
@@ -4464,6 +4795,9 @@ export type UserUpdateWithoutOfficeIssuesResolvedInput = {
   credentialsCreated?: Prisma.ApplicationCredentialUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUpdateManyWithoutUpdatedByNestedInput
   appSettingsUpdated?: Prisma.AppSettingUpdateManyWithoutUpdatedByNestedInput
+  chatConversationsAsA?: Prisma.ChatConversationUpdateManyWithoutUserANestedInput
+  chatConversationsAsB?: Prisma.ChatConversationUpdateManyWithoutUserBNestedInput
+  chatMessagesSent?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
 }
 
 export type UserUncheckedUpdateWithoutOfficeIssuesResolvedInput = {
@@ -4499,7 +4833,9 @@ export type UserUncheckedUpdateWithoutOfficeIssuesResolvedInput = {
   notificationsResolved?: Prisma.NotificationUncheckedUpdateManyWithoutResolvedByNestedInput
   notificationRulesUpdated?: Prisma.NotificationRuleUncheckedUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentUncheckedUpdateManyWithoutVerifiedByNestedInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionUncheckedUpdateManyWithoutUploadedByNestedInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionUncheckedUpdateManyWithoutRejectedByNestedInput
   expensesRecorded?: Prisma.ExpenseUncheckedUpdateManyWithoutRecordedByNestedInput
   expensesVoided?: Prisma.ExpenseUncheckedUpdateManyWithoutVoidedByNestedInput
   financialEntriesRecorded?: Prisma.FinancialEntryUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -4524,6 +4860,9 @@ export type UserUncheckedUpdateWithoutOfficeIssuesResolvedInput = {
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutUpdatedByNestedInput
   appSettingsUpdated?: Prisma.AppSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
+  chatConversationsAsA?: Prisma.ChatConversationUncheckedUpdateManyWithoutUserANestedInput
+  chatConversationsAsB?: Prisma.ChatConversationUncheckedUpdateManyWithoutUserBNestedInput
+  chatMessagesSent?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
 }
 
 export type UserCreateWithoutLeadStatusHistoryChangedInput = {
@@ -4560,7 +4899,9 @@ export type UserCreateWithoutLeadStatusHistoryChangedInput = {
   notificationsResolved?: Prisma.NotificationCreateNestedManyWithoutResolvedByInput
   notificationRulesUpdated?: Prisma.NotificationRuleCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentCreateNestedManyWithoutUploadedByInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentCreateNestedManyWithoutVerifiedByInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionCreateNestedManyWithoutUploadedByInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionCreateNestedManyWithoutRejectedByInput
   expensesRecorded?: Prisma.ExpenseCreateNestedManyWithoutRecordedByInput
   expensesVoided?: Prisma.ExpenseCreateNestedManyWithoutVoidedByInput
   financialEntriesRecorded?: Prisma.FinancialEntryCreateNestedManyWithoutRecordedByInput
@@ -4584,6 +4925,9 @@ export type UserCreateWithoutLeadStatusHistoryChangedInput = {
   credentialsCreated?: Prisma.ApplicationCredentialCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialCreateNestedManyWithoutUpdatedByInput
   appSettingsUpdated?: Prisma.AppSettingCreateNestedManyWithoutUpdatedByInput
+  chatConversationsAsA?: Prisma.ChatConversationCreateNestedManyWithoutUserAInput
+  chatConversationsAsB?: Prisma.ChatConversationCreateNestedManyWithoutUserBInput
+  chatMessagesSent?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
 }
 
 export type UserUncheckedCreateWithoutLeadStatusHistoryChangedInput = {
@@ -4620,7 +4964,9 @@ export type UserUncheckedCreateWithoutLeadStatusHistoryChangedInput = {
   notificationsResolved?: Prisma.NotificationUncheckedCreateNestedManyWithoutResolvedByInput
   notificationRulesUpdated?: Prisma.NotificationRuleUncheckedCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentUncheckedCreateNestedManyWithoutUploadedByInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentUncheckedCreateNestedManyWithoutVerifiedByInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionUncheckedCreateNestedManyWithoutUploadedByInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionUncheckedCreateNestedManyWithoutRejectedByInput
   expensesRecorded?: Prisma.ExpenseUncheckedCreateNestedManyWithoutRecordedByInput
   expensesVoided?: Prisma.ExpenseUncheckedCreateNestedManyWithoutVoidedByInput
   financialEntriesRecorded?: Prisma.FinancialEntryUncheckedCreateNestedManyWithoutRecordedByInput
@@ -4644,6 +4990,9 @@ export type UserUncheckedCreateWithoutLeadStatusHistoryChangedInput = {
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutUpdatedByInput
   appSettingsUpdated?: Prisma.AppSettingUncheckedCreateNestedManyWithoutUpdatedByInput
+  chatConversationsAsA?: Prisma.ChatConversationUncheckedCreateNestedManyWithoutUserAInput
+  chatConversationsAsB?: Prisma.ChatConversationUncheckedCreateNestedManyWithoutUserBInput
+  chatMessagesSent?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
 }
 
 export type UserCreateOrConnectWithoutLeadStatusHistoryChangedInput = {
@@ -4696,7 +5045,9 @@ export type UserUpdateWithoutLeadStatusHistoryChangedInput = {
   notificationsResolved?: Prisma.NotificationUpdateManyWithoutResolvedByNestedInput
   notificationRulesUpdated?: Prisma.NotificationRuleUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentUpdateManyWithoutUploadedByNestedInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentUpdateManyWithoutVerifiedByNestedInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionUpdateManyWithoutUploadedByNestedInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionUpdateManyWithoutRejectedByNestedInput
   expensesRecorded?: Prisma.ExpenseUpdateManyWithoutRecordedByNestedInput
   expensesVoided?: Prisma.ExpenseUpdateManyWithoutVoidedByNestedInput
   financialEntriesRecorded?: Prisma.FinancialEntryUpdateManyWithoutRecordedByNestedInput
@@ -4720,6 +5071,9 @@ export type UserUpdateWithoutLeadStatusHistoryChangedInput = {
   credentialsCreated?: Prisma.ApplicationCredentialUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUpdateManyWithoutUpdatedByNestedInput
   appSettingsUpdated?: Prisma.AppSettingUpdateManyWithoutUpdatedByNestedInput
+  chatConversationsAsA?: Prisma.ChatConversationUpdateManyWithoutUserANestedInput
+  chatConversationsAsB?: Prisma.ChatConversationUpdateManyWithoutUserBNestedInput
+  chatMessagesSent?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
 }
 
 export type UserUncheckedUpdateWithoutLeadStatusHistoryChangedInput = {
@@ -4756,7 +5110,9 @@ export type UserUncheckedUpdateWithoutLeadStatusHistoryChangedInput = {
   notificationsResolved?: Prisma.NotificationUncheckedUpdateManyWithoutResolvedByNestedInput
   notificationRulesUpdated?: Prisma.NotificationRuleUncheckedUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentUncheckedUpdateManyWithoutVerifiedByNestedInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionUncheckedUpdateManyWithoutUploadedByNestedInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionUncheckedUpdateManyWithoutRejectedByNestedInput
   expensesRecorded?: Prisma.ExpenseUncheckedUpdateManyWithoutRecordedByNestedInput
   expensesVoided?: Prisma.ExpenseUncheckedUpdateManyWithoutVoidedByNestedInput
   financialEntriesRecorded?: Prisma.FinancialEntryUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -4780,6 +5136,9 @@ export type UserUncheckedUpdateWithoutLeadStatusHistoryChangedInput = {
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutUpdatedByNestedInput
   appSettingsUpdated?: Prisma.AppSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
+  chatConversationsAsA?: Prisma.ChatConversationUncheckedUpdateManyWithoutUserANestedInput
+  chatConversationsAsB?: Prisma.ChatConversationUncheckedUpdateManyWithoutUserBNestedInput
+  chatMessagesSent?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
 }
 
 export type UserCreateWithoutLeadAssignedToInput = {
@@ -4815,7 +5174,9 @@ export type UserCreateWithoutLeadAssignedToInput = {
   notificationsResolved?: Prisma.NotificationCreateNestedManyWithoutResolvedByInput
   notificationRulesUpdated?: Prisma.NotificationRuleCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentCreateNestedManyWithoutUploadedByInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentCreateNestedManyWithoutVerifiedByInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionCreateNestedManyWithoutUploadedByInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionCreateNestedManyWithoutRejectedByInput
   expensesRecorded?: Prisma.ExpenseCreateNestedManyWithoutRecordedByInput
   expensesVoided?: Prisma.ExpenseCreateNestedManyWithoutVoidedByInput
   financialEntriesRecorded?: Prisma.FinancialEntryCreateNestedManyWithoutRecordedByInput
@@ -4840,6 +5201,9 @@ export type UserCreateWithoutLeadAssignedToInput = {
   credentialsCreated?: Prisma.ApplicationCredentialCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialCreateNestedManyWithoutUpdatedByInput
   appSettingsUpdated?: Prisma.AppSettingCreateNestedManyWithoutUpdatedByInput
+  chatConversationsAsA?: Prisma.ChatConversationCreateNestedManyWithoutUserAInput
+  chatConversationsAsB?: Prisma.ChatConversationCreateNestedManyWithoutUserBInput
+  chatMessagesSent?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
 }
 
 export type UserUncheckedCreateWithoutLeadAssignedToInput = {
@@ -4875,7 +5239,9 @@ export type UserUncheckedCreateWithoutLeadAssignedToInput = {
   notificationsResolved?: Prisma.NotificationUncheckedCreateNestedManyWithoutResolvedByInput
   notificationRulesUpdated?: Prisma.NotificationRuleUncheckedCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentUncheckedCreateNestedManyWithoutUploadedByInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentUncheckedCreateNestedManyWithoutVerifiedByInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionUncheckedCreateNestedManyWithoutUploadedByInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionUncheckedCreateNestedManyWithoutRejectedByInput
   expensesRecorded?: Prisma.ExpenseUncheckedCreateNestedManyWithoutRecordedByInput
   expensesVoided?: Prisma.ExpenseUncheckedCreateNestedManyWithoutVoidedByInput
   financialEntriesRecorded?: Prisma.FinancialEntryUncheckedCreateNestedManyWithoutRecordedByInput
@@ -4900,6 +5266,9 @@ export type UserUncheckedCreateWithoutLeadAssignedToInput = {
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutUpdatedByInput
   appSettingsUpdated?: Prisma.AppSettingUncheckedCreateNestedManyWithoutUpdatedByInput
+  chatConversationsAsA?: Prisma.ChatConversationUncheckedCreateNestedManyWithoutUserAInput
+  chatConversationsAsB?: Prisma.ChatConversationUncheckedCreateNestedManyWithoutUserBInput
+  chatMessagesSent?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
 }
 
 export type UserCreateOrConnectWithoutLeadAssignedToInput = {
@@ -4940,7 +5309,9 @@ export type UserCreateWithoutLeadAssignedByInput = {
   notificationsResolved?: Prisma.NotificationCreateNestedManyWithoutResolvedByInput
   notificationRulesUpdated?: Prisma.NotificationRuleCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentCreateNestedManyWithoutUploadedByInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentCreateNestedManyWithoutVerifiedByInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionCreateNestedManyWithoutUploadedByInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionCreateNestedManyWithoutRejectedByInput
   expensesRecorded?: Prisma.ExpenseCreateNestedManyWithoutRecordedByInput
   expensesVoided?: Prisma.ExpenseCreateNestedManyWithoutVoidedByInput
   financialEntriesRecorded?: Prisma.FinancialEntryCreateNestedManyWithoutRecordedByInput
@@ -4965,6 +5336,9 @@ export type UserCreateWithoutLeadAssignedByInput = {
   credentialsCreated?: Prisma.ApplicationCredentialCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialCreateNestedManyWithoutUpdatedByInput
   appSettingsUpdated?: Prisma.AppSettingCreateNestedManyWithoutUpdatedByInput
+  chatConversationsAsA?: Prisma.ChatConversationCreateNestedManyWithoutUserAInput
+  chatConversationsAsB?: Prisma.ChatConversationCreateNestedManyWithoutUserBInput
+  chatMessagesSent?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
 }
 
 export type UserUncheckedCreateWithoutLeadAssignedByInput = {
@@ -5000,7 +5374,9 @@ export type UserUncheckedCreateWithoutLeadAssignedByInput = {
   notificationsResolved?: Prisma.NotificationUncheckedCreateNestedManyWithoutResolvedByInput
   notificationRulesUpdated?: Prisma.NotificationRuleUncheckedCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentUncheckedCreateNestedManyWithoutUploadedByInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentUncheckedCreateNestedManyWithoutVerifiedByInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionUncheckedCreateNestedManyWithoutUploadedByInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionUncheckedCreateNestedManyWithoutRejectedByInput
   expensesRecorded?: Prisma.ExpenseUncheckedCreateNestedManyWithoutRecordedByInput
   expensesVoided?: Prisma.ExpenseUncheckedCreateNestedManyWithoutVoidedByInput
   financialEntriesRecorded?: Prisma.FinancialEntryUncheckedCreateNestedManyWithoutRecordedByInput
@@ -5025,6 +5401,9 @@ export type UserUncheckedCreateWithoutLeadAssignedByInput = {
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutUpdatedByInput
   appSettingsUpdated?: Prisma.AppSettingUncheckedCreateNestedManyWithoutUpdatedByInput
+  chatConversationsAsA?: Prisma.ChatConversationUncheckedCreateNestedManyWithoutUserAInput
+  chatConversationsAsB?: Prisma.ChatConversationUncheckedCreateNestedManyWithoutUserBInput
+  chatMessagesSent?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
 }
 
 export type UserCreateOrConnectWithoutLeadAssignedByInput = {
@@ -5076,7 +5455,9 @@ export type UserUpdateWithoutLeadAssignedToInput = {
   notificationsResolved?: Prisma.NotificationUpdateManyWithoutResolvedByNestedInput
   notificationRulesUpdated?: Prisma.NotificationRuleUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentUpdateManyWithoutUploadedByNestedInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentUpdateManyWithoutVerifiedByNestedInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionUpdateManyWithoutUploadedByNestedInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionUpdateManyWithoutRejectedByNestedInput
   expensesRecorded?: Prisma.ExpenseUpdateManyWithoutRecordedByNestedInput
   expensesVoided?: Prisma.ExpenseUpdateManyWithoutVoidedByNestedInput
   financialEntriesRecorded?: Prisma.FinancialEntryUpdateManyWithoutRecordedByNestedInput
@@ -5101,6 +5482,9 @@ export type UserUpdateWithoutLeadAssignedToInput = {
   credentialsCreated?: Prisma.ApplicationCredentialUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUpdateManyWithoutUpdatedByNestedInput
   appSettingsUpdated?: Prisma.AppSettingUpdateManyWithoutUpdatedByNestedInput
+  chatConversationsAsA?: Prisma.ChatConversationUpdateManyWithoutUserANestedInput
+  chatConversationsAsB?: Prisma.ChatConversationUpdateManyWithoutUserBNestedInput
+  chatMessagesSent?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
 }
 
 export type UserUncheckedUpdateWithoutLeadAssignedToInput = {
@@ -5136,7 +5520,9 @@ export type UserUncheckedUpdateWithoutLeadAssignedToInput = {
   notificationsResolved?: Prisma.NotificationUncheckedUpdateManyWithoutResolvedByNestedInput
   notificationRulesUpdated?: Prisma.NotificationRuleUncheckedUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentUncheckedUpdateManyWithoutVerifiedByNestedInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionUncheckedUpdateManyWithoutUploadedByNestedInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionUncheckedUpdateManyWithoutRejectedByNestedInput
   expensesRecorded?: Prisma.ExpenseUncheckedUpdateManyWithoutRecordedByNestedInput
   expensesVoided?: Prisma.ExpenseUncheckedUpdateManyWithoutVoidedByNestedInput
   financialEntriesRecorded?: Prisma.FinancialEntryUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -5161,6 +5547,9 @@ export type UserUncheckedUpdateWithoutLeadAssignedToInput = {
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutUpdatedByNestedInput
   appSettingsUpdated?: Prisma.AppSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
+  chatConversationsAsA?: Prisma.ChatConversationUncheckedUpdateManyWithoutUserANestedInput
+  chatConversationsAsB?: Prisma.ChatConversationUncheckedUpdateManyWithoutUserBNestedInput
+  chatMessagesSent?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
 }
 
 export type UserUpsertWithoutLeadAssignedByInput = {
@@ -5207,7 +5596,9 @@ export type UserUpdateWithoutLeadAssignedByInput = {
   notificationsResolved?: Prisma.NotificationUpdateManyWithoutResolvedByNestedInput
   notificationRulesUpdated?: Prisma.NotificationRuleUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentUpdateManyWithoutUploadedByNestedInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentUpdateManyWithoutVerifiedByNestedInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionUpdateManyWithoutUploadedByNestedInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionUpdateManyWithoutRejectedByNestedInput
   expensesRecorded?: Prisma.ExpenseUpdateManyWithoutRecordedByNestedInput
   expensesVoided?: Prisma.ExpenseUpdateManyWithoutVoidedByNestedInput
   financialEntriesRecorded?: Prisma.FinancialEntryUpdateManyWithoutRecordedByNestedInput
@@ -5232,6 +5623,9 @@ export type UserUpdateWithoutLeadAssignedByInput = {
   credentialsCreated?: Prisma.ApplicationCredentialUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUpdateManyWithoutUpdatedByNestedInput
   appSettingsUpdated?: Prisma.AppSettingUpdateManyWithoutUpdatedByNestedInput
+  chatConversationsAsA?: Prisma.ChatConversationUpdateManyWithoutUserANestedInput
+  chatConversationsAsB?: Prisma.ChatConversationUpdateManyWithoutUserBNestedInput
+  chatMessagesSent?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
 }
 
 export type UserUncheckedUpdateWithoutLeadAssignedByInput = {
@@ -5267,7 +5661,9 @@ export type UserUncheckedUpdateWithoutLeadAssignedByInput = {
   notificationsResolved?: Prisma.NotificationUncheckedUpdateManyWithoutResolvedByNestedInput
   notificationRulesUpdated?: Prisma.NotificationRuleUncheckedUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentUncheckedUpdateManyWithoutVerifiedByNestedInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionUncheckedUpdateManyWithoutUploadedByNestedInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionUncheckedUpdateManyWithoutRejectedByNestedInput
   expensesRecorded?: Prisma.ExpenseUncheckedUpdateManyWithoutRecordedByNestedInput
   expensesVoided?: Prisma.ExpenseUncheckedUpdateManyWithoutVoidedByNestedInput
   financialEntriesRecorded?: Prisma.FinancialEntryUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -5292,6 +5688,9 @@ export type UserUncheckedUpdateWithoutLeadAssignedByInput = {
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutUpdatedByNestedInput
   appSettingsUpdated?: Prisma.AppSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
+  chatConversationsAsA?: Prisma.ChatConversationUncheckedUpdateManyWithoutUserANestedInput
+  chatConversationsAsB?: Prisma.ChatConversationUncheckedUpdateManyWithoutUserBNestedInput
+  chatMessagesSent?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
 }
 
 export type UserCreateWithoutLeadCallAttemptByInput = {
@@ -5327,7 +5726,9 @@ export type UserCreateWithoutLeadCallAttemptByInput = {
   notificationsResolved?: Prisma.NotificationCreateNestedManyWithoutResolvedByInput
   notificationRulesUpdated?: Prisma.NotificationRuleCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentCreateNestedManyWithoutUploadedByInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentCreateNestedManyWithoutVerifiedByInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionCreateNestedManyWithoutUploadedByInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionCreateNestedManyWithoutRejectedByInput
   expensesRecorded?: Prisma.ExpenseCreateNestedManyWithoutRecordedByInput
   expensesVoided?: Prisma.ExpenseCreateNestedManyWithoutVoidedByInput
   financialEntriesRecorded?: Prisma.FinancialEntryCreateNestedManyWithoutRecordedByInput
@@ -5352,6 +5753,9 @@ export type UserCreateWithoutLeadCallAttemptByInput = {
   credentialsCreated?: Prisma.ApplicationCredentialCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialCreateNestedManyWithoutUpdatedByInput
   appSettingsUpdated?: Prisma.AppSettingCreateNestedManyWithoutUpdatedByInput
+  chatConversationsAsA?: Prisma.ChatConversationCreateNestedManyWithoutUserAInput
+  chatConversationsAsB?: Prisma.ChatConversationCreateNestedManyWithoutUserBInput
+  chatMessagesSent?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
 }
 
 export type UserUncheckedCreateWithoutLeadCallAttemptByInput = {
@@ -5387,7 +5791,9 @@ export type UserUncheckedCreateWithoutLeadCallAttemptByInput = {
   notificationsResolved?: Prisma.NotificationUncheckedCreateNestedManyWithoutResolvedByInput
   notificationRulesUpdated?: Prisma.NotificationRuleUncheckedCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentUncheckedCreateNestedManyWithoutUploadedByInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentUncheckedCreateNestedManyWithoutVerifiedByInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionUncheckedCreateNestedManyWithoutUploadedByInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionUncheckedCreateNestedManyWithoutRejectedByInput
   expensesRecorded?: Prisma.ExpenseUncheckedCreateNestedManyWithoutRecordedByInput
   expensesVoided?: Prisma.ExpenseUncheckedCreateNestedManyWithoutVoidedByInput
   financialEntriesRecorded?: Prisma.FinancialEntryUncheckedCreateNestedManyWithoutRecordedByInput
@@ -5412,6 +5818,9 @@ export type UserUncheckedCreateWithoutLeadCallAttemptByInput = {
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutUpdatedByInput
   appSettingsUpdated?: Prisma.AppSettingUncheckedCreateNestedManyWithoutUpdatedByInput
+  chatConversationsAsA?: Prisma.ChatConversationUncheckedCreateNestedManyWithoutUserAInput
+  chatConversationsAsB?: Prisma.ChatConversationUncheckedCreateNestedManyWithoutUserBInput
+  chatMessagesSent?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
 }
 
 export type UserCreateOrConnectWithoutLeadCallAttemptByInput = {
@@ -5463,7 +5872,9 @@ export type UserUpdateWithoutLeadCallAttemptByInput = {
   notificationsResolved?: Prisma.NotificationUpdateManyWithoutResolvedByNestedInput
   notificationRulesUpdated?: Prisma.NotificationRuleUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentUpdateManyWithoutUploadedByNestedInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentUpdateManyWithoutVerifiedByNestedInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionUpdateManyWithoutUploadedByNestedInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionUpdateManyWithoutRejectedByNestedInput
   expensesRecorded?: Prisma.ExpenseUpdateManyWithoutRecordedByNestedInput
   expensesVoided?: Prisma.ExpenseUpdateManyWithoutVoidedByNestedInput
   financialEntriesRecorded?: Prisma.FinancialEntryUpdateManyWithoutRecordedByNestedInput
@@ -5488,6 +5899,9 @@ export type UserUpdateWithoutLeadCallAttemptByInput = {
   credentialsCreated?: Prisma.ApplicationCredentialUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUpdateManyWithoutUpdatedByNestedInput
   appSettingsUpdated?: Prisma.AppSettingUpdateManyWithoutUpdatedByNestedInput
+  chatConversationsAsA?: Prisma.ChatConversationUpdateManyWithoutUserANestedInput
+  chatConversationsAsB?: Prisma.ChatConversationUpdateManyWithoutUserBNestedInput
+  chatMessagesSent?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
 }
 
 export type UserUncheckedUpdateWithoutLeadCallAttemptByInput = {
@@ -5523,7 +5937,9 @@ export type UserUncheckedUpdateWithoutLeadCallAttemptByInput = {
   notificationsResolved?: Prisma.NotificationUncheckedUpdateManyWithoutResolvedByNestedInput
   notificationRulesUpdated?: Prisma.NotificationRuleUncheckedUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentUncheckedUpdateManyWithoutVerifiedByNestedInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionUncheckedUpdateManyWithoutUploadedByNestedInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionUncheckedUpdateManyWithoutRejectedByNestedInput
   expensesRecorded?: Prisma.ExpenseUncheckedUpdateManyWithoutRecordedByNestedInput
   expensesVoided?: Prisma.ExpenseUncheckedUpdateManyWithoutVoidedByNestedInput
   financialEntriesRecorded?: Prisma.FinancialEntryUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -5548,6 +5964,9 @@ export type UserUncheckedUpdateWithoutLeadCallAttemptByInput = {
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutUpdatedByNestedInput
   appSettingsUpdated?: Prisma.AppSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
+  chatConversationsAsA?: Prisma.ChatConversationUncheckedUpdateManyWithoutUserANestedInput
+  chatConversationsAsB?: Prisma.ChatConversationUncheckedUpdateManyWithoutUserBNestedInput
+  chatMessagesSent?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
 }
 
 export type UserCreateWithoutLeadVisitsCreatedInput = {
@@ -5584,7 +6003,9 @@ export type UserCreateWithoutLeadVisitsCreatedInput = {
   notificationsResolved?: Prisma.NotificationCreateNestedManyWithoutResolvedByInput
   notificationRulesUpdated?: Prisma.NotificationRuleCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentCreateNestedManyWithoutUploadedByInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentCreateNestedManyWithoutVerifiedByInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionCreateNestedManyWithoutUploadedByInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionCreateNestedManyWithoutRejectedByInput
   expensesRecorded?: Prisma.ExpenseCreateNestedManyWithoutRecordedByInput
   expensesVoided?: Prisma.ExpenseCreateNestedManyWithoutVoidedByInput
   financialEntriesRecorded?: Prisma.FinancialEntryCreateNestedManyWithoutRecordedByInput
@@ -5608,6 +6029,9 @@ export type UserCreateWithoutLeadVisitsCreatedInput = {
   credentialsCreated?: Prisma.ApplicationCredentialCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialCreateNestedManyWithoutUpdatedByInput
   appSettingsUpdated?: Prisma.AppSettingCreateNestedManyWithoutUpdatedByInput
+  chatConversationsAsA?: Prisma.ChatConversationCreateNestedManyWithoutUserAInput
+  chatConversationsAsB?: Prisma.ChatConversationCreateNestedManyWithoutUserBInput
+  chatMessagesSent?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
 }
 
 export type UserUncheckedCreateWithoutLeadVisitsCreatedInput = {
@@ -5644,7 +6068,9 @@ export type UserUncheckedCreateWithoutLeadVisitsCreatedInput = {
   notificationsResolved?: Prisma.NotificationUncheckedCreateNestedManyWithoutResolvedByInput
   notificationRulesUpdated?: Prisma.NotificationRuleUncheckedCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentUncheckedCreateNestedManyWithoutUploadedByInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentUncheckedCreateNestedManyWithoutVerifiedByInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionUncheckedCreateNestedManyWithoutUploadedByInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionUncheckedCreateNestedManyWithoutRejectedByInput
   expensesRecorded?: Prisma.ExpenseUncheckedCreateNestedManyWithoutRecordedByInput
   expensesVoided?: Prisma.ExpenseUncheckedCreateNestedManyWithoutVoidedByInput
   financialEntriesRecorded?: Prisma.FinancialEntryUncheckedCreateNestedManyWithoutRecordedByInput
@@ -5668,6 +6094,9 @@ export type UserUncheckedCreateWithoutLeadVisitsCreatedInput = {
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutUpdatedByInput
   appSettingsUpdated?: Prisma.AppSettingUncheckedCreateNestedManyWithoutUpdatedByInput
+  chatConversationsAsA?: Prisma.ChatConversationUncheckedCreateNestedManyWithoutUserAInput
+  chatConversationsAsB?: Prisma.ChatConversationUncheckedCreateNestedManyWithoutUserBInput
+  chatMessagesSent?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
 }
 
 export type UserCreateOrConnectWithoutLeadVisitsCreatedInput = {
@@ -5720,7 +6149,9 @@ export type UserUpdateWithoutLeadVisitsCreatedInput = {
   notificationsResolved?: Prisma.NotificationUpdateManyWithoutResolvedByNestedInput
   notificationRulesUpdated?: Prisma.NotificationRuleUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentUpdateManyWithoutUploadedByNestedInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentUpdateManyWithoutVerifiedByNestedInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionUpdateManyWithoutUploadedByNestedInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionUpdateManyWithoutRejectedByNestedInput
   expensesRecorded?: Prisma.ExpenseUpdateManyWithoutRecordedByNestedInput
   expensesVoided?: Prisma.ExpenseUpdateManyWithoutVoidedByNestedInput
   financialEntriesRecorded?: Prisma.FinancialEntryUpdateManyWithoutRecordedByNestedInput
@@ -5744,6 +6175,9 @@ export type UserUpdateWithoutLeadVisitsCreatedInput = {
   credentialsCreated?: Prisma.ApplicationCredentialUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUpdateManyWithoutUpdatedByNestedInput
   appSettingsUpdated?: Prisma.AppSettingUpdateManyWithoutUpdatedByNestedInput
+  chatConversationsAsA?: Prisma.ChatConversationUpdateManyWithoutUserANestedInput
+  chatConversationsAsB?: Prisma.ChatConversationUpdateManyWithoutUserBNestedInput
+  chatMessagesSent?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
 }
 
 export type UserUncheckedUpdateWithoutLeadVisitsCreatedInput = {
@@ -5780,7 +6214,9 @@ export type UserUncheckedUpdateWithoutLeadVisitsCreatedInput = {
   notificationsResolved?: Prisma.NotificationUncheckedUpdateManyWithoutResolvedByNestedInput
   notificationRulesUpdated?: Prisma.NotificationRuleUncheckedUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentUncheckedUpdateManyWithoutVerifiedByNestedInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionUncheckedUpdateManyWithoutUploadedByNestedInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionUncheckedUpdateManyWithoutRejectedByNestedInput
   expensesRecorded?: Prisma.ExpenseUncheckedUpdateManyWithoutRecordedByNestedInput
   expensesVoided?: Prisma.ExpenseUncheckedUpdateManyWithoutVoidedByNestedInput
   financialEntriesRecorded?: Prisma.FinancialEntryUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -5804,6 +6240,9 @@ export type UserUncheckedUpdateWithoutLeadVisitsCreatedInput = {
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutUpdatedByNestedInput
   appSettingsUpdated?: Prisma.AppSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
+  chatConversationsAsA?: Prisma.ChatConversationUncheckedUpdateManyWithoutUserANestedInput
+  chatConversationsAsB?: Prisma.ChatConversationUncheckedUpdateManyWithoutUserBNestedInput
+  chatMessagesSent?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
 }
 
 export type UserCreateWithoutLeadVisitEventsInput = {
@@ -5840,7 +6279,9 @@ export type UserCreateWithoutLeadVisitEventsInput = {
   notificationsResolved?: Prisma.NotificationCreateNestedManyWithoutResolvedByInput
   notificationRulesUpdated?: Prisma.NotificationRuleCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentCreateNestedManyWithoutUploadedByInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentCreateNestedManyWithoutVerifiedByInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionCreateNestedManyWithoutUploadedByInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionCreateNestedManyWithoutRejectedByInput
   expensesRecorded?: Prisma.ExpenseCreateNestedManyWithoutRecordedByInput
   expensesVoided?: Prisma.ExpenseCreateNestedManyWithoutVoidedByInput
   financialEntriesRecorded?: Prisma.FinancialEntryCreateNestedManyWithoutRecordedByInput
@@ -5864,6 +6305,9 @@ export type UserCreateWithoutLeadVisitEventsInput = {
   credentialsCreated?: Prisma.ApplicationCredentialCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialCreateNestedManyWithoutUpdatedByInput
   appSettingsUpdated?: Prisma.AppSettingCreateNestedManyWithoutUpdatedByInput
+  chatConversationsAsA?: Prisma.ChatConversationCreateNestedManyWithoutUserAInput
+  chatConversationsAsB?: Prisma.ChatConversationCreateNestedManyWithoutUserBInput
+  chatMessagesSent?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
 }
 
 export type UserUncheckedCreateWithoutLeadVisitEventsInput = {
@@ -5900,7 +6344,9 @@ export type UserUncheckedCreateWithoutLeadVisitEventsInput = {
   notificationsResolved?: Prisma.NotificationUncheckedCreateNestedManyWithoutResolvedByInput
   notificationRulesUpdated?: Prisma.NotificationRuleUncheckedCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentUncheckedCreateNestedManyWithoutUploadedByInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentUncheckedCreateNestedManyWithoutVerifiedByInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionUncheckedCreateNestedManyWithoutUploadedByInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionUncheckedCreateNestedManyWithoutRejectedByInput
   expensesRecorded?: Prisma.ExpenseUncheckedCreateNestedManyWithoutRecordedByInput
   expensesVoided?: Prisma.ExpenseUncheckedCreateNestedManyWithoutVoidedByInput
   financialEntriesRecorded?: Prisma.FinancialEntryUncheckedCreateNestedManyWithoutRecordedByInput
@@ -5924,6 +6370,9 @@ export type UserUncheckedCreateWithoutLeadVisitEventsInput = {
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutUpdatedByInput
   appSettingsUpdated?: Prisma.AppSettingUncheckedCreateNestedManyWithoutUpdatedByInput
+  chatConversationsAsA?: Prisma.ChatConversationUncheckedCreateNestedManyWithoutUserAInput
+  chatConversationsAsB?: Prisma.ChatConversationUncheckedCreateNestedManyWithoutUserBInput
+  chatMessagesSent?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
 }
 
 export type UserCreateOrConnectWithoutLeadVisitEventsInput = {
@@ -5976,7 +6425,9 @@ export type UserUpdateWithoutLeadVisitEventsInput = {
   notificationsResolved?: Prisma.NotificationUpdateManyWithoutResolvedByNestedInput
   notificationRulesUpdated?: Prisma.NotificationRuleUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentUpdateManyWithoutUploadedByNestedInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentUpdateManyWithoutVerifiedByNestedInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionUpdateManyWithoutUploadedByNestedInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionUpdateManyWithoutRejectedByNestedInput
   expensesRecorded?: Prisma.ExpenseUpdateManyWithoutRecordedByNestedInput
   expensesVoided?: Prisma.ExpenseUpdateManyWithoutVoidedByNestedInput
   financialEntriesRecorded?: Prisma.FinancialEntryUpdateManyWithoutRecordedByNestedInput
@@ -6000,6 +6451,9 @@ export type UserUpdateWithoutLeadVisitEventsInput = {
   credentialsCreated?: Prisma.ApplicationCredentialUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUpdateManyWithoutUpdatedByNestedInput
   appSettingsUpdated?: Prisma.AppSettingUpdateManyWithoutUpdatedByNestedInput
+  chatConversationsAsA?: Prisma.ChatConversationUpdateManyWithoutUserANestedInput
+  chatConversationsAsB?: Prisma.ChatConversationUpdateManyWithoutUserBNestedInput
+  chatMessagesSent?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
 }
 
 export type UserUncheckedUpdateWithoutLeadVisitEventsInput = {
@@ -6036,7 +6490,9 @@ export type UserUncheckedUpdateWithoutLeadVisitEventsInput = {
   notificationsResolved?: Prisma.NotificationUncheckedUpdateManyWithoutResolvedByNestedInput
   notificationRulesUpdated?: Prisma.NotificationRuleUncheckedUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentUncheckedUpdateManyWithoutVerifiedByNestedInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionUncheckedUpdateManyWithoutUploadedByNestedInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionUncheckedUpdateManyWithoutRejectedByNestedInput
   expensesRecorded?: Prisma.ExpenseUncheckedUpdateManyWithoutRecordedByNestedInput
   expensesVoided?: Prisma.ExpenseUncheckedUpdateManyWithoutVoidedByNestedInput
   financialEntriesRecorded?: Prisma.FinancialEntryUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -6060,6 +6516,9 @@ export type UserUncheckedUpdateWithoutLeadVisitEventsInput = {
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutUpdatedByNestedInput
   appSettingsUpdated?: Prisma.AppSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
+  chatConversationsAsA?: Prisma.ChatConversationUncheckedUpdateManyWithoutUserANestedInput
+  chatConversationsAsB?: Prisma.ChatConversationUncheckedUpdateManyWithoutUserBNestedInput
+  chatMessagesSent?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
 }
 
 export type UserCreateWithoutCredentialsCreatedInput = {
@@ -6096,7 +6555,9 @@ export type UserCreateWithoutCredentialsCreatedInput = {
   notificationsResolved?: Prisma.NotificationCreateNestedManyWithoutResolvedByInput
   notificationRulesUpdated?: Prisma.NotificationRuleCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentCreateNestedManyWithoutUploadedByInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentCreateNestedManyWithoutVerifiedByInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionCreateNestedManyWithoutUploadedByInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionCreateNestedManyWithoutRejectedByInput
   expensesRecorded?: Prisma.ExpenseCreateNestedManyWithoutRecordedByInput
   expensesVoided?: Prisma.ExpenseCreateNestedManyWithoutVoidedByInput
   financialEntriesRecorded?: Prisma.FinancialEntryCreateNestedManyWithoutRecordedByInput
@@ -6120,6 +6581,9 @@ export type UserCreateWithoutCredentialsCreatedInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionCreateNestedManyWithoutUserInput
   credentialsUpdated?: Prisma.ApplicationCredentialCreateNestedManyWithoutUpdatedByInput
   appSettingsUpdated?: Prisma.AppSettingCreateNestedManyWithoutUpdatedByInput
+  chatConversationsAsA?: Prisma.ChatConversationCreateNestedManyWithoutUserAInput
+  chatConversationsAsB?: Prisma.ChatConversationCreateNestedManyWithoutUserBInput
+  chatMessagesSent?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
 }
 
 export type UserUncheckedCreateWithoutCredentialsCreatedInput = {
@@ -6156,7 +6620,9 @@ export type UserUncheckedCreateWithoutCredentialsCreatedInput = {
   notificationsResolved?: Prisma.NotificationUncheckedCreateNestedManyWithoutResolvedByInput
   notificationRulesUpdated?: Prisma.NotificationRuleUncheckedCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentUncheckedCreateNestedManyWithoutUploadedByInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentUncheckedCreateNestedManyWithoutVerifiedByInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionUncheckedCreateNestedManyWithoutUploadedByInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionUncheckedCreateNestedManyWithoutRejectedByInput
   expensesRecorded?: Prisma.ExpenseUncheckedCreateNestedManyWithoutRecordedByInput
   expensesVoided?: Prisma.ExpenseUncheckedCreateNestedManyWithoutVoidedByInput
   financialEntriesRecorded?: Prisma.FinancialEntryUncheckedCreateNestedManyWithoutRecordedByInput
@@ -6180,6 +6646,9 @@ export type UserUncheckedCreateWithoutCredentialsCreatedInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionUncheckedCreateNestedManyWithoutUserInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutUpdatedByInput
   appSettingsUpdated?: Prisma.AppSettingUncheckedCreateNestedManyWithoutUpdatedByInput
+  chatConversationsAsA?: Prisma.ChatConversationUncheckedCreateNestedManyWithoutUserAInput
+  chatConversationsAsB?: Prisma.ChatConversationUncheckedCreateNestedManyWithoutUserBInput
+  chatMessagesSent?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
 }
 
 export type UserCreateOrConnectWithoutCredentialsCreatedInput = {
@@ -6221,7 +6690,9 @@ export type UserCreateWithoutCredentialsUpdatedInput = {
   notificationsResolved?: Prisma.NotificationCreateNestedManyWithoutResolvedByInput
   notificationRulesUpdated?: Prisma.NotificationRuleCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentCreateNestedManyWithoutUploadedByInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentCreateNestedManyWithoutVerifiedByInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionCreateNestedManyWithoutUploadedByInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionCreateNestedManyWithoutRejectedByInput
   expensesRecorded?: Prisma.ExpenseCreateNestedManyWithoutRecordedByInput
   expensesVoided?: Prisma.ExpenseCreateNestedManyWithoutVoidedByInput
   financialEntriesRecorded?: Prisma.FinancialEntryCreateNestedManyWithoutRecordedByInput
@@ -6245,6 +6716,9 @@ export type UserCreateWithoutCredentialsUpdatedInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionCreateNestedManyWithoutUserInput
   credentialsCreated?: Prisma.ApplicationCredentialCreateNestedManyWithoutCreatedByInput
   appSettingsUpdated?: Prisma.AppSettingCreateNestedManyWithoutUpdatedByInput
+  chatConversationsAsA?: Prisma.ChatConversationCreateNestedManyWithoutUserAInput
+  chatConversationsAsB?: Prisma.ChatConversationCreateNestedManyWithoutUserBInput
+  chatMessagesSent?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
 }
 
 export type UserUncheckedCreateWithoutCredentialsUpdatedInput = {
@@ -6281,7 +6755,9 @@ export type UserUncheckedCreateWithoutCredentialsUpdatedInput = {
   notificationsResolved?: Prisma.NotificationUncheckedCreateNestedManyWithoutResolvedByInput
   notificationRulesUpdated?: Prisma.NotificationRuleUncheckedCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentUncheckedCreateNestedManyWithoutUploadedByInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentUncheckedCreateNestedManyWithoutVerifiedByInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionUncheckedCreateNestedManyWithoutUploadedByInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionUncheckedCreateNestedManyWithoutRejectedByInput
   expensesRecorded?: Prisma.ExpenseUncheckedCreateNestedManyWithoutRecordedByInput
   expensesVoided?: Prisma.ExpenseUncheckedCreateNestedManyWithoutVoidedByInput
   financialEntriesRecorded?: Prisma.FinancialEntryUncheckedCreateNestedManyWithoutRecordedByInput
@@ -6305,6 +6781,9 @@ export type UserUncheckedCreateWithoutCredentialsUpdatedInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionUncheckedCreateNestedManyWithoutUserInput
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutCreatedByInput
   appSettingsUpdated?: Prisma.AppSettingUncheckedCreateNestedManyWithoutUpdatedByInput
+  chatConversationsAsA?: Prisma.ChatConversationUncheckedCreateNestedManyWithoutUserAInput
+  chatConversationsAsB?: Prisma.ChatConversationUncheckedCreateNestedManyWithoutUserBInput
+  chatMessagesSent?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
 }
 
 export type UserCreateOrConnectWithoutCredentialsUpdatedInput = {
@@ -6357,7 +6836,9 @@ export type UserUpdateWithoutCredentialsCreatedInput = {
   notificationsResolved?: Prisma.NotificationUpdateManyWithoutResolvedByNestedInput
   notificationRulesUpdated?: Prisma.NotificationRuleUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentUpdateManyWithoutUploadedByNestedInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentUpdateManyWithoutVerifiedByNestedInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionUpdateManyWithoutUploadedByNestedInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionUpdateManyWithoutRejectedByNestedInput
   expensesRecorded?: Prisma.ExpenseUpdateManyWithoutRecordedByNestedInput
   expensesVoided?: Prisma.ExpenseUpdateManyWithoutVoidedByNestedInput
   financialEntriesRecorded?: Prisma.FinancialEntryUpdateManyWithoutRecordedByNestedInput
@@ -6381,6 +6862,9 @@ export type UserUpdateWithoutCredentialsCreatedInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionUpdateManyWithoutUserNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUpdateManyWithoutUpdatedByNestedInput
   appSettingsUpdated?: Prisma.AppSettingUpdateManyWithoutUpdatedByNestedInput
+  chatConversationsAsA?: Prisma.ChatConversationUpdateManyWithoutUserANestedInput
+  chatConversationsAsB?: Prisma.ChatConversationUpdateManyWithoutUserBNestedInput
+  chatMessagesSent?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCredentialsCreatedInput = {
@@ -6417,7 +6901,9 @@ export type UserUncheckedUpdateWithoutCredentialsCreatedInput = {
   notificationsResolved?: Prisma.NotificationUncheckedUpdateManyWithoutResolvedByNestedInput
   notificationRulesUpdated?: Prisma.NotificationRuleUncheckedUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentUncheckedUpdateManyWithoutVerifiedByNestedInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionUncheckedUpdateManyWithoutUploadedByNestedInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionUncheckedUpdateManyWithoutRejectedByNestedInput
   expensesRecorded?: Prisma.ExpenseUncheckedUpdateManyWithoutRecordedByNestedInput
   expensesVoided?: Prisma.ExpenseUncheckedUpdateManyWithoutVoidedByNestedInput
   financialEntriesRecorded?: Prisma.FinancialEntryUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -6441,6 +6927,9 @@ export type UserUncheckedUpdateWithoutCredentialsCreatedInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionUncheckedUpdateManyWithoutUserNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutUpdatedByNestedInput
   appSettingsUpdated?: Prisma.AppSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
+  chatConversationsAsA?: Prisma.ChatConversationUncheckedUpdateManyWithoutUserANestedInput
+  chatConversationsAsB?: Prisma.ChatConversationUncheckedUpdateManyWithoutUserBNestedInput
+  chatMessagesSent?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
 }
 
 export type UserUpsertWithoutCredentialsUpdatedInput = {
@@ -6488,7 +6977,9 @@ export type UserUpdateWithoutCredentialsUpdatedInput = {
   notificationsResolved?: Prisma.NotificationUpdateManyWithoutResolvedByNestedInput
   notificationRulesUpdated?: Prisma.NotificationRuleUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentUpdateManyWithoutUploadedByNestedInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentUpdateManyWithoutVerifiedByNestedInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionUpdateManyWithoutUploadedByNestedInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionUpdateManyWithoutRejectedByNestedInput
   expensesRecorded?: Prisma.ExpenseUpdateManyWithoutRecordedByNestedInput
   expensesVoided?: Prisma.ExpenseUpdateManyWithoutVoidedByNestedInput
   financialEntriesRecorded?: Prisma.FinancialEntryUpdateManyWithoutRecordedByNestedInput
@@ -6512,6 +7003,9 @@ export type UserUpdateWithoutCredentialsUpdatedInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionUpdateManyWithoutUserNestedInput
   credentialsCreated?: Prisma.ApplicationCredentialUpdateManyWithoutCreatedByNestedInput
   appSettingsUpdated?: Prisma.AppSettingUpdateManyWithoutUpdatedByNestedInput
+  chatConversationsAsA?: Prisma.ChatConversationUpdateManyWithoutUserANestedInput
+  chatConversationsAsB?: Prisma.ChatConversationUpdateManyWithoutUserBNestedInput
+  chatMessagesSent?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCredentialsUpdatedInput = {
@@ -6548,7 +7042,9 @@ export type UserUncheckedUpdateWithoutCredentialsUpdatedInput = {
   notificationsResolved?: Prisma.NotificationUncheckedUpdateManyWithoutResolvedByNestedInput
   notificationRulesUpdated?: Prisma.NotificationRuleUncheckedUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentUncheckedUpdateManyWithoutVerifiedByNestedInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionUncheckedUpdateManyWithoutUploadedByNestedInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionUncheckedUpdateManyWithoutRejectedByNestedInput
   expensesRecorded?: Prisma.ExpenseUncheckedUpdateManyWithoutRecordedByNestedInput
   expensesVoided?: Prisma.ExpenseUncheckedUpdateManyWithoutVoidedByNestedInput
   financialEntriesRecorded?: Prisma.FinancialEntryUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -6572,6 +7068,9 @@ export type UserUncheckedUpdateWithoutCredentialsUpdatedInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionUncheckedUpdateManyWithoutUserNestedInput
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutCreatedByNestedInput
   appSettingsUpdated?: Prisma.AppSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
+  chatConversationsAsA?: Prisma.ChatConversationUncheckedUpdateManyWithoutUserANestedInput
+  chatConversationsAsB?: Prisma.ChatConversationUncheckedUpdateManyWithoutUserBNestedInput
+  chatMessagesSent?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
 }
 
 export type UserCreateWithoutClientNotesWrittenInput = {
@@ -6608,7 +7107,9 @@ export type UserCreateWithoutClientNotesWrittenInput = {
   notificationsResolved?: Prisma.NotificationCreateNestedManyWithoutResolvedByInput
   notificationRulesUpdated?: Prisma.NotificationRuleCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentCreateNestedManyWithoutUploadedByInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentCreateNestedManyWithoutVerifiedByInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionCreateNestedManyWithoutUploadedByInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionCreateNestedManyWithoutRejectedByInput
   expensesRecorded?: Prisma.ExpenseCreateNestedManyWithoutRecordedByInput
   expensesVoided?: Prisma.ExpenseCreateNestedManyWithoutVoidedByInput
   financialEntriesRecorded?: Prisma.FinancialEntryCreateNestedManyWithoutRecordedByInput
@@ -6632,6 +7133,9 @@ export type UserCreateWithoutClientNotesWrittenInput = {
   credentialsCreated?: Prisma.ApplicationCredentialCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialCreateNestedManyWithoutUpdatedByInput
   appSettingsUpdated?: Prisma.AppSettingCreateNestedManyWithoutUpdatedByInput
+  chatConversationsAsA?: Prisma.ChatConversationCreateNestedManyWithoutUserAInput
+  chatConversationsAsB?: Prisma.ChatConversationCreateNestedManyWithoutUserBInput
+  chatMessagesSent?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
 }
 
 export type UserUncheckedCreateWithoutClientNotesWrittenInput = {
@@ -6668,7 +7172,9 @@ export type UserUncheckedCreateWithoutClientNotesWrittenInput = {
   notificationsResolved?: Prisma.NotificationUncheckedCreateNestedManyWithoutResolvedByInput
   notificationRulesUpdated?: Prisma.NotificationRuleUncheckedCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentUncheckedCreateNestedManyWithoutUploadedByInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentUncheckedCreateNestedManyWithoutVerifiedByInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionUncheckedCreateNestedManyWithoutUploadedByInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionUncheckedCreateNestedManyWithoutRejectedByInput
   expensesRecorded?: Prisma.ExpenseUncheckedCreateNestedManyWithoutRecordedByInput
   expensesVoided?: Prisma.ExpenseUncheckedCreateNestedManyWithoutVoidedByInput
   financialEntriesRecorded?: Prisma.FinancialEntryUncheckedCreateNestedManyWithoutRecordedByInput
@@ -6692,6 +7198,9 @@ export type UserUncheckedCreateWithoutClientNotesWrittenInput = {
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutUpdatedByInput
   appSettingsUpdated?: Prisma.AppSettingUncheckedCreateNestedManyWithoutUpdatedByInput
+  chatConversationsAsA?: Prisma.ChatConversationUncheckedCreateNestedManyWithoutUserAInput
+  chatConversationsAsB?: Prisma.ChatConversationUncheckedCreateNestedManyWithoutUserBInput
+  chatMessagesSent?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
 }
 
 export type UserCreateOrConnectWithoutClientNotesWrittenInput = {
@@ -6744,7 +7253,9 @@ export type UserUpdateWithoutClientNotesWrittenInput = {
   notificationsResolved?: Prisma.NotificationUpdateManyWithoutResolvedByNestedInput
   notificationRulesUpdated?: Prisma.NotificationRuleUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentUpdateManyWithoutUploadedByNestedInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentUpdateManyWithoutVerifiedByNestedInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionUpdateManyWithoutUploadedByNestedInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionUpdateManyWithoutRejectedByNestedInput
   expensesRecorded?: Prisma.ExpenseUpdateManyWithoutRecordedByNestedInput
   expensesVoided?: Prisma.ExpenseUpdateManyWithoutVoidedByNestedInput
   financialEntriesRecorded?: Prisma.FinancialEntryUpdateManyWithoutRecordedByNestedInput
@@ -6768,6 +7279,9 @@ export type UserUpdateWithoutClientNotesWrittenInput = {
   credentialsCreated?: Prisma.ApplicationCredentialUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUpdateManyWithoutUpdatedByNestedInput
   appSettingsUpdated?: Prisma.AppSettingUpdateManyWithoutUpdatedByNestedInput
+  chatConversationsAsA?: Prisma.ChatConversationUpdateManyWithoutUserANestedInput
+  chatConversationsAsB?: Prisma.ChatConversationUpdateManyWithoutUserBNestedInput
+  chatMessagesSent?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
 }
 
 export type UserUncheckedUpdateWithoutClientNotesWrittenInput = {
@@ -6804,7 +7318,9 @@ export type UserUncheckedUpdateWithoutClientNotesWrittenInput = {
   notificationsResolved?: Prisma.NotificationUncheckedUpdateManyWithoutResolvedByNestedInput
   notificationRulesUpdated?: Prisma.NotificationRuleUncheckedUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentUncheckedUpdateManyWithoutVerifiedByNestedInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionUncheckedUpdateManyWithoutUploadedByNestedInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionUncheckedUpdateManyWithoutRejectedByNestedInput
   expensesRecorded?: Prisma.ExpenseUncheckedUpdateManyWithoutRecordedByNestedInput
   expensesVoided?: Prisma.ExpenseUncheckedUpdateManyWithoutVoidedByNestedInput
   financialEntriesRecorded?: Prisma.FinancialEntryUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -6828,6 +7344,9 @@ export type UserUncheckedUpdateWithoutClientNotesWrittenInput = {
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutUpdatedByNestedInput
   appSettingsUpdated?: Prisma.AppSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
+  chatConversationsAsA?: Prisma.ChatConversationUncheckedUpdateManyWithoutUserANestedInput
+  chatConversationsAsB?: Prisma.ChatConversationUncheckedUpdateManyWithoutUserBNestedInput
+  chatMessagesSent?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
 }
 
 export type UserCreateWithoutClientNoteMentionsInput = {
@@ -6864,7 +7383,9 @@ export type UserCreateWithoutClientNoteMentionsInput = {
   notificationsResolved?: Prisma.NotificationCreateNestedManyWithoutResolvedByInput
   notificationRulesUpdated?: Prisma.NotificationRuleCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentCreateNestedManyWithoutUploadedByInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentCreateNestedManyWithoutVerifiedByInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionCreateNestedManyWithoutUploadedByInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionCreateNestedManyWithoutRejectedByInput
   expensesRecorded?: Prisma.ExpenseCreateNestedManyWithoutRecordedByInput
   expensesVoided?: Prisma.ExpenseCreateNestedManyWithoutVoidedByInput
   financialEntriesRecorded?: Prisma.FinancialEntryCreateNestedManyWithoutRecordedByInput
@@ -6888,6 +7409,9 @@ export type UserCreateWithoutClientNoteMentionsInput = {
   credentialsCreated?: Prisma.ApplicationCredentialCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialCreateNestedManyWithoutUpdatedByInput
   appSettingsUpdated?: Prisma.AppSettingCreateNestedManyWithoutUpdatedByInput
+  chatConversationsAsA?: Prisma.ChatConversationCreateNestedManyWithoutUserAInput
+  chatConversationsAsB?: Prisma.ChatConversationCreateNestedManyWithoutUserBInput
+  chatMessagesSent?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
 }
 
 export type UserUncheckedCreateWithoutClientNoteMentionsInput = {
@@ -6924,7 +7448,9 @@ export type UserUncheckedCreateWithoutClientNoteMentionsInput = {
   notificationsResolved?: Prisma.NotificationUncheckedCreateNestedManyWithoutResolvedByInput
   notificationRulesUpdated?: Prisma.NotificationRuleUncheckedCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentUncheckedCreateNestedManyWithoutUploadedByInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentUncheckedCreateNestedManyWithoutVerifiedByInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionUncheckedCreateNestedManyWithoutUploadedByInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionUncheckedCreateNestedManyWithoutRejectedByInput
   expensesRecorded?: Prisma.ExpenseUncheckedCreateNestedManyWithoutRecordedByInput
   expensesVoided?: Prisma.ExpenseUncheckedCreateNestedManyWithoutVoidedByInput
   financialEntriesRecorded?: Prisma.FinancialEntryUncheckedCreateNestedManyWithoutRecordedByInput
@@ -6948,6 +7474,9 @@ export type UserUncheckedCreateWithoutClientNoteMentionsInput = {
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutUpdatedByInput
   appSettingsUpdated?: Prisma.AppSettingUncheckedCreateNestedManyWithoutUpdatedByInput
+  chatConversationsAsA?: Prisma.ChatConversationUncheckedCreateNestedManyWithoutUserAInput
+  chatConversationsAsB?: Prisma.ChatConversationUncheckedCreateNestedManyWithoutUserBInput
+  chatMessagesSent?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
 }
 
 export type UserCreateOrConnectWithoutClientNoteMentionsInput = {
@@ -7000,7 +7529,9 @@ export type UserUpdateWithoutClientNoteMentionsInput = {
   notificationsResolved?: Prisma.NotificationUpdateManyWithoutResolvedByNestedInput
   notificationRulesUpdated?: Prisma.NotificationRuleUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentUpdateManyWithoutUploadedByNestedInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentUpdateManyWithoutVerifiedByNestedInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionUpdateManyWithoutUploadedByNestedInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionUpdateManyWithoutRejectedByNestedInput
   expensesRecorded?: Prisma.ExpenseUpdateManyWithoutRecordedByNestedInput
   expensesVoided?: Prisma.ExpenseUpdateManyWithoutVoidedByNestedInput
   financialEntriesRecorded?: Prisma.FinancialEntryUpdateManyWithoutRecordedByNestedInput
@@ -7024,6 +7555,9 @@ export type UserUpdateWithoutClientNoteMentionsInput = {
   credentialsCreated?: Prisma.ApplicationCredentialUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUpdateManyWithoutUpdatedByNestedInput
   appSettingsUpdated?: Prisma.AppSettingUpdateManyWithoutUpdatedByNestedInput
+  chatConversationsAsA?: Prisma.ChatConversationUpdateManyWithoutUserANestedInput
+  chatConversationsAsB?: Prisma.ChatConversationUpdateManyWithoutUserBNestedInput
+  chatMessagesSent?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
 }
 
 export type UserUncheckedUpdateWithoutClientNoteMentionsInput = {
@@ -7060,7 +7594,9 @@ export type UserUncheckedUpdateWithoutClientNoteMentionsInput = {
   notificationsResolved?: Prisma.NotificationUncheckedUpdateManyWithoutResolvedByNestedInput
   notificationRulesUpdated?: Prisma.NotificationRuleUncheckedUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentUncheckedUpdateManyWithoutVerifiedByNestedInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionUncheckedUpdateManyWithoutUploadedByNestedInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionUncheckedUpdateManyWithoutRejectedByNestedInput
   expensesRecorded?: Prisma.ExpenseUncheckedUpdateManyWithoutRecordedByNestedInput
   expensesVoided?: Prisma.ExpenseUncheckedUpdateManyWithoutVoidedByNestedInput
   financialEntriesRecorded?: Prisma.FinancialEntryUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -7084,6 +7620,9 @@ export type UserUncheckedUpdateWithoutClientNoteMentionsInput = {
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutUpdatedByNestedInput
   appSettingsUpdated?: Prisma.AppSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
+  chatConversationsAsA?: Prisma.ChatConversationUncheckedUpdateManyWithoutUserANestedInput
+  chatConversationsAsB?: Prisma.ChatConversationUncheckedUpdateManyWithoutUserBNestedInput
+  chatMessagesSent?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
 }
 
 export type UserCreateWithoutRegistrationsInput = {
@@ -7119,7 +7658,9 @@ export type UserCreateWithoutRegistrationsInput = {
   notificationsResolved?: Prisma.NotificationCreateNestedManyWithoutResolvedByInput
   notificationRulesUpdated?: Prisma.NotificationRuleCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentCreateNestedManyWithoutUploadedByInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentCreateNestedManyWithoutVerifiedByInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionCreateNestedManyWithoutUploadedByInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionCreateNestedManyWithoutRejectedByInput
   expensesRecorded?: Prisma.ExpenseCreateNestedManyWithoutRecordedByInput
   expensesVoided?: Prisma.ExpenseCreateNestedManyWithoutVoidedByInput
   financialEntriesRecorded?: Prisma.FinancialEntryCreateNestedManyWithoutRecordedByInput
@@ -7144,6 +7685,9 @@ export type UserCreateWithoutRegistrationsInput = {
   credentialsCreated?: Prisma.ApplicationCredentialCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialCreateNestedManyWithoutUpdatedByInput
   appSettingsUpdated?: Prisma.AppSettingCreateNestedManyWithoutUpdatedByInput
+  chatConversationsAsA?: Prisma.ChatConversationCreateNestedManyWithoutUserAInput
+  chatConversationsAsB?: Prisma.ChatConversationCreateNestedManyWithoutUserBInput
+  chatMessagesSent?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
 }
 
 export type UserUncheckedCreateWithoutRegistrationsInput = {
@@ -7179,7 +7723,9 @@ export type UserUncheckedCreateWithoutRegistrationsInput = {
   notificationsResolved?: Prisma.NotificationUncheckedCreateNestedManyWithoutResolvedByInput
   notificationRulesUpdated?: Prisma.NotificationRuleUncheckedCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentUncheckedCreateNestedManyWithoutUploadedByInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentUncheckedCreateNestedManyWithoutVerifiedByInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionUncheckedCreateNestedManyWithoutUploadedByInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionUncheckedCreateNestedManyWithoutRejectedByInput
   expensesRecorded?: Prisma.ExpenseUncheckedCreateNestedManyWithoutRecordedByInput
   expensesVoided?: Prisma.ExpenseUncheckedCreateNestedManyWithoutVoidedByInput
   financialEntriesRecorded?: Prisma.FinancialEntryUncheckedCreateNestedManyWithoutRecordedByInput
@@ -7204,6 +7750,9 @@ export type UserUncheckedCreateWithoutRegistrationsInput = {
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutUpdatedByInput
   appSettingsUpdated?: Prisma.AppSettingUncheckedCreateNestedManyWithoutUpdatedByInput
+  chatConversationsAsA?: Prisma.ChatConversationUncheckedCreateNestedManyWithoutUserAInput
+  chatConversationsAsB?: Prisma.ChatConversationUncheckedCreateNestedManyWithoutUserBInput
+  chatMessagesSent?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
 }
 
 export type UserCreateOrConnectWithoutRegistrationsInput = {
@@ -7244,7 +7793,9 @@ export type UserCreateWithoutRegistrationsCancelledInput = {
   notificationsResolved?: Prisma.NotificationCreateNestedManyWithoutResolvedByInput
   notificationRulesUpdated?: Prisma.NotificationRuleCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentCreateNestedManyWithoutUploadedByInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentCreateNestedManyWithoutVerifiedByInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionCreateNestedManyWithoutUploadedByInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionCreateNestedManyWithoutRejectedByInput
   expensesRecorded?: Prisma.ExpenseCreateNestedManyWithoutRecordedByInput
   expensesVoided?: Prisma.ExpenseCreateNestedManyWithoutVoidedByInput
   financialEntriesRecorded?: Prisma.FinancialEntryCreateNestedManyWithoutRecordedByInput
@@ -7269,6 +7820,9 @@ export type UserCreateWithoutRegistrationsCancelledInput = {
   credentialsCreated?: Prisma.ApplicationCredentialCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialCreateNestedManyWithoutUpdatedByInput
   appSettingsUpdated?: Prisma.AppSettingCreateNestedManyWithoutUpdatedByInput
+  chatConversationsAsA?: Prisma.ChatConversationCreateNestedManyWithoutUserAInput
+  chatConversationsAsB?: Prisma.ChatConversationCreateNestedManyWithoutUserBInput
+  chatMessagesSent?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
 }
 
 export type UserUncheckedCreateWithoutRegistrationsCancelledInput = {
@@ -7304,7 +7858,9 @@ export type UserUncheckedCreateWithoutRegistrationsCancelledInput = {
   notificationsResolved?: Prisma.NotificationUncheckedCreateNestedManyWithoutResolvedByInput
   notificationRulesUpdated?: Prisma.NotificationRuleUncheckedCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentUncheckedCreateNestedManyWithoutUploadedByInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentUncheckedCreateNestedManyWithoutVerifiedByInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionUncheckedCreateNestedManyWithoutUploadedByInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionUncheckedCreateNestedManyWithoutRejectedByInput
   expensesRecorded?: Prisma.ExpenseUncheckedCreateNestedManyWithoutRecordedByInput
   expensesVoided?: Prisma.ExpenseUncheckedCreateNestedManyWithoutVoidedByInput
   financialEntriesRecorded?: Prisma.FinancialEntryUncheckedCreateNestedManyWithoutRecordedByInput
@@ -7329,6 +7885,9 @@ export type UserUncheckedCreateWithoutRegistrationsCancelledInput = {
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutUpdatedByInput
   appSettingsUpdated?: Prisma.AppSettingUncheckedCreateNestedManyWithoutUpdatedByInput
+  chatConversationsAsA?: Prisma.ChatConversationUncheckedCreateNestedManyWithoutUserAInput
+  chatConversationsAsB?: Prisma.ChatConversationUncheckedCreateNestedManyWithoutUserBInput
+  chatMessagesSent?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
 }
 
 export type UserCreateOrConnectWithoutRegistrationsCancelledInput = {
@@ -7380,7 +7939,9 @@ export type UserUpdateWithoutRegistrationsInput = {
   notificationsResolved?: Prisma.NotificationUpdateManyWithoutResolvedByNestedInput
   notificationRulesUpdated?: Prisma.NotificationRuleUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentUpdateManyWithoutUploadedByNestedInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentUpdateManyWithoutVerifiedByNestedInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionUpdateManyWithoutUploadedByNestedInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionUpdateManyWithoutRejectedByNestedInput
   expensesRecorded?: Prisma.ExpenseUpdateManyWithoutRecordedByNestedInput
   expensesVoided?: Prisma.ExpenseUpdateManyWithoutVoidedByNestedInput
   financialEntriesRecorded?: Prisma.FinancialEntryUpdateManyWithoutRecordedByNestedInput
@@ -7405,6 +7966,9 @@ export type UserUpdateWithoutRegistrationsInput = {
   credentialsCreated?: Prisma.ApplicationCredentialUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUpdateManyWithoutUpdatedByNestedInput
   appSettingsUpdated?: Prisma.AppSettingUpdateManyWithoutUpdatedByNestedInput
+  chatConversationsAsA?: Prisma.ChatConversationUpdateManyWithoutUserANestedInput
+  chatConversationsAsB?: Prisma.ChatConversationUpdateManyWithoutUserBNestedInput
+  chatMessagesSent?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRegistrationsInput = {
@@ -7440,7 +8004,9 @@ export type UserUncheckedUpdateWithoutRegistrationsInput = {
   notificationsResolved?: Prisma.NotificationUncheckedUpdateManyWithoutResolvedByNestedInput
   notificationRulesUpdated?: Prisma.NotificationRuleUncheckedUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentUncheckedUpdateManyWithoutVerifiedByNestedInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionUncheckedUpdateManyWithoutUploadedByNestedInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionUncheckedUpdateManyWithoutRejectedByNestedInput
   expensesRecorded?: Prisma.ExpenseUncheckedUpdateManyWithoutRecordedByNestedInput
   expensesVoided?: Prisma.ExpenseUncheckedUpdateManyWithoutVoidedByNestedInput
   financialEntriesRecorded?: Prisma.FinancialEntryUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -7465,6 +8031,9 @@ export type UserUncheckedUpdateWithoutRegistrationsInput = {
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutUpdatedByNestedInput
   appSettingsUpdated?: Prisma.AppSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
+  chatConversationsAsA?: Prisma.ChatConversationUncheckedUpdateManyWithoutUserANestedInput
+  chatConversationsAsB?: Prisma.ChatConversationUncheckedUpdateManyWithoutUserBNestedInput
+  chatMessagesSent?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
 }
 
 export type UserUpsertWithoutRegistrationsCancelledInput = {
@@ -7511,7 +8080,9 @@ export type UserUpdateWithoutRegistrationsCancelledInput = {
   notificationsResolved?: Prisma.NotificationUpdateManyWithoutResolvedByNestedInput
   notificationRulesUpdated?: Prisma.NotificationRuleUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentUpdateManyWithoutUploadedByNestedInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentUpdateManyWithoutVerifiedByNestedInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionUpdateManyWithoutUploadedByNestedInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionUpdateManyWithoutRejectedByNestedInput
   expensesRecorded?: Prisma.ExpenseUpdateManyWithoutRecordedByNestedInput
   expensesVoided?: Prisma.ExpenseUpdateManyWithoutVoidedByNestedInput
   financialEntriesRecorded?: Prisma.FinancialEntryUpdateManyWithoutRecordedByNestedInput
@@ -7536,6 +8107,9 @@ export type UserUpdateWithoutRegistrationsCancelledInput = {
   credentialsCreated?: Prisma.ApplicationCredentialUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUpdateManyWithoutUpdatedByNestedInput
   appSettingsUpdated?: Prisma.AppSettingUpdateManyWithoutUpdatedByNestedInput
+  chatConversationsAsA?: Prisma.ChatConversationUpdateManyWithoutUserANestedInput
+  chatConversationsAsB?: Prisma.ChatConversationUpdateManyWithoutUserBNestedInput
+  chatMessagesSent?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRegistrationsCancelledInput = {
@@ -7571,7 +8145,9 @@ export type UserUncheckedUpdateWithoutRegistrationsCancelledInput = {
   notificationsResolved?: Prisma.NotificationUncheckedUpdateManyWithoutResolvedByNestedInput
   notificationRulesUpdated?: Prisma.NotificationRuleUncheckedUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentUncheckedUpdateManyWithoutVerifiedByNestedInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionUncheckedUpdateManyWithoutUploadedByNestedInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionUncheckedUpdateManyWithoutRejectedByNestedInput
   expensesRecorded?: Prisma.ExpenseUncheckedUpdateManyWithoutRecordedByNestedInput
   expensesVoided?: Prisma.ExpenseUncheckedUpdateManyWithoutVoidedByNestedInput
   financialEntriesRecorded?: Prisma.FinancialEntryUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -7596,6 +8172,9 @@ export type UserUncheckedUpdateWithoutRegistrationsCancelledInput = {
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutUpdatedByNestedInput
   appSettingsUpdated?: Prisma.AppSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
+  chatConversationsAsA?: Prisma.ChatConversationUncheckedUpdateManyWithoutUserANestedInput
+  chatConversationsAsB?: Prisma.ChatConversationUncheckedUpdateManyWithoutUserBNestedInput
+  chatMessagesSent?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
 }
 
 export type UserCreateWithoutTasksAssignedInput = {
@@ -7631,7 +8210,9 @@ export type UserCreateWithoutTasksAssignedInput = {
   notificationsResolved?: Prisma.NotificationCreateNestedManyWithoutResolvedByInput
   notificationRulesUpdated?: Prisma.NotificationRuleCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentCreateNestedManyWithoutUploadedByInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentCreateNestedManyWithoutVerifiedByInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionCreateNestedManyWithoutUploadedByInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionCreateNestedManyWithoutRejectedByInput
   expensesRecorded?: Prisma.ExpenseCreateNestedManyWithoutRecordedByInput
   expensesVoided?: Prisma.ExpenseCreateNestedManyWithoutVoidedByInput
   financialEntriesRecorded?: Prisma.FinancialEntryCreateNestedManyWithoutRecordedByInput
@@ -7656,6 +8237,9 @@ export type UserCreateWithoutTasksAssignedInput = {
   credentialsCreated?: Prisma.ApplicationCredentialCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialCreateNestedManyWithoutUpdatedByInput
   appSettingsUpdated?: Prisma.AppSettingCreateNestedManyWithoutUpdatedByInput
+  chatConversationsAsA?: Prisma.ChatConversationCreateNestedManyWithoutUserAInput
+  chatConversationsAsB?: Prisma.ChatConversationCreateNestedManyWithoutUserBInput
+  chatMessagesSent?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
 }
 
 export type UserUncheckedCreateWithoutTasksAssignedInput = {
@@ -7691,7 +8275,9 @@ export type UserUncheckedCreateWithoutTasksAssignedInput = {
   notificationsResolved?: Prisma.NotificationUncheckedCreateNestedManyWithoutResolvedByInput
   notificationRulesUpdated?: Prisma.NotificationRuleUncheckedCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentUncheckedCreateNestedManyWithoutUploadedByInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentUncheckedCreateNestedManyWithoutVerifiedByInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionUncheckedCreateNestedManyWithoutUploadedByInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionUncheckedCreateNestedManyWithoutRejectedByInput
   expensesRecorded?: Prisma.ExpenseUncheckedCreateNestedManyWithoutRecordedByInput
   expensesVoided?: Prisma.ExpenseUncheckedCreateNestedManyWithoutVoidedByInput
   financialEntriesRecorded?: Prisma.FinancialEntryUncheckedCreateNestedManyWithoutRecordedByInput
@@ -7716,6 +8302,9 @@ export type UserUncheckedCreateWithoutTasksAssignedInput = {
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutUpdatedByInput
   appSettingsUpdated?: Prisma.AppSettingUncheckedCreateNestedManyWithoutUpdatedByInput
+  chatConversationsAsA?: Prisma.ChatConversationUncheckedCreateNestedManyWithoutUserAInput
+  chatConversationsAsB?: Prisma.ChatConversationUncheckedCreateNestedManyWithoutUserBInput
+  chatMessagesSent?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
 }
 
 export type UserCreateOrConnectWithoutTasksAssignedInput = {
@@ -7756,7 +8345,9 @@ export type UserCreateWithoutTasksCreatedInput = {
   notificationsResolved?: Prisma.NotificationCreateNestedManyWithoutResolvedByInput
   notificationRulesUpdated?: Prisma.NotificationRuleCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentCreateNestedManyWithoutUploadedByInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentCreateNestedManyWithoutVerifiedByInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionCreateNestedManyWithoutUploadedByInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionCreateNestedManyWithoutRejectedByInput
   expensesRecorded?: Prisma.ExpenseCreateNestedManyWithoutRecordedByInput
   expensesVoided?: Prisma.ExpenseCreateNestedManyWithoutVoidedByInput
   financialEntriesRecorded?: Prisma.FinancialEntryCreateNestedManyWithoutRecordedByInput
@@ -7781,6 +8372,9 @@ export type UserCreateWithoutTasksCreatedInput = {
   credentialsCreated?: Prisma.ApplicationCredentialCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialCreateNestedManyWithoutUpdatedByInput
   appSettingsUpdated?: Prisma.AppSettingCreateNestedManyWithoutUpdatedByInput
+  chatConversationsAsA?: Prisma.ChatConversationCreateNestedManyWithoutUserAInput
+  chatConversationsAsB?: Prisma.ChatConversationCreateNestedManyWithoutUserBInput
+  chatMessagesSent?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
 }
 
 export type UserUncheckedCreateWithoutTasksCreatedInput = {
@@ -7816,7 +8410,9 @@ export type UserUncheckedCreateWithoutTasksCreatedInput = {
   notificationsResolved?: Prisma.NotificationUncheckedCreateNestedManyWithoutResolvedByInput
   notificationRulesUpdated?: Prisma.NotificationRuleUncheckedCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentUncheckedCreateNestedManyWithoutUploadedByInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentUncheckedCreateNestedManyWithoutVerifiedByInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionUncheckedCreateNestedManyWithoutUploadedByInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionUncheckedCreateNestedManyWithoutRejectedByInput
   expensesRecorded?: Prisma.ExpenseUncheckedCreateNestedManyWithoutRecordedByInput
   expensesVoided?: Prisma.ExpenseUncheckedCreateNestedManyWithoutVoidedByInput
   financialEntriesRecorded?: Prisma.FinancialEntryUncheckedCreateNestedManyWithoutRecordedByInput
@@ -7841,6 +8437,9 @@ export type UserUncheckedCreateWithoutTasksCreatedInput = {
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutUpdatedByInput
   appSettingsUpdated?: Prisma.AppSettingUncheckedCreateNestedManyWithoutUpdatedByInput
+  chatConversationsAsA?: Prisma.ChatConversationUncheckedCreateNestedManyWithoutUserAInput
+  chatConversationsAsB?: Prisma.ChatConversationUncheckedCreateNestedManyWithoutUserBInput
+  chatMessagesSent?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
 }
 
 export type UserCreateOrConnectWithoutTasksCreatedInput = {
@@ -7892,7 +8491,9 @@ export type UserUpdateWithoutTasksAssignedInput = {
   notificationsResolved?: Prisma.NotificationUpdateManyWithoutResolvedByNestedInput
   notificationRulesUpdated?: Prisma.NotificationRuleUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentUpdateManyWithoutUploadedByNestedInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentUpdateManyWithoutVerifiedByNestedInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionUpdateManyWithoutUploadedByNestedInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionUpdateManyWithoutRejectedByNestedInput
   expensesRecorded?: Prisma.ExpenseUpdateManyWithoutRecordedByNestedInput
   expensesVoided?: Prisma.ExpenseUpdateManyWithoutVoidedByNestedInput
   financialEntriesRecorded?: Prisma.FinancialEntryUpdateManyWithoutRecordedByNestedInput
@@ -7917,6 +8518,9 @@ export type UserUpdateWithoutTasksAssignedInput = {
   credentialsCreated?: Prisma.ApplicationCredentialUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUpdateManyWithoutUpdatedByNestedInput
   appSettingsUpdated?: Prisma.AppSettingUpdateManyWithoutUpdatedByNestedInput
+  chatConversationsAsA?: Prisma.ChatConversationUpdateManyWithoutUserANestedInput
+  chatConversationsAsB?: Prisma.ChatConversationUpdateManyWithoutUserBNestedInput
+  chatMessagesSent?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
 }
 
 export type UserUncheckedUpdateWithoutTasksAssignedInput = {
@@ -7952,7 +8556,9 @@ export type UserUncheckedUpdateWithoutTasksAssignedInput = {
   notificationsResolved?: Prisma.NotificationUncheckedUpdateManyWithoutResolvedByNestedInput
   notificationRulesUpdated?: Prisma.NotificationRuleUncheckedUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentUncheckedUpdateManyWithoutVerifiedByNestedInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionUncheckedUpdateManyWithoutUploadedByNestedInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionUncheckedUpdateManyWithoutRejectedByNestedInput
   expensesRecorded?: Prisma.ExpenseUncheckedUpdateManyWithoutRecordedByNestedInput
   expensesVoided?: Prisma.ExpenseUncheckedUpdateManyWithoutVoidedByNestedInput
   financialEntriesRecorded?: Prisma.FinancialEntryUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -7977,6 +8583,9 @@ export type UserUncheckedUpdateWithoutTasksAssignedInput = {
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutUpdatedByNestedInput
   appSettingsUpdated?: Prisma.AppSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
+  chatConversationsAsA?: Prisma.ChatConversationUncheckedUpdateManyWithoutUserANestedInput
+  chatConversationsAsB?: Prisma.ChatConversationUncheckedUpdateManyWithoutUserBNestedInput
+  chatMessagesSent?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
 }
 
 export type UserUpsertWithoutTasksCreatedInput = {
@@ -8023,7 +8632,9 @@ export type UserUpdateWithoutTasksCreatedInput = {
   notificationsResolved?: Prisma.NotificationUpdateManyWithoutResolvedByNestedInput
   notificationRulesUpdated?: Prisma.NotificationRuleUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentUpdateManyWithoutUploadedByNestedInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentUpdateManyWithoutVerifiedByNestedInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionUpdateManyWithoutUploadedByNestedInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionUpdateManyWithoutRejectedByNestedInput
   expensesRecorded?: Prisma.ExpenseUpdateManyWithoutRecordedByNestedInput
   expensesVoided?: Prisma.ExpenseUpdateManyWithoutVoidedByNestedInput
   financialEntriesRecorded?: Prisma.FinancialEntryUpdateManyWithoutRecordedByNestedInput
@@ -8048,6 +8659,9 @@ export type UserUpdateWithoutTasksCreatedInput = {
   credentialsCreated?: Prisma.ApplicationCredentialUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUpdateManyWithoutUpdatedByNestedInput
   appSettingsUpdated?: Prisma.AppSettingUpdateManyWithoutUpdatedByNestedInput
+  chatConversationsAsA?: Prisma.ChatConversationUpdateManyWithoutUserANestedInput
+  chatConversationsAsB?: Prisma.ChatConversationUpdateManyWithoutUserBNestedInput
+  chatMessagesSent?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
 }
 
 export type UserUncheckedUpdateWithoutTasksCreatedInput = {
@@ -8083,7 +8697,9 @@ export type UserUncheckedUpdateWithoutTasksCreatedInput = {
   notificationsResolved?: Prisma.NotificationUncheckedUpdateManyWithoutResolvedByNestedInput
   notificationRulesUpdated?: Prisma.NotificationRuleUncheckedUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentUncheckedUpdateManyWithoutVerifiedByNestedInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionUncheckedUpdateManyWithoutUploadedByNestedInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionUncheckedUpdateManyWithoutRejectedByNestedInput
   expensesRecorded?: Prisma.ExpenseUncheckedUpdateManyWithoutRecordedByNestedInput
   expensesVoided?: Prisma.ExpenseUncheckedUpdateManyWithoutVoidedByNestedInput
   financialEntriesRecorded?: Prisma.FinancialEntryUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -8108,6 +8724,9 @@ export type UserUncheckedUpdateWithoutTasksCreatedInput = {
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutUpdatedByNestedInput
   appSettingsUpdated?: Prisma.AppSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
+  chatConversationsAsA?: Prisma.ChatConversationUncheckedUpdateManyWithoutUserANestedInput
+  chatConversationsAsB?: Prisma.ChatConversationUncheckedUpdateManyWithoutUserBNestedInput
+  chatMessagesSent?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
 }
 
 export type UserCreateWithoutAppSettingsUpdatedInput = {
@@ -8144,7 +8763,9 @@ export type UserCreateWithoutAppSettingsUpdatedInput = {
   notificationsResolved?: Prisma.NotificationCreateNestedManyWithoutResolvedByInput
   notificationRulesUpdated?: Prisma.NotificationRuleCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentCreateNestedManyWithoutUploadedByInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentCreateNestedManyWithoutVerifiedByInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionCreateNestedManyWithoutUploadedByInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionCreateNestedManyWithoutRejectedByInput
   expensesRecorded?: Prisma.ExpenseCreateNestedManyWithoutRecordedByInput
   expensesVoided?: Prisma.ExpenseCreateNestedManyWithoutVoidedByInput
   financialEntriesRecorded?: Prisma.FinancialEntryCreateNestedManyWithoutRecordedByInput
@@ -8168,6 +8789,9 @@ export type UserCreateWithoutAppSettingsUpdatedInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionCreateNestedManyWithoutUserInput
   credentialsCreated?: Prisma.ApplicationCredentialCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialCreateNestedManyWithoutUpdatedByInput
+  chatConversationsAsA?: Prisma.ChatConversationCreateNestedManyWithoutUserAInput
+  chatConversationsAsB?: Prisma.ChatConversationCreateNestedManyWithoutUserBInput
+  chatMessagesSent?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
 }
 
 export type UserUncheckedCreateWithoutAppSettingsUpdatedInput = {
@@ -8204,7 +8828,9 @@ export type UserUncheckedCreateWithoutAppSettingsUpdatedInput = {
   notificationsResolved?: Prisma.NotificationUncheckedCreateNestedManyWithoutResolvedByInput
   notificationRulesUpdated?: Prisma.NotificationRuleUncheckedCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentUncheckedCreateNestedManyWithoutUploadedByInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentUncheckedCreateNestedManyWithoutVerifiedByInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionUncheckedCreateNestedManyWithoutUploadedByInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionUncheckedCreateNestedManyWithoutRejectedByInput
   expensesRecorded?: Prisma.ExpenseUncheckedCreateNestedManyWithoutRecordedByInput
   expensesVoided?: Prisma.ExpenseUncheckedCreateNestedManyWithoutVoidedByInput
   financialEntriesRecorded?: Prisma.FinancialEntryUncheckedCreateNestedManyWithoutRecordedByInput
@@ -8228,6 +8854,9 @@ export type UserUncheckedCreateWithoutAppSettingsUpdatedInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionUncheckedCreateNestedManyWithoutUserInput
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutUpdatedByInput
+  chatConversationsAsA?: Prisma.ChatConversationUncheckedCreateNestedManyWithoutUserAInput
+  chatConversationsAsB?: Prisma.ChatConversationUncheckedCreateNestedManyWithoutUserBInput
+  chatMessagesSent?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
 }
 
 export type UserCreateOrConnectWithoutAppSettingsUpdatedInput = {
@@ -8280,7 +8909,9 @@ export type UserUpdateWithoutAppSettingsUpdatedInput = {
   notificationsResolved?: Prisma.NotificationUpdateManyWithoutResolvedByNestedInput
   notificationRulesUpdated?: Prisma.NotificationRuleUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentUpdateManyWithoutUploadedByNestedInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentUpdateManyWithoutVerifiedByNestedInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionUpdateManyWithoutUploadedByNestedInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionUpdateManyWithoutRejectedByNestedInput
   expensesRecorded?: Prisma.ExpenseUpdateManyWithoutRecordedByNestedInput
   expensesVoided?: Prisma.ExpenseUpdateManyWithoutVoidedByNestedInput
   financialEntriesRecorded?: Prisma.FinancialEntryUpdateManyWithoutRecordedByNestedInput
@@ -8304,6 +8935,9 @@ export type UserUpdateWithoutAppSettingsUpdatedInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionUpdateManyWithoutUserNestedInput
   credentialsCreated?: Prisma.ApplicationCredentialUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUpdateManyWithoutUpdatedByNestedInput
+  chatConversationsAsA?: Prisma.ChatConversationUpdateManyWithoutUserANestedInput
+  chatConversationsAsB?: Prisma.ChatConversationUpdateManyWithoutUserBNestedInput
+  chatMessagesSent?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAppSettingsUpdatedInput = {
@@ -8340,7 +8974,9 @@ export type UserUncheckedUpdateWithoutAppSettingsUpdatedInput = {
   notificationsResolved?: Prisma.NotificationUncheckedUpdateManyWithoutResolvedByNestedInput
   notificationRulesUpdated?: Prisma.NotificationRuleUncheckedUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentUncheckedUpdateManyWithoutVerifiedByNestedInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionUncheckedUpdateManyWithoutUploadedByNestedInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionUncheckedUpdateManyWithoutRejectedByNestedInput
   expensesRecorded?: Prisma.ExpenseUncheckedUpdateManyWithoutRecordedByNestedInput
   expensesVoided?: Prisma.ExpenseUncheckedUpdateManyWithoutVoidedByNestedInput
   financialEntriesRecorded?: Prisma.FinancialEntryUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -8364,6 +9000,9 @@ export type UserUncheckedUpdateWithoutAppSettingsUpdatedInput = {
   clientNoteMentions?: Prisma.ClientNoteMentionUncheckedUpdateManyWithoutUserNestedInput
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutUpdatedByNestedInput
+  chatConversationsAsA?: Prisma.ChatConversationUncheckedUpdateManyWithoutUserANestedInput
+  chatConversationsAsB?: Prisma.ChatConversationUncheckedUpdateManyWithoutUserBNestedInput
+  chatMessagesSent?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
 }
 
 export type UserCreateWithoutNotificationsInput = {
@@ -8399,7 +9038,9 @@ export type UserCreateWithoutNotificationsInput = {
   notificationsResolved?: Prisma.NotificationCreateNestedManyWithoutResolvedByInput
   notificationRulesUpdated?: Prisma.NotificationRuleCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentCreateNestedManyWithoutUploadedByInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentCreateNestedManyWithoutVerifiedByInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionCreateNestedManyWithoutUploadedByInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionCreateNestedManyWithoutRejectedByInput
   expensesRecorded?: Prisma.ExpenseCreateNestedManyWithoutRecordedByInput
   expensesVoided?: Prisma.ExpenseCreateNestedManyWithoutVoidedByInput
   financialEntriesRecorded?: Prisma.FinancialEntryCreateNestedManyWithoutRecordedByInput
@@ -8424,6 +9065,9 @@ export type UserCreateWithoutNotificationsInput = {
   credentialsCreated?: Prisma.ApplicationCredentialCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialCreateNestedManyWithoutUpdatedByInput
   appSettingsUpdated?: Prisma.AppSettingCreateNestedManyWithoutUpdatedByInput
+  chatConversationsAsA?: Prisma.ChatConversationCreateNestedManyWithoutUserAInput
+  chatConversationsAsB?: Prisma.ChatConversationCreateNestedManyWithoutUserBInput
+  chatMessagesSent?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
 }
 
 export type UserUncheckedCreateWithoutNotificationsInput = {
@@ -8459,7 +9103,9 @@ export type UserUncheckedCreateWithoutNotificationsInput = {
   notificationsResolved?: Prisma.NotificationUncheckedCreateNestedManyWithoutResolvedByInput
   notificationRulesUpdated?: Prisma.NotificationRuleUncheckedCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentUncheckedCreateNestedManyWithoutUploadedByInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentUncheckedCreateNestedManyWithoutVerifiedByInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionUncheckedCreateNestedManyWithoutUploadedByInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionUncheckedCreateNestedManyWithoutRejectedByInput
   expensesRecorded?: Prisma.ExpenseUncheckedCreateNestedManyWithoutRecordedByInput
   expensesVoided?: Prisma.ExpenseUncheckedCreateNestedManyWithoutVoidedByInput
   financialEntriesRecorded?: Prisma.FinancialEntryUncheckedCreateNestedManyWithoutRecordedByInput
@@ -8484,6 +9130,9 @@ export type UserUncheckedCreateWithoutNotificationsInput = {
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutUpdatedByInput
   appSettingsUpdated?: Prisma.AppSettingUncheckedCreateNestedManyWithoutUpdatedByInput
+  chatConversationsAsA?: Prisma.ChatConversationUncheckedCreateNestedManyWithoutUserAInput
+  chatConversationsAsB?: Prisma.ChatConversationUncheckedCreateNestedManyWithoutUserBInput
+  chatMessagesSent?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
 }
 
 export type UserCreateOrConnectWithoutNotificationsInput = {
@@ -8524,7 +9173,9 @@ export type UserCreateWithoutNotificationsResolvedInput = {
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   notificationRulesUpdated?: Prisma.NotificationRuleCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentCreateNestedManyWithoutUploadedByInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentCreateNestedManyWithoutVerifiedByInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionCreateNestedManyWithoutUploadedByInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionCreateNestedManyWithoutRejectedByInput
   expensesRecorded?: Prisma.ExpenseCreateNestedManyWithoutRecordedByInput
   expensesVoided?: Prisma.ExpenseCreateNestedManyWithoutVoidedByInput
   financialEntriesRecorded?: Prisma.FinancialEntryCreateNestedManyWithoutRecordedByInput
@@ -8549,6 +9200,9 @@ export type UserCreateWithoutNotificationsResolvedInput = {
   credentialsCreated?: Prisma.ApplicationCredentialCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialCreateNestedManyWithoutUpdatedByInput
   appSettingsUpdated?: Prisma.AppSettingCreateNestedManyWithoutUpdatedByInput
+  chatConversationsAsA?: Prisma.ChatConversationCreateNestedManyWithoutUserAInput
+  chatConversationsAsB?: Prisma.ChatConversationCreateNestedManyWithoutUserBInput
+  chatMessagesSent?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
 }
 
 export type UserUncheckedCreateWithoutNotificationsResolvedInput = {
@@ -8584,7 +9238,9 @@ export type UserUncheckedCreateWithoutNotificationsResolvedInput = {
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   notificationRulesUpdated?: Prisma.NotificationRuleUncheckedCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentUncheckedCreateNestedManyWithoutUploadedByInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentUncheckedCreateNestedManyWithoutVerifiedByInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionUncheckedCreateNestedManyWithoutUploadedByInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionUncheckedCreateNestedManyWithoutRejectedByInput
   expensesRecorded?: Prisma.ExpenseUncheckedCreateNestedManyWithoutRecordedByInput
   expensesVoided?: Prisma.ExpenseUncheckedCreateNestedManyWithoutVoidedByInput
   financialEntriesRecorded?: Prisma.FinancialEntryUncheckedCreateNestedManyWithoutRecordedByInput
@@ -8609,6 +9265,9 @@ export type UserUncheckedCreateWithoutNotificationsResolvedInput = {
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutUpdatedByInput
   appSettingsUpdated?: Prisma.AppSettingUncheckedCreateNestedManyWithoutUpdatedByInput
+  chatConversationsAsA?: Prisma.ChatConversationUncheckedCreateNestedManyWithoutUserAInput
+  chatConversationsAsB?: Prisma.ChatConversationUncheckedCreateNestedManyWithoutUserBInput
+  chatMessagesSent?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
 }
 
 export type UserCreateOrConnectWithoutNotificationsResolvedInput = {
@@ -8660,7 +9319,9 @@ export type UserUpdateWithoutNotificationsInput = {
   notificationsResolved?: Prisma.NotificationUpdateManyWithoutResolvedByNestedInput
   notificationRulesUpdated?: Prisma.NotificationRuleUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentUpdateManyWithoutUploadedByNestedInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentUpdateManyWithoutVerifiedByNestedInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionUpdateManyWithoutUploadedByNestedInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionUpdateManyWithoutRejectedByNestedInput
   expensesRecorded?: Prisma.ExpenseUpdateManyWithoutRecordedByNestedInput
   expensesVoided?: Prisma.ExpenseUpdateManyWithoutVoidedByNestedInput
   financialEntriesRecorded?: Prisma.FinancialEntryUpdateManyWithoutRecordedByNestedInput
@@ -8685,6 +9346,9 @@ export type UserUpdateWithoutNotificationsInput = {
   credentialsCreated?: Prisma.ApplicationCredentialUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUpdateManyWithoutUpdatedByNestedInput
   appSettingsUpdated?: Prisma.AppSettingUpdateManyWithoutUpdatedByNestedInput
+  chatConversationsAsA?: Prisma.ChatConversationUpdateManyWithoutUserANestedInput
+  chatConversationsAsB?: Prisma.ChatConversationUpdateManyWithoutUserBNestedInput
+  chatMessagesSent?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
 }
 
 export type UserUncheckedUpdateWithoutNotificationsInput = {
@@ -8720,7 +9384,9 @@ export type UserUncheckedUpdateWithoutNotificationsInput = {
   notificationsResolved?: Prisma.NotificationUncheckedUpdateManyWithoutResolvedByNestedInput
   notificationRulesUpdated?: Prisma.NotificationRuleUncheckedUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentUncheckedUpdateManyWithoutVerifiedByNestedInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionUncheckedUpdateManyWithoutUploadedByNestedInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionUncheckedUpdateManyWithoutRejectedByNestedInput
   expensesRecorded?: Prisma.ExpenseUncheckedUpdateManyWithoutRecordedByNestedInput
   expensesVoided?: Prisma.ExpenseUncheckedUpdateManyWithoutVoidedByNestedInput
   financialEntriesRecorded?: Prisma.FinancialEntryUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -8745,6 +9411,9 @@ export type UserUncheckedUpdateWithoutNotificationsInput = {
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutUpdatedByNestedInput
   appSettingsUpdated?: Prisma.AppSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
+  chatConversationsAsA?: Prisma.ChatConversationUncheckedUpdateManyWithoutUserANestedInput
+  chatConversationsAsB?: Prisma.ChatConversationUncheckedUpdateManyWithoutUserBNestedInput
+  chatMessagesSent?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
 }
 
 export type UserUpsertWithoutNotificationsResolvedInput = {
@@ -8791,7 +9460,9 @@ export type UserUpdateWithoutNotificationsResolvedInput = {
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   notificationRulesUpdated?: Prisma.NotificationRuleUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentUpdateManyWithoutUploadedByNestedInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentUpdateManyWithoutVerifiedByNestedInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionUpdateManyWithoutUploadedByNestedInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionUpdateManyWithoutRejectedByNestedInput
   expensesRecorded?: Prisma.ExpenseUpdateManyWithoutRecordedByNestedInput
   expensesVoided?: Prisma.ExpenseUpdateManyWithoutVoidedByNestedInput
   financialEntriesRecorded?: Prisma.FinancialEntryUpdateManyWithoutRecordedByNestedInput
@@ -8816,6 +9487,9 @@ export type UserUpdateWithoutNotificationsResolvedInput = {
   credentialsCreated?: Prisma.ApplicationCredentialUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUpdateManyWithoutUpdatedByNestedInput
   appSettingsUpdated?: Prisma.AppSettingUpdateManyWithoutUpdatedByNestedInput
+  chatConversationsAsA?: Prisma.ChatConversationUpdateManyWithoutUserANestedInput
+  chatConversationsAsB?: Prisma.ChatConversationUpdateManyWithoutUserBNestedInput
+  chatMessagesSent?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
 }
 
 export type UserUncheckedUpdateWithoutNotificationsResolvedInput = {
@@ -8851,7 +9525,9 @@ export type UserUncheckedUpdateWithoutNotificationsResolvedInput = {
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   notificationRulesUpdated?: Prisma.NotificationRuleUncheckedUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentUncheckedUpdateManyWithoutVerifiedByNestedInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionUncheckedUpdateManyWithoutUploadedByNestedInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionUncheckedUpdateManyWithoutRejectedByNestedInput
   expensesRecorded?: Prisma.ExpenseUncheckedUpdateManyWithoutRecordedByNestedInput
   expensesVoided?: Prisma.ExpenseUncheckedUpdateManyWithoutVoidedByNestedInput
   financialEntriesRecorded?: Prisma.FinancialEntryUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -8876,6 +9552,9 @@ export type UserUncheckedUpdateWithoutNotificationsResolvedInput = {
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutUpdatedByNestedInput
   appSettingsUpdated?: Prisma.AppSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
+  chatConversationsAsA?: Prisma.ChatConversationUncheckedUpdateManyWithoutUserANestedInput
+  chatConversationsAsB?: Prisma.ChatConversationUncheckedUpdateManyWithoutUserBNestedInput
+  chatMessagesSent?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
 }
 
 export type UserCreateWithoutNotificationRulesUpdatedInput = {
@@ -8911,7 +9590,9 @@ export type UserCreateWithoutNotificationRulesUpdatedInput = {
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   notificationsResolved?: Prisma.NotificationCreateNestedManyWithoutResolvedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentCreateNestedManyWithoutUploadedByInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentCreateNestedManyWithoutVerifiedByInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionCreateNestedManyWithoutUploadedByInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionCreateNestedManyWithoutRejectedByInput
   expensesRecorded?: Prisma.ExpenseCreateNestedManyWithoutRecordedByInput
   expensesVoided?: Prisma.ExpenseCreateNestedManyWithoutVoidedByInput
   financialEntriesRecorded?: Prisma.FinancialEntryCreateNestedManyWithoutRecordedByInput
@@ -8936,6 +9617,9 @@ export type UserCreateWithoutNotificationRulesUpdatedInput = {
   credentialsCreated?: Prisma.ApplicationCredentialCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialCreateNestedManyWithoutUpdatedByInput
   appSettingsUpdated?: Prisma.AppSettingCreateNestedManyWithoutUpdatedByInput
+  chatConversationsAsA?: Prisma.ChatConversationCreateNestedManyWithoutUserAInput
+  chatConversationsAsB?: Prisma.ChatConversationCreateNestedManyWithoutUserBInput
+  chatMessagesSent?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
 }
 
 export type UserUncheckedCreateWithoutNotificationRulesUpdatedInput = {
@@ -8971,7 +9655,9 @@ export type UserUncheckedCreateWithoutNotificationRulesUpdatedInput = {
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   notificationsResolved?: Prisma.NotificationUncheckedCreateNestedManyWithoutResolvedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentUncheckedCreateNestedManyWithoutUploadedByInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentUncheckedCreateNestedManyWithoutVerifiedByInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionUncheckedCreateNestedManyWithoutUploadedByInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionUncheckedCreateNestedManyWithoutRejectedByInput
   expensesRecorded?: Prisma.ExpenseUncheckedCreateNestedManyWithoutRecordedByInput
   expensesVoided?: Prisma.ExpenseUncheckedCreateNestedManyWithoutVoidedByInput
   financialEntriesRecorded?: Prisma.FinancialEntryUncheckedCreateNestedManyWithoutRecordedByInput
@@ -8996,6 +9682,9 @@ export type UserUncheckedCreateWithoutNotificationRulesUpdatedInput = {
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutUpdatedByInput
   appSettingsUpdated?: Prisma.AppSettingUncheckedCreateNestedManyWithoutUpdatedByInput
+  chatConversationsAsA?: Prisma.ChatConversationUncheckedCreateNestedManyWithoutUserAInput
+  chatConversationsAsB?: Prisma.ChatConversationUncheckedCreateNestedManyWithoutUserBInput
+  chatMessagesSent?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
 }
 
 export type UserCreateOrConnectWithoutNotificationRulesUpdatedInput = {
@@ -9047,7 +9736,9 @@ export type UserUpdateWithoutNotificationRulesUpdatedInput = {
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   notificationsResolved?: Prisma.NotificationUpdateManyWithoutResolvedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentUpdateManyWithoutUploadedByNestedInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentUpdateManyWithoutVerifiedByNestedInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionUpdateManyWithoutUploadedByNestedInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionUpdateManyWithoutRejectedByNestedInput
   expensesRecorded?: Prisma.ExpenseUpdateManyWithoutRecordedByNestedInput
   expensesVoided?: Prisma.ExpenseUpdateManyWithoutVoidedByNestedInput
   financialEntriesRecorded?: Prisma.FinancialEntryUpdateManyWithoutRecordedByNestedInput
@@ -9072,6 +9763,9 @@ export type UserUpdateWithoutNotificationRulesUpdatedInput = {
   credentialsCreated?: Prisma.ApplicationCredentialUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUpdateManyWithoutUpdatedByNestedInput
   appSettingsUpdated?: Prisma.AppSettingUpdateManyWithoutUpdatedByNestedInput
+  chatConversationsAsA?: Prisma.ChatConversationUpdateManyWithoutUserANestedInput
+  chatConversationsAsB?: Prisma.ChatConversationUpdateManyWithoutUserBNestedInput
+  chatMessagesSent?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
 }
 
 export type UserUncheckedUpdateWithoutNotificationRulesUpdatedInput = {
@@ -9107,7 +9801,9 @@ export type UserUncheckedUpdateWithoutNotificationRulesUpdatedInput = {
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   notificationsResolved?: Prisma.NotificationUncheckedUpdateManyWithoutResolvedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentUncheckedUpdateManyWithoutVerifiedByNestedInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionUncheckedUpdateManyWithoutUploadedByNestedInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionUncheckedUpdateManyWithoutRejectedByNestedInput
   expensesRecorded?: Prisma.ExpenseUncheckedUpdateManyWithoutRecordedByNestedInput
   expensesVoided?: Prisma.ExpenseUncheckedUpdateManyWithoutVoidedByNestedInput
   financialEntriesRecorded?: Prisma.FinancialEntryUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -9132,6 +9828,9 @@ export type UserUncheckedUpdateWithoutNotificationRulesUpdatedInput = {
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutUpdatedByNestedInput
   appSettingsUpdated?: Prisma.AppSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
+  chatConversationsAsA?: Prisma.ChatConversationUncheckedUpdateManyWithoutUserANestedInput
+  chatConversationsAsB?: Prisma.ChatConversationUncheckedUpdateManyWithoutUserBNestedInput
+  chatMessagesSent?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
 }
 
 export type UserCreateWithoutAuditLogsInput = {
@@ -9167,7 +9866,9 @@ export type UserCreateWithoutAuditLogsInput = {
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   notificationsResolved?: Prisma.NotificationCreateNestedManyWithoutResolvedByInput
   notificationRulesUpdated?: Prisma.NotificationRuleCreateNestedManyWithoutUpdatedByInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentCreateNestedManyWithoutUploadedByInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentCreateNestedManyWithoutVerifiedByInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionCreateNestedManyWithoutUploadedByInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionCreateNestedManyWithoutRejectedByInput
   expensesRecorded?: Prisma.ExpenseCreateNestedManyWithoutRecordedByInput
   expensesVoided?: Prisma.ExpenseCreateNestedManyWithoutVoidedByInput
   financialEntriesRecorded?: Prisma.FinancialEntryCreateNestedManyWithoutRecordedByInput
@@ -9192,6 +9893,9 @@ export type UserCreateWithoutAuditLogsInput = {
   credentialsCreated?: Prisma.ApplicationCredentialCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialCreateNestedManyWithoutUpdatedByInput
   appSettingsUpdated?: Prisma.AppSettingCreateNestedManyWithoutUpdatedByInput
+  chatConversationsAsA?: Prisma.ChatConversationCreateNestedManyWithoutUserAInput
+  chatConversationsAsB?: Prisma.ChatConversationCreateNestedManyWithoutUserBInput
+  chatMessagesSent?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
 }
 
 export type UserUncheckedCreateWithoutAuditLogsInput = {
@@ -9227,7 +9931,9 @@ export type UserUncheckedCreateWithoutAuditLogsInput = {
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   notificationsResolved?: Prisma.NotificationUncheckedCreateNestedManyWithoutResolvedByInput
   notificationRulesUpdated?: Prisma.NotificationRuleUncheckedCreateNestedManyWithoutUpdatedByInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentUncheckedCreateNestedManyWithoutUploadedByInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentUncheckedCreateNestedManyWithoutVerifiedByInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionUncheckedCreateNestedManyWithoutUploadedByInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionUncheckedCreateNestedManyWithoutRejectedByInput
   expensesRecorded?: Prisma.ExpenseUncheckedCreateNestedManyWithoutRecordedByInput
   expensesVoided?: Prisma.ExpenseUncheckedCreateNestedManyWithoutVoidedByInput
   financialEntriesRecorded?: Prisma.FinancialEntryUncheckedCreateNestedManyWithoutRecordedByInput
@@ -9252,6 +9958,9 @@ export type UserUncheckedCreateWithoutAuditLogsInput = {
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutUpdatedByInput
   appSettingsUpdated?: Prisma.AppSettingUncheckedCreateNestedManyWithoutUpdatedByInput
+  chatConversationsAsA?: Prisma.ChatConversationUncheckedCreateNestedManyWithoutUserAInput
+  chatConversationsAsB?: Prisma.ChatConversationUncheckedCreateNestedManyWithoutUserBInput
+  chatMessagesSent?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
 }
 
 export type UserCreateOrConnectWithoutAuditLogsInput = {
@@ -9303,7 +10012,9 @@ export type UserUpdateWithoutAuditLogsInput = {
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   notificationsResolved?: Prisma.NotificationUpdateManyWithoutResolvedByNestedInput
   notificationRulesUpdated?: Prisma.NotificationRuleUpdateManyWithoutUpdatedByNestedInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentUpdateManyWithoutUploadedByNestedInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentUpdateManyWithoutVerifiedByNestedInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionUpdateManyWithoutUploadedByNestedInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionUpdateManyWithoutRejectedByNestedInput
   expensesRecorded?: Prisma.ExpenseUpdateManyWithoutRecordedByNestedInput
   expensesVoided?: Prisma.ExpenseUpdateManyWithoutVoidedByNestedInput
   financialEntriesRecorded?: Prisma.FinancialEntryUpdateManyWithoutRecordedByNestedInput
@@ -9328,6 +10039,9 @@ export type UserUpdateWithoutAuditLogsInput = {
   credentialsCreated?: Prisma.ApplicationCredentialUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUpdateManyWithoutUpdatedByNestedInput
   appSettingsUpdated?: Prisma.AppSettingUpdateManyWithoutUpdatedByNestedInput
+  chatConversationsAsA?: Prisma.ChatConversationUpdateManyWithoutUserANestedInput
+  chatConversationsAsB?: Prisma.ChatConversationUpdateManyWithoutUserBNestedInput
+  chatMessagesSent?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAuditLogsInput = {
@@ -9363,7 +10077,9 @@ export type UserUncheckedUpdateWithoutAuditLogsInput = {
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   notificationsResolved?: Prisma.NotificationUncheckedUpdateManyWithoutResolvedByNestedInput
   notificationRulesUpdated?: Prisma.NotificationRuleUncheckedUpdateManyWithoutUpdatedByNestedInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentUncheckedUpdateManyWithoutVerifiedByNestedInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionUncheckedUpdateManyWithoutUploadedByNestedInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionUncheckedUpdateManyWithoutRejectedByNestedInput
   expensesRecorded?: Prisma.ExpenseUncheckedUpdateManyWithoutRecordedByNestedInput
   expensesVoided?: Prisma.ExpenseUncheckedUpdateManyWithoutVoidedByNestedInput
   financialEntriesRecorded?: Prisma.FinancialEntryUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -9388,9 +10104,12 @@ export type UserUncheckedUpdateWithoutAuditLogsInput = {
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutUpdatedByNestedInput
   appSettingsUpdated?: Prisma.AppSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
+  chatConversationsAsA?: Prisma.ChatConversationUncheckedUpdateManyWithoutUserANestedInput
+  chatConversationsAsB?: Prisma.ChatConversationUncheckedUpdateManyWithoutUserBNestedInput
+  chatMessagesSent?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
 }
 
-export type UserCreateWithoutApplicationDocumentsUploadedInput = {
+export type UserCreateWithoutApplicationDocumentsVerifiedInput = {
   id?: string
   email: string
   isActive?: boolean
@@ -9424,6 +10143,8 @@ export type UserCreateWithoutApplicationDocumentsUploadedInput = {
   notificationsResolved?: Prisma.NotificationCreateNestedManyWithoutResolvedByInput
   notificationRulesUpdated?: Prisma.NotificationRuleCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionCreateNestedManyWithoutUploadedByInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionCreateNestedManyWithoutRejectedByInput
   expensesRecorded?: Prisma.ExpenseCreateNestedManyWithoutRecordedByInput
   expensesVoided?: Prisma.ExpenseCreateNestedManyWithoutVoidedByInput
   financialEntriesRecorded?: Prisma.FinancialEntryCreateNestedManyWithoutRecordedByInput
@@ -9448,9 +10169,12 @@ export type UserCreateWithoutApplicationDocumentsUploadedInput = {
   credentialsCreated?: Prisma.ApplicationCredentialCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialCreateNestedManyWithoutUpdatedByInput
   appSettingsUpdated?: Prisma.AppSettingCreateNestedManyWithoutUpdatedByInput
+  chatConversationsAsA?: Prisma.ChatConversationCreateNestedManyWithoutUserAInput
+  chatConversationsAsB?: Prisma.ChatConversationCreateNestedManyWithoutUserBInput
+  chatMessagesSent?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
 }
 
-export type UserUncheckedCreateWithoutApplicationDocumentsUploadedInput = {
+export type UserUncheckedCreateWithoutApplicationDocumentsVerifiedInput = {
   id?: string
   email: string
   isActive?: boolean
@@ -9484,6 +10208,8 @@ export type UserUncheckedCreateWithoutApplicationDocumentsUploadedInput = {
   notificationsResolved?: Prisma.NotificationUncheckedCreateNestedManyWithoutResolvedByInput
   notificationRulesUpdated?: Prisma.NotificationRuleUncheckedCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionUncheckedCreateNestedManyWithoutUploadedByInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionUncheckedCreateNestedManyWithoutRejectedByInput
   expensesRecorded?: Prisma.ExpenseUncheckedCreateNestedManyWithoutRecordedByInput
   expensesVoided?: Prisma.ExpenseUncheckedCreateNestedManyWithoutVoidedByInput
   financialEntriesRecorded?: Prisma.FinancialEntryUncheckedCreateNestedManyWithoutRecordedByInput
@@ -9508,25 +10234,28 @@ export type UserUncheckedCreateWithoutApplicationDocumentsUploadedInput = {
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutUpdatedByInput
   appSettingsUpdated?: Prisma.AppSettingUncheckedCreateNestedManyWithoutUpdatedByInput
+  chatConversationsAsA?: Prisma.ChatConversationUncheckedCreateNestedManyWithoutUserAInput
+  chatConversationsAsB?: Prisma.ChatConversationUncheckedCreateNestedManyWithoutUserBInput
+  chatMessagesSent?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
 }
 
-export type UserCreateOrConnectWithoutApplicationDocumentsUploadedInput = {
+export type UserCreateOrConnectWithoutApplicationDocumentsVerifiedInput = {
   where: Prisma.UserWhereUniqueInput
-  create: Prisma.XOR<Prisma.UserCreateWithoutApplicationDocumentsUploadedInput, Prisma.UserUncheckedCreateWithoutApplicationDocumentsUploadedInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutApplicationDocumentsVerifiedInput, Prisma.UserUncheckedCreateWithoutApplicationDocumentsVerifiedInput>
 }
 
-export type UserUpsertWithoutApplicationDocumentsUploadedInput = {
-  update: Prisma.XOR<Prisma.UserUpdateWithoutApplicationDocumentsUploadedInput, Prisma.UserUncheckedUpdateWithoutApplicationDocumentsUploadedInput>
-  create: Prisma.XOR<Prisma.UserCreateWithoutApplicationDocumentsUploadedInput, Prisma.UserUncheckedCreateWithoutApplicationDocumentsUploadedInput>
+export type UserUpsertWithoutApplicationDocumentsVerifiedInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutApplicationDocumentsVerifiedInput, Prisma.UserUncheckedUpdateWithoutApplicationDocumentsVerifiedInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutApplicationDocumentsVerifiedInput, Prisma.UserUncheckedCreateWithoutApplicationDocumentsVerifiedInput>
   where?: Prisma.UserWhereInput
 }
 
-export type UserUpdateToOneWithWhereWithoutApplicationDocumentsUploadedInput = {
+export type UserUpdateToOneWithWhereWithoutApplicationDocumentsVerifiedInput = {
   where?: Prisma.UserWhereInput
-  data: Prisma.XOR<Prisma.UserUpdateWithoutApplicationDocumentsUploadedInput, Prisma.UserUncheckedUpdateWithoutApplicationDocumentsUploadedInput>
+  data: Prisma.XOR<Prisma.UserUpdateWithoutApplicationDocumentsVerifiedInput, Prisma.UserUncheckedUpdateWithoutApplicationDocumentsVerifiedInput>
 }
 
-export type UserUpdateWithoutApplicationDocumentsUploadedInput = {
+export type UserUpdateWithoutApplicationDocumentsVerifiedInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -9560,6 +10289,8 @@ export type UserUpdateWithoutApplicationDocumentsUploadedInput = {
   notificationsResolved?: Prisma.NotificationUpdateManyWithoutResolvedByNestedInput
   notificationRulesUpdated?: Prisma.NotificationRuleUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionUpdateManyWithoutUploadedByNestedInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionUpdateManyWithoutRejectedByNestedInput
   expensesRecorded?: Prisma.ExpenseUpdateManyWithoutRecordedByNestedInput
   expensesVoided?: Prisma.ExpenseUpdateManyWithoutVoidedByNestedInput
   financialEntriesRecorded?: Prisma.FinancialEntryUpdateManyWithoutRecordedByNestedInput
@@ -9584,9 +10315,12 @@ export type UserUpdateWithoutApplicationDocumentsUploadedInput = {
   credentialsCreated?: Prisma.ApplicationCredentialUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUpdateManyWithoutUpdatedByNestedInput
   appSettingsUpdated?: Prisma.AppSettingUpdateManyWithoutUpdatedByNestedInput
+  chatConversationsAsA?: Prisma.ChatConversationUpdateManyWithoutUserANestedInput
+  chatConversationsAsB?: Prisma.ChatConversationUpdateManyWithoutUserBNestedInput
+  chatMessagesSent?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
 }
 
-export type UserUncheckedUpdateWithoutApplicationDocumentsUploadedInput = {
+export type UserUncheckedUpdateWithoutApplicationDocumentsVerifiedInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -9620,6 +10354,8 @@ export type UserUncheckedUpdateWithoutApplicationDocumentsUploadedInput = {
   notificationsResolved?: Prisma.NotificationUncheckedUpdateManyWithoutResolvedByNestedInput
   notificationRulesUpdated?: Prisma.NotificationRuleUncheckedUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionUncheckedUpdateManyWithoutUploadedByNestedInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionUncheckedUpdateManyWithoutRejectedByNestedInput
   expensesRecorded?: Prisma.ExpenseUncheckedUpdateManyWithoutRecordedByNestedInput
   expensesVoided?: Prisma.ExpenseUncheckedUpdateManyWithoutVoidedByNestedInput
   financialEntriesRecorded?: Prisma.FinancialEntryUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -9644,6 +10380,1389 @@ export type UserUncheckedUpdateWithoutApplicationDocumentsUploadedInput = {
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutUpdatedByNestedInput
   appSettingsUpdated?: Prisma.AppSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
+  chatConversationsAsA?: Prisma.ChatConversationUncheckedUpdateManyWithoutUserANestedInput
+  chatConversationsAsB?: Prisma.ChatConversationUncheckedUpdateManyWithoutUserBNestedInput
+  chatMessagesSent?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
+}
+
+export type UserCreateWithoutDocumentVersionsUploadedInput = {
+  id?: string
+  email: string
+  isActive?: boolean
+  roles?: Prisma.UserCreaterolesInput | $Enums.ROLES[]
+  name: string
+  emailVerified?: boolean
+  image?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  username?: string | null
+  employee?: Prisma.EmployeeCreateNestedOneWithoutUserInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
+  branch?: Prisma.BranchCreateNestedOneWithoutPrimaryUsersInput
+  branchAccesses?: Prisma.UserBranchAccessCreateNestedManyWithoutUserInput
+  branchesDeactivated?: Prisma.BranchCreateNestedManyWithoutDeactivatedByInput
+  filesUploaded?: Prisma.StoredFileCreateNestedManyWithoutUploadedByInput
+  officeReportsCreated?: Prisma.OfficeDailyReportCreateNestedManyWithoutCreatedByInput
+  officeReportsEdited?: Prisma.OfficeDailyReportCreateNestedManyWithoutEditedByInput
+  officeIssuesResolved?: Prisma.OfficeIssueCreateNestedManyWithoutResolvedByInput
+  leadAssignedTo?: Prisma.LeadAssignmentCreateNestedManyWithoutAssignedToInput
+  leadAssignedBy?: Prisma.LeadAssignmentCreateNestedManyWithoutAssignedByInput
+  registrations?: Prisma.RegistrationCreateNestedManyWithoutRegisteredByInput
+  registrationsCancelled?: Prisma.RegistrationCreateNestedManyWithoutCancelledByInput
+  paymentsReceived?: Prisma.PaymentCreateNestedManyWithoutReceivedByInput
+  refundsProcessed?: Prisma.RefundCreateNestedManyWithoutRefundedByInput
+  tasksAssigned?: Prisma.TaskCreateNestedManyWithoutAssigneeInput
+  tasksCreated?: Prisma.TaskCreateNestedManyWithoutCreatedByInput
+  leadCallAttemptBy?: Prisma.LeadCallAttemptCreateNestedManyWithoutAttemptedByInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  notificationsResolved?: Prisma.NotificationCreateNestedManyWithoutResolvedByInput
+  notificationRulesUpdated?: Prisma.NotificationRuleCreateNestedManyWithoutUpdatedByInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentCreateNestedManyWithoutVerifiedByInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionCreateNestedManyWithoutRejectedByInput
+  expensesRecorded?: Prisma.ExpenseCreateNestedManyWithoutRecordedByInput
+  expensesVoided?: Prisma.ExpenseCreateNestedManyWithoutVoidedByInput
+  financialEntriesRecorded?: Prisma.FinancialEntryCreateNestedManyWithoutRecordedByInput
+  financialEntriesVoided?: Prisma.FinancialEntryCreateNestedManyWithoutVoidedByInput
+  postVisaTasksCompleted?: Prisma.PostVisaTaskCreateNestedManyWithoutCompletedByInput
+  conversationsAssigned?: Prisma.ConversationCreateNestedManyWithoutAssignedToInput
+  conversationsClosed?: Prisma.ConversationCreateNestedManyWithoutClosedByInput
+  conversationMessagesSent?: Prisma.ConversationMessageCreateNestedManyWithoutSentByInput
+  teachingEnrollments?: Prisma.TeachingEnrollmentCreateNestedManyWithoutTeacherInput
+  teachingExamBookings?: Prisma.TeachingEnrollmentCreateNestedManyWithoutExamBookedByInput
+  teachingDailyRecords?: Prisma.TeachingDailyRecordCreateNestedManyWithoutRecordedByInput
+  teacherDailyProgress?: Prisma.TeacherDailyProgressCreateNestedManyWithoutTeacherInput
+  touristPrepsCompleted?: Prisma.TouristPrepCreateNestedManyWithoutCompletedByInput
+  touristPrepsCreated?: Prisma.TouristPrepCreateNestedManyWithoutTeacherInput
+  employeeAttendancesRecorded?: Prisma.EmployeeAttendanceCreateNestedManyWithoutRecordedByInput
+  salaryAdvancesRecorded?: Prisma.EmployeeSalaryAdvanceCreateNestedManyWithoutRecordedByInput
+  leadStatusHistoryChanged?: Prisma.LeadStatusHistoryCreateNestedManyWithoutChangedByInput
+  leadVisitsCreated?: Prisma.LeadVisitCreateNestedManyWithoutCreatedByInput
+  leadVisitEvents?: Prisma.LeadVisitEventCreateNestedManyWithoutChangedByInput
+  clientNotesWritten?: Prisma.ClientNoteCreateNestedManyWithoutAuthorInput
+  clientNoteMentions?: Prisma.ClientNoteMentionCreateNestedManyWithoutUserInput
+  credentialsCreated?: Prisma.ApplicationCredentialCreateNestedManyWithoutCreatedByInput
+  credentialsUpdated?: Prisma.ApplicationCredentialCreateNestedManyWithoutUpdatedByInput
+  appSettingsUpdated?: Prisma.AppSettingCreateNestedManyWithoutUpdatedByInput
+  chatConversationsAsA?: Prisma.ChatConversationCreateNestedManyWithoutUserAInput
+  chatConversationsAsB?: Prisma.ChatConversationCreateNestedManyWithoutUserBInput
+  chatMessagesSent?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
+}
+
+export type UserUncheckedCreateWithoutDocumentVersionsUploadedInput = {
+  id?: string
+  email: string
+  isActive?: boolean
+  roles?: Prisma.UserCreaterolesInput | $Enums.ROLES[]
+  name: string
+  emailVerified?: boolean
+  image?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  username?: string | null
+  branchId?: string | null
+  employee?: Prisma.EmployeeUncheckedCreateNestedOneWithoutUserInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
+  branchAccesses?: Prisma.UserBranchAccessUncheckedCreateNestedManyWithoutUserInput
+  branchesDeactivated?: Prisma.BranchUncheckedCreateNestedManyWithoutDeactivatedByInput
+  filesUploaded?: Prisma.StoredFileUncheckedCreateNestedManyWithoutUploadedByInput
+  officeReportsCreated?: Prisma.OfficeDailyReportUncheckedCreateNestedManyWithoutCreatedByInput
+  officeReportsEdited?: Prisma.OfficeDailyReportUncheckedCreateNestedManyWithoutEditedByInput
+  officeIssuesResolved?: Prisma.OfficeIssueUncheckedCreateNestedManyWithoutResolvedByInput
+  leadAssignedTo?: Prisma.LeadAssignmentUncheckedCreateNestedManyWithoutAssignedToInput
+  leadAssignedBy?: Prisma.LeadAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  registrations?: Prisma.RegistrationUncheckedCreateNestedManyWithoutRegisteredByInput
+  registrationsCancelled?: Prisma.RegistrationUncheckedCreateNestedManyWithoutCancelledByInput
+  paymentsReceived?: Prisma.PaymentUncheckedCreateNestedManyWithoutReceivedByInput
+  refundsProcessed?: Prisma.RefundUncheckedCreateNestedManyWithoutRefundedByInput
+  tasksAssigned?: Prisma.TaskUncheckedCreateNestedManyWithoutAssigneeInput
+  tasksCreated?: Prisma.TaskUncheckedCreateNestedManyWithoutCreatedByInput
+  leadCallAttemptBy?: Prisma.LeadCallAttemptUncheckedCreateNestedManyWithoutAttemptedByInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  notificationsResolved?: Prisma.NotificationUncheckedCreateNestedManyWithoutResolvedByInput
+  notificationRulesUpdated?: Prisma.NotificationRuleUncheckedCreateNestedManyWithoutUpdatedByInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentUncheckedCreateNestedManyWithoutVerifiedByInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionUncheckedCreateNestedManyWithoutRejectedByInput
+  expensesRecorded?: Prisma.ExpenseUncheckedCreateNestedManyWithoutRecordedByInput
+  expensesVoided?: Prisma.ExpenseUncheckedCreateNestedManyWithoutVoidedByInput
+  financialEntriesRecorded?: Prisma.FinancialEntryUncheckedCreateNestedManyWithoutRecordedByInput
+  financialEntriesVoided?: Prisma.FinancialEntryUncheckedCreateNestedManyWithoutVoidedByInput
+  postVisaTasksCompleted?: Prisma.PostVisaTaskUncheckedCreateNestedManyWithoutCompletedByInput
+  conversationsAssigned?: Prisma.ConversationUncheckedCreateNestedManyWithoutAssignedToInput
+  conversationsClosed?: Prisma.ConversationUncheckedCreateNestedManyWithoutClosedByInput
+  conversationMessagesSent?: Prisma.ConversationMessageUncheckedCreateNestedManyWithoutSentByInput
+  teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutTeacherInput
+  teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutExamBookedByInput
+  teachingDailyRecords?: Prisma.TeachingDailyRecordUncheckedCreateNestedManyWithoutRecordedByInput
+  teacherDailyProgress?: Prisma.TeacherDailyProgressUncheckedCreateNestedManyWithoutTeacherInput
+  touristPrepsCompleted?: Prisma.TouristPrepUncheckedCreateNestedManyWithoutCompletedByInput
+  touristPrepsCreated?: Prisma.TouristPrepUncheckedCreateNestedManyWithoutTeacherInput
+  employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUncheckedCreateNestedManyWithoutRecordedByInput
+  salaryAdvancesRecorded?: Prisma.EmployeeSalaryAdvanceUncheckedCreateNestedManyWithoutRecordedByInput
+  leadStatusHistoryChanged?: Prisma.LeadStatusHistoryUncheckedCreateNestedManyWithoutChangedByInput
+  leadVisitsCreated?: Prisma.LeadVisitUncheckedCreateNestedManyWithoutCreatedByInput
+  leadVisitEvents?: Prisma.LeadVisitEventUncheckedCreateNestedManyWithoutChangedByInput
+  clientNotesWritten?: Prisma.ClientNoteUncheckedCreateNestedManyWithoutAuthorInput
+  clientNoteMentions?: Prisma.ClientNoteMentionUncheckedCreateNestedManyWithoutUserInput
+  credentialsCreated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutCreatedByInput
+  credentialsUpdated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutUpdatedByInput
+  appSettingsUpdated?: Prisma.AppSettingUncheckedCreateNestedManyWithoutUpdatedByInput
+  chatConversationsAsA?: Prisma.ChatConversationUncheckedCreateNestedManyWithoutUserAInput
+  chatConversationsAsB?: Prisma.ChatConversationUncheckedCreateNestedManyWithoutUserBInput
+  chatMessagesSent?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
+}
+
+export type UserCreateOrConnectWithoutDocumentVersionsUploadedInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutDocumentVersionsUploadedInput, Prisma.UserUncheckedCreateWithoutDocumentVersionsUploadedInput>
+}
+
+export type UserCreateWithoutDocumentVersionsRejectedInput = {
+  id?: string
+  email: string
+  isActive?: boolean
+  roles?: Prisma.UserCreaterolesInput | $Enums.ROLES[]
+  name: string
+  emailVerified?: boolean
+  image?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  username?: string | null
+  employee?: Prisma.EmployeeCreateNestedOneWithoutUserInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
+  branch?: Prisma.BranchCreateNestedOneWithoutPrimaryUsersInput
+  branchAccesses?: Prisma.UserBranchAccessCreateNestedManyWithoutUserInput
+  branchesDeactivated?: Prisma.BranchCreateNestedManyWithoutDeactivatedByInput
+  filesUploaded?: Prisma.StoredFileCreateNestedManyWithoutUploadedByInput
+  officeReportsCreated?: Prisma.OfficeDailyReportCreateNestedManyWithoutCreatedByInput
+  officeReportsEdited?: Prisma.OfficeDailyReportCreateNestedManyWithoutEditedByInput
+  officeIssuesResolved?: Prisma.OfficeIssueCreateNestedManyWithoutResolvedByInput
+  leadAssignedTo?: Prisma.LeadAssignmentCreateNestedManyWithoutAssignedToInput
+  leadAssignedBy?: Prisma.LeadAssignmentCreateNestedManyWithoutAssignedByInput
+  registrations?: Prisma.RegistrationCreateNestedManyWithoutRegisteredByInput
+  registrationsCancelled?: Prisma.RegistrationCreateNestedManyWithoutCancelledByInput
+  paymentsReceived?: Prisma.PaymentCreateNestedManyWithoutReceivedByInput
+  refundsProcessed?: Prisma.RefundCreateNestedManyWithoutRefundedByInput
+  tasksAssigned?: Prisma.TaskCreateNestedManyWithoutAssigneeInput
+  tasksCreated?: Prisma.TaskCreateNestedManyWithoutCreatedByInput
+  leadCallAttemptBy?: Prisma.LeadCallAttemptCreateNestedManyWithoutAttemptedByInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  notificationsResolved?: Prisma.NotificationCreateNestedManyWithoutResolvedByInput
+  notificationRulesUpdated?: Prisma.NotificationRuleCreateNestedManyWithoutUpdatedByInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentCreateNestedManyWithoutVerifiedByInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionCreateNestedManyWithoutUploadedByInput
+  expensesRecorded?: Prisma.ExpenseCreateNestedManyWithoutRecordedByInput
+  expensesVoided?: Prisma.ExpenseCreateNestedManyWithoutVoidedByInput
+  financialEntriesRecorded?: Prisma.FinancialEntryCreateNestedManyWithoutRecordedByInput
+  financialEntriesVoided?: Prisma.FinancialEntryCreateNestedManyWithoutVoidedByInput
+  postVisaTasksCompleted?: Prisma.PostVisaTaskCreateNestedManyWithoutCompletedByInput
+  conversationsAssigned?: Prisma.ConversationCreateNestedManyWithoutAssignedToInput
+  conversationsClosed?: Prisma.ConversationCreateNestedManyWithoutClosedByInput
+  conversationMessagesSent?: Prisma.ConversationMessageCreateNestedManyWithoutSentByInput
+  teachingEnrollments?: Prisma.TeachingEnrollmentCreateNestedManyWithoutTeacherInput
+  teachingExamBookings?: Prisma.TeachingEnrollmentCreateNestedManyWithoutExamBookedByInput
+  teachingDailyRecords?: Prisma.TeachingDailyRecordCreateNestedManyWithoutRecordedByInput
+  teacherDailyProgress?: Prisma.TeacherDailyProgressCreateNestedManyWithoutTeacherInput
+  touristPrepsCompleted?: Prisma.TouristPrepCreateNestedManyWithoutCompletedByInput
+  touristPrepsCreated?: Prisma.TouristPrepCreateNestedManyWithoutTeacherInput
+  employeeAttendancesRecorded?: Prisma.EmployeeAttendanceCreateNestedManyWithoutRecordedByInput
+  salaryAdvancesRecorded?: Prisma.EmployeeSalaryAdvanceCreateNestedManyWithoutRecordedByInput
+  leadStatusHistoryChanged?: Prisma.LeadStatusHistoryCreateNestedManyWithoutChangedByInput
+  leadVisitsCreated?: Prisma.LeadVisitCreateNestedManyWithoutCreatedByInput
+  leadVisitEvents?: Prisma.LeadVisitEventCreateNestedManyWithoutChangedByInput
+  clientNotesWritten?: Prisma.ClientNoteCreateNestedManyWithoutAuthorInput
+  clientNoteMentions?: Prisma.ClientNoteMentionCreateNestedManyWithoutUserInput
+  credentialsCreated?: Prisma.ApplicationCredentialCreateNestedManyWithoutCreatedByInput
+  credentialsUpdated?: Prisma.ApplicationCredentialCreateNestedManyWithoutUpdatedByInput
+  appSettingsUpdated?: Prisma.AppSettingCreateNestedManyWithoutUpdatedByInput
+  chatConversationsAsA?: Prisma.ChatConversationCreateNestedManyWithoutUserAInput
+  chatConversationsAsB?: Prisma.ChatConversationCreateNestedManyWithoutUserBInput
+  chatMessagesSent?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
+}
+
+export type UserUncheckedCreateWithoutDocumentVersionsRejectedInput = {
+  id?: string
+  email: string
+  isActive?: boolean
+  roles?: Prisma.UserCreaterolesInput | $Enums.ROLES[]
+  name: string
+  emailVerified?: boolean
+  image?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  username?: string | null
+  branchId?: string | null
+  employee?: Prisma.EmployeeUncheckedCreateNestedOneWithoutUserInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
+  branchAccesses?: Prisma.UserBranchAccessUncheckedCreateNestedManyWithoutUserInput
+  branchesDeactivated?: Prisma.BranchUncheckedCreateNestedManyWithoutDeactivatedByInput
+  filesUploaded?: Prisma.StoredFileUncheckedCreateNestedManyWithoutUploadedByInput
+  officeReportsCreated?: Prisma.OfficeDailyReportUncheckedCreateNestedManyWithoutCreatedByInput
+  officeReportsEdited?: Prisma.OfficeDailyReportUncheckedCreateNestedManyWithoutEditedByInput
+  officeIssuesResolved?: Prisma.OfficeIssueUncheckedCreateNestedManyWithoutResolvedByInput
+  leadAssignedTo?: Prisma.LeadAssignmentUncheckedCreateNestedManyWithoutAssignedToInput
+  leadAssignedBy?: Prisma.LeadAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  registrations?: Prisma.RegistrationUncheckedCreateNestedManyWithoutRegisteredByInput
+  registrationsCancelled?: Prisma.RegistrationUncheckedCreateNestedManyWithoutCancelledByInput
+  paymentsReceived?: Prisma.PaymentUncheckedCreateNestedManyWithoutReceivedByInput
+  refundsProcessed?: Prisma.RefundUncheckedCreateNestedManyWithoutRefundedByInput
+  tasksAssigned?: Prisma.TaskUncheckedCreateNestedManyWithoutAssigneeInput
+  tasksCreated?: Prisma.TaskUncheckedCreateNestedManyWithoutCreatedByInput
+  leadCallAttemptBy?: Prisma.LeadCallAttemptUncheckedCreateNestedManyWithoutAttemptedByInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  notificationsResolved?: Prisma.NotificationUncheckedCreateNestedManyWithoutResolvedByInput
+  notificationRulesUpdated?: Prisma.NotificationRuleUncheckedCreateNestedManyWithoutUpdatedByInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentUncheckedCreateNestedManyWithoutVerifiedByInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionUncheckedCreateNestedManyWithoutUploadedByInput
+  expensesRecorded?: Prisma.ExpenseUncheckedCreateNestedManyWithoutRecordedByInput
+  expensesVoided?: Prisma.ExpenseUncheckedCreateNestedManyWithoutVoidedByInput
+  financialEntriesRecorded?: Prisma.FinancialEntryUncheckedCreateNestedManyWithoutRecordedByInput
+  financialEntriesVoided?: Prisma.FinancialEntryUncheckedCreateNestedManyWithoutVoidedByInput
+  postVisaTasksCompleted?: Prisma.PostVisaTaskUncheckedCreateNestedManyWithoutCompletedByInput
+  conversationsAssigned?: Prisma.ConversationUncheckedCreateNestedManyWithoutAssignedToInput
+  conversationsClosed?: Prisma.ConversationUncheckedCreateNestedManyWithoutClosedByInput
+  conversationMessagesSent?: Prisma.ConversationMessageUncheckedCreateNestedManyWithoutSentByInput
+  teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutTeacherInput
+  teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutExamBookedByInput
+  teachingDailyRecords?: Prisma.TeachingDailyRecordUncheckedCreateNestedManyWithoutRecordedByInput
+  teacherDailyProgress?: Prisma.TeacherDailyProgressUncheckedCreateNestedManyWithoutTeacherInput
+  touristPrepsCompleted?: Prisma.TouristPrepUncheckedCreateNestedManyWithoutCompletedByInput
+  touristPrepsCreated?: Prisma.TouristPrepUncheckedCreateNestedManyWithoutTeacherInput
+  employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUncheckedCreateNestedManyWithoutRecordedByInput
+  salaryAdvancesRecorded?: Prisma.EmployeeSalaryAdvanceUncheckedCreateNestedManyWithoutRecordedByInput
+  leadStatusHistoryChanged?: Prisma.LeadStatusHistoryUncheckedCreateNestedManyWithoutChangedByInput
+  leadVisitsCreated?: Prisma.LeadVisitUncheckedCreateNestedManyWithoutCreatedByInput
+  leadVisitEvents?: Prisma.LeadVisitEventUncheckedCreateNestedManyWithoutChangedByInput
+  clientNotesWritten?: Prisma.ClientNoteUncheckedCreateNestedManyWithoutAuthorInput
+  clientNoteMentions?: Prisma.ClientNoteMentionUncheckedCreateNestedManyWithoutUserInput
+  credentialsCreated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutCreatedByInput
+  credentialsUpdated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutUpdatedByInput
+  appSettingsUpdated?: Prisma.AppSettingUncheckedCreateNestedManyWithoutUpdatedByInput
+  chatConversationsAsA?: Prisma.ChatConversationUncheckedCreateNestedManyWithoutUserAInput
+  chatConversationsAsB?: Prisma.ChatConversationUncheckedCreateNestedManyWithoutUserBInput
+  chatMessagesSent?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
+}
+
+export type UserCreateOrConnectWithoutDocumentVersionsRejectedInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutDocumentVersionsRejectedInput, Prisma.UserUncheckedCreateWithoutDocumentVersionsRejectedInput>
+}
+
+export type UserUpsertWithoutDocumentVersionsUploadedInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutDocumentVersionsUploadedInput, Prisma.UserUncheckedUpdateWithoutDocumentVersionsUploadedInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutDocumentVersionsUploadedInput, Prisma.UserUncheckedCreateWithoutDocumentVersionsUploadedInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutDocumentVersionsUploadedInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutDocumentVersionsUploadedInput, Prisma.UserUncheckedUpdateWithoutDocumentVersionsUploadedInput>
+}
+
+export type UserUpdateWithoutDocumentVersionsUploadedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  roles?: Prisma.UserUpdaterolesInput | $Enums.ROLES[]
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  employee?: Prisma.EmployeeUpdateOneWithoutUserNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
+  branch?: Prisma.BranchUpdateOneWithoutPrimaryUsersNestedInput
+  branchAccesses?: Prisma.UserBranchAccessUpdateManyWithoutUserNestedInput
+  branchesDeactivated?: Prisma.BranchUpdateManyWithoutDeactivatedByNestedInput
+  filesUploaded?: Prisma.StoredFileUpdateManyWithoutUploadedByNestedInput
+  officeReportsCreated?: Prisma.OfficeDailyReportUpdateManyWithoutCreatedByNestedInput
+  officeReportsEdited?: Prisma.OfficeDailyReportUpdateManyWithoutEditedByNestedInput
+  officeIssuesResolved?: Prisma.OfficeIssueUpdateManyWithoutResolvedByNestedInput
+  leadAssignedTo?: Prisma.LeadAssignmentUpdateManyWithoutAssignedToNestedInput
+  leadAssignedBy?: Prisma.LeadAssignmentUpdateManyWithoutAssignedByNestedInput
+  registrations?: Prisma.RegistrationUpdateManyWithoutRegisteredByNestedInput
+  registrationsCancelled?: Prisma.RegistrationUpdateManyWithoutCancelledByNestedInput
+  paymentsReceived?: Prisma.PaymentUpdateManyWithoutReceivedByNestedInput
+  refundsProcessed?: Prisma.RefundUpdateManyWithoutRefundedByNestedInput
+  tasksAssigned?: Prisma.TaskUpdateManyWithoutAssigneeNestedInput
+  tasksCreated?: Prisma.TaskUpdateManyWithoutCreatedByNestedInput
+  leadCallAttemptBy?: Prisma.LeadCallAttemptUpdateManyWithoutAttemptedByNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  notificationsResolved?: Prisma.NotificationUpdateManyWithoutResolvedByNestedInput
+  notificationRulesUpdated?: Prisma.NotificationRuleUpdateManyWithoutUpdatedByNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentUpdateManyWithoutVerifiedByNestedInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionUpdateManyWithoutRejectedByNestedInput
+  expensesRecorded?: Prisma.ExpenseUpdateManyWithoutRecordedByNestedInput
+  expensesVoided?: Prisma.ExpenseUpdateManyWithoutVoidedByNestedInput
+  financialEntriesRecorded?: Prisma.FinancialEntryUpdateManyWithoutRecordedByNestedInput
+  financialEntriesVoided?: Prisma.FinancialEntryUpdateManyWithoutVoidedByNestedInput
+  postVisaTasksCompleted?: Prisma.PostVisaTaskUpdateManyWithoutCompletedByNestedInput
+  conversationsAssigned?: Prisma.ConversationUpdateManyWithoutAssignedToNestedInput
+  conversationsClosed?: Prisma.ConversationUpdateManyWithoutClosedByNestedInput
+  conversationMessagesSent?: Prisma.ConversationMessageUpdateManyWithoutSentByNestedInput
+  teachingEnrollments?: Prisma.TeachingEnrollmentUpdateManyWithoutTeacherNestedInput
+  teachingExamBookings?: Prisma.TeachingEnrollmentUpdateManyWithoutExamBookedByNestedInput
+  teachingDailyRecords?: Prisma.TeachingDailyRecordUpdateManyWithoutRecordedByNestedInput
+  teacherDailyProgress?: Prisma.TeacherDailyProgressUpdateManyWithoutTeacherNestedInput
+  touristPrepsCompleted?: Prisma.TouristPrepUpdateManyWithoutCompletedByNestedInput
+  touristPrepsCreated?: Prisma.TouristPrepUpdateManyWithoutTeacherNestedInput
+  employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUpdateManyWithoutRecordedByNestedInput
+  salaryAdvancesRecorded?: Prisma.EmployeeSalaryAdvanceUpdateManyWithoutRecordedByNestedInput
+  leadStatusHistoryChanged?: Prisma.LeadStatusHistoryUpdateManyWithoutChangedByNestedInput
+  leadVisitsCreated?: Prisma.LeadVisitUpdateManyWithoutCreatedByNestedInput
+  leadVisitEvents?: Prisma.LeadVisitEventUpdateManyWithoutChangedByNestedInput
+  clientNotesWritten?: Prisma.ClientNoteUpdateManyWithoutAuthorNestedInput
+  clientNoteMentions?: Prisma.ClientNoteMentionUpdateManyWithoutUserNestedInput
+  credentialsCreated?: Prisma.ApplicationCredentialUpdateManyWithoutCreatedByNestedInput
+  credentialsUpdated?: Prisma.ApplicationCredentialUpdateManyWithoutUpdatedByNestedInput
+  appSettingsUpdated?: Prisma.AppSettingUpdateManyWithoutUpdatedByNestedInput
+  chatConversationsAsA?: Prisma.ChatConversationUpdateManyWithoutUserANestedInput
+  chatConversationsAsB?: Prisma.ChatConversationUpdateManyWithoutUserBNestedInput
+  chatMessagesSent?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
+}
+
+export type UserUncheckedUpdateWithoutDocumentVersionsUploadedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  roles?: Prisma.UserUpdaterolesInput | $Enums.ROLES[]
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  branchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  employee?: Prisma.EmployeeUncheckedUpdateOneWithoutUserNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
+  branchAccesses?: Prisma.UserBranchAccessUncheckedUpdateManyWithoutUserNestedInput
+  branchesDeactivated?: Prisma.BranchUncheckedUpdateManyWithoutDeactivatedByNestedInput
+  filesUploaded?: Prisma.StoredFileUncheckedUpdateManyWithoutUploadedByNestedInput
+  officeReportsCreated?: Prisma.OfficeDailyReportUncheckedUpdateManyWithoutCreatedByNestedInput
+  officeReportsEdited?: Prisma.OfficeDailyReportUncheckedUpdateManyWithoutEditedByNestedInput
+  officeIssuesResolved?: Prisma.OfficeIssueUncheckedUpdateManyWithoutResolvedByNestedInput
+  leadAssignedTo?: Prisma.LeadAssignmentUncheckedUpdateManyWithoutAssignedToNestedInput
+  leadAssignedBy?: Prisma.LeadAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  registrations?: Prisma.RegistrationUncheckedUpdateManyWithoutRegisteredByNestedInput
+  registrationsCancelled?: Prisma.RegistrationUncheckedUpdateManyWithoutCancelledByNestedInput
+  paymentsReceived?: Prisma.PaymentUncheckedUpdateManyWithoutReceivedByNestedInput
+  refundsProcessed?: Prisma.RefundUncheckedUpdateManyWithoutRefundedByNestedInput
+  tasksAssigned?: Prisma.TaskUncheckedUpdateManyWithoutAssigneeNestedInput
+  tasksCreated?: Prisma.TaskUncheckedUpdateManyWithoutCreatedByNestedInput
+  leadCallAttemptBy?: Prisma.LeadCallAttemptUncheckedUpdateManyWithoutAttemptedByNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  notificationsResolved?: Prisma.NotificationUncheckedUpdateManyWithoutResolvedByNestedInput
+  notificationRulesUpdated?: Prisma.NotificationRuleUncheckedUpdateManyWithoutUpdatedByNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentUncheckedUpdateManyWithoutVerifiedByNestedInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionUncheckedUpdateManyWithoutRejectedByNestedInput
+  expensesRecorded?: Prisma.ExpenseUncheckedUpdateManyWithoutRecordedByNestedInput
+  expensesVoided?: Prisma.ExpenseUncheckedUpdateManyWithoutVoidedByNestedInput
+  financialEntriesRecorded?: Prisma.FinancialEntryUncheckedUpdateManyWithoutRecordedByNestedInput
+  financialEntriesVoided?: Prisma.FinancialEntryUncheckedUpdateManyWithoutVoidedByNestedInput
+  postVisaTasksCompleted?: Prisma.PostVisaTaskUncheckedUpdateManyWithoutCompletedByNestedInput
+  conversationsAssigned?: Prisma.ConversationUncheckedUpdateManyWithoutAssignedToNestedInput
+  conversationsClosed?: Prisma.ConversationUncheckedUpdateManyWithoutClosedByNestedInput
+  conversationMessagesSent?: Prisma.ConversationMessageUncheckedUpdateManyWithoutSentByNestedInput
+  teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutTeacherNestedInput
+  teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutExamBookedByNestedInput
+  teachingDailyRecords?: Prisma.TeachingDailyRecordUncheckedUpdateManyWithoutRecordedByNestedInput
+  teacherDailyProgress?: Prisma.TeacherDailyProgressUncheckedUpdateManyWithoutTeacherNestedInput
+  touristPrepsCompleted?: Prisma.TouristPrepUncheckedUpdateManyWithoutCompletedByNestedInput
+  touristPrepsCreated?: Prisma.TouristPrepUncheckedUpdateManyWithoutTeacherNestedInput
+  employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUncheckedUpdateManyWithoutRecordedByNestedInput
+  salaryAdvancesRecorded?: Prisma.EmployeeSalaryAdvanceUncheckedUpdateManyWithoutRecordedByNestedInput
+  leadStatusHistoryChanged?: Prisma.LeadStatusHistoryUncheckedUpdateManyWithoutChangedByNestedInput
+  leadVisitsCreated?: Prisma.LeadVisitUncheckedUpdateManyWithoutCreatedByNestedInput
+  leadVisitEvents?: Prisma.LeadVisitEventUncheckedUpdateManyWithoutChangedByNestedInput
+  clientNotesWritten?: Prisma.ClientNoteUncheckedUpdateManyWithoutAuthorNestedInput
+  clientNoteMentions?: Prisma.ClientNoteMentionUncheckedUpdateManyWithoutUserNestedInput
+  credentialsCreated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutCreatedByNestedInput
+  credentialsUpdated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutUpdatedByNestedInput
+  appSettingsUpdated?: Prisma.AppSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
+  chatConversationsAsA?: Prisma.ChatConversationUncheckedUpdateManyWithoutUserANestedInput
+  chatConversationsAsB?: Prisma.ChatConversationUncheckedUpdateManyWithoutUserBNestedInput
+  chatMessagesSent?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
+}
+
+export type UserUpsertWithoutDocumentVersionsRejectedInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutDocumentVersionsRejectedInput, Prisma.UserUncheckedUpdateWithoutDocumentVersionsRejectedInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutDocumentVersionsRejectedInput, Prisma.UserUncheckedCreateWithoutDocumentVersionsRejectedInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutDocumentVersionsRejectedInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutDocumentVersionsRejectedInput, Prisma.UserUncheckedUpdateWithoutDocumentVersionsRejectedInput>
+}
+
+export type UserUpdateWithoutDocumentVersionsRejectedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  roles?: Prisma.UserUpdaterolesInput | $Enums.ROLES[]
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  employee?: Prisma.EmployeeUpdateOneWithoutUserNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
+  branch?: Prisma.BranchUpdateOneWithoutPrimaryUsersNestedInput
+  branchAccesses?: Prisma.UserBranchAccessUpdateManyWithoutUserNestedInput
+  branchesDeactivated?: Prisma.BranchUpdateManyWithoutDeactivatedByNestedInput
+  filesUploaded?: Prisma.StoredFileUpdateManyWithoutUploadedByNestedInput
+  officeReportsCreated?: Prisma.OfficeDailyReportUpdateManyWithoutCreatedByNestedInput
+  officeReportsEdited?: Prisma.OfficeDailyReportUpdateManyWithoutEditedByNestedInput
+  officeIssuesResolved?: Prisma.OfficeIssueUpdateManyWithoutResolvedByNestedInput
+  leadAssignedTo?: Prisma.LeadAssignmentUpdateManyWithoutAssignedToNestedInput
+  leadAssignedBy?: Prisma.LeadAssignmentUpdateManyWithoutAssignedByNestedInput
+  registrations?: Prisma.RegistrationUpdateManyWithoutRegisteredByNestedInput
+  registrationsCancelled?: Prisma.RegistrationUpdateManyWithoutCancelledByNestedInput
+  paymentsReceived?: Prisma.PaymentUpdateManyWithoutReceivedByNestedInput
+  refundsProcessed?: Prisma.RefundUpdateManyWithoutRefundedByNestedInput
+  tasksAssigned?: Prisma.TaskUpdateManyWithoutAssigneeNestedInput
+  tasksCreated?: Prisma.TaskUpdateManyWithoutCreatedByNestedInput
+  leadCallAttemptBy?: Prisma.LeadCallAttemptUpdateManyWithoutAttemptedByNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  notificationsResolved?: Prisma.NotificationUpdateManyWithoutResolvedByNestedInput
+  notificationRulesUpdated?: Prisma.NotificationRuleUpdateManyWithoutUpdatedByNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentUpdateManyWithoutVerifiedByNestedInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionUpdateManyWithoutUploadedByNestedInput
+  expensesRecorded?: Prisma.ExpenseUpdateManyWithoutRecordedByNestedInput
+  expensesVoided?: Prisma.ExpenseUpdateManyWithoutVoidedByNestedInput
+  financialEntriesRecorded?: Prisma.FinancialEntryUpdateManyWithoutRecordedByNestedInput
+  financialEntriesVoided?: Prisma.FinancialEntryUpdateManyWithoutVoidedByNestedInput
+  postVisaTasksCompleted?: Prisma.PostVisaTaskUpdateManyWithoutCompletedByNestedInput
+  conversationsAssigned?: Prisma.ConversationUpdateManyWithoutAssignedToNestedInput
+  conversationsClosed?: Prisma.ConversationUpdateManyWithoutClosedByNestedInput
+  conversationMessagesSent?: Prisma.ConversationMessageUpdateManyWithoutSentByNestedInput
+  teachingEnrollments?: Prisma.TeachingEnrollmentUpdateManyWithoutTeacherNestedInput
+  teachingExamBookings?: Prisma.TeachingEnrollmentUpdateManyWithoutExamBookedByNestedInput
+  teachingDailyRecords?: Prisma.TeachingDailyRecordUpdateManyWithoutRecordedByNestedInput
+  teacherDailyProgress?: Prisma.TeacherDailyProgressUpdateManyWithoutTeacherNestedInput
+  touristPrepsCompleted?: Prisma.TouristPrepUpdateManyWithoutCompletedByNestedInput
+  touristPrepsCreated?: Prisma.TouristPrepUpdateManyWithoutTeacherNestedInput
+  employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUpdateManyWithoutRecordedByNestedInput
+  salaryAdvancesRecorded?: Prisma.EmployeeSalaryAdvanceUpdateManyWithoutRecordedByNestedInput
+  leadStatusHistoryChanged?: Prisma.LeadStatusHistoryUpdateManyWithoutChangedByNestedInput
+  leadVisitsCreated?: Prisma.LeadVisitUpdateManyWithoutCreatedByNestedInput
+  leadVisitEvents?: Prisma.LeadVisitEventUpdateManyWithoutChangedByNestedInput
+  clientNotesWritten?: Prisma.ClientNoteUpdateManyWithoutAuthorNestedInput
+  clientNoteMentions?: Prisma.ClientNoteMentionUpdateManyWithoutUserNestedInput
+  credentialsCreated?: Prisma.ApplicationCredentialUpdateManyWithoutCreatedByNestedInput
+  credentialsUpdated?: Prisma.ApplicationCredentialUpdateManyWithoutUpdatedByNestedInput
+  appSettingsUpdated?: Prisma.AppSettingUpdateManyWithoutUpdatedByNestedInput
+  chatConversationsAsA?: Prisma.ChatConversationUpdateManyWithoutUserANestedInput
+  chatConversationsAsB?: Prisma.ChatConversationUpdateManyWithoutUserBNestedInput
+  chatMessagesSent?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
+}
+
+export type UserUncheckedUpdateWithoutDocumentVersionsRejectedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  roles?: Prisma.UserUpdaterolesInput | $Enums.ROLES[]
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  branchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  employee?: Prisma.EmployeeUncheckedUpdateOneWithoutUserNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
+  branchAccesses?: Prisma.UserBranchAccessUncheckedUpdateManyWithoutUserNestedInput
+  branchesDeactivated?: Prisma.BranchUncheckedUpdateManyWithoutDeactivatedByNestedInput
+  filesUploaded?: Prisma.StoredFileUncheckedUpdateManyWithoutUploadedByNestedInput
+  officeReportsCreated?: Prisma.OfficeDailyReportUncheckedUpdateManyWithoutCreatedByNestedInput
+  officeReportsEdited?: Prisma.OfficeDailyReportUncheckedUpdateManyWithoutEditedByNestedInput
+  officeIssuesResolved?: Prisma.OfficeIssueUncheckedUpdateManyWithoutResolvedByNestedInput
+  leadAssignedTo?: Prisma.LeadAssignmentUncheckedUpdateManyWithoutAssignedToNestedInput
+  leadAssignedBy?: Prisma.LeadAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  registrations?: Prisma.RegistrationUncheckedUpdateManyWithoutRegisteredByNestedInput
+  registrationsCancelled?: Prisma.RegistrationUncheckedUpdateManyWithoutCancelledByNestedInput
+  paymentsReceived?: Prisma.PaymentUncheckedUpdateManyWithoutReceivedByNestedInput
+  refundsProcessed?: Prisma.RefundUncheckedUpdateManyWithoutRefundedByNestedInput
+  tasksAssigned?: Prisma.TaskUncheckedUpdateManyWithoutAssigneeNestedInput
+  tasksCreated?: Prisma.TaskUncheckedUpdateManyWithoutCreatedByNestedInput
+  leadCallAttemptBy?: Prisma.LeadCallAttemptUncheckedUpdateManyWithoutAttemptedByNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  notificationsResolved?: Prisma.NotificationUncheckedUpdateManyWithoutResolvedByNestedInput
+  notificationRulesUpdated?: Prisma.NotificationRuleUncheckedUpdateManyWithoutUpdatedByNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentUncheckedUpdateManyWithoutVerifiedByNestedInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionUncheckedUpdateManyWithoutUploadedByNestedInput
+  expensesRecorded?: Prisma.ExpenseUncheckedUpdateManyWithoutRecordedByNestedInput
+  expensesVoided?: Prisma.ExpenseUncheckedUpdateManyWithoutVoidedByNestedInput
+  financialEntriesRecorded?: Prisma.FinancialEntryUncheckedUpdateManyWithoutRecordedByNestedInput
+  financialEntriesVoided?: Prisma.FinancialEntryUncheckedUpdateManyWithoutVoidedByNestedInput
+  postVisaTasksCompleted?: Prisma.PostVisaTaskUncheckedUpdateManyWithoutCompletedByNestedInput
+  conversationsAssigned?: Prisma.ConversationUncheckedUpdateManyWithoutAssignedToNestedInput
+  conversationsClosed?: Prisma.ConversationUncheckedUpdateManyWithoutClosedByNestedInput
+  conversationMessagesSent?: Prisma.ConversationMessageUncheckedUpdateManyWithoutSentByNestedInput
+  teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutTeacherNestedInput
+  teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutExamBookedByNestedInput
+  teachingDailyRecords?: Prisma.TeachingDailyRecordUncheckedUpdateManyWithoutRecordedByNestedInput
+  teacherDailyProgress?: Prisma.TeacherDailyProgressUncheckedUpdateManyWithoutTeacherNestedInput
+  touristPrepsCompleted?: Prisma.TouristPrepUncheckedUpdateManyWithoutCompletedByNestedInput
+  touristPrepsCreated?: Prisma.TouristPrepUncheckedUpdateManyWithoutTeacherNestedInput
+  employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUncheckedUpdateManyWithoutRecordedByNestedInput
+  salaryAdvancesRecorded?: Prisma.EmployeeSalaryAdvanceUncheckedUpdateManyWithoutRecordedByNestedInput
+  leadStatusHistoryChanged?: Prisma.LeadStatusHistoryUncheckedUpdateManyWithoutChangedByNestedInput
+  leadVisitsCreated?: Prisma.LeadVisitUncheckedUpdateManyWithoutCreatedByNestedInput
+  leadVisitEvents?: Prisma.LeadVisitEventUncheckedUpdateManyWithoutChangedByNestedInput
+  clientNotesWritten?: Prisma.ClientNoteUncheckedUpdateManyWithoutAuthorNestedInput
+  clientNoteMentions?: Prisma.ClientNoteMentionUncheckedUpdateManyWithoutUserNestedInput
+  credentialsCreated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutCreatedByNestedInput
+  credentialsUpdated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutUpdatedByNestedInput
+  appSettingsUpdated?: Prisma.AppSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
+  chatConversationsAsA?: Prisma.ChatConversationUncheckedUpdateManyWithoutUserANestedInput
+  chatConversationsAsB?: Prisma.ChatConversationUncheckedUpdateManyWithoutUserBNestedInput
+  chatMessagesSent?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
+}
+
+export type UserCreateWithoutChatConversationsAsAInput = {
+  id?: string
+  email: string
+  isActive?: boolean
+  roles?: Prisma.UserCreaterolesInput | $Enums.ROLES[]
+  name: string
+  emailVerified?: boolean
+  image?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  username?: string | null
+  employee?: Prisma.EmployeeCreateNestedOneWithoutUserInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
+  branch?: Prisma.BranchCreateNestedOneWithoutPrimaryUsersInput
+  branchAccesses?: Prisma.UserBranchAccessCreateNestedManyWithoutUserInput
+  branchesDeactivated?: Prisma.BranchCreateNestedManyWithoutDeactivatedByInput
+  filesUploaded?: Prisma.StoredFileCreateNestedManyWithoutUploadedByInput
+  officeReportsCreated?: Prisma.OfficeDailyReportCreateNestedManyWithoutCreatedByInput
+  officeReportsEdited?: Prisma.OfficeDailyReportCreateNestedManyWithoutEditedByInput
+  officeIssuesResolved?: Prisma.OfficeIssueCreateNestedManyWithoutResolvedByInput
+  leadAssignedTo?: Prisma.LeadAssignmentCreateNestedManyWithoutAssignedToInput
+  leadAssignedBy?: Prisma.LeadAssignmentCreateNestedManyWithoutAssignedByInput
+  registrations?: Prisma.RegistrationCreateNestedManyWithoutRegisteredByInput
+  registrationsCancelled?: Prisma.RegistrationCreateNestedManyWithoutCancelledByInput
+  paymentsReceived?: Prisma.PaymentCreateNestedManyWithoutReceivedByInput
+  refundsProcessed?: Prisma.RefundCreateNestedManyWithoutRefundedByInput
+  tasksAssigned?: Prisma.TaskCreateNestedManyWithoutAssigneeInput
+  tasksCreated?: Prisma.TaskCreateNestedManyWithoutCreatedByInput
+  leadCallAttemptBy?: Prisma.LeadCallAttemptCreateNestedManyWithoutAttemptedByInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  notificationsResolved?: Prisma.NotificationCreateNestedManyWithoutResolvedByInput
+  notificationRulesUpdated?: Prisma.NotificationRuleCreateNestedManyWithoutUpdatedByInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentCreateNestedManyWithoutVerifiedByInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionCreateNestedManyWithoutUploadedByInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionCreateNestedManyWithoutRejectedByInput
+  expensesRecorded?: Prisma.ExpenseCreateNestedManyWithoutRecordedByInput
+  expensesVoided?: Prisma.ExpenseCreateNestedManyWithoutVoidedByInput
+  financialEntriesRecorded?: Prisma.FinancialEntryCreateNestedManyWithoutRecordedByInput
+  financialEntriesVoided?: Prisma.FinancialEntryCreateNestedManyWithoutVoidedByInput
+  postVisaTasksCompleted?: Prisma.PostVisaTaskCreateNestedManyWithoutCompletedByInput
+  conversationsAssigned?: Prisma.ConversationCreateNestedManyWithoutAssignedToInput
+  conversationsClosed?: Prisma.ConversationCreateNestedManyWithoutClosedByInput
+  conversationMessagesSent?: Prisma.ConversationMessageCreateNestedManyWithoutSentByInput
+  teachingEnrollments?: Prisma.TeachingEnrollmentCreateNestedManyWithoutTeacherInput
+  teachingExamBookings?: Prisma.TeachingEnrollmentCreateNestedManyWithoutExamBookedByInput
+  teachingDailyRecords?: Prisma.TeachingDailyRecordCreateNestedManyWithoutRecordedByInput
+  teacherDailyProgress?: Prisma.TeacherDailyProgressCreateNestedManyWithoutTeacherInput
+  touristPrepsCompleted?: Prisma.TouristPrepCreateNestedManyWithoutCompletedByInput
+  touristPrepsCreated?: Prisma.TouristPrepCreateNestedManyWithoutTeacherInput
+  employeeAttendancesRecorded?: Prisma.EmployeeAttendanceCreateNestedManyWithoutRecordedByInput
+  salaryAdvancesRecorded?: Prisma.EmployeeSalaryAdvanceCreateNestedManyWithoutRecordedByInput
+  leadStatusHistoryChanged?: Prisma.LeadStatusHistoryCreateNestedManyWithoutChangedByInput
+  leadVisitsCreated?: Prisma.LeadVisitCreateNestedManyWithoutCreatedByInput
+  leadVisitEvents?: Prisma.LeadVisitEventCreateNestedManyWithoutChangedByInput
+  clientNotesWritten?: Prisma.ClientNoteCreateNestedManyWithoutAuthorInput
+  clientNoteMentions?: Prisma.ClientNoteMentionCreateNestedManyWithoutUserInput
+  credentialsCreated?: Prisma.ApplicationCredentialCreateNestedManyWithoutCreatedByInput
+  credentialsUpdated?: Prisma.ApplicationCredentialCreateNestedManyWithoutUpdatedByInput
+  appSettingsUpdated?: Prisma.AppSettingCreateNestedManyWithoutUpdatedByInput
+  chatConversationsAsB?: Prisma.ChatConversationCreateNestedManyWithoutUserBInput
+  chatMessagesSent?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
+}
+
+export type UserUncheckedCreateWithoutChatConversationsAsAInput = {
+  id?: string
+  email: string
+  isActive?: boolean
+  roles?: Prisma.UserCreaterolesInput | $Enums.ROLES[]
+  name: string
+  emailVerified?: boolean
+  image?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  username?: string | null
+  branchId?: string | null
+  employee?: Prisma.EmployeeUncheckedCreateNestedOneWithoutUserInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
+  branchAccesses?: Prisma.UserBranchAccessUncheckedCreateNestedManyWithoutUserInput
+  branchesDeactivated?: Prisma.BranchUncheckedCreateNestedManyWithoutDeactivatedByInput
+  filesUploaded?: Prisma.StoredFileUncheckedCreateNestedManyWithoutUploadedByInput
+  officeReportsCreated?: Prisma.OfficeDailyReportUncheckedCreateNestedManyWithoutCreatedByInput
+  officeReportsEdited?: Prisma.OfficeDailyReportUncheckedCreateNestedManyWithoutEditedByInput
+  officeIssuesResolved?: Prisma.OfficeIssueUncheckedCreateNestedManyWithoutResolvedByInput
+  leadAssignedTo?: Prisma.LeadAssignmentUncheckedCreateNestedManyWithoutAssignedToInput
+  leadAssignedBy?: Prisma.LeadAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  registrations?: Prisma.RegistrationUncheckedCreateNestedManyWithoutRegisteredByInput
+  registrationsCancelled?: Prisma.RegistrationUncheckedCreateNestedManyWithoutCancelledByInput
+  paymentsReceived?: Prisma.PaymentUncheckedCreateNestedManyWithoutReceivedByInput
+  refundsProcessed?: Prisma.RefundUncheckedCreateNestedManyWithoutRefundedByInput
+  tasksAssigned?: Prisma.TaskUncheckedCreateNestedManyWithoutAssigneeInput
+  tasksCreated?: Prisma.TaskUncheckedCreateNestedManyWithoutCreatedByInput
+  leadCallAttemptBy?: Prisma.LeadCallAttemptUncheckedCreateNestedManyWithoutAttemptedByInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  notificationsResolved?: Prisma.NotificationUncheckedCreateNestedManyWithoutResolvedByInput
+  notificationRulesUpdated?: Prisma.NotificationRuleUncheckedCreateNestedManyWithoutUpdatedByInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentUncheckedCreateNestedManyWithoutVerifiedByInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionUncheckedCreateNestedManyWithoutUploadedByInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionUncheckedCreateNestedManyWithoutRejectedByInput
+  expensesRecorded?: Prisma.ExpenseUncheckedCreateNestedManyWithoutRecordedByInput
+  expensesVoided?: Prisma.ExpenseUncheckedCreateNestedManyWithoutVoidedByInput
+  financialEntriesRecorded?: Prisma.FinancialEntryUncheckedCreateNestedManyWithoutRecordedByInput
+  financialEntriesVoided?: Prisma.FinancialEntryUncheckedCreateNestedManyWithoutVoidedByInput
+  postVisaTasksCompleted?: Prisma.PostVisaTaskUncheckedCreateNestedManyWithoutCompletedByInput
+  conversationsAssigned?: Prisma.ConversationUncheckedCreateNestedManyWithoutAssignedToInput
+  conversationsClosed?: Prisma.ConversationUncheckedCreateNestedManyWithoutClosedByInput
+  conversationMessagesSent?: Prisma.ConversationMessageUncheckedCreateNestedManyWithoutSentByInput
+  teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutTeacherInput
+  teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutExamBookedByInput
+  teachingDailyRecords?: Prisma.TeachingDailyRecordUncheckedCreateNestedManyWithoutRecordedByInput
+  teacherDailyProgress?: Prisma.TeacherDailyProgressUncheckedCreateNestedManyWithoutTeacherInput
+  touristPrepsCompleted?: Prisma.TouristPrepUncheckedCreateNestedManyWithoutCompletedByInput
+  touristPrepsCreated?: Prisma.TouristPrepUncheckedCreateNestedManyWithoutTeacherInput
+  employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUncheckedCreateNestedManyWithoutRecordedByInput
+  salaryAdvancesRecorded?: Prisma.EmployeeSalaryAdvanceUncheckedCreateNestedManyWithoutRecordedByInput
+  leadStatusHistoryChanged?: Prisma.LeadStatusHistoryUncheckedCreateNestedManyWithoutChangedByInput
+  leadVisitsCreated?: Prisma.LeadVisitUncheckedCreateNestedManyWithoutCreatedByInput
+  leadVisitEvents?: Prisma.LeadVisitEventUncheckedCreateNestedManyWithoutChangedByInput
+  clientNotesWritten?: Prisma.ClientNoteUncheckedCreateNestedManyWithoutAuthorInput
+  clientNoteMentions?: Prisma.ClientNoteMentionUncheckedCreateNestedManyWithoutUserInput
+  credentialsCreated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutCreatedByInput
+  credentialsUpdated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutUpdatedByInput
+  appSettingsUpdated?: Prisma.AppSettingUncheckedCreateNestedManyWithoutUpdatedByInput
+  chatConversationsAsB?: Prisma.ChatConversationUncheckedCreateNestedManyWithoutUserBInput
+  chatMessagesSent?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
+}
+
+export type UserCreateOrConnectWithoutChatConversationsAsAInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutChatConversationsAsAInput, Prisma.UserUncheckedCreateWithoutChatConversationsAsAInput>
+}
+
+export type UserCreateWithoutChatConversationsAsBInput = {
+  id?: string
+  email: string
+  isActive?: boolean
+  roles?: Prisma.UserCreaterolesInput | $Enums.ROLES[]
+  name: string
+  emailVerified?: boolean
+  image?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  username?: string | null
+  employee?: Prisma.EmployeeCreateNestedOneWithoutUserInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
+  branch?: Prisma.BranchCreateNestedOneWithoutPrimaryUsersInput
+  branchAccesses?: Prisma.UserBranchAccessCreateNestedManyWithoutUserInput
+  branchesDeactivated?: Prisma.BranchCreateNestedManyWithoutDeactivatedByInput
+  filesUploaded?: Prisma.StoredFileCreateNestedManyWithoutUploadedByInput
+  officeReportsCreated?: Prisma.OfficeDailyReportCreateNestedManyWithoutCreatedByInput
+  officeReportsEdited?: Prisma.OfficeDailyReportCreateNestedManyWithoutEditedByInput
+  officeIssuesResolved?: Prisma.OfficeIssueCreateNestedManyWithoutResolvedByInput
+  leadAssignedTo?: Prisma.LeadAssignmentCreateNestedManyWithoutAssignedToInput
+  leadAssignedBy?: Prisma.LeadAssignmentCreateNestedManyWithoutAssignedByInput
+  registrations?: Prisma.RegistrationCreateNestedManyWithoutRegisteredByInput
+  registrationsCancelled?: Prisma.RegistrationCreateNestedManyWithoutCancelledByInput
+  paymentsReceived?: Prisma.PaymentCreateNestedManyWithoutReceivedByInput
+  refundsProcessed?: Prisma.RefundCreateNestedManyWithoutRefundedByInput
+  tasksAssigned?: Prisma.TaskCreateNestedManyWithoutAssigneeInput
+  tasksCreated?: Prisma.TaskCreateNestedManyWithoutCreatedByInput
+  leadCallAttemptBy?: Prisma.LeadCallAttemptCreateNestedManyWithoutAttemptedByInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  notificationsResolved?: Prisma.NotificationCreateNestedManyWithoutResolvedByInput
+  notificationRulesUpdated?: Prisma.NotificationRuleCreateNestedManyWithoutUpdatedByInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentCreateNestedManyWithoutVerifiedByInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionCreateNestedManyWithoutUploadedByInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionCreateNestedManyWithoutRejectedByInput
+  expensesRecorded?: Prisma.ExpenseCreateNestedManyWithoutRecordedByInput
+  expensesVoided?: Prisma.ExpenseCreateNestedManyWithoutVoidedByInput
+  financialEntriesRecorded?: Prisma.FinancialEntryCreateNestedManyWithoutRecordedByInput
+  financialEntriesVoided?: Prisma.FinancialEntryCreateNestedManyWithoutVoidedByInput
+  postVisaTasksCompleted?: Prisma.PostVisaTaskCreateNestedManyWithoutCompletedByInput
+  conversationsAssigned?: Prisma.ConversationCreateNestedManyWithoutAssignedToInput
+  conversationsClosed?: Prisma.ConversationCreateNestedManyWithoutClosedByInput
+  conversationMessagesSent?: Prisma.ConversationMessageCreateNestedManyWithoutSentByInput
+  teachingEnrollments?: Prisma.TeachingEnrollmentCreateNestedManyWithoutTeacherInput
+  teachingExamBookings?: Prisma.TeachingEnrollmentCreateNestedManyWithoutExamBookedByInput
+  teachingDailyRecords?: Prisma.TeachingDailyRecordCreateNestedManyWithoutRecordedByInput
+  teacherDailyProgress?: Prisma.TeacherDailyProgressCreateNestedManyWithoutTeacherInput
+  touristPrepsCompleted?: Prisma.TouristPrepCreateNestedManyWithoutCompletedByInput
+  touristPrepsCreated?: Prisma.TouristPrepCreateNestedManyWithoutTeacherInput
+  employeeAttendancesRecorded?: Prisma.EmployeeAttendanceCreateNestedManyWithoutRecordedByInput
+  salaryAdvancesRecorded?: Prisma.EmployeeSalaryAdvanceCreateNestedManyWithoutRecordedByInput
+  leadStatusHistoryChanged?: Prisma.LeadStatusHistoryCreateNestedManyWithoutChangedByInput
+  leadVisitsCreated?: Prisma.LeadVisitCreateNestedManyWithoutCreatedByInput
+  leadVisitEvents?: Prisma.LeadVisitEventCreateNestedManyWithoutChangedByInput
+  clientNotesWritten?: Prisma.ClientNoteCreateNestedManyWithoutAuthorInput
+  clientNoteMentions?: Prisma.ClientNoteMentionCreateNestedManyWithoutUserInput
+  credentialsCreated?: Prisma.ApplicationCredentialCreateNestedManyWithoutCreatedByInput
+  credentialsUpdated?: Prisma.ApplicationCredentialCreateNestedManyWithoutUpdatedByInput
+  appSettingsUpdated?: Prisma.AppSettingCreateNestedManyWithoutUpdatedByInput
+  chatConversationsAsA?: Prisma.ChatConversationCreateNestedManyWithoutUserAInput
+  chatMessagesSent?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
+}
+
+export type UserUncheckedCreateWithoutChatConversationsAsBInput = {
+  id?: string
+  email: string
+  isActive?: boolean
+  roles?: Prisma.UserCreaterolesInput | $Enums.ROLES[]
+  name: string
+  emailVerified?: boolean
+  image?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  username?: string | null
+  branchId?: string | null
+  employee?: Prisma.EmployeeUncheckedCreateNestedOneWithoutUserInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
+  branchAccesses?: Prisma.UserBranchAccessUncheckedCreateNestedManyWithoutUserInput
+  branchesDeactivated?: Prisma.BranchUncheckedCreateNestedManyWithoutDeactivatedByInput
+  filesUploaded?: Prisma.StoredFileUncheckedCreateNestedManyWithoutUploadedByInput
+  officeReportsCreated?: Prisma.OfficeDailyReportUncheckedCreateNestedManyWithoutCreatedByInput
+  officeReportsEdited?: Prisma.OfficeDailyReportUncheckedCreateNestedManyWithoutEditedByInput
+  officeIssuesResolved?: Prisma.OfficeIssueUncheckedCreateNestedManyWithoutResolvedByInput
+  leadAssignedTo?: Prisma.LeadAssignmentUncheckedCreateNestedManyWithoutAssignedToInput
+  leadAssignedBy?: Prisma.LeadAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  registrations?: Prisma.RegistrationUncheckedCreateNestedManyWithoutRegisteredByInput
+  registrationsCancelled?: Prisma.RegistrationUncheckedCreateNestedManyWithoutCancelledByInput
+  paymentsReceived?: Prisma.PaymentUncheckedCreateNestedManyWithoutReceivedByInput
+  refundsProcessed?: Prisma.RefundUncheckedCreateNestedManyWithoutRefundedByInput
+  tasksAssigned?: Prisma.TaskUncheckedCreateNestedManyWithoutAssigneeInput
+  tasksCreated?: Prisma.TaskUncheckedCreateNestedManyWithoutCreatedByInput
+  leadCallAttemptBy?: Prisma.LeadCallAttemptUncheckedCreateNestedManyWithoutAttemptedByInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  notificationsResolved?: Prisma.NotificationUncheckedCreateNestedManyWithoutResolvedByInput
+  notificationRulesUpdated?: Prisma.NotificationRuleUncheckedCreateNestedManyWithoutUpdatedByInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentUncheckedCreateNestedManyWithoutVerifiedByInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionUncheckedCreateNestedManyWithoutUploadedByInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionUncheckedCreateNestedManyWithoutRejectedByInput
+  expensesRecorded?: Prisma.ExpenseUncheckedCreateNestedManyWithoutRecordedByInput
+  expensesVoided?: Prisma.ExpenseUncheckedCreateNestedManyWithoutVoidedByInput
+  financialEntriesRecorded?: Prisma.FinancialEntryUncheckedCreateNestedManyWithoutRecordedByInput
+  financialEntriesVoided?: Prisma.FinancialEntryUncheckedCreateNestedManyWithoutVoidedByInput
+  postVisaTasksCompleted?: Prisma.PostVisaTaskUncheckedCreateNestedManyWithoutCompletedByInput
+  conversationsAssigned?: Prisma.ConversationUncheckedCreateNestedManyWithoutAssignedToInput
+  conversationsClosed?: Prisma.ConversationUncheckedCreateNestedManyWithoutClosedByInput
+  conversationMessagesSent?: Prisma.ConversationMessageUncheckedCreateNestedManyWithoutSentByInput
+  teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutTeacherInput
+  teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutExamBookedByInput
+  teachingDailyRecords?: Prisma.TeachingDailyRecordUncheckedCreateNestedManyWithoutRecordedByInput
+  teacherDailyProgress?: Prisma.TeacherDailyProgressUncheckedCreateNestedManyWithoutTeacherInput
+  touristPrepsCompleted?: Prisma.TouristPrepUncheckedCreateNestedManyWithoutCompletedByInput
+  touristPrepsCreated?: Prisma.TouristPrepUncheckedCreateNestedManyWithoutTeacherInput
+  employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUncheckedCreateNestedManyWithoutRecordedByInput
+  salaryAdvancesRecorded?: Prisma.EmployeeSalaryAdvanceUncheckedCreateNestedManyWithoutRecordedByInput
+  leadStatusHistoryChanged?: Prisma.LeadStatusHistoryUncheckedCreateNestedManyWithoutChangedByInput
+  leadVisitsCreated?: Prisma.LeadVisitUncheckedCreateNestedManyWithoutCreatedByInput
+  leadVisitEvents?: Prisma.LeadVisitEventUncheckedCreateNestedManyWithoutChangedByInput
+  clientNotesWritten?: Prisma.ClientNoteUncheckedCreateNestedManyWithoutAuthorInput
+  clientNoteMentions?: Prisma.ClientNoteMentionUncheckedCreateNestedManyWithoutUserInput
+  credentialsCreated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutCreatedByInput
+  credentialsUpdated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutUpdatedByInput
+  appSettingsUpdated?: Prisma.AppSettingUncheckedCreateNestedManyWithoutUpdatedByInput
+  chatConversationsAsA?: Prisma.ChatConversationUncheckedCreateNestedManyWithoutUserAInput
+  chatMessagesSent?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
+}
+
+export type UserCreateOrConnectWithoutChatConversationsAsBInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutChatConversationsAsBInput, Prisma.UserUncheckedCreateWithoutChatConversationsAsBInput>
+}
+
+export type UserUpsertWithoutChatConversationsAsAInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutChatConversationsAsAInput, Prisma.UserUncheckedUpdateWithoutChatConversationsAsAInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutChatConversationsAsAInput, Prisma.UserUncheckedCreateWithoutChatConversationsAsAInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutChatConversationsAsAInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutChatConversationsAsAInput, Prisma.UserUncheckedUpdateWithoutChatConversationsAsAInput>
+}
+
+export type UserUpdateWithoutChatConversationsAsAInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  roles?: Prisma.UserUpdaterolesInput | $Enums.ROLES[]
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  employee?: Prisma.EmployeeUpdateOneWithoutUserNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
+  branch?: Prisma.BranchUpdateOneWithoutPrimaryUsersNestedInput
+  branchAccesses?: Prisma.UserBranchAccessUpdateManyWithoutUserNestedInput
+  branchesDeactivated?: Prisma.BranchUpdateManyWithoutDeactivatedByNestedInput
+  filesUploaded?: Prisma.StoredFileUpdateManyWithoutUploadedByNestedInput
+  officeReportsCreated?: Prisma.OfficeDailyReportUpdateManyWithoutCreatedByNestedInput
+  officeReportsEdited?: Prisma.OfficeDailyReportUpdateManyWithoutEditedByNestedInput
+  officeIssuesResolved?: Prisma.OfficeIssueUpdateManyWithoutResolvedByNestedInput
+  leadAssignedTo?: Prisma.LeadAssignmentUpdateManyWithoutAssignedToNestedInput
+  leadAssignedBy?: Prisma.LeadAssignmentUpdateManyWithoutAssignedByNestedInput
+  registrations?: Prisma.RegistrationUpdateManyWithoutRegisteredByNestedInput
+  registrationsCancelled?: Prisma.RegistrationUpdateManyWithoutCancelledByNestedInput
+  paymentsReceived?: Prisma.PaymentUpdateManyWithoutReceivedByNestedInput
+  refundsProcessed?: Prisma.RefundUpdateManyWithoutRefundedByNestedInput
+  tasksAssigned?: Prisma.TaskUpdateManyWithoutAssigneeNestedInput
+  tasksCreated?: Prisma.TaskUpdateManyWithoutCreatedByNestedInput
+  leadCallAttemptBy?: Prisma.LeadCallAttemptUpdateManyWithoutAttemptedByNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  notificationsResolved?: Prisma.NotificationUpdateManyWithoutResolvedByNestedInput
+  notificationRulesUpdated?: Prisma.NotificationRuleUpdateManyWithoutUpdatedByNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentUpdateManyWithoutVerifiedByNestedInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionUpdateManyWithoutUploadedByNestedInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionUpdateManyWithoutRejectedByNestedInput
+  expensesRecorded?: Prisma.ExpenseUpdateManyWithoutRecordedByNestedInput
+  expensesVoided?: Prisma.ExpenseUpdateManyWithoutVoidedByNestedInput
+  financialEntriesRecorded?: Prisma.FinancialEntryUpdateManyWithoutRecordedByNestedInput
+  financialEntriesVoided?: Prisma.FinancialEntryUpdateManyWithoutVoidedByNestedInput
+  postVisaTasksCompleted?: Prisma.PostVisaTaskUpdateManyWithoutCompletedByNestedInput
+  conversationsAssigned?: Prisma.ConversationUpdateManyWithoutAssignedToNestedInput
+  conversationsClosed?: Prisma.ConversationUpdateManyWithoutClosedByNestedInput
+  conversationMessagesSent?: Prisma.ConversationMessageUpdateManyWithoutSentByNestedInput
+  teachingEnrollments?: Prisma.TeachingEnrollmentUpdateManyWithoutTeacherNestedInput
+  teachingExamBookings?: Prisma.TeachingEnrollmentUpdateManyWithoutExamBookedByNestedInput
+  teachingDailyRecords?: Prisma.TeachingDailyRecordUpdateManyWithoutRecordedByNestedInput
+  teacherDailyProgress?: Prisma.TeacherDailyProgressUpdateManyWithoutTeacherNestedInput
+  touristPrepsCompleted?: Prisma.TouristPrepUpdateManyWithoutCompletedByNestedInput
+  touristPrepsCreated?: Prisma.TouristPrepUpdateManyWithoutTeacherNestedInput
+  employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUpdateManyWithoutRecordedByNestedInput
+  salaryAdvancesRecorded?: Prisma.EmployeeSalaryAdvanceUpdateManyWithoutRecordedByNestedInput
+  leadStatusHistoryChanged?: Prisma.LeadStatusHistoryUpdateManyWithoutChangedByNestedInput
+  leadVisitsCreated?: Prisma.LeadVisitUpdateManyWithoutCreatedByNestedInput
+  leadVisitEvents?: Prisma.LeadVisitEventUpdateManyWithoutChangedByNestedInput
+  clientNotesWritten?: Prisma.ClientNoteUpdateManyWithoutAuthorNestedInput
+  clientNoteMentions?: Prisma.ClientNoteMentionUpdateManyWithoutUserNestedInput
+  credentialsCreated?: Prisma.ApplicationCredentialUpdateManyWithoutCreatedByNestedInput
+  credentialsUpdated?: Prisma.ApplicationCredentialUpdateManyWithoutUpdatedByNestedInput
+  appSettingsUpdated?: Prisma.AppSettingUpdateManyWithoutUpdatedByNestedInput
+  chatConversationsAsB?: Prisma.ChatConversationUpdateManyWithoutUserBNestedInput
+  chatMessagesSent?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
+}
+
+export type UserUncheckedUpdateWithoutChatConversationsAsAInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  roles?: Prisma.UserUpdaterolesInput | $Enums.ROLES[]
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  branchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  employee?: Prisma.EmployeeUncheckedUpdateOneWithoutUserNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
+  branchAccesses?: Prisma.UserBranchAccessUncheckedUpdateManyWithoutUserNestedInput
+  branchesDeactivated?: Prisma.BranchUncheckedUpdateManyWithoutDeactivatedByNestedInput
+  filesUploaded?: Prisma.StoredFileUncheckedUpdateManyWithoutUploadedByNestedInput
+  officeReportsCreated?: Prisma.OfficeDailyReportUncheckedUpdateManyWithoutCreatedByNestedInput
+  officeReportsEdited?: Prisma.OfficeDailyReportUncheckedUpdateManyWithoutEditedByNestedInput
+  officeIssuesResolved?: Prisma.OfficeIssueUncheckedUpdateManyWithoutResolvedByNestedInput
+  leadAssignedTo?: Prisma.LeadAssignmentUncheckedUpdateManyWithoutAssignedToNestedInput
+  leadAssignedBy?: Prisma.LeadAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  registrations?: Prisma.RegistrationUncheckedUpdateManyWithoutRegisteredByNestedInput
+  registrationsCancelled?: Prisma.RegistrationUncheckedUpdateManyWithoutCancelledByNestedInput
+  paymentsReceived?: Prisma.PaymentUncheckedUpdateManyWithoutReceivedByNestedInput
+  refundsProcessed?: Prisma.RefundUncheckedUpdateManyWithoutRefundedByNestedInput
+  tasksAssigned?: Prisma.TaskUncheckedUpdateManyWithoutAssigneeNestedInput
+  tasksCreated?: Prisma.TaskUncheckedUpdateManyWithoutCreatedByNestedInput
+  leadCallAttemptBy?: Prisma.LeadCallAttemptUncheckedUpdateManyWithoutAttemptedByNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  notificationsResolved?: Prisma.NotificationUncheckedUpdateManyWithoutResolvedByNestedInput
+  notificationRulesUpdated?: Prisma.NotificationRuleUncheckedUpdateManyWithoutUpdatedByNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentUncheckedUpdateManyWithoutVerifiedByNestedInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionUncheckedUpdateManyWithoutUploadedByNestedInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionUncheckedUpdateManyWithoutRejectedByNestedInput
+  expensesRecorded?: Prisma.ExpenseUncheckedUpdateManyWithoutRecordedByNestedInput
+  expensesVoided?: Prisma.ExpenseUncheckedUpdateManyWithoutVoidedByNestedInput
+  financialEntriesRecorded?: Prisma.FinancialEntryUncheckedUpdateManyWithoutRecordedByNestedInput
+  financialEntriesVoided?: Prisma.FinancialEntryUncheckedUpdateManyWithoutVoidedByNestedInput
+  postVisaTasksCompleted?: Prisma.PostVisaTaskUncheckedUpdateManyWithoutCompletedByNestedInput
+  conversationsAssigned?: Prisma.ConversationUncheckedUpdateManyWithoutAssignedToNestedInput
+  conversationsClosed?: Prisma.ConversationUncheckedUpdateManyWithoutClosedByNestedInput
+  conversationMessagesSent?: Prisma.ConversationMessageUncheckedUpdateManyWithoutSentByNestedInput
+  teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutTeacherNestedInput
+  teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutExamBookedByNestedInput
+  teachingDailyRecords?: Prisma.TeachingDailyRecordUncheckedUpdateManyWithoutRecordedByNestedInput
+  teacherDailyProgress?: Prisma.TeacherDailyProgressUncheckedUpdateManyWithoutTeacherNestedInput
+  touristPrepsCompleted?: Prisma.TouristPrepUncheckedUpdateManyWithoutCompletedByNestedInput
+  touristPrepsCreated?: Prisma.TouristPrepUncheckedUpdateManyWithoutTeacherNestedInput
+  employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUncheckedUpdateManyWithoutRecordedByNestedInput
+  salaryAdvancesRecorded?: Prisma.EmployeeSalaryAdvanceUncheckedUpdateManyWithoutRecordedByNestedInput
+  leadStatusHistoryChanged?: Prisma.LeadStatusHistoryUncheckedUpdateManyWithoutChangedByNestedInput
+  leadVisitsCreated?: Prisma.LeadVisitUncheckedUpdateManyWithoutCreatedByNestedInput
+  leadVisitEvents?: Prisma.LeadVisitEventUncheckedUpdateManyWithoutChangedByNestedInput
+  clientNotesWritten?: Prisma.ClientNoteUncheckedUpdateManyWithoutAuthorNestedInput
+  clientNoteMentions?: Prisma.ClientNoteMentionUncheckedUpdateManyWithoutUserNestedInput
+  credentialsCreated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutCreatedByNestedInput
+  credentialsUpdated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutUpdatedByNestedInput
+  appSettingsUpdated?: Prisma.AppSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
+  chatConversationsAsB?: Prisma.ChatConversationUncheckedUpdateManyWithoutUserBNestedInput
+  chatMessagesSent?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
+}
+
+export type UserUpsertWithoutChatConversationsAsBInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutChatConversationsAsBInput, Prisma.UserUncheckedUpdateWithoutChatConversationsAsBInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutChatConversationsAsBInput, Prisma.UserUncheckedCreateWithoutChatConversationsAsBInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutChatConversationsAsBInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutChatConversationsAsBInput, Prisma.UserUncheckedUpdateWithoutChatConversationsAsBInput>
+}
+
+export type UserUpdateWithoutChatConversationsAsBInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  roles?: Prisma.UserUpdaterolesInput | $Enums.ROLES[]
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  employee?: Prisma.EmployeeUpdateOneWithoutUserNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
+  branch?: Prisma.BranchUpdateOneWithoutPrimaryUsersNestedInput
+  branchAccesses?: Prisma.UserBranchAccessUpdateManyWithoutUserNestedInput
+  branchesDeactivated?: Prisma.BranchUpdateManyWithoutDeactivatedByNestedInput
+  filesUploaded?: Prisma.StoredFileUpdateManyWithoutUploadedByNestedInput
+  officeReportsCreated?: Prisma.OfficeDailyReportUpdateManyWithoutCreatedByNestedInput
+  officeReportsEdited?: Prisma.OfficeDailyReportUpdateManyWithoutEditedByNestedInput
+  officeIssuesResolved?: Prisma.OfficeIssueUpdateManyWithoutResolvedByNestedInput
+  leadAssignedTo?: Prisma.LeadAssignmentUpdateManyWithoutAssignedToNestedInput
+  leadAssignedBy?: Prisma.LeadAssignmentUpdateManyWithoutAssignedByNestedInput
+  registrations?: Prisma.RegistrationUpdateManyWithoutRegisteredByNestedInput
+  registrationsCancelled?: Prisma.RegistrationUpdateManyWithoutCancelledByNestedInput
+  paymentsReceived?: Prisma.PaymentUpdateManyWithoutReceivedByNestedInput
+  refundsProcessed?: Prisma.RefundUpdateManyWithoutRefundedByNestedInput
+  tasksAssigned?: Prisma.TaskUpdateManyWithoutAssigneeNestedInput
+  tasksCreated?: Prisma.TaskUpdateManyWithoutCreatedByNestedInput
+  leadCallAttemptBy?: Prisma.LeadCallAttemptUpdateManyWithoutAttemptedByNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  notificationsResolved?: Prisma.NotificationUpdateManyWithoutResolvedByNestedInput
+  notificationRulesUpdated?: Prisma.NotificationRuleUpdateManyWithoutUpdatedByNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentUpdateManyWithoutVerifiedByNestedInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionUpdateManyWithoutUploadedByNestedInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionUpdateManyWithoutRejectedByNestedInput
+  expensesRecorded?: Prisma.ExpenseUpdateManyWithoutRecordedByNestedInput
+  expensesVoided?: Prisma.ExpenseUpdateManyWithoutVoidedByNestedInput
+  financialEntriesRecorded?: Prisma.FinancialEntryUpdateManyWithoutRecordedByNestedInput
+  financialEntriesVoided?: Prisma.FinancialEntryUpdateManyWithoutVoidedByNestedInput
+  postVisaTasksCompleted?: Prisma.PostVisaTaskUpdateManyWithoutCompletedByNestedInput
+  conversationsAssigned?: Prisma.ConversationUpdateManyWithoutAssignedToNestedInput
+  conversationsClosed?: Prisma.ConversationUpdateManyWithoutClosedByNestedInput
+  conversationMessagesSent?: Prisma.ConversationMessageUpdateManyWithoutSentByNestedInput
+  teachingEnrollments?: Prisma.TeachingEnrollmentUpdateManyWithoutTeacherNestedInput
+  teachingExamBookings?: Prisma.TeachingEnrollmentUpdateManyWithoutExamBookedByNestedInput
+  teachingDailyRecords?: Prisma.TeachingDailyRecordUpdateManyWithoutRecordedByNestedInput
+  teacherDailyProgress?: Prisma.TeacherDailyProgressUpdateManyWithoutTeacherNestedInput
+  touristPrepsCompleted?: Prisma.TouristPrepUpdateManyWithoutCompletedByNestedInput
+  touristPrepsCreated?: Prisma.TouristPrepUpdateManyWithoutTeacherNestedInput
+  employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUpdateManyWithoutRecordedByNestedInput
+  salaryAdvancesRecorded?: Prisma.EmployeeSalaryAdvanceUpdateManyWithoutRecordedByNestedInput
+  leadStatusHistoryChanged?: Prisma.LeadStatusHistoryUpdateManyWithoutChangedByNestedInput
+  leadVisitsCreated?: Prisma.LeadVisitUpdateManyWithoutCreatedByNestedInput
+  leadVisitEvents?: Prisma.LeadVisitEventUpdateManyWithoutChangedByNestedInput
+  clientNotesWritten?: Prisma.ClientNoteUpdateManyWithoutAuthorNestedInput
+  clientNoteMentions?: Prisma.ClientNoteMentionUpdateManyWithoutUserNestedInput
+  credentialsCreated?: Prisma.ApplicationCredentialUpdateManyWithoutCreatedByNestedInput
+  credentialsUpdated?: Prisma.ApplicationCredentialUpdateManyWithoutUpdatedByNestedInput
+  appSettingsUpdated?: Prisma.AppSettingUpdateManyWithoutUpdatedByNestedInput
+  chatConversationsAsA?: Prisma.ChatConversationUpdateManyWithoutUserANestedInput
+  chatMessagesSent?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
+}
+
+export type UserUncheckedUpdateWithoutChatConversationsAsBInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  roles?: Prisma.UserUpdaterolesInput | $Enums.ROLES[]
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  branchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  employee?: Prisma.EmployeeUncheckedUpdateOneWithoutUserNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
+  branchAccesses?: Prisma.UserBranchAccessUncheckedUpdateManyWithoutUserNestedInput
+  branchesDeactivated?: Prisma.BranchUncheckedUpdateManyWithoutDeactivatedByNestedInput
+  filesUploaded?: Prisma.StoredFileUncheckedUpdateManyWithoutUploadedByNestedInput
+  officeReportsCreated?: Prisma.OfficeDailyReportUncheckedUpdateManyWithoutCreatedByNestedInput
+  officeReportsEdited?: Prisma.OfficeDailyReportUncheckedUpdateManyWithoutEditedByNestedInput
+  officeIssuesResolved?: Prisma.OfficeIssueUncheckedUpdateManyWithoutResolvedByNestedInput
+  leadAssignedTo?: Prisma.LeadAssignmentUncheckedUpdateManyWithoutAssignedToNestedInput
+  leadAssignedBy?: Prisma.LeadAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  registrations?: Prisma.RegistrationUncheckedUpdateManyWithoutRegisteredByNestedInput
+  registrationsCancelled?: Prisma.RegistrationUncheckedUpdateManyWithoutCancelledByNestedInput
+  paymentsReceived?: Prisma.PaymentUncheckedUpdateManyWithoutReceivedByNestedInput
+  refundsProcessed?: Prisma.RefundUncheckedUpdateManyWithoutRefundedByNestedInput
+  tasksAssigned?: Prisma.TaskUncheckedUpdateManyWithoutAssigneeNestedInput
+  tasksCreated?: Prisma.TaskUncheckedUpdateManyWithoutCreatedByNestedInput
+  leadCallAttemptBy?: Prisma.LeadCallAttemptUncheckedUpdateManyWithoutAttemptedByNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  notificationsResolved?: Prisma.NotificationUncheckedUpdateManyWithoutResolvedByNestedInput
+  notificationRulesUpdated?: Prisma.NotificationRuleUncheckedUpdateManyWithoutUpdatedByNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentUncheckedUpdateManyWithoutVerifiedByNestedInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionUncheckedUpdateManyWithoutUploadedByNestedInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionUncheckedUpdateManyWithoutRejectedByNestedInput
+  expensesRecorded?: Prisma.ExpenseUncheckedUpdateManyWithoutRecordedByNestedInput
+  expensesVoided?: Prisma.ExpenseUncheckedUpdateManyWithoutVoidedByNestedInput
+  financialEntriesRecorded?: Prisma.FinancialEntryUncheckedUpdateManyWithoutRecordedByNestedInput
+  financialEntriesVoided?: Prisma.FinancialEntryUncheckedUpdateManyWithoutVoidedByNestedInput
+  postVisaTasksCompleted?: Prisma.PostVisaTaskUncheckedUpdateManyWithoutCompletedByNestedInput
+  conversationsAssigned?: Prisma.ConversationUncheckedUpdateManyWithoutAssignedToNestedInput
+  conversationsClosed?: Prisma.ConversationUncheckedUpdateManyWithoutClosedByNestedInput
+  conversationMessagesSent?: Prisma.ConversationMessageUncheckedUpdateManyWithoutSentByNestedInput
+  teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutTeacherNestedInput
+  teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutExamBookedByNestedInput
+  teachingDailyRecords?: Prisma.TeachingDailyRecordUncheckedUpdateManyWithoutRecordedByNestedInput
+  teacherDailyProgress?: Prisma.TeacherDailyProgressUncheckedUpdateManyWithoutTeacherNestedInput
+  touristPrepsCompleted?: Prisma.TouristPrepUncheckedUpdateManyWithoutCompletedByNestedInput
+  touristPrepsCreated?: Prisma.TouristPrepUncheckedUpdateManyWithoutTeacherNestedInput
+  employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUncheckedUpdateManyWithoutRecordedByNestedInput
+  salaryAdvancesRecorded?: Prisma.EmployeeSalaryAdvanceUncheckedUpdateManyWithoutRecordedByNestedInput
+  leadStatusHistoryChanged?: Prisma.LeadStatusHistoryUncheckedUpdateManyWithoutChangedByNestedInput
+  leadVisitsCreated?: Prisma.LeadVisitUncheckedUpdateManyWithoutCreatedByNestedInput
+  leadVisitEvents?: Prisma.LeadVisitEventUncheckedUpdateManyWithoutChangedByNestedInput
+  clientNotesWritten?: Prisma.ClientNoteUncheckedUpdateManyWithoutAuthorNestedInput
+  clientNoteMentions?: Prisma.ClientNoteMentionUncheckedUpdateManyWithoutUserNestedInput
+  credentialsCreated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutCreatedByNestedInput
+  credentialsUpdated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutUpdatedByNestedInput
+  appSettingsUpdated?: Prisma.AppSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
+  chatConversationsAsA?: Prisma.ChatConversationUncheckedUpdateManyWithoutUserANestedInput
+  chatMessagesSent?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
+}
+
+export type UserCreateWithoutChatMessagesSentInput = {
+  id?: string
+  email: string
+  isActive?: boolean
+  roles?: Prisma.UserCreaterolesInput | $Enums.ROLES[]
+  name: string
+  emailVerified?: boolean
+  image?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  username?: string | null
+  employee?: Prisma.EmployeeCreateNestedOneWithoutUserInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
+  branch?: Prisma.BranchCreateNestedOneWithoutPrimaryUsersInput
+  branchAccesses?: Prisma.UserBranchAccessCreateNestedManyWithoutUserInput
+  branchesDeactivated?: Prisma.BranchCreateNestedManyWithoutDeactivatedByInput
+  filesUploaded?: Prisma.StoredFileCreateNestedManyWithoutUploadedByInput
+  officeReportsCreated?: Prisma.OfficeDailyReportCreateNestedManyWithoutCreatedByInput
+  officeReportsEdited?: Prisma.OfficeDailyReportCreateNestedManyWithoutEditedByInput
+  officeIssuesResolved?: Prisma.OfficeIssueCreateNestedManyWithoutResolvedByInput
+  leadAssignedTo?: Prisma.LeadAssignmentCreateNestedManyWithoutAssignedToInput
+  leadAssignedBy?: Prisma.LeadAssignmentCreateNestedManyWithoutAssignedByInput
+  registrations?: Prisma.RegistrationCreateNestedManyWithoutRegisteredByInput
+  registrationsCancelled?: Prisma.RegistrationCreateNestedManyWithoutCancelledByInput
+  paymentsReceived?: Prisma.PaymentCreateNestedManyWithoutReceivedByInput
+  refundsProcessed?: Prisma.RefundCreateNestedManyWithoutRefundedByInput
+  tasksAssigned?: Prisma.TaskCreateNestedManyWithoutAssigneeInput
+  tasksCreated?: Prisma.TaskCreateNestedManyWithoutCreatedByInput
+  leadCallAttemptBy?: Prisma.LeadCallAttemptCreateNestedManyWithoutAttemptedByInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  notificationsResolved?: Prisma.NotificationCreateNestedManyWithoutResolvedByInput
+  notificationRulesUpdated?: Prisma.NotificationRuleCreateNestedManyWithoutUpdatedByInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentCreateNestedManyWithoutVerifiedByInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionCreateNestedManyWithoutUploadedByInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionCreateNestedManyWithoutRejectedByInput
+  expensesRecorded?: Prisma.ExpenseCreateNestedManyWithoutRecordedByInput
+  expensesVoided?: Prisma.ExpenseCreateNestedManyWithoutVoidedByInput
+  financialEntriesRecorded?: Prisma.FinancialEntryCreateNestedManyWithoutRecordedByInput
+  financialEntriesVoided?: Prisma.FinancialEntryCreateNestedManyWithoutVoidedByInput
+  postVisaTasksCompleted?: Prisma.PostVisaTaskCreateNestedManyWithoutCompletedByInput
+  conversationsAssigned?: Prisma.ConversationCreateNestedManyWithoutAssignedToInput
+  conversationsClosed?: Prisma.ConversationCreateNestedManyWithoutClosedByInput
+  conversationMessagesSent?: Prisma.ConversationMessageCreateNestedManyWithoutSentByInput
+  teachingEnrollments?: Prisma.TeachingEnrollmentCreateNestedManyWithoutTeacherInput
+  teachingExamBookings?: Prisma.TeachingEnrollmentCreateNestedManyWithoutExamBookedByInput
+  teachingDailyRecords?: Prisma.TeachingDailyRecordCreateNestedManyWithoutRecordedByInput
+  teacherDailyProgress?: Prisma.TeacherDailyProgressCreateNestedManyWithoutTeacherInput
+  touristPrepsCompleted?: Prisma.TouristPrepCreateNestedManyWithoutCompletedByInput
+  touristPrepsCreated?: Prisma.TouristPrepCreateNestedManyWithoutTeacherInput
+  employeeAttendancesRecorded?: Prisma.EmployeeAttendanceCreateNestedManyWithoutRecordedByInput
+  salaryAdvancesRecorded?: Prisma.EmployeeSalaryAdvanceCreateNestedManyWithoutRecordedByInput
+  leadStatusHistoryChanged?: Prisma.LeadStatusHistoryCreateNestedManyWithoutChangedByInput
+  leadVisitsCreated?: Prisma.LeadVisitCreateNestedManyWithoutCreatedByInput
+  leadVisitEvents?: Prisma.LeadVisitEventCreateNestedManyWithoutChangedByInput
+  clientNotesWritten?: Prisma.ClientNoteCreateNestedManyWithoutAuthorInput
+  clientNoteMentions?: Prisma.ClientNoteMentionCreateNestedManyWithoutUserInput
+  credentialsCreated?: Prisma.ApplicationCredentialCreateNestedManyWithoutCreatedByInput
+  credentialsUpdated?: Prisma.ApplicationCredentialCreateNestedManyWithoutUpdatedByInput
+  appSettingsUpdated?: Prisma.AppSettingCreateNestedManyWithoutUpdatedByInput
+  chatConversationsAsA?: Prisma.ChatConversationCreateNestedManyWithoutUserAInput
+  chatConversationsAsB?: Prisma.ChatConversationCreateNestedManyWithoutUserBInput
+}
+
+export type UserUncheckedCreateWithoutChatMessagesSentInput = {
+  id?: string
+  email: string
+  isActive?: boolean
+  roles?: Prisma.UserCreaterolesInput | $Enums.ROLES[]
+  name: string
+  emailVerified?: boolean
+  image?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  username?: string | null
+  branchId?: string | null
+  employee?: Prisma.EmployeeUncheckedCreateNestedOneWithoutUserInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
+  branchAccesses?: Prisma.UserBranchAccessUncheckedCreateNestedManyWithoutUserInput
+  branchesDeactivated?: Prisma.BranchUncheckedCreateNestedManyWithoutDeactivatedByInput
+  filesUploaded?: Prisma.StoredFileUncheckedCreateNestedManyWithoutUploadedByInput
+  officeReportsCreated?: Prisma.OfficeDailyReportUncheckedCreateNestedManyWithoutCreatedByInput
+  officeReportsEdited?: Prisma.OfficeDailyReportUncheckedCreateNestedManyWithoutEditedByInput
+  officeIssuesResolved?: Prisma.OfficeIssueUncheckedCreateNestedManyWithoutResolvedByInput
+  leadAssignedTo?: Prisma.LeadAssignmentUncheckedCreateNestedManyWithoutAssignedToInput
+  leadAssignedBy?: Prisma.LeadAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  registrations?: Prisma.RegistrationUncheckedCreateNestedManyWithoutRegisteredByInput
+  registrationsCancelled?: Prisma.RegistrationUncheckedCreateNestedManyWithoutCancelledByInput
+  paymentsReceived?: Prisma.PaymentUncheckedCreateNestedManyWithoutReceivedByInput
+  refundsProcessed?: Prisma.RefundUncheckedCreateNestedManyWithoutRefundedByInput
+  tasksAssigned?: Prisma.TaskUncheckedCreateNestedManyWithoutAssigneeInput
+  tasksCreated?: Prisma.TaskUncheckedCreateNestedManyWithoutCreatedByInput
+  leadCallAttemptBy?: Prisma.LeadCallAttemptUncheckedCreateNestedManyWithoutAttemptedByInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  notificationsResolved?: Prisma.NotificationUncheckedCreateNestedManyWithoutResolvedByInput
+  notificationRulesUpdated?: Prisma.NotificationRuleUncheckedCreateNestedManyWithoutUpdatedByInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentUncheckedCreateNestedManyWithoutVerifiedByInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionUncheckedCreateNestedManyWithoutUploadedByInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionUncheckedCreateNestedManyWithoutRejectedByInput
+  expensesRecorded?: Prisma.ExpenseUncheckedCreateNestedManyWithoutRecordedByInput
+  expensesVoided?: Prisma.ExpenseUncheckedCreateNestedManyWithoutVoidedByInput
+  financialEntriesRecorded?: Prisma.FinancialEntryUncheckedCreateNestedManyWithoutRecordedByInput
+  financialEntriesVoided?: Prisma.FinancialEntryUncheckedCreateNestedManyWithoutVoidedByInput
+  postVisaTasksCompleted?: Prisma.PostVisaTaskUncheckedCreateNestedManyWithoutCompletedByInput
+  conversationsAssigned?: Prisma.ConversationUncheckedCreateNestedManyWithoutAssignedToInput
+  conversationsClosed?: Prisma.ConversationUncheckedCreateNestedManyWithoutClosedByInput
+  conversationMessagesSent?: Prisma.ConversationMessageUncheckedCreateNestedManyWithoutSentByInput
+  teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutTeacherInput
+  teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutExamBookedByInput
+  teachingDailyRecords?: Prisma.TeachingDailyRecordUncheckedCreateNestedManyWithoutRecordedByInput
+  teacherDailyProgress?: Prisma.TeacherDailyProgressUncheckedCreateNestedManyWithoutTeacherInput
+  touristPrepsCompleted?: Prisma.TouristPrepUncheckedCreateNestedManyWithoutCompletedByInput
+  touristPrepsCreated?: Prisma.TouristPrepUncheckedCreateNestedManyWithoutTeacherInput
+  employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUncheckedCreateNestedManyWithoutRecordedByInput
+  salaryAdvancesRecorded?: Prisma.EmployeeSalaryAdvanceUncheckedCreateNestedManyWithoutRecordedByInput
+  leadStatusHistoryChanged?: Prisma.LeadStatusHistoryUncheckedCreateNestedManyWithoutChangedByInput
+  leadVisitsCreated?: Prisma.LeadVisitUncheckedCreateNestedManyWithoutCreatedByInput
+  leadVisitEvents?: Prisma.LeadVisitEventUncheckedCreateNestedManyWithoutChangedByInput
+  clientNotesWritten?: Prisma.ClientNoteUncheckedCreateNestedManyWithoutAuthorInput
+  clientNoteMentions?: Prisma.ClientNoteMentionUncheckedCreateNestedManyWithoutUserInput
+  credentialsCreated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutCreatedByInput
+  credentialsUpdated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutUpdatedByInput
+  appSettingsUpdated?: Prisma.AppSettingUncheckedCreateNestedManyWithoutUpdatedByInput
+  chatConversationsAsA?: Prisma.ChatConversationUncheckedCreateNestedManyWithoutUserAInput
+  chatConversationsAsB?: Prisma.ChatConversationUncheckedCreateNestedManyWithoutUserBInput
+}
+
+export type UserCreateOrConnectWithoutChatMessagesSentInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutChatMessagesSentInput, Prisma.UserUncheckedCreateWithoutChatMessagesSentInput>
+}
+
+export type UserUpsertWithoutChatMessagesSentInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutChatMessagesSentInput, Prisma.UserUncheckedUpdateWithoutChatMessagesSentInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutChatMessagesSentInput, Prisma.UserUncheckedCreateWithoutChatMessagesSentInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutChatMessagesSentInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutChatMessagesSentInput, Prisma.UserUncheckedUpdateWithoutChatMessagesSentInput>
+}
+
+export type UserUpdateWithoutChatMessagesSentInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  roles?: Prisma.UserUpdaterolesInput | $Enums.ROLES[]
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  employee?: Prisma.EmployeeUpdateOneWithoutUserNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
+  branch?: Prisma.BranchUpdateOneWithoutPrimaryUsersNestedInput
+  branchAccesses?: Prisma.UserBranchAccessUpdateManyWithoutUserNestedInput
+  branchesDeactivated?: Prisma.BranchUpdateManyWithoutDeactivatedByNestedInput
+  filesUploaded?: Prisma.StoredFileUpdateManyWithoutUploadedByNestedInput
+  officeReportsCreated?: Prisma.OfficeDailyReportUpdateManyWithoutCreatedByNestedInput
+  officeReportsEdited?: Prisma.OfficeDailyReportUpdateManyWithoutEditedByNestedInput
+  officeIssuesResolved?: Prisma.OfficeIssueUpdateManyWithoutResolvedByNestedInput
+  leadAssignedTo?: Prisma.LeadAssignmentUpdateManyWithoutAssignedToNestedInput
+  leadAssignedBy?: Prisma.LeadAssignmentUpdateManyWithoutAssignedByNestedInput
+  registrations?: Prisma.RegistrationUpdateManyWithoutRegisteredByNestedInput
+  registrationsCancelled?: Prisma.RegistrationUpdateManyWithoutCancelledByNestedInput
+  paymentsReceived?: Prisma.PaymentUpdateManyWithoutReceivedByNestedInput
+  refundsProcessed?: Prisma.RefundUpdateManyWithoutRefundedByNestedInput
+  tasksAssigned?: Prisma.TaskUpdateManyWithoutAssigneeNestedInput
+  tasksCreated?: Prisma.TaskUpdateManyWithoutCreatedByNestedInput
+  leadCallAttemptBy?: Prisma.LeadCallAttemptUpdateManyWithoutAttemptedByNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  notificationsResolved?: Prisma.NotificationUpdateManyWithoutResolvedByNestedInput
+  notificationRulesUpdated?: Prisma.NotificationRuleUpdateManyWithoutUpdatedByNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentUpdateManyWithoutVerifiedByNestedInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionUpdateManyWithoutUploadedByNestedInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionUpdateManyWithoutRejectedByNestedInput
+  expensesRecorded?: Prisma.ExpenseUpdateManyWithoutRecordedByNestedInput
+  expensesVoided?: Prisma.ExpenseUpdateManyWithoutVoidedByNestedInput
+  financialEntriesRecorded?: Prisma.FinancialEntryUpdateManyWithoutRecordedByNestedInput
+  financialEntriesVoided?: Prisma.FinancialEntryUpdateManyWithoutVoidedByNestedInput
+  postVisaTasksCompleted?: Prisma.PostVisaTaskUpdateManyWithoutCompletedByNestedInput
+  conversationsAssigned?: Prisma.ConversationUpdateManyWithoutAssignedToNestedInput
+  conversationsClosed?: Prisma.ConversationUpdateManyWithoutClosedByNestedInput
+  conversationMessagesSent?: Prisma.ConversationMessageUpdateManyWithoutSentByNestedInput
+  teachingEnrollments?: Prisma.TeachingEnrollmentUpdateManyWithoutTeacherNestedInput
+  teachingExamBookings?: Prisma.TeachingEnrollmentUpdateManyWithoutExamBookedByNestedInput
+  teachingDailyRecords?: Prisma.TeachingDailyRecordUpdateManyWithoutRecordedByNestedInput
+  teacherDailyProgress?: Prisma.TeacherDailyProgressUpdateManyWithoutTeacherNestedInput
+  touristPrepsCompleted?: Prisma.TouristPrepUpdateManyWithoutCompletedByNestedInput
+  touristPrepsCreated?: Prisma.TouristPrepUpdateManyWithoutTeacherNestedInput
+  employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUpdateManyWithoutRecordedByNestedInput
+  salaryAdvancesRecorded?: Prisma.EmployeeSalaryAdvanceUpdateManyWithoutRecordedByNestedInput
+  leadStatusHistoryChanged?: Prisma.LeadStatusHistoryUpdateManyWithoutChangedByNestedInput
+  leadVisitsCreated?: Prisma.LeadVisitUpdateManyWithoutCreatedByNestedInput
+  leadVisitEvents?: Prisma.LeadVisitEventUpdateManyWithoutChangedByNestedInput
+  clientNotesWritten?: Prisma.ClientNoteUpdateManyWithoutAuthorNestedInput
+  clientNoteMentions?: Prisma.ClientNoteMentionUpdateManyWithoutUserNestedInput
+  credentialsCreated?: Prisma.ApplicationCredentialUpdateManyWithoutCreatedByNestedInput
+  credentialsUpdated?: Prisma.ApplicationCredentialUpdateManyWithoutUpdatedByNestedInput
+  appSettingsUpdated?: Prisma.AppSettingUpdateManyWithoutUpdatedByNestedInput
+  chatConversationsAsA?: Prisma.ChatConversationUpdateManyWithoutUserANestedInput
+  chatConversationsAsB?: Prisma.ChatConversationUpdateManyWithoutUserBNestedInput
+}
+
+export type UserUncheckedUpdateWithoutChatMessagesSentInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  roles?: Prisma.UserUpdaterolesInput | $Enums.ROLES[]
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  branchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  employee?: Prisma.EmployeeUncheckedUpdateOneWithoutUserNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
+  branchAccesses?: Prisma.UserBranchAccessUncheckedUpdateManyWithoutUserNestedInput
+  branchesDeactivated?: Prisma.BranchUncheckedUpdateManyWithoutDeactivatedByNestedInput
+  filesUploaded?: Prisma.StoredFileUncheckedUpdateManyWithoutUploadedByNestedInput
+  officeReportsCreated?: Prisma.OfficeDailyReportUncheckedUpdateManyWithoutCreatedByNestedInput
+  officeReportsEdited?: Prisma.OfficeDailyReportUncheckedUpdateManyWithoutEditedByNestedInput
+  officeIssuesResolved?: Prisma.OfficeIssueUncheckedUpdateManyWithoutResolvedByNestedInput
+  leadAssignedTo?: Prisma.LeadAssignmentUncheckedUpdateManyWithoutAssignedToNestedInput
+  leadAssignedBy?: Prisma.LeadAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  registrations?: Prisma.RegistrationUncheckedUpdateManyWithoutRegisteredByNestedInput
+  registrationsCancelled?: Prisma.RegistrationUncheckedUpdateManyWithoutCancelledByNestedInput
+  paymentsReceived?: Prisma.PaymentUncheckedUpdateManyWithoutReceivedByNestedInput
+  refundsProcessed?: Prisma.RefundUncheckedUpdateManyWithoutRefundedByNestedInput
+  tasksAssigned?: Prisma.TaskUncheckedUpdateManyWithoutAssigneeNestedInput
+  tasksCreated?: Prisma.TaskUncheckedUpdateManyWithoutCreatedByNestedInput
+  leadCallAttemptBy?: Prisma.LeadCallAttemptUncheckedUpdateManyWithoutAttemptedByNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  notificationsResolved?: Prisma.NotificationUncheckedUpdateManyWithoutResolvedByNestedInput
+  notificationRulesUpdated?: Prisma.NotificationRuleUncheckedUpdateManyWithoutUpdatedByNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentUncheckedUpdateManyWithoutVerifiedByNestedInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionUncheckedUpdateManyWithoutUploadedByNestedInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionUncheckedUpdateManyWithoutRejectedByNestedInput
+  expensesRecorded?: Prisma.ExpenseUncheckedUpdateManyWithoutRecordedByNestedInput
+  expensesVoided?: Prisma.ExpenseUncheckedUpdateManyWithoutVoidedByNestedInput
+  financialEntriesRecorded?: Prisma.FinancialEntryUncheckedUpdateManyWithoutRecordedByNestedInput
+  financialEntriesVoided?: Prisma.FinancialEntryUncheckedUpdateManyWithoutVoidedByNestedInput
+  postVisaTasksCompleted?: Prisma.PostVisaTaskUncheckedUpdateManyWithoutCompletedByNestedInput
+  conversationsAssigned?: Prisma.ConversationUncheckedUpdateManyWithoutAssignedToNestedInput
+  conversationsClosed?: Prisma.ConversationUncheckedUpdateManyWithoutClosedByNestedInput
+  conversationMessagesSent?: Prisma.ConversationMessageUncheckedUpdateManyWithoutSentByNestedInput
+  teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutTeacherNestedInput
+  teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutExamBookedByNestedInput
+  teachingDailyRecords?: Prisma.TeachingDailyRecordUncheckedUpdateManyWithoutRecordedByNestedInput
+  teacherDailyProgress?: Prisma.TeacherDailyProgressUncheckedUpdateManyWithoutTeacherNestedInput
+  touristPrepsCompleted?: Prisma.TouristPrepUncheckedUpdateManyWithoutCompletedByNestedInput
+  touristPrepsCreated?: Prisma.TouristPrepUncheckedUpdateManyWithoutTeacherNestedInput
+  employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUncheckedUpdateManyWithoutRecordedByNestedInput
+  salaryAdvancesRecorded?: Prisma.EmployeeSalaryAdvanceUncheckedUpdateManyWithoutRecordedByNestedInput
+  leadStatusHistoryChanged?: Prisma.LeadStatusHistoryUncheckedUpdateManyWithoutChangedByNestedInput
+  leadVisitsCreated?: Prisma.LeadVisitUncheckedUpdateManyWithoutCreatedByNestedInput
+  leadVisitEvents?: Prisma.LeadVisitEventUncheckedUpdateManyWithoutChangedByNestedInput
+  clientNotesWritten?: Prisma.ClientNoteUncheckedUpdateManyWithoutAuthorNestedInput
+  clientNoteMentions?: Prisma.ClientNoteMentionUncheckedUpdateManyWithoutUserNestedInput
+  credentialsCreated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutCreatedByNestedInput
+  credentialsUpdated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutUpdatedByNestedInput
+  appSettingsUpdated?: Prisma.AppSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
+  chatConversationsAsA?: Prisma.ChatConversationUncheckedUpdateManyWithoutUserANestedInput
+  chatConversationsAsB?: Prisma.ChatConversationUncheckedUpdateManyWithoutUserBNestedInput
 }
 
 export type UserCreateWithoutPaymentsReceivedInput = {
@@ -9679,7 +11798,9 @@ export type UserCreateWithoutPaymentsReceivedInput = {
   notificationsResolved?: Prisma.NotificationCreateNestedManyWithoutResolvedByInput
   notificationRulesUpdated?: Prisma.NotificationRuleCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentCreateNestedManyWithoutUploadedByInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentCreateNestedManyWithoutVerifiedByInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionCreateNestedManyWithoutUploadedByInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionCreateNestedManyWithoutRejectedByInput
   expensesRecorded?: Prisma.ExpenseCreateNestedManyWithoutRecordedByInput
   expensesVoided?: Prisma.ExpenseCreateNestedManyWithoutVoidedByInput
   financialEntriesRecorded?: Prisma.FinancialEntryCreateNestedManyWithoutRecordedByInput
@@ -9704,6 +11825,9 @@ export type UserCreateWithoutPaymentsReceivedInput = {
   credentialsCreated?: Prisma.ApplicationCredentialCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialCreateNestedManyWithoutUpdatedByInput
   appSettingsUpdated?: Prisma.AppSettingCreateNestedManyWithoutUpdatedByInput
+  chatConversationsAsA?: Prisma.ChatConversationCreateNestedManyWithoutUserAInput
+  chatConversationsAsB?: Prisma.ChatConversationCreateNestedManyWithoutUserBInput
+  chatMessagesSent?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
 }
 
 export type UserUncheckedCreateWithoutPaymentsReceivedInput = {
@@ -9739,7 +11863,9 @@ export type UserUncheckedCreateWithoutPaymentsReceivedInput = {
   notificationsResolved?: Prisma.NotificationUncheckedCreateNestedManyWithoutResolvedByInput
   notificationRulesUpdated?: Prisma.NotificationRuleUncheckedCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentUncheckedCreateNestedManyWithoutUploadedByInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentUncheckedCreateNestedManyWithoutVerifiedByInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionUncheckedCreateNestedManyWithoutUploadedByInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionUncheckedCreateNestedManyWithoutRejectedByInput
   expensesRecorded?: Prisma.ExpenseUncheckedCreateNestedManyWithoutRecordedByInput
   expensesVoided?: Prisma.ExpenseUncheckedCreateNestedManyWithoutVoidedByInput
   financialEntriesRecorded?: Prisma.FinancialEntryUncheckedCreateNestedManyWithoutRecordedByInput
@@ -9764,6 +11890,9 @@ export type UserUncheckedCreateWithoutPaymentsReceivedInput = {
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutUpdatedByInput
   appSettingsUpdated?: Prisma.AppSettingUncheckedCreateNestedManyWithoutUpdatedByInput
+  chatConversationsAsA?: Prisma.ChatConversationUncheckedCreateNestedManyWithoutUserAInput
+  chatConversationsAsB?: Prisma.ChatConversationUncheckedCreateNestedManyWithoutUserBInput
+  chatMessagesSent?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
 }
 
 export type UserCreateOrConnectWithoutPaymentsReceivedInput = {
@@ -9815,7 +11944,9 @@ export type UserUpdateWithoutPaymentsReceivedInput = {
   notificationsResolved?: Prisma.NotificationUpdateManyWithoutResolvedByNestedInput
   notificationRulesUpdated?: Prisma.NotificationRuleUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentUpdateManyWithoutUploadedByNestedInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentUpdateManyWithoutVerifiedByNestedInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionUpdateManyWithoutUploadedByNestedInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionUpdateManyWithoutRejectedByNestedInput
   expensesRecorded?: Prisma.ExpenseUpdateManyWithoutRecordedByNestedInput
   expensesVoided?: Prisma.ExpenseUpdateManyWithoutVoidedByNestedInput
   financialEntriesRecorded?: Prisma.FinancialEntryUpdateManyWithoutRecordedByNestedInput
@@ -9840,6 +11971,9 @@ export type UserUpdateWithoutPaymentsReceivedInput = {
   credentialsCreated?: Prisma.ApplicationCredentialUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUpdateManyWithoutUpdatedByNestedInput
   appSettingsUpdated?: Prisma.AppSettingUpdateManyWithoutUpdatedByNestedInput
+  chatConversationsAsA?: Prisma.ChatConversationUpdateManyWithoutUserANestedInput
+  chatConversationsAsB?: Prisma.ChatConversationUpdateManyWithoutUserBNestedInput
+  chatMessagesSent?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
 }
 
 export type UserUncheckedUpdateWithoutPaymentsReceivedInput = {
@@ -9875,7 +12009,9 @@ export type UserUncheckedUpdateWithoutPaymentsReceivedInput = {
   notificationsResolved?: Prisma.NotificationUncheckedUpdateManyWithoutResolvedByNestedInput
   notificationRulesUpdated?: Prisma.NotificationRuleUncheckedUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentUncheckedUpdateManyWithoutVerifiedByNestedInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionUncheckedUpdateManyWithoutUploadedByNestedInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionUncheckedUpdateManyWithoutRejectedByNestedInput
   expensesRecorded?: Prisma.ExpenseUncheckedUpdateManyWithoutRecordedByNestedInput
   expensesVoided?: Prisma.ExpenseUncheckedUpdateManyWithoutVoidedByNestedInput
   financialEntriesRecorded?: Prisma.FinancialEntryUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -9900,6 +12036,9 @@ export type UserUncheckedUpdateWithoutPaymentsReceivedInput = {
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutUpdatedByNestedInput
   appSettingsUpdated?: Prisma.AppSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
+  chatConversationsAsA?: Prisma.ChatConversationUncheckedUpdateManyWithoutUserANestedInput
+  chatConversationsAsB?: Prisma.ChatConversationUncheckedUpdateManyWithoutUserBNestedInput
+  chatMessagesSent?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
 }
 
 export type UserCreateWithoutRefundsProcessedInput = {
@@ -9935,7 +12074,9 @@ export type UserCreateWithoutRefundsProcessedInput = {
   notificationsResolved?: Prisma.NotificationCreateNestedManyWithoutResolvedByInput
   notificationRulesUpdated?: Prisma.NotificationRuleCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentCreateNestedManyWithoutUploadedByInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentCreateNestedManyWithoutVerifiedByInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionCreateNestedManyWithoutUploadedByInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionCreateNestedManyWithoutRejectedByInput
   expensesRecorded?: Prisma.ExpenseCreateNestedManyWithoutRecordedByInput
   expensesVoided?: Prisma.ExpenseCreateNestedManyWithoutVoidedByInput
   financialEntriesRecorded?: Prisma.FinancialEntryCreateNestedManyWithoutRecordedByInput
@@ -9960,6 +12101,9 @@ export type UserCreateWithoutRefundsProcessedInput = {
   credentialsCreated?: Prisma.ApplicationCredentialCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialCreateNestedManyWithoutUpdatedByInput
   appSettingsUpdated?: Prisma.AppSettingCreateNestedManyWithoutUpdatedByInput
+  chatConversationsAsA?: Prisma.ChatConversationCreateNestedManyWithoutUserAInput
+  chatConversationsAsB?: Prisma.ChatConversationCreateNestedManyWithoutUserBInput
+  chatMessagesSent?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
 }
 
 export type UserUncheckedCreateWithoutRefundsProcessedInput = {
@@ -9995,7 +12139,9 @@ export type UserUncheckedCreateWithoutRefundsProcessedInput = {
   notificationsResolved?: Prisma.NotificationUncheckedCreateNestedManyWithoutResolvedByInput
   notificationRulesUpdated?: Prisma.NotificationRuleUncheckedCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentUncheckedCreateNestedManyWithoutUploadedByInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentUncheckedCreateNestedManyWithoutVerifiedByInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionUncheckedCreateNestedManyWithoutUploadedByInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionUncheckedCreateNestedManyWithoutRejectedByInput
   expensesRecorded?: Prisma.ExpenseUncheckedCreateNestedManyWithoutRecordedByInput
   expensesVoided?: Prisma.ExpenseUncheckedCreateNestedManyWithoutVoidedByInput
   financialEntriesRecorded?: Prisma.FinancialEntryUncheckedCreateNestedManyWithoutRecordedByInput
@@ -10020,6 +12166,9 @@ export type UserUncheckedCreateWithoutRefundsProcessedInput = {
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutUpdatedByInput
   appSettingsUpdated?: Prisma.AppSettingUncheckedCreateNestedManyWithoutUpdatedByInput
+  chatConversationsAsA?: Prisma.ChatConversationUncheckedCreateNestedManyWithoutUserAInput
+  chatConversationsAsB?: Prisma.ChatConversationUncheckedCreateNestedManyWithoutUserBInput
+  chatMessagesSent?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
 }
 
 export type UserCreateOrConnectWithoutRefundsProcessedInput = {
@@ -10071,7 +12220,9 @@ export type UserUpdateWithoutRefundsProcessedInput = {
   notificationsResolved?: Prisma.NotificationUpdateManyWithoutResolvedByNestedInput
   notificationRulesUpdated?: Prisma.NotificationRuleUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentUpdateManyWithoutUploadedByNestedInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentUpdateManyWithoutVerifiedByNestedInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionUpdateManyWithoutUploadedByNestedInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionUpdateManyWithoutRejectedByNestedInput
   expensesRecorded?: Prisma.ExpenseUpdateManyWithoutRecordedByNestedInput
   expensesVoided?: Prisma.ExpenseUpdateManyWithoutVoidedByNestedInput
   financialEntriesRecorded?: Prisma.FinancialEntryUpdateManyWithoutRecordedByNestedInput
@@ -10096,6 +12247,9 @@ export type UserUpdateWithoutRefundsProcessedInput = {
   credentialsCreated?: Prisma.ApplicationCredentialUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUpdateManyWithoutUpdatedByNestedInput
   appSettingsUpdated?: Prisma.AppSettingUpdateManyWithoutUpdatedByNestedInput
+  chatConversationsAsA?: Prisma.ChatConversationUpdateManyWithoutUserANestedInput
+  chatConversationsAsB?: Prisma.ChatConversationUpdateManyWithoutUserBNestedInput
+  chatMessagesSent?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRefundsProcessedInput = {
@@ -10131,7 +12285,9 @@ export type UserUncheckedUpdateWithoutRefundsProcessedInput = {
   notificationsResolved?: Prisma.NotificationUncheckedUpdateManyWithoutResolvedByNestedInput
   notificationRulesUpdated?: Prisma.NotificationRuleUncheckedUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentUncheckedUpdateManyWithoutVerifiedByNestedInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionUncheckedUpdateManyWithoutUploadedByNestedInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionUncheckedUpdateManyWithoutRejectedByNestedInput
   expensesRecorded?: Prisma.ExpenseUncheckedUpdateManyWithoutRecordedByNestedInput
   expensesVoided?: Prisma.ExpenseUncheckedUpdateManyWithoutVoidedByNestedInput
   financialEntriesRecorded?: Prisma.FinancialEntryUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -10156,6 +12312,9 @@ export type UserUncheckedUpdateWithoutRefundsProcessedInput = {
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutUpdatedByNestedInput
   appSettingsUpdated?: Prisma.AppSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
+  chatConversationsAsA?: Prisma.ChatConversationUncheckedUpdateManyWithoutUserANestedInput
+  chatConversationsAsB?: Prisma.ChatConversationUncheckedUpdateManyWithoutUserBNestedInput
+  chatMessagesSent?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
 }
 
 export type UserCreateWithoutExpensesRecordedInput = {
@@ -10192,7 +12351,9 @@ export type UserCreateWithoutExpensesRecordedInput = {
   notificationsResolved?: Prisma.NotificationCreateNestedManyWithoutResolvedByInput
   notificationRulesUpdated?: Prisma.NotificationRuleCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentCreateNestedManyWithoutUploadedByInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentCreateNestedManyWithoutVerifiedByInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionCreateNestedManyWithoutUploadedByInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionCreateNestedManyWithoutRejectedByInput
   expensesVoided?: Prisma.ExpenseCreateNestedManyWithoutVoidedByInput
   financialEntriesRecorded?: Prisma.FinancialEntryCreateNestedManyWithoutRecordedByInput
   financialEntriesVoided?: Prisma.FinancialEntryCreateNestedManyWithoutVoidedByInput
@@ -10216,6 +12377,9 @@ export type UserCreateWithoutExpensesRecordedInput = {
   credentialsCreated?: Prisma.ApplicationCredentialCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialCreateNestedManyWithoutUpdatedByInput
   appSettingsUpdated?: Prisma.AppSettingCreateNestedManyWithoutUpdatedByInput
+  chatConversationsAsA?: Prisma.ChatConversationCreateNestedManyWithoutUserAInput
+  chatConversationsAsB?: Prisma.ChatConversationCreateNestedManyWithoutUserBInput
+  chatMessagesSent?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
 }
 
 export type UserUncheckedCreateWithoutExpensesRecordedInput = {
@@ -10252,7 +12416,9 @@ export type UserUncheckedCreateWithoutExpensesRecordedInput = {
   notificationsResolved?: Prisma.NotificationUncheckedCreateNestedManyWithoutResolvedByInput
   notificationRulesUpdated?: Prisma.NotificationRuleUncheckedCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentUncheckedCreateNestedManyWithoutUploadedByInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentUncheckedCreateNestedManyWithoutVerifiedByInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionUncheckedCreateNestedManyWithoutUploadedByInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionUncheckedCreateNestedManyWithoutRejectedByInput
   expensesVoided?: Prisma.ExpenseUncheckedCreateNestedManyWithoutVoidedByInput
   financialEntriesRecorded?: Prisma.FinancialEntryUncheckedCreateNestedManyWithoutRecordedByInput
   financialEntriesVoided?: Prisma.FinancialEntryUncheckedCreateNestedManyWithoutVoidedByInput
@@ -10276,6 +12442,9 @@ export type UserUncheckedCreateWithoutExpensesRecordedInput = {
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutUpdatedByInput
   appSettingsUpdated?: Prisma.AppSettingUncheckedCreateNestedManyWithoutUpdatedByInput
+  chatConversationsAsA?: Prisma.ChatConversationUncheckedCreateNestedManyWithoutUserAInput
+  chatConversationsAsB?: Prisma.ChatConversationUncheckedCreateNestedManyWithoutUserBInput
+  chatMessagesSent?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
 }
 
 export type UserCreateOrConnectWithoutExpensesRecordedInput = {
@@ -10317,7 +12486,9 @@ export type UserCreateWithoutExpensesVoidedInput = {
   notificationsResolved?: Prisma.NotificationCreateNestedManyWithoutResolvedByInput
   notificationRulesUpdated?: Prisma.NotificationRuleCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentCreateNestedManyWithoutUploadedByInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentCreateNestedManyWithoutVerifiedByInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionCreateNestedManyWithoutUploadedByInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionCreateNestedManyWithoutRejectedByInput
   expensesRecorded?: Prisma.ExpenseCreateNestedManyWithoutRecordedByInput
   financialEntriesRecorded?: Prisma.FinancialEntryCreateNestedManyWithoutRecordedByInput
   financialEntriesVoided?: Prisma.FinancialEntryCreateNestedManyWithoutVoidedByInput
@@ -10341,6 +12512,9 @@ export type UserCreateWithoutExpensesVoidedInput = {
   credentialsCreated?: Prisma.ApplicationCredentialCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialCreateNestedManyWithoutUpdatedByInput
   appSettingsUpdated?: Prisma.AppSettingCreateNestedManyWithoutUpdatedByInput
+  chatConversationsAsA?: Prisma.ChatConversationCreateNestedManyWithoutUserAInput
+  chatConversationsAsB?: Prisma.ChatConversationCreateNestedManyWithoutUserBInput
+  chatMessagesSent?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
 }
 
 export type UserUncheckedCreateWithoutExpensesVoidedInput = {
@@ -10377,7 +12551,9 @@ export type UserUncheckedCreateWithoutExpensesVoidedInput = {
   notificationsResolved?: Prisma.NotificationUncheckedCreateNestedManyWithoutResolvedByInput
   notificationRulesUpdated?: Prisma.NotificationRuleUncheckedCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentUncheckedCreateNestedManyWithoutUploadedByInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentUncheckedCreateNestedManyWithoutVerifiedByInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionUncheckedCreateNestedManyWithoutUploadedByInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionUncheckedCreateNestedManyWithoutRejectedByInput
   expensesRecorded?: Prisma.ExpenseUncheckedCreateNestedManyWithoutRecordedByInput
   financialEntriesRecorded?: Prisma.FinancialEntryUncheckedCreateNestedManyWithoutRecordedByInput
   financialEntriesVoided?: Prisma.FinancialEntryUncheckedCreateNestedManyWithoutVoidedByInput
@@ -10401,6 +12577,9 @@ export type UserUncheckedCreateWithoutExpensesVoidedInput = {
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutUpdatedByInput
   appSettingsUpdated?: Prisma.AppSettingUncheckedCreateNestedManyWithoutUpdatedByInput
+  chatConversationsAsA?: Prisma.ChatConversationUncheckedCreateNestedManyWithoutUserAInput
+  chatConversationsAsB?: Prisma.ChatConversationUncheckedCreateNestedManyWithoutUserBInput
+  chatMessagesSent?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
 }
 
 export type UserCreateOrConnectWithoutExpensesVoidedInput = {
@@ -10453,7 +12632,9 @@ export type UserUpdateWithoutExpensesRecordedInput = {
   notificationsResolved?: Prisma.NotificationUpdateManyWithoutResolvedByNestedInput
   notificationRulesUpdated?: Prisma.NotificationRuleUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentUpdateManyWithoutUploadedByNestedInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentUpdateManyWithoutVerifiedByNestedInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionUpdateManyWithoutUploadedByNestedInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionUpdateManyWithoutRejectedByNestedInput
   expensesVoided?: Prisma.ExpenseUpdateManyWithoutVoidedByNestedInput
   financialEntriesRecorded?: Prisma.FinancialEntryUpdateManyWithoutRecordedByNestedInput
   financialEntriesVoided?: Prisma.FinancialEntryUpdateManyWithoutVoidedByNestedInput
@@ -10477,6 +12658,9 @@ export type UserUpdateWithoutExpensesRecordedInput = {
   credentialsCreated?: Prisma.ApplicationCredentialUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUpdateManyWithoutUpdatedByNestedInput
   appSettingsUpdated?: Prisma.AppSettingUpdateManyWithoutUpdatedByNestedInput
+  chatConversationsAsA?: Prisma.ChatConversationUpdateManyWithoutUserANestedInput
+  chatConversationsAsB?: Prisma.ChatConversationUpdateManyWithoutUserBNestedInput
+  chatMessagesSent?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
 }
 
 export type UserUncheckedUpdateWithoutExpensesRecordedInput = {
@@ -10513,7 +12697,9 @@ export type UserUncheckedUpdateWithoutExpensesRecordedInput = {
   notificationsResolved?: Prisma.NotificationUncheckedUpdateManyWithoutResolvedByNestedInput
   notificationRulesUpdated?: Prisma.NotificationRuleUncheckedUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentUncheckedUpdateManyWithoutVerifiedByNestedInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionUncheckedUpdateManyWithoutUploadedByNestedInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionUncheckedUpdateManyWithoutRejectedByNestedInput
   expensesVoided?: Prisma.ExpenseUncheckedUpdateManyWithoutVoidedByNestedInput
   financialEntriesRecorded?: Prisma.FinancialEntryUncheckedUpdateManyWithoutRecordedByNestedInput
   financialEntriesVoided?: Prisma.FinancialEntryUncheckedUpdateManyWithoutVoidedByNestedInput
@@ -10537,6 +12723,9 @@ export type UserUncheckedUpdateWithoutExpensesRecordedInput = {
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutUpdatedByNestedInput
   appSettingsUpdated?: Prisma.AppSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
+  chatConversationsAsA?: Prisma.ChatConversationUncheckedUpdateManyWithoutUserANestedInput
+  chatConversationsAsB?: Prisma.ChatConversationUncheckedUpdateManyWithoutUserBNestedInput
+  chatMessagesSent?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
 }
 
 export type UserUpsertWithoutExpensesVoidedInput = {
@@ -10584,7 +12773,9 @@ export type UserUpdateWithoutExpensesVoidedInput = {
   notificationsResolved?: Prisma.NotificationUpdateManyWithoutResolvedByNestedInput
   notificationRulesUpdated?: Prisma.NotificationRuleUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentUpdateManyWithoutUploadedByNestedInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentUpdateManyWithoutVerifiedByNestedInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionUpdateManyWithoutUploadedByNestedInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionUpdateManyWithoutRejectedByNestedInput
   expensesRecorded?: Prisma.ExpenseUpdateManyWithoutRecordedByNestedInput
   financialEntriesRecorded?: Prisma.FinancialEntryUpdateManyWithoutRecordedByNestedInput
   financialEntriesVoided?: Prisma.FinancialEntryUpdateManyWithoutVoidedByNestedInput
@@ -10608,6 +12799,9 @@ export type UserUpdateWithoutExpensesVoidedInput = {
   credentialsCreated?: Prisma.ApplicationCredentialUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUpdateManyWithoutUpdatedByNestedInput
   appSettingsUpdated?: Prisma.AppSettingUpdateManyWithoutUpdatedByNestedInput
+  chatConversationsAsA?: Prisma.ChatConversationUpdateManyWithoutUserANestedInput
+  chatConversationsAsB?: Prisma.ChatConversationUpdateManyWithoutUserBNestedInput
+  chatMessagesSent?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
 }
 
 export type UserUncheckedUpdateWithoutExpensesVoidedInput = {
@@ -10644,7 +12838,9 @@ export type UserUncheckedUpdateWithoutExpensesVoidedInput = {
   notificationsResolved?: Prisma.NotificationUncheckedUpdateManyWithoutResolvedByNestedInput
   notificationRulesUpdated?: Prisma.NotificationRuleUncheckedUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentUncheckedUpdateManyWithoutVerifiedByNestedInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionUncheckedUpdateManyWithoutUploadedByNestedInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionUncheckedUpdateManyWithoutRejectedByNestedInput
   expensesRecorded?: Prisma.ExpenseUncheckedUpdateManyWithoutRecordedByNestedInput
   financialEntriesRecorded?: Prisma.FinancialEntryUncheckedUpdateManyWithoutRecordedByNestedInput
   financialEntriesVoided?: Prisma.FinancialEntryUncheckedUpdateManyWithoutVoidedByNestedInput
@@ -10668,6 +12864,9 @@ export type UserUncheckedUpdateWithoutExpensesVoidedInput = {
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutUpdatedByNestedInput
   appSettingsUpdated?: Prisma.AppSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
+  chatConversationsAsA?: Prisma.ChatConversationUncheckedUpdateManyWithoutUserANestedInput
+  chatConversationsAsB?: Prisma.ChatConversationUncheckedUpdateManyWithoutUserBNestedInput
+  chatMessagesSent?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
 }
 
 export type UserCreateWithoutFinancialEntriesRecordedInput = {
@@ -10704,7 +12903,9 @@ export type UserCreateWithoutFinancialEntriesRecordedInput = {
   notificationsResolved?: Prisma.NotificationCreateNestedManyWithoutResolvedByInput
   notificationRulesUpdated?: Prisma.NotificationRuleCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentCreateNestedManyWithoutUploadedByInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentCreateNestedManyWithoutVerifiedByInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionCreateNestedManyWithoutUploadedByInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionCreateNestedManyWithoutRejectedByInput
   expensesRecorded?: Prisma.ExpenseCreateNestedManyWithoutRecordedByInput
   expensesVoided?: Prisma.ExpenseCreateNestedManyWithoutVoidedByInput
   financialEntriesVoided?: Prisma.FinancialEntryCreateNestedManyWithoutVoidedByInput
@@ -10728,6 +12929,9 @@ export type UserCreateWithoutFinancialEntriesRecordedInput = {
   credentialsCreated?: Prisma.ApplicationCredentialCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialCreateNestedManyWithoutUpdatedByInput
   appSettingsUpdated?: Prisma.AppSettingCreateNestedManyWithoutUpdatedByInput
+  chatConversationsAsA?: Prisma.ChatConversationCreateNestedManyWithoutUserAInput
+  chatConversationsAsB?: Prisma.ChatConversationCreateNestedManyWithoutUserBInput
+  chatMessagesSent?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
 }
 
 export type UserUncheckedCreateWithoutFinancialEntriesRecordedInput = {
@@ -10764,7 +12968,9 @@ export type UserUncheckedCreateWithoutFinancialEntriesRecordedInput = {
   notificationsResolved?: Prisma.NotificationUncheckedCreateNestedManyWithoutResolvedByInput
   notificationRulesUpdated?: Prisma.NotificationRuleUncheckedCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentUncheckedCreateNestedManyWithoutUploadedByInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentUncheckedCreateNestedManyWithoutVerifiedByInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionUncheckedCreateNestedManyWithoutUploadedByInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionUncheckedCreateNestedManyWithoutRejectedByInput
   expensesRecorded?: Prisma.ExpenseUncheckedCreateNestedManyWithoutRecordedByInput
   expensesVoided?: Prisma.ExpenseUncheckedCreateNestedManyWithoutVoidedByInput
   financialEntriesVoided?: Prisma.FinancialEntryUncheckedCreateNestedManyWithoutVoidedByInput
@@ -10788,6 +12994,9 @@ export type UserUncheckedCreateWithoutFinancialEntriesRecordedInput = {
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutUpdatedByInput
   appSettingsUpdated?: Prisma.AppSettingUncheckedCreateNestedManyWithoutUpdatedByInput
+  chatConversationsAsA?: Prisma.ChatConversationUncheckedCreateNestedManyWithoutUserAInput
+  chatConversationsAsB?: Prisma.ChatConversationUncheckedCreateNestedManyWithoutUserBInput
+  chatMessagesSent?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
 }
 
 export type UserCreateOrConnectWithoutFinancialEntriesRecordedInput = {
@@ -10829,7 +13038,9 @@ export type UserCreateWithoutFinancialEntriesVoidedInput = {
   notificationsResolved?: Prisma.NotificationCreateNestedManyWithoutResolvedByInput
   notificationRulesUpdated?: Prisma.NotificationRuleCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentCreateNestedManyWithoutUploadedByInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentCreateNestedManyWithoutVerifiedByInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionCreateNestedManyWithoutUploadedByInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionCreateNestedManyWithoutRejectedByInput
   expensesRecorded?: Prisma.ExpenseCreateNestedManyWithoutRecordedByInput
   expensesVoided?: Prisma.ExpenseCreateNestedManyWithoutVoidedByInput
   financialEntriesRecorded?: Prisma.FinancialEntryCreateNestedManyWithoutRecordedByInput
@@ -10853,6 +13064,9 @@ export type UserCreateWithoutFinancialEntriesVoidedInput = {
   credentialsCreated?: Prisma.ApplicationCredentialCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialCreateNestedManyWithoutUpdatedByInput
   appSettingsUpdated?: Prisma.AppSettingCreateNestedManyWithoutUpdatedByInput
+  chatConversationsAsA?: Prisma.ChatConversationCreateNestedManyWithoutUserAInput
+  chatConversationsAsB?: Prisma.ChatConversationCreateNestedManyWithoutUserBInput
+  chatMessagesSent?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
 }
 
 export type UserUncheckedCreateWithoutFinancialEntriesVoidedInput = {
@@ -10889,7 +13103,9 @@ export type UserUncheckedCreateWithoutFinancialEntriesVoidedInput = {
   notificationsResolved?: Prisma.NotificationUncheckedCreateNestedManyWithoutResolvedByInput
   notificationRulesUpdated?: Prisma.NotificationRuleUncheckedCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentUncheckedCreateNestedManyWithoutUploadedByInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentUncheckedCreateNestedManyWithoutVerifiedByInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionUncheckedCreateNestedManyWithoutUploadedByInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionUncheckedCreateNestedManyWithoutRejectedByInput
   expensesRecorded?: Prisma.ExpenseUncheckedCreateNestedManyWithoutRecordedByInput
   expensesVoided?: Prisma.ExpenseUncheckedCreateNestedManyWithoutVoidedByInput
   financialEntriesRecorded?: Prisma.FinancialEntryUncheckedCreateNestedManyWithoutRecordedByInput
@@ -10913,6 +13129,9 @@ export type UserUncheckedCreateWithoutFinancialEntriesVoidedInput = {
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutUpdatedByInput
   appSettingsUpdated?: Prisma.AppSettingUncheckedCreateNestedManyWithoutUpdatedByInput
+  chatConversationsAsA?: Prisma.ChatConversationUncheckedCreateNestedManyWithoutUserAInput
+  chatConversationsAsB?: Prisma.ChatConversationUncheckedCreateNestedManyWithoutUserBInput
+  chatMessagesSent?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
 }
 
 export type UserCreateOrConnectWithoutFinancialEntriesVoidedInput = {
@@ -10965,7 +13184,9 @@ export type UserUpdateWithoutFinancialEntriesRecordedInput = {
   notificationsResolved?: Prisma.NotificationUpdateManyWithoutResolvedByNestedInput
   notificationRulesUpdated?: Prisma.NotificationRuleUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentUpdateManyWithoutUploadedByNestedInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentUpdateManyWithoutVerifiedByNestedInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionUpdateManyWithoutUploadedByNestedInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionUpdateManyWithoutRejectedByNestedInput
   expensesRecorded?: Prisma.ExpenseUpdateManyWithoutRecordedByNestedInput
   expensesVoided?: Prisma.ExpenseUpdateManyWithoutVoidedByNestedInput
   financialEntriesVoided?: Prisma.FinancialEntryUpdateManyWithoutVoidedByNestedInput
@@ -10989,6 +13210,9 @@ export type UserUpdateWithoutFinancialEntriesRecordedInput = {
   credentialsCreated?: Prisma.ApplicationCredentialUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUpdateManyWithoutUpdatedByNestedInput
   appSettingsUpdated?: Prisma.AppSettingUpdateManyWithoutUpdatedByNestedInput
+  chatConversationsAsA?: Prisma.ChatConversationUpdateManyWithoutUserANestedInput
+  chatConversationsAsB?: Prisma.ChatConversationUpdateManyWithoutUserBNestedInput
+  chatMessagesSent?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
 }
 
 export type UserUncheckedUpdateWithoutFinancialEntriesRecordedInput = {
@@ -11025,7 +13249,9 @@ export type UserUncheckedUpdateWithoutFinancialEntriesRecordedInput = {
   notificationsResolved?: Prisma.NotificationUncheckedUpdateManyWithoutResolvedByNestedInput
   notificationRulesUpdated?: Prisma.NotificationRuleUncheckedUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentUncheckedUpdateManyWithoutVerifiedByNestedInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionUncheckedUpdateManyWithoutUploadedByNestedInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionUncheckedUpdateManyWithoutRejectedByNestedInput
   expensesRecorded?: Prisma.ExpenseUncheckedUpdateManyWithoutRecordedByNestedInput
   expensesVoided?: Prisma.ExpenseUncheckedUpdateManyWithoutVoidedByNestedInput
   financialEntriesVoided?: Prisma.FinancialEntryUncheckedUpdateManyWithoutVoidedByNestedInput
@@ -11049,6 +13275,9 @@ export type UserUncheckedUpdateWithoutFinancialEntriesRecordedInput = {
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutUpdatedByNestedInput
   appSettingsUpdated?: Prisma.AppSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
+  chatConversationsAsA?: Prisma.ChatConversationUncheckedUpdateManyWithoutUserANestedInput
+  chatConversationsAsB?: Prisma.ChatConversationUncheckedUpdateManyWithoutUserBNestedInput
+  chatMessagesSent?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
 }
 
 export type UserUpsertWithoutFinancialEntriesVoidedInput = {
@@ -11096,7 +13325,9 @@ export type UserUpdateWithoutFinancialEntriesVoidedInput = {
   notificationsResolved?: Prisma.NotificationUpdateManyWithoutResolvedByNestedInput
   notificationRulesUpdated?: Prisma.NotificationRuleUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentUpdateManyWithoutUploadedByNestedInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentUpdateManyWithoutVerifiedByNestedInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionUpdateManyWithoutUploadedByNestedInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionUpdateManyWithoutRejectedByNestedInput
   expensesRecorded?: Prisma.ExpenseUpdateManyWithoutRecordedByNestedInput
   expensesVoided?: Prisma.ExpenseUpdateManyWithoutVoidedByNestedInput
   financialEntriesRecorded?: Prisma.FinancialEntryUpdateManyWithoutRecordedByNestedInput
@@ -11120,6 +13351,9 @@ export type UserUpdateWithoutFinancialEntriesVoidedInput = {
   credentialsCreated?: Prisma.ApplicationCredentialUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUpdateManyWithoutUpdatedByNestedInput
   appSettingsUpdated?: Prisma.AppSettingUpdateManyWithoutUpdatedByNestedInput
+  chatConversationsAsA?: Prisma.ChatConversationUpdateManyWithoutUserANestedInput
+  chatConversationsAsB?: Prisma.ChatConversationUpdateManyWithoutUserBNestedInput
+  chatMessagesSent?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
 }
 
 export type UserUncheckedUpdateWithoutFinancialEntriesVoidedInput = {
@@ -11156,7 +13390,9 @@ export type UserUncheckedUpdateWithoutFinancialEntriesVoidedInput = {
   notificationsResolved?: Prisma.NotificationUncheckedUpdateManyWithoutResolvedByNestedInput
   notificationRulesUpdated?: Prisma.NotificationRuleUncheckedUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentUncheckedUpdateManyWithoutVerifiedByNestedInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionUncheckedUpdateManyWithoutUploadedByNestedInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionUncheckedUpdateManyWithoutRejectedByNestedInput
   expensesRecorded?: Prisma.ExpenseUncheckedUpdateManyWithoutRecordedByNestedInput
   expensesVoided?: Prisma.ExpenseUncheckedUpdateManyWithoutVoidedByNestedInput
   financialEntriesRecorded?: Prisma.FinancialEntryUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -11180,6 +13416,9 @@ export type UserUncheckedUpdateWithoutFinancialEntriesVoidedInput = {
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutUpdatedByNestedInput
   appSettingsUpdated?: Prisma.AppSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
+  chatConversationsAsA?: Prisma.ChatConversationUncheckedUpdateManyWithoutUserANestedInput
+  chatConversationsAsB?: Prisma.ChatConversationUncheckedUpdateManyWithoutUserBNestedInput
+  chatMessagesSent?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
 }
 
 export type UserCreateWithoutPostVisaTasksCompletedInput = {
@@ -11216,7 +13455,9 @@ export type UserCreateWithoutPostVisaTasksCompletedInput = {
   notificationsResolved?: Prisma.NotificationCreateNestedManyWithoutResolvedByInput
   notificationRulesUpdated?: Prisma.NotificationRuleCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentCreateNestedManyWithoutUploadedByInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentCreateNestedManyWithoutVerifiedByInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionCreateNestedManyWithoutUploadedByInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionCreateNestedManyWithoutRejectedByInput
   expensesRecorded?: Prisma.ExpenseCreateNestedManyWithoutRecordedByInput
   expensesVoided?: Prisma.ExpenseCreateNestedManyWithoutVoidedByInput
   financialEntriesRecorded?: Prisma.FinancialEntryCreateNestedManyWithoutRecordedByInput
@@ -11240,6 +13481,9 @@ export type UserCreateWithoutPostVisaTasksCompletedInput = {
   credentialsCreated?: Prisma.ApplicationCredentialCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialCreateNestedManyWithoutUpdatedByInput
   appSettingsUpdated?: Prisma.AppSettingCreateNestedManyWithoutUpdatedByInput
+  chatConversationsAsA?: Prisma.ChatConversationCreateNestedManyWithoutUserAInput
+  chatConversationsAsB?: Prisma.ChatConversationCreateNestedManyWithoutUserBInput
+  chatMessagesSent?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
 }
 
 export type UserUncheckedCreateWithoutPostVisaTasksCompletedInput = {
@@ -11276,7 +13520,9 @@ export type UserUncheckedCreateWithoutPostVisaTasksCompletedInput = {
   notificationsResolved?: Prisma.NotificationUncheckedCreateNestedManyWithoutResolvedByInput
   notificationRulesUpdated?: Prisma.NotificationRuleUncheckedCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentUncheckedCreateNestedManyWithoutUploadedByInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentUncheckedCreateNestedManyWithoutVerifiedByInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionUncheckedCreateNestedManyWithoutUploadedByInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionUncheckedCreateNestedManyWithoutRejectedByInput
   expensesRecorded?: Prisma.ExpenseUncheckedCreateNestedManyWithoutRecordedByInput
   expensesVoided?: Prisma.ExpenseUncheckedCreateNestedManyWithoutVoidedByInput
   financialEntriesRecorded?: Prisma.FinancialEntryUncheckedCreateNestedManyWithoutRecordedByInput
@@ -11300,6 +13546,9 @@ export type UserUncheckedCreateWithoutPostVisaTasksCompletedInput = {
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutUpdatedByInput
   appSettingsUpdated?: Prisma.AppSettingUncheckedCreateNestedManyWithoutUpdatedByInput
+  chatConversationsAsA?: Prisma.ChatConversationUncheckedCreateNestedManyWithoutUserAInput
+  chatConversationsAsB?: Prisma.ChatConversationUncheckedCreateNestedManyWithoutUserBInput
+  chatMessagesSent?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
 }
 
 export type UserCreateOrConnectWithoutPostVisaTasksCompletedInput = {
@@ -11352,7 +13601,9 @@ export type UserUpdateWithoutPostVisaTasksCompletedInput = {
   notificationsResolved?: Prisma.NotificationUpdateManyWithoutResolvedByNestedInput
   notificationRulesUpdated?: Prisma.NotificationRuleUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentUpdateManyWithoutUploadedByNestedInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentUpdateManyWithoutVerifiedByNestedInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionUpdateManyWithoutUploadedByNestedInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionUpdateManyWithoutRejectedByNestedInput
   expensesRecorded?: Prisma.ExpenseUpdateManyWithoutRecordedByNestedInput
   expensesVoided?: Prisma.ExpenseUpdateManyWithoutVoidedByNestedInput
   financialEntriesRecorded?: Prisma.FinancialEntryUpdateManyWithoutRecordedByNestedInput
@@ -11376,6 +13627,9 @@ export type UserUpdateWithoutPostVisaTasksCompletedInput = {
   credentialsCreated?: Prisma.ApplicationCredentialUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUpdateManyWithoutUpdatedByNestedInput
   appSettingsUpdated?: Prisma.AppSettingUpdateManyWithoutUpdatedByNestedInput
+  chatConversationsAsA?: Prisma.ChatConversationUpdateManyWithoutUserANestedInput
+  chatConversationsAsB?: Prisma.ChatConversationUpdateManyWithoutUserBNestedInput
+  chatMessagesSent?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
 }
 
 export type UserUncheckedUpdateWithoutPostVisaTasksCompletedInput = {
@@ -11412,7 +13666,9 @@ export type UserUncheckedUpdateWithoutPostVisaTasksCompletedInput = {
   notificationsResolved?: Prisma.NotificationUncheckedUpdateManyWithoutResolvedByNestedInput
   notificationRulesUpdated?: Prisma.NotificationRuleUncheckedUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentUncheckedUpdateManyWithoutVerifiedByNestedInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionUncheckedUpdateManyWithoutUploadedByNestedInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionUncheckedUpdateManyWithoutRejectedByNestedInput
   expensesRecorded?: Prisma.ExpenseUncheckedUpdateManyWithoutRecordedByNestedInput
   expensesVoided?: Prisma.ExpenseUncheckedUpdateManyWithoutVoidedByNestedInput
   financialEntriesRecorded?: Prisma.FinancialEntryUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -11436,6 +13692,9 @@ export type UserUncheckedUpdateWithoutPostVisaTasksCompletedInput = {
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutUpdatedByNestedInput
   appSettingsUpdated?: Prisma.AppSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
+  chatConversationsAsA?: Prisma.ChatConversationUncheckedUpdateManyWithoutUserANestedInput
+  chatConversationsAsB?: Prisma.ChatConversationUncheckedUpdateManyWithoutUserBNestedInput
+  chatMessagesSent?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
 }
 
 export type UserCreateWithoutConversationsAssignedInput = {
@@ -11472,7 +13731,9 @@ export type UserCreateWithoutConversationsAssignedInput = {
   notificationsResolved?: Prisma.NotificationCreateNestedManyWithoutResolvedByInput
   notificationRulesUpdated?: Prisma.NotificationRuleCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentCreateNestedManyWithoutUploadedByInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentCreateNestedManyWithoutVerifiedByInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionCreateNestedManyWithoutUploadedByInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionCreateNestedManyWithoutRejectedByInput
   expensesRecorded?: Prisma.ExpenseCreateNestedManyWithoutRecordedByInput
   expensesVoided?: Prisma.ExpenseCreateNestedManyWithoutVoidedByInput
   financialEntriesRecorded?: Prisma.FinancialEntryCreateNestedManyWithoutRecordedByInput
@@ -11496,6 +13757,9 @@ export type UserCreateWithoutConversationsAssignedInput = {
   credentialsCreated?: Prisma.ApplicationCredentialCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialCreateNestedManyWithoutUpdatedByInput
   appSettingsUpdated?: Prisma.AppSettingCreateNestedManyWithoutUpdatedByInput
+  chatConversationsAsA?: Prisma.ChatConversationCreateNestedManyWithoutUserAInput
+  chatConversationsAsB?: Prisma.ChatConversationCreateNestedManyWithoutUserBInput
+  chatMessagesSent?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
 }
 
 export type UserUncheckedCreateWithoutConversationsAssignedInput = {
@@ -11532,7 +13796,9 @@ export type UserUncheckedCreateWithoutConversationsAssignedInput = {
   notificationsResolved?: Prisma.NotificationUncheckedCreateNestedManyWithoutResolvedByInput
   notificationRulesUpdated?: Prisma.NotificationRuleUncheckedCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentUncheckedCreateNestedManyWithoutUploadedByInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentUncheckedCreateNestedManyWithoutVerifiedByInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionUncheckedCreateNestedManyWithoutUploadedByInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionUncheckedCreateNestedManyWithoutRejectedByInput
   expensesRecorded?: Prisma.ExpenseUncheckedCreateNestedManyWithoutRecordedByInput
   expensesVoided?: Prisma.ExpenseUncheckedCreateNestedManyWithoutVoidedByInput
   financialEntriesRecorded?: Prisma.FinancialEntryUncheckedCreateNestedManyWithoutRecordedByInput
@@ -11556,6 +13822,9 @@ export type UserUncheckedCreateWithoutConversationsAssignedInput = {
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutUpdatedByInput
   appSettingsUpdated?: Prisma.AppSettingUncheckedCreateNestedManyWithoutUpdatedByInput
+  chatConversationsAsA?: Prisma.ChatConversationUncheckedCreateNestedManyWithoutUserAInput
+  chatConversationsAsB?: Prisma.ChatConversationUncheckedCreateNestedManyWithoutUserBInput
+  chatMessagesSent?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
 }
 
 export type UserCreateOrConnectWithoutConversationsAssignedInput = {
@@ -11597,7 +13866,9 @@ export type UserCreateWithoutConversationsClosedInput = {
   notificationsResolved?: Prisma.NotificationCreateNestedManyWithoutResolvedByInput
   notificationRulesUpdated?: Prisma.NotificationRuleCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentCreateNestedManyWithoutUploadedByInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentCreateNestedManyWithoutVerifiedByInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionCreateNestedManyWithoutUploadedByInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionCreateNestedManyWithoutRejectedByInput
   expensesRecorded?: Prisma.ExpenseCreateNestedManyWithoutRecordedByInput
   expensesVoided?: Prisma.ExpenseCreateNestedManyWithoutVoidedByInput
   financialEntriesRecorded?: Prisma.FinancialEntryCreateNestedManyWithoutRecordedByInput
@@ -11621,6 +13892,9 @@ export type UserCreateWithoutConversationsClosedInput = {
   credentialsCreated?: Prisma.ApplicationCredentialCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialCreateNestedManyWithoutUpdatedByInput
   appSettingsUpdated?: Prisma.AppSettingCreateNestedManyWithoutUpdatedByInput
+  chatConversationsAsA?: Prisma.ChatConversationCreateNestedManyWithoutUserAInput
+  chatConversationsAsB?: Prisma.ChatConversationCreateNestedManyWithoutUserBInput
+  chatMessagesSent?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
 }
 
 export type UserUncheckedCreateWithoutConversationsClosedInput = {
@@ -11657,7 +13931,9 @@ export type UserUncheckedCreateWithoutConversationsClosedInput = {
   notificationsResolved?: Prisma.NotificationUncheckedCreateNestedManyWithoutResolvedByInput
   notificationRulesUpdated?: Prisma.NotificationRuleUncheckedCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentUncheckedCreateNestedManyWithoutUploadedByInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentUncheckedCreateNestedManyWithoutVerifiedByInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionUncheckedCreateNestedManyWithoutUploadedByInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionUncheckedCreateNestedManyWithoutRejectedByInput
   expensesRecorded?: Prisma.ExpenseUncheckedCreateNestedManyWithoutRecordedByInput
   expensesVoided?: Prisma.ExpenseUncheckedCreateNestedManyWithoutVoidedByInput
   financialEntriesRecorded?: Prisma.FinancialEntryUncheckedCreateNestedManyWithoutRecordedByInput
@@ -11681,6 +13957,9 @@ export type UserUncheckedCreateWithoutConversationsClosedInput = {
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutUpdatedByInput
   appSettingsUpdated?: Prisma.AppSettingUncheckedCreateNestedManyWithoutUpdatedByInput
+  chatConversationsAsA?: Prisma.ChatConversationUncheckedCreateNestedManyWithoutUserAInput
+  chatConversationsAsB?: Prisma.ChatConversationUncheckedCreateNestedManyWithoutUserBInput
+  chatMessagesSent?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
 }
 
 export type UserCreateOrConnectWithoutConversationsClosedInput = {
@@ -11733,7 +14012,9 @@ export type UserUpdateWithoutConversationsAssignedInput = {
   notificationsResolved?: Prisma.NotificationUpdateManyWithoutResolvedByNestedInput
   notificationRulesUpdated?: Prisma.NotificationRuleUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentUpdateManyWithoutUploadedByNestedInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentUpdateManyWithoutVerifiedByNestedInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionUpdateManyWithoutUploadedByNestedInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionUpdateManyWithoutRejectedByNestedInput
   expensesRecorded?: Prisma.ExpenseUpdateManyWithoutRecordedByNestedInput
   expensesVoided?: Prisma.ExpenseUpdateManyWithoutVoidedByNestedInput
   financialEntriesRecorded?: Prisma.FinancialEntryUpdateManyWithoutRecordedByNestedInput
@@ -11757,6 +14038,9 @@ export type UserUpdateWithoutConversationsAssignedInput = {
   credentialsCreated?: Prisma.ApplicationCredentialUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUpdateManyWithoutUpdatedByNestedInput
   appSettingsUpdated?: Prisma.AppSettingUpdateManyWithoutUpdatedByNestedInput
+  chatConversationsAsA?: Prisma.ChatConversationUpdateManyWithoutUserANestedInput
+  chatConversationsAsB?: Prisma.ChatConversationUpdateManyWithoutUserBNestedInput
+  chatMessagesSent?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
 }
 
 export type UserUncheckedUpdateWithoutConversationsAssignedInput = {
@@ -11793,7 +14077,9 @@ export type UserUncheckedUpdateWithoutConversationsAssignedInput = {
   notificationsResolved?: Prisma.NotificationUncheckedUpdateManyWithoutResolvedByNestedInput
   notificationRulesUpdated?: Prisma.NotificationRuleUncheckedUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentUncheckedUpdateManyWithoutVerifiedByNestedInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionUncheckedUpdateManyWithoutUploadedByNestedInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionUncheckedUpdateManyWithoutRejectedByNestedInput
   expensesRecorded?: Prisma.ExpenseUncheckedUpdateManyWithoutRecordedByNestedInput
   expensesVoided?: Prisma.ExpenseUncheckedUpdateManyWithoutVoidedByNestedInput
   financialEntriesRecorded?: Prisma.FinancialEntryUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -11817,6 +14103,9 @@ export type UserUncheckedUpdateWithoutConversationsAssignedInput = {
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutUpdatedByNestedInput
   appSettingsUpdated?: Prisma.AppSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
+  chatConversationsAsA?: Prisma.ChatConversationUncheckedUpdateManyWithoutUserANestedInput
+  chatConversationsAsB?: Prisma.ChatConversationUncheckedUpdateManyWithoutUserBNestedInput
+  chatMessagesSent?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
 }
 
 export type UserUpsertWithoutConversationsClosedInput = {
@@ -11864,7 +14153,9 @@ export type UserUpdateWithoutConversationsClosedInput = {
   notificationsResolved?: Prisma.NotificationUpdateManyWithoutResolvedByNestedInput
   notificationRulesUpdated?: Prisma.NotificationRuleUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentUpdateManyWithoutUploadedByNestedInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentUpdateManyWithoutVerifiedByNestedInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionUpdateManyWithoutUploadedByNestedInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionUpdateManyWithoutRejectedByNestedInput
   expensesRecorded?: Prisma.ExpenseUpdateManyWithoutRecordedByNestedInput
   expensesVoided?: Prisma.ExpenseUpdateManyWithoutVoidedByNestedInput
   financialEntriesRecorded?: Prisma.FinancialEntryUpdateManyWithoutRecordedByNestedInput
@@ -11888,6 +14179,9 @@ export type UserUpdateWithoutConversationsClosedInput = {
   credentialsCreated?: Prisma.ApplicationCredentialUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUpdateManyWithoutUpdatedByNestedInput
   appSettingsUpdated?: Prisma.AppSettingUpdateManyWithoutUpdatedByNestedInput
+  chatConversationsAsA?: Prisma.ChatConversationUpdateManyWithoutUserANestedInput
+  chatConversationsAsB?: Prisma.ChatConversationUpdateManyWithoutUserBNestedInput
+  chatMessagesSent?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
 }
 
 export type UserUncheckedUpdateWithoutConversationsClosedInput = {
@@ -11924,7 +14218,9 @@ export type UserUncheckedUpdateWithoutConversationsClosedInput = {
   notificationsResolved?: Prisma.NotificationUncheckedUpdateManyWithoutResolvedByNestedInput
   notificationRulesUpdated?: Prisma.NotificationRuleUncheckedUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentUncheckedUpdateManyWithoutVerifiedByNestedInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionUncheckedUpdateManyWithoutUploadedByNestedInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionUncheckedUpdateManyWithoutRejectedByNestedInput
   expensesRecorded?: Prisma.ExpenseUncheckedUpdateManyWithoutRecordedByNestedInput
   expensesVoided?: Prisma.ExpenseUncheckedUpdateManyWithoutVoidedByNestedInput
   financialEntriesRecorded?: Prisma.FinancialEntryUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -11948,6 +14244,9 @@ export type UserUncheckedUpdateWithoutConversationsClosedInput = {
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutUpdatedByNestedInput
   appSettingsUpdated?: Prisma.AppSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
+  chatConversationsAsA?: Prisma.ChatConversationUncheckedUpdateManyWithoutUserANestedInput
+  chatConversationsAsB?: Prisma.ChatConversationUncheckedUpdateManyWithoutUserBNestedInput
+  chatMessagesSent?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
 }
 
 export type UserCreateWithoutConversationMessagesSentInput = {
@@ -11984,7 +14283,9 @@ export type UserCreateWithoutConversationMessagesSentInput = {
   notificationsResolved?: Prisma.NotificationCreateNestedManyWithoutResolvedByInput
   notificationRulesUpdated?: Prisma.NotificationRuleCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentCreateNestedManyWithoutUploadedByInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentCreateNestedManyWithoutVerifiedByInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionCreateNestedManyWithoutUploadedByInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionCreateNestedManyWithoutRejectedByInput
   expensesRecorded?: Prisma.ExpenseCreateNestedManyWithoutRecordedByInput
   expensesVoided?: Prisma.ExpenseCreateNestedManyWithoutVoidedByInput
   financialEntriesRecorded?: Prisma.FinancialEntryCreateNestedManyWithoutRecordedByInput
@@ -12008,6 +14309,9 @@ export type UserCreateWithoutConversationMessagesSentInput = {
   credentialsCreated?: Prisma.ApplicationCredentialCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialCreateNestedManyWithoutUpdatedByInput
   appSettingsUpdated?: Prisma.AppSettingCreateNestedManyWithoutUpdatedByInput
+  chatConversationsAsA?: Prisma.ChatConversationCreateNestedManyWithoutUserAInput
+  chatConversationsAsB?: Prisma.ChatConversationCreateNestedManyWithoutUserBInput
+  chatMessagesSent?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
 }
 
 export type UserUncheckedCreateWithoutConversationMessagesSentInput = {
@@ -12044,7 +14348,9 @@ export type UserUncheckedCreateWithoutConversationMessagesSentInput = {
   notificationsResolved?: Prisma.NotificationUncheckedCreateNestedManyWithoutResolvedByInput
   notificationRulesUpdated?: Prisma.NotificationRuleUncheckedCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentUncheckedCreateNestedManyWithoutUploadedByInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentUncheckedCreateNestedManyWithoutVerifiedByInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionUncheckedCreateNestedManyWithoutUploadedByInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionUncheckedCreateNestedManyWithoutRejectedByInput
   expensesRecorded?: Prisma.ExpenseUncheckedCreateNestedManyWithoutRecordedByInput
   expensesVoided?: Prisma.ExpenseUncheckedCreateNestedManyWithoutVoidedByInput
   financialEntriesRecorded?: Prisma.FinancialEntryUncheckedCreateNestedManyWithoutRecordedByInput
@@ -12068,6 +14374,9 @@ export type UserUncheckedCreateWithoutConversationMessagesSentInput = {
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutUpdatedByInput
   appSettingsUpdated?: Prisma.AppSettingUncheckedCreateNestedManyWithoutUpdatedByInput
+  chatConversationsAsA?: Prisma.ChatConversationUncheckedCreateNestedManyWithoutUserAInput
+  chatConversationsAsB?: Prisma.ChatConversationUncheckedCreateNestedManyWithoutUserBInput
+  chatMessagesSent?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
 }
 
 export type UserCreateOrConnectWithoutConversationMessagesSentInput = {
@@ -12120,7 +14429,9 @@ export type UserUpdateWithoutConversationMessagesSentInput = {
   notificationsResolved?: Prisma.NotificationUpdateManyWithoutResolvedByNestedInput
   notificationRulesUpdated?: Prisma.NotificationRuleUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentUpdateManyWithoutUploadedByNestedInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentUpdateManyWithoutVerifiedByNestedInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionUpdateManyWithoutUploadedByNestedInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionUpdateManyWithoutRejectedByNestedInput
   expensesRecorded?: Prisma.ExpenseUpdateManyWithoutRecordedByNestedInput
   expensesVoided?: Prisma.ExpenseUpdateManyWithoutVoidedByNestedInput
   financialEntriesRecorded?: Prisma.FinancialEntryUpdateManyWithoutRecordedByNestedInput
@@ -12144,6 +14455,9 @@ export type UserUpdateWithoutConversationMessagesSentInput = {
   credentialsCreated?: Prisma.ApplicationCredentialUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUpdateManyWithoutUpdatedByNestedInput
   appSettingsUpdated?: Prisma.AppSettingUpdateManyWithoutUpdatedByNestedInput
+  chatConversationsAsA?: Prisma.ChatConversationUpdateManyWithoutUserANestedInput
+  chatConversationsAsB?: Prisma.ChatConversationUpdateManyWithoutUserBNestedInput
+  chatMessagesSent?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
 }
 
 export type UserUncheckedUpdateWithoutConversationMessagesSentInput = {
@@ -12180,7 +14494,9 @@ export type UserUncheckedUpdateWithoutConversationMessagesSentInput = {
   notificationsResolved?: Prisma.NotificationUncheckedUpdateManyWithoutResolvedByNestedInput
   notificationRulesUpdated?: Prisma.NotificationRuleUncheckedUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentUncheckedUpdateManyWithoutVerifiedByNestedInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionUncheckedUpdateManyWithoutUploadedByNestedInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionUncheckedUpdateManyWithoutRejectedByNestedInput
   expensesRecorded?: Prisma.ExpenseUncheckedUpdateManyWithoutRecordedByNestedInput
   expensesVoided?: Prisma.ExpenseUncheckedUpdateManyWithoutVoidedByNestedInput
   financialEntriesRecorded?: Prisma.FinancialEntryUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -12204,6 +14520,9 @@ export type UserUncheckedUpdateWithoutConversationMessagesSentInput = {
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutUpdatedByNestedInput
   appSettingsUpdated?: Prisma.AppSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
+  chatConversationsAsA?: Prisma.ChatConversationUncheckedUpdateManyWithoutUserANestedInput
+  chatConversationsAsB?: Prisma.ChatConversationUncheckedUpdateManyWithoutUserBNestedInput
+  chatMessagesSent?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
 }
 
 export type UserCreateWithoutTeachingEnrollmentsInput = {
@@ -12240,7 +14559,9 @@ export type UserCreateWithoutTeachingEnrollmentsInput = {
   notificationsResolved?: Prisma.NotificationCreateNestedManyWithoutResolvedByInput
   notificationRulesUpdated?: Prisma.NotificationRuleCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentCreateNestedManyWithoutUploadedByInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentCreateNestedManyWithoutVerifiedByInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionCreateNestedManyWithoutUploadedByInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionCreateNestedManyWithoutRejectedByInput
   expensesRecorded?: Prisma.ExpenseCreateNestedManyWithoutRecordedByInput
   expensesVoided?: Prisma.ExpenseCreateNestedManyWithoutVoidedByInput
   financialEntriesRecorded?: Prisma.FinancialEntryCreateNestedManyWithoutRecordedByInput
@@ -12264,6 +14585,9 @@ export type UserCreateWithoutTeachingEnrollmentsInput = {
   credentialsCreated?: Prisma.ApplicationCredentialCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialCreateNestedManyWithoutUpdatedByInput
   appSettingsUpdated?: Prisma.AppSettingCreateNestedManyWithoutUpdatedByInput
+  chatConversationsAsA?: Prisma.ChatConversationCreateNestedManyWithoutUserAInput
+  chatConversationsAsB?: Prisma.ChatConversationCreateNestedManyWithoutUserBInput
+  chatMessagesSent?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
 }
 
 export type UserUncheckedCreateWithoutTeachingEnrollmentsInput = {
@@ -12300,7 +14624,9 @@ export type UserUncheckedCreateWithoutTeachingEnrollmentsInput = {
   notificationsResolved?: Prisma.NotificationUncheckedCreateNestedManyWithoutResolvedByInput
   notificationRulesUpdated?: Prisma.NotificationRuleUncheckedCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentUncheckedCreateNestedManyWithoutUploadedByInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentUncheckedCreateNestedManyWithoutVerifiedByInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionUncheckedCreateNestedManyWithoutUploadedByInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionUncheckedCreateNestedManyWithoutRejectedByInput
   expensesRecorded?: Prisma.ExpenseUncheckedCreateNestedManyWithoutRecordedByInput
   expensesVoided?: Prisma.ExpenseUncheckedCreateNestedManyWithoutVoidedByInput
   financialEntriesRecorded?: Prisma.FinancialEntryUncheckedCreateNestedManyWithoutRecordedByInput
@@ -12324,6 +14650,9 @@ export type UserUncheckedCreateWithoutTeachingEnrollmentsInput = {
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutUpdatedByInput
   appSettingsUpdated?: Prisma.AppSettingUncheckedCreateNestedManyWithoutUpdatedByInput
+  chatConversationsAsA?: Prisma.ChatConversationUncheckedCreateNestedManyWithoutUserAInput
+  chatConversationsAsB?: Prisma.ChatConversationUncheckedCreateNestedManyWithoutUserBInput
+  chatMessagesSent?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
 }
 
 export type UserCreateOrConnectWithoutTeachingEnrollmentsInput = {
@@ -12365,7 +14694,9 @@ export type UserCreateWithoutTeachingExamBookingsInput = {
   notificationsResolved?: Prisma.NotificationCreateNestedManyWithoutResolvedByInput
   notificationRulesUpdated?: Prisma.NotificationRuleCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentCreateNestedManyWithoutUploadedByInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentCreateNestedManyWithoutVerifiedByInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionCreateNestedManyWithoutUploadedByInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionCreateNestedManyWithoutRejectedByInput
   expensesRecorded?: Prisma.ExpenseCreateNestedManyWithoutRecordedByInput
   expensesVoided?: Prisma.ExpenseCreateNestedManyWithoutVoidedByInput
   financialEntriesRecorded?: Prisma.FinancialEntryCreateNestedManyWithoutRecordedByInput
@@ -12389,6 +14720,9 @@ export type UserCreateWithoutTeachingExamBookingsInput = {
   credentialsCreated?: Prisma.ApplicationCredentialCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialCreateNestedManyWithoutUpdatedByInput
   appSettingsUpdated?: Prisma.AppSettingCreateNestedManyWithoutUpdatedByInput
+  chatConversationsAsA?: Prisma.ChatConversationCreateNestedManyWithoutUserAInput
+  chatConversationsAsB?: Prisma.ChatConversationCreateNestedManyWithoutUserBInput
+  chatMessagesSent?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
 }
 
 export type UserUncheckedCreateWithoutTeachingExamBookingsInput = {
@@ -12425,7 +14759,9 @@ export type UserUncheckedCreateWithoutTeachingExamBookingsInput = {
   notificationsResolved?: Prisma.NotificationUncheckedCreateNestedManyWithoutResolvedByInput
   notificationRulesUpdated?: Prisma.NotificationRuleUncheckedCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentUncheckedCreateNestedManyWithoutUploadedByInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentUncheckedCreateNestedManyWithoutVerifiedByInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionUncheckedCreateNestedManyWithoutUploadedByInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionUncheckedCreateNestedManyWithoutRejectedByInput
   expensesRecorded?: Prisma.ExpenseUncheckedCreateNestedManyWithoutRecordedByInput
   expensesVoided?: Prisma.ExpenseUncheckedCreateNestedManyWithoutVoidedByInput
   financialEntriesRecorded?: Prisma.FinancialEntryUncheckedCreateNestedManyWithoutRecordedByInput
@@ -12449,6 +14785,9 @@ export type UserUncheckedCreateWithoutTeachingExamBookingsInput = {
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutUpdatedByInput
   appSettingsUpdated?: Prisma.AppSettingUncheckedCreateNestedManyWithoutUpdatedByInput
+  chatConversationsAsA?: Prisma.ChatConversationUncheckedCreateNestedManyWithoutUserAInput
+  chatConversationsAsB?: Prisma.ChatConversationUncheckedCreateNestedManyWithoutUserBInput
+  chatMessagesSent?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
 }
 
 export type UserCreateOrConnectWithoutTeachingExamBookingsInput = {
@@ -12501,7 +14840,9 @@ export type UserUpdateWithoutTeachingEnrollmentsInput = {
   notificationsResolved?: Prisma.NotificationUpdateManyWithoutResolvedByNestedInput
   notificationRulesUpdated?: Prisma.NotificationRuleUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentUpdateManyWithoutUploadedByNestedInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentUpdateManyWithoutVerifiedByNestedInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionUpdateManyWithoutUploadedByNestedInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionUpdateManyWithoutRejectedByNestedInput
   expensesRecorded?: Prisma.ExpenseUpdateManyWithoutRecordedByNestedInput
   expensesVoided?: Prisma.ExpenseUpdateManyWithoutVoidedByNestedInput
   financialEntriesRecorded?: Prisma.FinancialEntryUpdateManyWithoutRecordedByNestedInput
@@ -12525,6 +14866,9 @@ export type UserUpdateWithoutTeachingEnrollmentsInput = {
   credentialsCreated?: Prisma.ApplicationCredentialUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUpdateManyWithoutUpdatedByNestedInput
   appSettingsUpdated?: Prisma.AppSettingUpdateManyWithoutUpdatedByNestedInput
+  chatConversationsAsA?: Prisma.ChatConversationUpdateManyWithoutUserANestedInput
+  chatConversationsAsB?: Prisma.ChatConversationUpdateManyWithoutUserBNestedInput
+  chatMessagesSent?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
 }
 
 export type UserUncheckedUpdateWithoutTeachingEnrollmentsInput = {
@@ -12561,7 +14905,9 @@ export type UserUncheckedUpdateWithoutTeachingEnrollmentsInput = {
   notificationsResolved?: Prisma.NotificationUncheckedUpdateManyWithoutResolvedByNestedInput
   notificationRulesUpdated?: Prisma.NotificationRuleUncheckedUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentUncheckedUpdateManyWithoutVerifiedByNestedInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionUncheckedUpdateManyWithoutUploadedByNestedInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionUncheckedUpdateManyWithoutRejectedByNestedInput
   expensesRecorded?: Prisma.ExpenseUncheckedUpdateManyWithoutRecordedByNestedInput
   expensesVoided?: Prisma.ExpenseUncheckedUpdateManyWithoutVoidedByNestedInput
   financialEntriesRecorded?: Prisma.FinancialEntryUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -12585,6 +14931,9 @@ export type UserUncheckedUpdateWithoutTeachingEnrollmentsInput = {
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutUpdatedByNestedInput
   appSettingsUpdated?: Prisma.AppSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
+  chatConversationsAsA?: Prisma.ChatConversationUncheckedUpdateManyWithoutUserANestedInput
+  chatConversationsAsB?: Prisma.ChatConversationUncheckedUpdateManyWithoutUserBNestedInput
+  chatMessagesSent?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
 }
 
 export type UserUpsertWithoutTeachingExamBookingsInput = {
@@ -12632,7 +14981,9 @@ export type UserUpdateWithoutTeachingExamBookingsInput = {
   notificationsResolved?: Prisma.NotificationUpdateManyWithoutResolvedByNestedInput
   notificationRulesUpdated?: Prisma.NotificationRuleUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentUpdateManyWithoutUploadedByNestedInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentUpdateManyWithoutVerifiedByNestedInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionUpdateManyWithoutUploadedByNestedInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionUpdateManyWithoutRejectedByNestedInput
   expensesRecorded?: Prisma.ExpenseUpdateManyWithoutRecordedByNestedInput
   expensesVoided?: Prisma.ExpenseUpdateManyWithoutVoidedByNestedInput
   financialEntriesRecorded?: Prisma.FinancialEntryUpdateManyWithoutRecordedByNestedInput
@@ -12656,6 +15007,9 @@ export type UserUpdateWithoutTeachingExamBookingsInput = {
   credentialsCreated?: Prisma.ApplicationCredentialUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUpdateManyWithoutUpdatedByNestedInput
   appSettingsUpdated?: Prisma.AppSettingUpdateManyWithoutUpdatedByNestedInput
+  chatConversationsAsA?: Prisma.ChatConversationUpdateManyWithoutUserANestedInput
+  chatConversationsAsB?: Prisma.ChatConversationUpdateManyWithoutUserBNestedInput
+  chatMessagesSent?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
 }
 
 export type UserUncheckedUpdateWithoutTeachingExamBookingsInput = {
@@ -12692,7 +15046,9 @@ export type UserUncheckedUpdateWithoutTeachingExamBookingsInput = {
   notificationsResolved?: Prisma.NotificationUncheckedUpdateManyWithoutResolvedByNestedInput
   notificationRulesUpdated?: Prisma.NotificationRuleUncheckedUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentUncheckedUpdateManyWithoutVerifiedByNestedInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionUncheckedUpdateManyWithoutUploadedByNestedInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionUncheckedUpdateManyWithoutRejectedByNestedInput
   expensesRecorded?: Prisma.ExpenseUncheckedUpdateManyWithoutRecordedByNestedInput
   expensesVoided?: Prisma.ExpenseUncheckedUpdateManyWithoutVoidedByNestedInput
   financialEntriesRecorded?: Prisma.FinancialEntryUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -12716,6 +15072,9 @@ export type UserUncheckedUpdateWithoutTeachingExamBookingsInput = {
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutUpdatedByNestedInput
   appSettingsUpdated?: Prisma.AppSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
+  chatConversationsAsA?: Prisma.ChatConversationUncheckedUpdateManyWithoutUserANestedInput
+  chatConversationsAsB?: Prisma.ChatConversationUncheckedUpdateManyWithoutUserBNestedInput
+  chatMessagesSent?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
 }
 
 export type UserCreateWithoutTeachingDailyRecordsInput = {
@@ -12752,7 +15111,9 @@ export type UserCreateWithoutTeachingDailyRecordsInput = {
   notificationsResolved?: Prisma.NotificationCreateNestedManyWithoutResolvedByInput
   notificationRulesUpdated?: Prisma.NotificationRuleCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentCreateNestedManyWithoutUploadedByInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentCreateNestedManyWithoutVerifiedByInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionCreateNestedManyWithoutUploadedByInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionCreateNestedManyWithoutRejectedByInput
   expensesRecorded?: Prisma.ExpenseCreateNestedManyWithoutRecordedByInput
   expensesVoided?: Prisma.ExpenseCreateNestedManyWithoutVoidedByInput
   financialEntriesRecorded?: Prisma.FinancialEntryCreateNestedManyWithoutRecordedByInput
@@ -12776,6 +15137,9 @@ export type UserCreateWithoutTeachingDailyRecordsInput = {
   credentialsCreated?: Prisma.ApplicationCredentialCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialCreateNestedManyWithoutUpdatedByInput
   appSettingsUpdated?: Prisma.AppSettingCreateNestedManyWithoutUpdatedByInput
+  chatConversationsAsA?: Prisma.ChatConversationCreateNestedManyWithoutUserAInput
+  chatConversationsAsB?: Prisma.ChatConversationCreateNestedManyWithoutUserBInput
+  chatMessagesSent?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
 }
 
 export type UserUncheckedCreateWithoutTeachingDailyRecordsInput = {
@@ -12812,7 +15176,9 @@ export type UserUncheckedCreateWithoutTeachingDailyRecordsInput = {
   notificationsResolved?: Prisma.NotificationUncheckedCreateNestedManyWithoutResolvedByInput
   notificationRulesUpdated?: Prisma.NotificationRuleUncheckedCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentUncheckedCreateNestedManyWithoutUploadedByInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentUncheckedCreateNestedManyWithoutVerifiedByInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionUncheckedCreateNestedManyWithoutUploadedByInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionUncheckedCreateNestedManyWithoutRejectedByInput
   expensesRecorded?: Prisma.ExpenseUncheckedCreateNestedManyWithoutRecordedByInput
   expensesVoided?: Prisma.ExpenseUncheckedCreateNestedManyWithoutVoidedByInput
   financialEntriesRecorded?: Prisma.FinancialEntryUncheckedCreateNestedManyWithoutRecordedByInput
@@ -12836,6 +15202,9 @@ export type UserUncheckedCreateWithoutTeachingDailyRecordsInput = {
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutUpdatedByInput
   appSettingsUpdated?: Prisma.AppSettingUncheckedCreateNestedManyWithoutUpdatedByInput
+  chatConversationsAsA?: Prisma.ChatConversationUncheckedCreateNestedManyWithoutUserAInput
+  chatConversationsAsB?: Prisma.ChatConversationUncheckedCreateNestedManyWithoutUserBInput
+  chatMessagesSent?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
 }
 
 export type UserCreateOrConnectWithoutTeachingDailyRecordsInput = {
@@ -12888,7 +15257,9 @@ export type UserUpdateWithoutTeachingDailyRecordsInput = {
   notificationsResolved?: Prisma.NotificationUpdateManyWithoutResolvedByNestedInput
   notificationRulesUpdated?: Prisma.NotificationRuleUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentUpdateManyWithoutUploadedByNestedInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentUpdateManyWithoutVerifiedByNestedInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionUpdateManyWithoutUploadedByNestedInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionUpdateManyWithoutRejectedByNestedInput
   expensesRecorded?: Prisma.ExpenseUpdateManyWithoutRecordedByNestedInput
   expensesVoided?: Prisma.ExpenseUpdateManyWithoutVoidedByNestedInput
   financialEntriesRecorded?: Prisma.FinancialEntryUpdateManyWithoutRecordedByNestedInput
@@ -12912,6 +15283,9 @@ export type UserUpdateWithoutTeachingDailyRecordsInput = {
   credentialsCreated?: Prisma.ApplicationCredentialUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUpdateManyWithoutUpdatedByNestedInput
   appSettingsUpdated?: Prisma.AppSettingUpdateManyWithoutUpdatedByNestedInput
+  chatConversationsAsA?: Prisma.ChatConversationUpdateManyWithoutUserANestedInput
+  chatConversationsAsB?: Prisma.ChatConversationUpdateManyWithoutUserBNestedInput
+  chatMessagesSent?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
 }
 
 export type UserUncheckedUpdateWithoutTeachingDailyRecordsInput = {
@@ -12948,7 +15322,9 @@ export type UserUncheckedUpdateWithoutTeachingDailyRecordsInput = {
   notificationsResolved?: Prisma.NotificationUncheckedUpdateManyWithoutResolvedByNestedInput
   notificationRulesUpdated?: Prisma.NotificationRuleUncheckedUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentUncheckedUpdateManyWithoutVerifiedByNestedInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionUncheckedUpdateManyWithoutUploadedByNestedInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionUncheckedUpdateManyWithoutRejectedByNestedInput
   expensesRecorded?: Prisma.ExpenseUncheckedUpdateManyWithoutRecordedByNestedInput
   expensesVoided?: Prisma.ExpenseUncheckedUpdateManyWithoutVoidedByNestedInput
   financialEntriesRecorded?: Prisma.FinancialEntryUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -12972,6 +15348,9 @@ export type UserUncheckedUpdateWithoutTeachingDailyRecordsInput = {
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutUpdatedByNestedInput
   appSettingsUpdated?: Prisma.AppSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
+  chatConversationsAsA?: Prisma.ChatConversationUncheckedUpdateManyWithoutUserANestedInput
+  chatConversationsAsB?: Prisma.ChatConversationUncheckedUpdateManyWithoutUserBNestedInput
+  chatMessagesSent?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
 }
 
 export type UserCreateWithoutTeacherDailyProgressInput = {
@@ -13008,7 +15387,9 @@ export type UserCreateWithoutTeacherDailyProgressInput = {
   notificationsResolved?: Prisma.NotificationCreateNestedManyWithoutResolvedByInput
   notificationRulesUpdated?: Prisma.NotificationRuleCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentCreateNestedManyWithoutUploadedByInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentCreateNestedManyWithoutVerifiedByInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionCreateNestedManyWithoutUploadedByInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionCreateNestedManyWithoutRejectedByInput
   expensesRecorded?: Prisma.ExpenseCreateNestedManyWithoutRecordedByInput
   expensesVoided?: Prisma.ExpenseCreateNestedManyWithoutVoidedByInput
   financialEntriesRecorded?: Prisma.FinancialEntryCreateNestedManyWithoutRecordedByInput
@@ -13032,6 +15413,9 @@ export type UserCreateWithoutTeacherDailyProgressInput = {
   credentialsCreated?: Prisma.ApplicationCredentialCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialCreateNestedManyWithoutUpdatedByInput
   appSettingsUpdated?: Prisma.AppSettingCreateNestedManyWithoutUpdatedByInput
+  chatConversationsAsA?: Prisma.ChatConversationCreateNestedManyWithoutUserAInput
+  chatConversationsAsB?: Prisma.ChatConversationCreateNestedManyWithoutUserBInput
+  chatMessagesSent?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
 }
 
 export type UserUncheckedCreateWithoutTeacherDailyProgressInput = {
@@ -13068,7 +15452,9 @@ export type UserUncheckedCreateWithoutTeacherDailyProgressInput = {
   notificationsResolved?: Prisma.NotificationUncheckedCreateNestedManyWithoutResolvedByInput
   notificationRulesUpdated?: Prisma.NotificationRuleUncheckedCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentUncheckedCreateNestedManyWithoutUploadedByInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentUncheckedCreateNestedManyWithoutVerifiedByInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionUncheckedCreateNestedManyWithoutUploadedByInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionUncheckedCreateNestedManyWithoutRejectedByInput
   expensesRecorded?: Prisma.ExpenseUncheckedCreateNestedManyWithoutRecordedByInput
   expensesVoided?: Prisma.ExpenseUncheckedCreateNestedManyWithoutVoidedByInput
   financialEntriesRecorded?: Prisma.FinancialEntryUncheckedCreateNestedManyWithoutRecordedByInput
@@ -13092,6 +15478,9 @@ export type UserUncheckedCreateWithoutTeacherDailyProgressInput = {
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutUpdatedByInput
   appSettingsUpdated?: Prisma.AppSettingUncheckedCreateNestedManyWithoutUpdatedByInput
+  chatConversationsAsA?: Prisma.ChatConversationUncheckedCreateNestedManyWithoutUserAInput
+  chatConversationsAsB?: Prisma.ChatConversationUncheckedCreateNestedManyWithoutUserBInput
+  chatMessagesSent?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
 }
 
 export type UserCreateOrConnectWithoutTeacherDailyProgressInput = {
@@ -13144,7 +15533,9 @@ export type UserUpdateWithoutTeacherDailyProgressInput = {
   notificationsResolved?: Prisma.NotificationUpdateManyWithoutResolvedByNestedInput
   notificationRulesUpdated?: Prisma.NotificationRuleUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentUpdateManyWithoutUploadedByNestedInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentUpdateManyWithoutVerifiedByNestedInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionUpdateManyWithoutUploadedByNestedInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionUpdateManyWithoutRejectedByNestedInput
   expensesRecorded?: Prisma.ExpenseUpdateManyWithoutRecordedByNestedInput
   expensesVoided?: Prisma.ExpenseUpdateManyWithoutVoidedByNestedInput
   financialEntriesRecorded?: Prisma.FinancialEntryUpdateManyWithoutRecordedByNestedInput
@@ -13168,6 +15559,9 @@ export type UserUpdateWithoutTeacherDailyProgressInput = {
   credentialsCreated?: Prisma.ApplicationCredentialUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUpdateManyWithoutUpdatedByNestedInput
   appSettingsUpdated?: Prisma.AppSettingUpdateManyWithoutUpdatedByNestedInput
+  chatConversationsAsA?: Prisma.ChatConversationUpdateManyWithoutUserANestedInput
+  chatConversationsAsB?: Prisma.ChatConversationUpdateManyWithoutUserBNestedInput
+  chatMessagesSent?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
 }
 
 export type UserUncheckedUpdateWithoutTeacherDailyProgressInput = {
@@ -13204,7 +15598,9 @@ export type UserUncheckedUpdateWithoutTeacherDailyProgressInput = {
   notificationsResolved?: Prisma.NotificationUncheckedUpdateManyWithoutResolvedByNestedInput
   notificationRulesUpdated?: Prisma.NotificationRuleUncheckedUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentUncheckedUpdateManyWithoutVerifiedByNestedInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionUncheckedUpdateManyWithoutUploadedByNestedInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionUncheckedUpdateManyWithoutRejectedByNestedInput
   expensesRecorded?: Prisma.ExpenseUncheckedUpdateManyWithoutRecordedByNestedInput
   expensesVoided?: Prisma.ExpenseUncheckedUpdateManyWithoutVoidedByNestedInput
   financialEntriesRecorded?: Prisma.FinancialEntryUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -13228,6 +15624,9 @@ export type UserUncheckedUpdateWithoutTeacherDailyProgressInput = {
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutUpdatedByNestedInput
   appSettingsUpdated?: Prisma.AppSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
+  chatConversationsAsA?: Prisma.ChatConversationUncheckedUpdateManyWithoutUserANestedInput
+  chatConversationsAsB?: Prisma.ChatConversationUncheckedUpdateManyWithoutUserBNestedInput
+  chatMessagesSent?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
 }
 
 export type UserCreateWithoutTouristPrepsCreatedInput = {
@@ -13264,7 +15663,9 @@ export type UserCreateWithoutTouristPrepsCreatedInput = {
   notificationsResolved?: Prisma.NotificationCreateNestedManyWithoutResolvedByInput
   notificationRulesUpdated?: Prisma.NotificationRuleCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentCreateNestedManyWithoutUploadedByInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentCreateNestedManyWithoutVerifiedByInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionCreateNestedManyWithoutUploadedByInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionCreateNestedManyWithoutRejectedByInput
   expensesRecorded?: Prisma.ExpenseCreateNestedManyWithoutRecordedByInput
   expensesVoided?: Prisma.ExpenseCreateNestedManyWithoutVoidedByInput
   financialEntriesRecorded?: Prisma.FinancialEntryCreateNestedManyWithoutRecordedByInput
@@ -13288,6 +15689,9 @@ export type UserCreateWithoutTouristPrepsCreatedInput = {
   credentialsCreated?: Prisma.ApplicationCredentialCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialCreateNestedManyWithoutUpdatedByInput
   appSettingsUpdated?: Prisma.AppSettingCreateNestedManyWithoutUpdatedByInput
+  chatConversationsAsA?: Prisma.ChatConversationCreateNestedManyWithoutUserAInput
+  chatConversationsAsB?: Prisma.ChatConversationCreateNestedManyWithoutUserBInput
+  chatMessagesSent?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
 }
 
 export type UserUncheckedCreateWithoutTouristPrepsCreatedInput = {
@@ -13324,7 +15728,9 @@ export type UserUncheckedCreateWithoutTouristPrepsCreatedInput = {
   notificationsResolved?: Prisma.NotificationUncheckedCreateNestedManyWithoutResolvedByInput
   notificationRulesUpdated?: Prisma.NotificationRuleUncheckedCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentUncheckedCreateNestedManyWithoutUploadedByInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentUncheckedCreateNestedManyWithoutVerifiedByInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionUncheckedCreateNestedManyWithoutUploadedByInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionUncheckedCreateNestedManyWithoutRejectedByInput
   expensesRecorded?: Prisma.ExpenseUncheckedCreateNestedManyWithoutRecordedByInput
   expensesVoided?: Prisma.ExpenseUncheckedCreateNestedManyWithoutVoidedByInput
   financialEntriesRecorded?: Prisma.FinancialEntryUncheckedCreateNestedManyWithoutRecordedByInput
@@ -13348,6 +15754,9 @@ export type UserUncheckedCreateWithoutTouristPrepsCreatedInput = {
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutUpdatedByInput
   appSettingsUpdated?: Prisma.AppSettingUncheckedCreateNestedManyWithoutUpdatedByInput
+  chatConversationsAsA?: Prisma.ChatConversationUncheckedCreateNestedManyWithoutUserAInput
+  chatConversationsAsB?: Prisma.ChatConversationUncheckedCreateNestedManyWithoutUserBInput
+  chatMessagesSent?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
 }
 
 export type UserCreateOrConnectWithoutTouristPrepsCreatedInput = {
@@ -13389,7 +15798,9 @@ export type UserCreateWithoutTouristPrepsCompletedInput = {
   notificationsResolved?: Prisma.NotificationCreateNestedManyWithoutResolvedByInput
   notificationRulesUpdated?: Prisma.NotificationRuleCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentCreateNestedManyWithoutUploadedByInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentCreateNestedManyWithoutVerifiedByInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionCreateNestedManyWithoutUploadedByInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionCreateNestedManyWithoutRejectedByInput
   expensesRecorded?: Prisma.ExpenseCreateNestedManyWithoutRecordedByInput
   expensesVoided?: Prisma.ExpenseCreateNestedManyWithoutVoidedByInput
   financialEntriesRecorded?: Prisma.FinancialEntryCreateNestedManyWithoutRecordedByInput
@@ -13413,6 +15824,9 @@ export type UserCreateWithoutTouristPrepsCompletedInput = {
   credentialsCreated?: Prisma.ApplicationCredentialCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialCreateNestedManyWithoutUpdatedByInput
   appSettingsUpdated?: Prisma.AppSettingCreateNestedManyWithoutUpdatedByInput
+  chatConversationsAsA?: Prisma.ChatConversationCreateNestedManyWithoutUserAInput
+  chatConversationsAsB?: Prisma.ChatConversationCreateNestedManyWithoutUserBInput
+  chatMessagesSent?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
 }
 
 export type UserUncheckedCreateWithoutTouristPrepsCompletedInput = {
@@ -13449,7 +15863,9 @@ export type UserUncheckedCreateWithoutTouristPrepsCompletedInput = {
   notificationsResolved?: Prisma.NotificationUncheckedCreateNestedManyWithoutResolvedByInput
   notificationRulesUpdated?: Prisma.NotificationRuleUncheckedCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentUncheckedCreateNestedManyWithoutUploadedByInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentUncheckedCreateNestedManyWithoutVerifiedByInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionUncheckedCreateNestedManyWithoutUploadedByInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionUncheckedCreateNestedManyWithoutRejectedByInput
   expensesRecorded?: Prisma.ExpenseUncheckedCreateNestedManyWithoutRecordedByInput
   expensesVoided?: Prisma.ExpenseUncheckedCreateNestedManyWithoutVoidedByInput
   financialEntriesRecorded?: Prisma.FinancialEntryUncheckedCreateNestedManyWithoutRecordedByInput
@@ -13473,6 +15889,9 @@ export type UserUncheckedCreateWithoutTouristPrepsCompletedInput = {
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutCreatedByInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutUpdatedByInput
   appSettingsUpdated?: Prisma.AppSettingUncheckedCreateNestedManyWithoutUpdatedByInput
+  chatConversationsAsA?: Prisma.ChatConversationUncheckedCreateNestedManyWithoutUserAInput
+  chatConversationsAsB?: Prisma.ChatConversationUncheckedCreateNestedManyWithoutUserBInput
+  chatMessagesSent?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
 }
 
 export type UserCreateOrConnectWithoutTouristPrepsCompletedInput = {
@@ -13525,7 +15944,9 @@ export type UserUpdateWithoutTouristPrepsCreatedInput = {
   notificationsResolved?: Prisma.NotificationUpdateManyWithoutResolvedByNestedInput
   notificationRulesUpdated?: Prisma.NotificationRuleUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentUpdateManyWithoutUploadedByNestedInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentUpdateManyWithoutVerifiedByNestedInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionUpdateManyWithoutUploadedByNestedInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionUpdateManyWithoutRejectedByNestedInput
   expensesRecorded?: Prisma.ExpenseUpdateManyWithoutRecordedByNestedInput
   expensesVoided?: Prisma.ExpenseUpdateManyWithoutVoidedByNestedInput
   financialEntriesRecorded?: Prisma.FinancialEntryUpdateManyWithoutRecordedByNestedInput
@@ -13549,6 +15970,9 @@ export type UserUpdateWithoutTouristPrepsCreatedInput = {
   credentialsCreated?: Prisma.ApplicationCredentialUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUpdateManyWithoutUpdatedByNestedInput
   appSettingsUpdated?: Prisma.AppSettingUpdateManyWithoutUpdatedByNestedInput
+  chatConversationsAsA?: Prisma.ChatConversationUpdateManyWithoutUserANestedInput
+  chatConversationsAsB?: Prisma.ChatConversationUpdateManyWithoutUserBNestedInput
+  chatMessagesSent?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
 }
 
 export type UserUncheckedUpdateWithoutTouristPrepsCreatedInput = {
@@ -13585,7 +16009,9 @@ export type UserUncheckedUpdateWithoutTouristPrepsCreatedInput = {
   notificationsResolved?: Prisma.NotificationUncheckedUpdateManyWithoutResolvedByNestedInput
   notificationRulesUpdated?: Prisma.NotificationRuleUncheckedUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentUncheckedUpdateManyWithoutVerifiedByNestedInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionUncheckedUpdateManyWithoutUploadedByNestedInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionUncheckedUpdateManyWithoutRejectedByNestedInput
   expensesRecorded?: Prisma.ExpenseUncheckedUpdateManyWithoutRecordedByNestedInput
   expensesVoided?: Prisma.ExpenseUncheckedUpdateManyWithoutVoidedByNestedInput
   financialEntriesRecorded?: Prisma.FinancialEntryUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -13609,6 +16035,9 @@ export type UserUncheckedUpdateWithoutTouristPrepsCreatedInput = {
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutUpdatedByNestedInput
   appSettingsUpdated?: Prisma.AppSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
+  chatConversationsAsA?: Prisma.ChatConversationUncheckedUpdateManyWithoutUserANestedInput
+  chatConversationsAsB?: Prisma.ChatConversationUncheckedUpdateManyWithoutUserBNestedInput
+  chatMessagesSent?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
 }
 
 export type UserUpsertWithoutTouristPrepsCompletedInput = {
@@ -13656,7 +16085,9 @@ export type UserUpdateWithoutTouristPrepsCompletedInput = {
   notificationsResolved?: Prisma.NotificationUpdateManyWithoutResolvedByNestedInput
   notificationRulesUpdated?: Prisma.NotificationRuleUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentUpdateManyWithoutUploadedByNestedInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentUpdateManyWithoutVerifiedByNestedInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionUpdateManyWithoutUploadedByNestedInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionUpdateManyWithoutRejectedByNestedInput
   expensesRecorded?: Prisma.ExpenseUpdateManyWithoutRecordedByNestedInput
   expensesVoided?: Prisma.ExpenseUpdateManyWithoutVoidedByNestedInput
   financialEntriesRecorded?: Prisma.FinancialEntryUpdateManyWithoutRecordedByNestedInput
@@ -13680,6 +16111,9 @@ export type UserUpdateWithoutTouristPrepsCompletedInput = {
   credentialsCreated?: Prisma.ApplicationCredentialUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUpdateManyWithoutUpdatedByNestedInput
   appSettingsUpdated?: Prisma.AppSettingUpdateManyWithoutUpdatedByNestedInput
+  chatConversationsAsA?: Prisma.ChatConversationUpdateManyWithoutUserANestedInput
+  chatConversationsAsB?: Prisma.ChatConversationUpdateManyWithoutUserBNestedInput
+  chatMessagesSent?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
 }
 
 export type UserUncheckedUpdateWithoutTouristPrepsCompletedInput = {
@@ -13716,7 +16150,9 @@ export type UserUncheckedUpdateWithoutTouristPrepsCompletedInput = {
   notificationsResolved?: Prisma.NotificationUncheckedUpdateManyWithoutResolvedByNestedInput
   notificationRulesUpdated?: Prisma.NotificationRuleUncheckedUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentUncheckedUpdateManyWithoutVerifiedByNestedInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionUncheckedUpdateManyWithoutUploadedByNestedInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionUncheckedUpdateManyWithoutRejectedByNestedInput
   expensesRecorded?: Prisma.ExpenseUncheckedUpdateManyWithoutRecordedByNestedInput
   expensesVoided?: Prisma.ExpenseUncheckedUpdateManyWithoutVoidedByNestedInput
   financialEntriesRecorded?: Prisma.FinancialEntryUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -13740,6 +16176,9 @@ export type UserUncheckedUpdateWithoutTouristPrepsCompletedInput = {
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutUpdatedByNestedInput
   appSettingsUpdated?: Prisma.AppSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
+  chatConversationsAsA?: Prisma.ChatConversationUncheckedUpdateManyWithoutUserANestedInput
+  chatConversationsAsB?: Prisma.ChatConversationUncheckedUpdateManyWithoutUserBNestedInput
+  chatMessagesSent?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
 }
 
 export type UserCreateManyBranchInput = {
@@ -13788,7 +16227,9 @@ export type UserUpdateWithoutBranchInput = {
   notificationsResolved?: Prisma.NotificationUpdateManyWithoutResolvedByNestedInput
   notificationRulesUpdated?: Prisma.NotificationRuleUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentUpdateManyWithoutUploadedByNestedInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentUpdateManyWithoutVerifiedByNestedInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionUpdateManyWithoutUploadedByNestedInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionUpdateManyWithoutRejectedByNestedInput
   expensesRecorded?: Prisma.ExpenseUpdateManyWithoutRecordedByNestedInput
   expensesVoided?: Prisma.ExpenseUpdateManyWithoutVoidedByNestedInput
   financialEntriesRecorded?: Prisma.FinancialEntryUpdateManyWithoutRecordedByNestedInput
@@ -13813,6 +16254,9 @@ export type UserUpdateWithoutBranchInput = {
   credentialsCreated?: Prisma.ApplicationCredentialUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUpdateManyWithoutUpdatedByNestedInput
   appSettingsUpdated?: Prisma.AppSettingUpdateManyWithoutUpdatedByNestedInput
+  chatConversationsAsA?: Prisma.ChatConversationUpdateManyWithoutUserANestedInput
+  chatConversationsAsB?: Prisma.ChatConversationUpdateManyWithoutUserBNestedInput
+  chatMessagesSent?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
 }
 
 export type UserUncheckedUpdateWithoutBranchInput = {
@@ -13848,7 +16292,9 @@ export type UserUncheckedUpdateWithoutBranchInput = {
   notificationsResolved?: Prisma.NotificationUncheckedUpdateManyWithoutResolvedByNestedInput
   notificationRulesUpdated?: Prisma.NotificationRuleUncheckedUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
-  applicationDocumentsUploaded?: Prisma.ApplicationDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentUncheckedUpdateManyWithoutVerifiedByNestedInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionUncheckedUpdateManyWithoutUploadedByNestedInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionUncheckedUpdateManyWithoutRejectedByNestedInput
   expensesRecorded?: Prisma.ExpenseUncheckedUpdateManyWithoutRecordedByNestedInput
   expensesVoided?: Prisma.ExpenseUncheckedUpdateManyWithoutVoidedByNestedInput
   financialEntriesRecorded?: Prisma.FinancialEntryUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -13873,6 +16319,9 @@ export type UserUncheckedUpdateWithoutBranchInput = {
   credentialsCreated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutCreatedByNestedInput
   credentialsUpdated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutUpdatedByNestedInput
   appSettingsUpdated?: Prisma.AppSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
+  chatConversationsAsA?: Prisma.ChatConversationUncheckedUpdateManyWithoutUserANestedInput
+  chatConversationsAsB?: Prisma.ChatConversationUncheckedUpdateManyWithoutUserBNestedInput
+  chatMessagesSent?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
 }
 
 export type UserUncheckedUpdateManyWithoutBranchInput = {
@@ -13915,7 +16364,9 @@ export type UserCountOutputType = {
   notificationsResolved: number
   notificationRulesUpdated: number
   auditLogs: number
-  applicationDocumentsUploaded: number
+  applicationDocumentsVerified: number
+  documentVersionsUploaded: number
+  documentVersionsRejected: number
   expensesRecorded: number
   expensesVoided: number
   financialEntriesRecorded: number
@@ -13940,6 +16391,9 @@ export type UserCountOutputType = {
   credentialsCreated: number
   credentialsUpdated: number
   appSettingsUpdated: number
+  chatConversationsAsA: number
+  chatConversationsAsB: number
+  chatMessagesSent: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -13964,7 +16418,9 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   notificationsResolved?: boolean | UserCountOutputTypeCountNotificationsResolvedArgs
   notificationRulesUpdated?: boolean | UserCountOutputTypeCountNotificationRulesUpdatedArgs
   auditLogs?: boolean | UserCountOutputTypeCountAuditLogsArgs
-  applicationDocumentsUploaded?: boolean | UserCountOutputTypeCountApplicationDocumentsUploadedArgs
+  applicationDocumentsVerified?: boolean | UserCountOutputTypeCountApplicationDocumentsVerifiedArgs
+  documentVersionsUploaded?: boolean | UserCountOutputTypeCountDocumentVersionsUploadedArgs
+  documentVersionsRejected?: boolean | UserCountOutputTypeCountDocumentVersionsRejectedArgs
   expensesRecorded?: boolean | UserCountOutputTypeCountExpensesRecordedArgs
   expensesVoided?: boolean | UserCountOutputTypeCountExpensesVoidedArgs
   financialEntriesRecorded?: boolean | UserCountOutputTypeCountFinancialEntriesRecordedArgs
@@ -13989,6 +16445,9 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   credentialsCreated?: boolean | UserCountOutputTypeCountCredentialsCreatedArgs
   credentialsUpdated?: boolean | UserCountOutputTypeCountCredentialsUpdatedArgs
   appSettingsUpdated?: boolean | UserCountOutputTypeCountAppSettingsUpdatedArgs
+  chatConversationsAsA?: boolean | UserCountOutputTypeCountChatConversationsAsAArgs
+  chatConversationsAsB?: boolean | UserCountOutputTypeCountChatConversationsAsBArgs
+  chatMessagesSent?: boolean | UserCountOutputTypeCountChatMessagesSentArgs
 }
 
 /**
@@ -14151,8 +16610,22 @@ export type UserCountOutputTypeCountAuditLogsArgs<ExtArgs extends runtime.Types.
 /**
  * UserCountOutputType without action
  */
-export type UserCountOutputTypeCountApplicationDocumentsUploadedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type UserCountOutputTypeCountApplicationDocumentsVerifiedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.ApplicationDocumentWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountDocumentVersionsUploadedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ApplicationDocumentVersionWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountDocumentVersionsRejectedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ApplicationDocumentVersionWhereInput
 }
 
 /**
@@ -14323,6 +16796,27 @@ export type UserCountOutputTypeCountAppSettingsUpdatedArgs<ExtArgs extends runti
   where?: Prisma.AppSettingWhereInput
 }
 
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountChatConversationsAsAArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ChatConversationWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountChatConversationsAsBArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ChatConversationWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountChatMessagesSentArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ChatMessageWhereInput
+}
+
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -14359,7 +16853,9 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   notificationsResolved?: boolean | Prisma.User$notificationsResolvedArgs<ExtArgs>
   notificationRulesUpdated?: boolean | Prisma.User$notificationRulesUpdatedArgs<ExtArgs>
   auditLogs?: boolean | Prisma.User$auditLogsArgs<ExtArgs>
-  applicationDocumentsUploaded?: boolean | Prisma.User$applicationDocumentsUploadedArgs<ExtArgs>
+  applicationDocumentsVerified?: boolean | Prisma.User$applicationDocumentsVerifiedArgs<ExtArgs>
+  documentVersionsUploaded?: boolean | Prisma.User$documentVersionsUploadedArgs<ExtArgs>
+  documentVersionsRejected?: boolean | Prisma.User$documentVersionsRejectedArgs<ExtArgs>
   expensesRecorded?: boolean | Prisma.User$expensesRecordedArgs<ExtArgs>
   expensesVoided?: boolean | Prisma.User$expensesVoidedArgs<ExtArgs>
   financialEntriesRecorded?: boolean | Prisma.User$financialEntriesRecordedArgs<ExtArgs>
@@ -14384,6 +16880,9 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   credentialsCreated?: boolean | Prisma.User$credentialsCreatedArgs<ExtArgs>
   credentialsUpdated?: boolean | Prisma.User$credentialsUpdatedArgs<ExtArgs>
   appSettingsUpdated?: boolean | Prisma.User$appSettingsUpdatedArgs<ExtArgs>
+  chatConversationsAsA?: boolean | Prisma.User$chatConversationsAsAArgs<ExtArgs>
+  chatConversationsAsB?: boolean | Prisma.User$chatConversationsAsBArgs<ExtArgs>
+  chatMessagesSent?: boolean | Prisma.User$chatMessagesSentArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -14456,7 +16955,9 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   notificationsResolved?: boolean | Prisma.User$notificationsResolvedArgs<ExtArgs>
   notificationRulesUpdated?: boolean | Prisma.User$notificationRulesUpdatedArgs<ExtArgs>
   auditLogs?: boolean | Prisma.User$auditLogsArgs<ExtArgs>
-  applicationDocumentsUploaded?: boolean | Prisma.User$applicationDocumentsUploadedArgs<ExtArgs>
+  applicationDocumentsVerified?: boolean | Prisma.User$applicationDocumentsVerifiedArgs<ExtArgs>
+  documentVersionsUploaded?: boolean | Prisma.User$documentVersionsUploadedArgs<ExtArgs>
+  documentVersionsRejected?: boolean | Prisma.User$documentVersionsRejectedArgs<ExtArgs>
   expensesRecorded?: boolean | Prisma.User$expensesRecordedArgs<ExtArgs>
   expensesVoided?: boolean | Prisma.User$expensesVoidedArgs<ExtArgs>
   financialEntriesRecorded?: boolean | Prisma.User$financialEntriesRecordedArgs<ExtArgs>
@@ -14481,6 +16982,9 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   credentialsCreated?: boolean | Prisma.User$credentialsCreatedArgs<ExtArgs>
   credentialsUpdated?: boolean | Prisma.User$credentialsUpdatedArgs<ExtArgs>
   appSettingsUpdated?: boolean | Prisma.User$appSettingsUpdatedArgs<ExtArgs>
+  chatConversationsAsA?: boolean | Prisma.User$chatConversationsAsAArgs<ExtArgs>
+  chatConversationsAsB?: boolean | Prisma.User$chatConversationsAsBArgs<ExtArgs>
+  chatMessagesSent?: boolean | Prisma.User$chatMessagesSentArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -14516,7 +17020,9 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     notificationsResolved: Prisma.$NotificationPayload<ExtArgs>[]
     notificationRulesUpdated: Prisma.$NotificationRulePayload<ExtArgs>[]
     auditLogs: Prisma.$AuditLogPayload<ExtArgs>[]
-    applicationDocumentsUploaded: Prisma.$ApplicationDocumentPayload<ExtArgs>[]
+    applicationDocumentsVerified: Prisma.$ApplicationDocumentPayload<ExtArgs>[]
+    documentVersionsUploaded: Prisma.$ApplicationDocumentVersionPayload<ExtArgs>[]
+    documentVersionsRejected: Prisma.$ApplicationDocumentVersionPayload<ExtArgs>[]
     expensesRecorded: Prisma.$ExpensePayload<ExtArgs>[]
     expensesVoided: Prisma.$ExpensePayload<ExtArgs>[]
     financialEntriesRecorded: Prisma.$FinancialEntryPayload<ExtArgs>[]
@@ -14541,6 +17047,9 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     credentialsCreated: Prisma.$ApplicationCredentialPayload<ExtArgs>[]
     credentialsUpdated: Prisma.$ApplicationCredentialPayload<ExtArgs>[]
     appSettingsUpdated: Prisma.$AppSettingPayload<ExtArgs>[]
+    chatConversationsAsA: Prisma.$ChatConversationPayload<ExtArgs>[]
+    chatConversationsAsB: Prisma.$ChatConversationPayload<ExtArgs>[]
+    chatMessagesSent: Prisma.$ChatMessagePayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -14971,7 +17480,9 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   notificationsResolved<T extends Prisma.User$notificationsResolvedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$notificationsResolvedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$NotificationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   notificationRulesUpdated<T extends Prisma.User$notificationRulesUpdatedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$notificationRulesUpdatedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$NotificationRulePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   auditLogs<T extends Prisma.User$auditLogsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$auditLogsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AuditLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  applicationDocumentsUploaded<T extends Prisma.User$applicationDocumentsUploadedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$applicationDocumentsUploadedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ApplicationDocumentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  applicationDocumentsVerified<T extends Prisma.User$applicationDocumentsVerifiedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$applicationDocumentsVerifiedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ApplicationDocumentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  documentVersionsUploaded<T extends Prisma.User$documentVersionsUploadedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$documentVersionsUploadedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ApplicationDocumentVersionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  documentVersionsRejected<T extends Prisma.User$documentVersionsRejectedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$documentVersionsRejectedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ApplicationDocumentVersionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   expensesRecorded<T extends Prisma.User$expensesRecordedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$expensesRecordedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ExpensePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   expensesVoided<T extends Prisma.User$expensesVoidedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$expensesVoidedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ExpensePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   financialEntriesRecorded<T extends Prisma.User$financialEntriesRecordedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$financialEntriesRecordedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FinancialEntryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -14996,6 +17507,9 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   credentialsCreated<T extends Prisma.User$credentialsCreatedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$credentialsCreatedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ApplicationCredentialPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   credentialsUpdated<T extends Prisma.User$credentialsUpdatedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$credentialsUpdatedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ApplicationCredentialPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   appSettingsUpdated<T extends Prisma.User$appSettingsUpdatedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$appSettingsUpdatedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AppSettingPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  chatConversationsAsA<T extends Prisma.User$chatConversationsAsAArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$chatConversationsAsAArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ChatConversationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  chatConversationsAsB<T extends Prisma.User$chatConversationsAsBArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$chatConversationsAsBArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ChatConversationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  chatMessagesSent<T extends Prisma.User$chatMessagesSentArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$chatMessagesSentArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ChatMessagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -15979,9 +18493,9 @@ export type User$auditLogsArgs<ExtArgs extends runtime.Types.Extensions.Internal
 }
 
 /**
- * User.applicationDocumentsUploaded
+ * User.applicationDocumentsVerified
  */
-export type User$applicationDocumentsUploadedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type User$applicationDocumentsVerifiedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
    * Select specific fields to fetch from the ApplicationDocument
    */
@@ -16000,6 +18514,54 @@ export type User$applicationDocumentsUploadedArgs<ExtArgs extends runtime.Types.
   take?: number
   skip?: number
   distinct?: Prisma.ApplicationDocumentScalarFieldEnum | Prisma.ApplicationDocumentScalarFieldEnum[]
+}
+
+/**
+ * User.documentVersionsUploaded
+ */
+export type User$documentVersionsUploadedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ApplicationDocumentVersion
+   */
+  select?: Prisma.ApplicationDocumentVersionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ApplicationDocumentVersion
+   */
+  omit?: Prisma.ApplicationDocumentVersionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ApplicationDocumentVersionInclude<ExtArgs> | null
+  where?: Prisma.ApplicationDocumentVersionWhereInput
+  orderBy?: Prisma.ApplicationDocumentVersionOrderByWithRelationInput | Prisma.ApplicationDocumentVersionOrderByWithRelationInput[]
+  cursor?: Prisma.ApplicationDocumentVersionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ApplicationDocumentVersionScalarFieldEnum | Prisma.ApplicationDocumentVersionScalarFieldEnum[]
+}
+
+/**
+ * User.documentVersionsRejected
+ */
+export type User$documentVersionsRejectedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ApplicationDocumentVersion
+   */
+  select?: Prisma.ApplicationDocumentVersionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ApplicationDocumentVersion
+   */
+  omit?: Prisma.ApplicationDocumentVersionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ApplicationDocumentVersionInclude<ExtArgs> | null
+  where?: Prisma.ApplicationDocumentVersionWhereInput
+  orderBy?: Prisma.ApplicationDocumentVersionOrderByWithRelationInput | Prisma.ApplicationDocumentVersionOrderByWithRelationInput[]
+  cursor?: Prisma.ApplicationDocumentVersionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ApplicationDocumentVersionScalarFieldEnum | Prisma.ApplicationDocumentVersionScalarFieldEnum[]
 }
 
 /**
@@ -16576,6 +19138,78 @@ export type User$appSettingsUpdatedArgs<ExtArgs extends runtime.Types.Extensions
   take?: number
   skip?: number
   distinct?: Prisma.AppSettingScalarFieldEnum | Prisma.AppSettingScalarFieldEnum[]
+}
+
+/**
+ * User.chatConversationsAsA
+ */
+export type User$chatConversationsAsAArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ChatConversation
+   */
+  select?: Prisma.ChatConversationSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ChatConversation
+   */
+  omit?: Prisma.ChatConversationOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ChatConversationInclude<ExtArgs> | null
+  where?: Prisma.ChatConversationWhereInput
+  orderBy?: Prisma.ChatConversationOrderByWithRelationInput | Prisma.ChatConversationOrderByWithRelationInput[]
+  cursor?: Prisma.ChatConversationWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ChatConversationScalarFieldEnum | Prisma.ChatConversationScalarFieldEnum[]
+}
+
+/**
+ * User.chatConversationsAsB
+ */
+export type User$chatConversationsAsBArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ChatConversation
+   */
+  select?: Prisma.ChatConversationSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ChatConversation
+   */
+  omit?: Prisma.ChatConversationOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ChatConversationInclude<ExtArgs> | null
+  where?: Prisma.ChatConversationWhereInput
+  orderBy?: Prisma.ChatConversationOrderByWithRelationInput | Prisma.ChatConversationOrderByWithRelationInput[]
+  cursor?: Prisma.ChatConversationWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ChatConversationScalarFieldEnum | Prisma.ChatConversationScalarFieldEnum[]
+}
+
+/**
+ * User.chatMessagesSent
+ */
+export type User$chatMessagesSentArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ChatMessage
+   */
+  select?: Prisma.ChatMessageSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ChatMessage
+   */
+  omit?: Prisma.ChatMessageOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ChatMessageInclude<ExtArgs> | null
+  where?: Prisma.ChatMessageWhereInput
+  orderBy?: Prisma.ChatMessageOrderByWithRelationInput | Prisma.ChatMessageOrderByWithRelationInput[]
+  cursor?: Prisma.ChatMessageWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ChatMessageScalarFieldEnum | Prisma.ChatMessageScalarFieldEnum[]
 }
 
 /**

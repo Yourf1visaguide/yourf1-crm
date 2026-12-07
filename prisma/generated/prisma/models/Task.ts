@@ -346,6 +346,7 @@ export type TaskWhereInput = {
   branchId?: Prisma.StringFilter<"Task"> | string
   lead?: Prisma.XOR<Prisma.LeadNullableScalarRelationFilter, Prisma.LeadWhereInput> | null
   visit?: Prisma.XOR<Prisma.LeadVisitNullableScalarRelationFilter, Prisma.LeadVisitWhereInput> | null
+  callAttempts?: Prisma.LeadCallAttemptListRelationFilter
   assignee?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   createdBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   branch?: Prisma.XOR<Prisma.BranchScalarRelationFilter, Prisma.BranchWhereInput>
@@ -377,6 +378,7 @@ export type TaskOrderByWithRelationInput = {
   branchId?: Prisma.SortOrder
   lead?: Prisma.LeadOrderByWithRelationInput
   visit?: Prisma.LeadVisitOrderByWithRelationInput
+  callAttempts?: Prisma.LeadCallAttemptOrderByRelationAggregateInput
   assignee?: Prisma.UserOrderByWithRelationInput
   createdBy?: Prisma.UserOrderByWithRelationInput
   branch?: Prisma.BranchOrderByWithRelationInput
@@ -411,6 +413,7 @@ export type TaskWhereUniqueInput = Prisma.AtLeast<{
   branchId?: Prisma.StringFilter<"Task"> | string
   lead?: Prisma.XOR<Prisma.LeadNullableScalarRelationFilter, Prisma.LeadWhereInput> | null
   visit?: Prisma.XOR<Prisma.LeadVisitNullableScalarRelationFilter, Prisma.LeadVisitWhereInput> | null
+  callAttempts?: Prisma.LeadCallAttemptListRelationFilter
   assignee?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   createdBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   branch?: Prisma.XOR<Prisma.BranchScalarRelationFilter, Prisma.BranchWhereInput>
@@ -493,6 +496,7 @@ export type TaskCreateInput = {
   updatedAt?: Date | string
   lead?: Prisma.LeadCreateNestedOneWithoutCallTasksInput
   visit?: Prisma.LeadVisitCreateNestedOneWithoutTasksInput
+  callAttempts?: Prisma.LeadCallAttemptCreateNestedManyWithoutTaskInput
   assignee: Prisma.UserCreateNestedOneWithoutTasksAssignedInput
   createdBy?: Prisma.UserCreateNestedOneWithoutTasksCreatedInput
   branch: Prisma.BranchCreateNestedOneWithoutTasksInput
@@ -522,6 +526,7 @@ export type TaskUncheckedCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   branchId: string
+  callAttempts?: Prisma.LeadCallAttemptUncheckedCreateNestedManyWithoutTaskInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutTaskInput
   note?: Prisma.ClientNoteUncheckedCreateNestedOneWithoutFollowUpInput
 }
@@ -545,6 +550,7 @@ export type TaskUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lead?: Prisma.LeadUpdateOneWithoutCallTasksNestedInput
   visit?: Prisma.LeadVisitUpdateOneWithoutTasksNestedInput
+  callAttempts?: Prisma.LeadCallAttemptUpdateManyWithoutTaskNestedInput
   assignee?: Prisma.UserUpdateOneRequiredWithoutTasksAssignedNestedInput
   createdBy?: Prisma.UserUpdateOneWithoutTasksCreatedNestedInput
   branch?: Prisma.BranchUpdateOneRequiredWithoutTasksNestedInput
@@ -574,6 +580,7 @@ export type TaskUncheckedUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   branchId?: Prisma.StringFieldUpdateOperationsInput | string
+  callAttempts?: Prisma.LeadCallAttemptUncheckedUpdateManyWithoutTaskNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutTaskNestedInput
   note?: Prisma.ClientNoteUncheckedUpdateOneWithoutFollowUpNestedInput
 }
@@ -908,6 +915,22 @@ export type TaskUncheckedUpdateManyWithoutLeadNestedInput = {
   deleteMany?: Prisma.TaskScalarWhereInput | Prisma.TaskScalarWhereInput[]
 }
 
+export type TaskCreateNestedOneWithoutCallAttemptsInput = {
+  create?: Prisma.XOR<Prisma.TaskCreateWithoutCallAttemptsInput, Prisma.TaskUncheckedCreateWithoutCallAttemptsInput>
+  connectOrCreate?: Prisma.TaskCreateOrConnectWithoutCallAttemptsInput
+  connect?: Prisma.TaskWhereUniqueInput
+}
+
+export type TaskUpdateOneWithoutCallAttemptsNestedInput = {
+  create?: Prisma.XOR<Prisma.TaskCreateWithoutCallAttemptsInput, Prisma.TaskUncheckedCreateWithoutCallAttemptsInput>
+  connectOrCreate?: Prisma.TaskCreateOrConnectWithoutCallAttemptsInput
+  upsert?: Prisma.TaskUpsertWithoutCallAttemptsInput
+  disconnect?: Prisma.TaskWhereInput | boolean
+  delete?: Prisma.TaskWhereInput | boolean
+  connect?: Prisma.TaskWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.TaskUpdateToOneWithWhereWithoutCallAttemptsInput, Prisma.TaskUpdateWithoutCallAttemptsInput>, Prisma.TaskUncheckedUpdateWithoutCallAttemptsInput>
+}
+
 export type TaskCreateNestedManyWithoutVisitInput = {
   create?: Prisma.XOR<Prisma.TaskCreateWithoutVisitInput, Prisma.TaskUncheckedCreateWithoutVisitInput> | Prisma.TaskCreateWithoutVisitInput[] | Prisma.TaskUncheckedCreateWithoutVisitInput[]
   connectOrCreate?: Prisma.TaskCreateOrConnectWithoutVisitInput | Prisma.TaskCreateOrConnectWithoutVisitInput[]
@@ -1013,6 +1036,7 @@ export type TaskCreateWithoutBranchInput = {
   updatedAt?: Date | string
   lead?: Prisma.LeadCreateNestedOneWithoutCallTasksInput
   visit?: Prisma.LeadVisitCreateNestedOneWithoutTasksInput
+  callAttempts?: Prisma.LeadCallAttemptCreateNestedManyWithoutTaskInput
   assignee: Prisma.UserCreateNestedOneWithoutTasksAssignedInput
   createdBy?: Prisma.UserCreateNestedOneWithoutTasksCreatedInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutTaskInput
@@ -1040,6 +1064,7 @@ export type TaskUncheckedCreateWithoutBranchInput = {
   escalatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  callAttempts?: Prisma.LeadCallAttemptUncheckedCreateNestedManyWithoutTaskInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutTaskInput
   note?: Prisma.ClientNoteUncheckedCreateNestedOneWithoutFollowUpInput
 }
@@ -1116,6 +1141,7 @@ export type TaskCreateWithoutAssigneeInput = {
   updatedAt?: Date | string
   lead?: Prisma.LeadCreateNestedOneWithoutCallTasksInput
   visit?: Prisma.LeadVisitCreateNestedOneWithoutTasksInput
+  callAttempts?: Prisma.LeadCallAttemptCreateNestedManyWithoutTaskInput
   createdBy?: Prisma.UserCreateNestedOneWithoutTasksCreatedInput
   branch: Prisma.BranchCreateNestedOneWithoutTasksInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutTaskInput
@@ -1143,6 +1169,7 @@ export type TaskUncheckedCreateWithoutAssigneeInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   branchId: string
+  callAttempts?: Prisma.LeadCallAttemptUncheckedCreateNestedManyWithoutTaskInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutTaskInput
   note?: Prisma.ClientNoteUncheckedCreateNestedOneWithoutFollowUpInput
 }
@@ -1176,6 +1203,7 @@ export type TaskCreateWithoutCreatedByInput = {
   updatedAt?: Date | string
   lead?: Prisma.LeadCreateNestedOneWithoutCallTasksInput
   visit?: Prisma.LeadVisitCreateNestedOneWithoutTasksInput
+  callAttempts?: Prisma.LeadCallAttemptCreateNestedManyWithoutTaskInput
   assignee: Prisma.UserCreateNestedOneWithoutTasksAssignedInput
   branch: Prisma.BranchCreateNestedOneWithoutTasksInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutTaskInput
@@ -1203,6 +1231,7 @@ export type TaskUncheckedCreateWithoutCreatedByInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   branchId: string
+  callAttempts?: Prisma.LeadCallAttemptUncheckedCreateNestedManyWithoutTaskInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutTaskInput
   note?: Prisma.ClientNoteUncheckedCreateNestedOneWithoutFollowUpInput
 }
@@ -1267,6 +1296,7 @@ export type TaskCreateWithoutLeadInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   visit?: Prisma.LeadVisitCreateNestedOneWithoutTasksInput
+  callAttempts?: Prisma.LeadCallAttemptCreateNestedManyWithoutTaskInput
   assignee: Prisma.UserCreateNestedOneWithoutTasksAssignedInput
   createdBy?: Prisma.UserCreateNestedOneWithoutTasksCreatedInput
   branch: Prisma.BranchCreateNestedOneWithoutTasksInput
@@ -1295,6 +1325,7 @@ export type TaskUncheckedCreateWithoutLeadInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   branchId: string
+  callAttempts?: Prisma.LeadCallAttemptUncheckedCreateNestedManyWithoutTaskInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutTaskInput
   note?: Prisma.ClientNoteUncheckedCreateNestedOneWithoutFollowUpInput
 }
@@ -1325,6 +1356,126 @@ export type TaskUpdateManyWithWhereWithoutLeadInput = {
   data: Prisma.XOR<Prisma.TaskUpdateManyMutationInput, Prisma.TaskUncheckedUpdateManyWithoutLeadInput>
 }
 
+export type TaskCreateWithoutCallAttemptsInput = {
+  id?: string
+  type: $Enums.TaskType
+  status?: $Enums.TaskStatus
+  priority?: $Enums.TaskPriority
+  title: string
+  description?: string | null
+  dueAt?: Date | string | null
+  completedAt?: Date | string | null
+  cancelledAt?: Date | string | null
+  entityType?: string | null
+  entityId?: string | null
+  snoozedUntil?: Date | string | null
+  snoozeCount?: number
+  escalatedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  lead?: Prisma.LeadCreateNestedOneWithoutCallTasksInput
+  visit?: Prisma.LeadVisitCreateNestedOneWithoutTasksInput
+  assignee: Prisma.UserCreateNestedOneWithoutTasksAssignedInput
+  createdBy?: Prisma.UserCreateNestedOneWithoutTasksCreatedInput
+  branch: Prisma.BranchCreateNestedOneWithoutTasksInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutTaskInput
+  note?: Prisma.ClientNoteCreateNestedOneWithoutFollowUpInput
+}
+
+export type TaskUncheckedCreateWithoutCallAttemptsInput = {
+  id?: string
+  type: $Enums.TaskType
+  status?: $Enums.TaskStatus
+  priority?: $Enums.TaskPriority
+  title: string
+  description?: string | null
+  assigneeId: string
+  createdById?: string | null
+  dueAt?: Date | string | null
+  completedAt?: Date | string | null
+  cancelledAt?: Date | string | null
+  entityType?: string | null
+  entityId?: string | null
+  leadId?: string | null
+  visitId?: string | null
+  snoozedUntil?: Date | string | null
+  snoozeCount?: number
+  escalatedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  branchId: string
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutTaskInput
+  note?: Prisma.ClientNoteUncheckedCreateNestedOneWithoutFollowUpInput
+}
+
+export type TaskCreateOrConnectWithoutCallAttemptsInput = {
+  where: Prisma.TaskWhereUniqueInput
+  create: Prisma.XOR<Prisma.TaskCreateWithoutCallAttemptsInput, Prisma.TaskUncheckedCreateWithoutCallAttemptsInput>
+}
+
+export type TaskUpsertWithoutCallAttemptsInput = {
+  update: Prisma.XOR<Prisma.TaskUpdateWithoutCallAttemptsInput, Prisma.TaskUncheckedUpdateWithoutCallAttemptsInput>
+  create: Prisma.XOR<Prisma.TaskCreateWithoutCallAttemptsInput, Prisma.TaskUncheckedCreateWithoutCallAttemptsInput>
+  where?: Prisma.TaskWhereInput
+}
+
+export type TaskUpdateToOneWithWhereWithoutCallAttemptsInput = {
+  where?: Prisma.TaskWhereInput
+  data: Prisma.XOR<Prisma.TaskUpdateWithoutCallAttemptsInput, Prisma.TaskUncheckedUpdateWithoutCallAttemptsInput>
+}
+
+export type TaskUpdateWithoutCallAttemptsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumTaskTypeFieldUpdateOperationsInput | $Enums.TaskType
+  status?: Prisma.EnumTaskStatusFieldUpdateOperationsInput | $Enums.TaskStatus
+  priority?: Prisma.EnumTaskPriorityFieldUpdateOperationsInput | $Enums.TaskPriority
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  cancelledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  entityType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  entityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  snoozedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  snoozeCount?: Prisma.IntFieldUpdateOperationsInput | number
+  escalatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  lead?: Prisma.LeadUpdateOneWithoutCallTasksNestedInput
+  visit?: Prisma.LeadVisitUpdateOneWithoutTasksNestedInput
+  assignee?: Prisma.UserUpdateOneRequiredWithoutTasksAssignedNestedInput
+  createdBy?: Prisma.UserUpdateOneWithoutTasksCreatedNestedInput
+  branch?: Prisma.BranchUpdateOneRequiredWithoutTasksNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutTaskNestedInput
+  note?: Prisma.ClientNoteUpdateOneWithoutFollowUpNestedInput
+}
+
+export type TaskUncheckedUpdateWithoutCallAttemptsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumTaskTypeFieldUpdateOperationsInput | $Enums.TaskType
+  status?: Prisma.EnumTaskStatusFieldUpdateOperationsInput | $Enums.TaskStatus
+  priority?: Prisma.EnumTaskPriorityFieldUpdateOperationsInput | $Enums.TaskPriority
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assigneeId?: Prisma.StringFieldUpdateOperationsInput | string
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  cancelledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  entityType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  entityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  leadId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  visitId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  snoozedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  snoozeCount?: Prisma.IntFieldUpdateOperationsInput | number
+  escalatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  branchId?: Prisma.StringFieldUpdateOperationsInput | string
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutTaskNestedInput
+  note?: Prisma.ClientNoteUncheckedUpdateOneWithoutFollowUpNestedInput
+}
+
 export type TaskCreateWithoutVisitInput = {
   id?: string
   type: $Enums.TaskType
@@ -1343,6 +1494,7 @@ export type TaskCreateWithoutVisitInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   lead?: Prisma.LeadCreateNestedOneWithoutCallTasksInput
+  callAttempts?: Prisma.LeadCallAttemptCreateNestedManyWithoutTaskInput
   assignee: Prisma.UserCreateNestedOneWithoutTasksAssignedInput
   createdBy?: Prisma.UserCreateNestedOneWithoutTasksCreatedInput
   branch: Prisma.BranchCreateNestedOneWithoutTasksInput
@@ -1371,6 +1523,7 @@ export type TaskUncheckedCreateWithoutVisitInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   branchId: string
+  callAttempts?: Prisma.LeadCallAttemptUncheckedCreateNestedManyWithoutTaskInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutTaskInput
   note?: Prisma.ClientNoteUncheckedCreateNestedOneWithoutFollowUpInput
 }
@@ -1420,6 +1573,7 @@ export type TaskCreateWithoutNoteInput = {
   updatedAt?: Date | string
   lead?: Prisma.LeadCreateNestedOneWithoutCallTasksInput
   visit?: Prisma.LeadVisitCreateNestedOneWithoutTasksInput
+  callAttempts?: Prisma.LeadCallAttemptCreateNestedManyWithoutTaskInput
   assignee: Prisma.UserCreateNestedOneWithoutTasksAssignedInput
   createdBy?: Prisma.UserCreateNestedOneWithoutTasksCreatedInput
   branch: Prisma.BranchCreateNestedOneWithoutTasksInput
@@ -1448,6 +1602,7 @@ export type TaskUncheckedCreateWithoutNoteInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   branchId: string
+  callAttempts?: Prisma.LeadCallAttemptUncheckedCreateNestedManyWithoutTaskInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutTaskInput
 }
 
@@ -1486,6 +1641,7 @@ export type TaskUpdateWithoutNoteInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lead?: Prisma.LeadUpdateOneWithoutCallTasksNestedInput
   visit?: Prisma.LeadVisitUpdateOneWithoutTasksNestedInput
+  callAttempts?: Prisma.LeadCallAttemptUpdateManyWithoutTaskNestedInput
   assignee?: Prisma.UserUpdateOneRequiredWithoutTasksAssignedNestedInput
   createdBy?: Prisma.UserUpdateOneWithoutTasksCreatedNestedInput
   branch?: Prisma.BranchUpdateOneRequiredWithoutTasksNestedInput
@@ -1514,6 +1670,7 @@ export type TaskUncheckedUpdateWithoutNoteInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   branchId?: Prisma.StringFieldUpdateOperationsInput | string
+  callAttempts?: Prisma.LeadCallAttemptUncheckedUpdateManyWithoutTaskNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutTaskNestedInput
 }
 
@@ -1536,6 +1693,7 @@ export type TaskCreateWithoutNotificationsInput = {
   updatedAt?: Date | string
   lead?: Prisma.LeadCreateNestedOneWithoutCallTasksInput
   visit?: Prisma.LeadVisitCreateNestedOneWithoutTasksInput
+  callAttempts?: Prisma.LeadCallAttemptCreateNestedManyWithoutTaskInput
   assignee: Prisma.UserCreateNestedOneWithoutTasksAssignedInput
   createdBy?: Prisma.UserCreateNestedOneWithoutTasksCreatedInput
   branch: Prisma.BranchCreateNestedOneWithoutTasksInput
@@ -1564,6 +1722,7 @@ export type TaskUncheckedCreateWithoutNotificationsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   branchId: string
+  callAttempts?: Prisma.LeadCallAttemptUncheckedCreateNestedManyWithoutTaskInput
   note?: Prisma.ClientNoteUncheckedCreateNestedOneWithoutFollowUpInput
 }
 
@@ -1602,6 +1761,7 @@ export type TaskUpdateWithoutNotificationsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lead?: Prisma.LeadUpdateOneWithoutCallTasksNestedInput
   visit?: Prisma.LeadVisitUpdateOneWithoutTasksNestedInput
+  callAttempts?: Prisma.LeadCallAttemptUpdateManyWithoutTaskNestedInput
   assignee?: Prisma.UserUpdateOneRequiredWithoutTasksAssignedNestedInput
   createdBy?: Prisma.UserUpdateOneWithoutTasksCreatedNestedInput
   branch?: Prisma.BranchUpdateOneRequiredWithoutTasksNestedInput
@@ -1630,6 +1790,7 @@ export type TaskUncheckedUpdateWithoutNotificationsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   branchId?: Prisma.StringFieldUpdateOperationsInput | string
+  callAttempts?: Prisma.LeadCallAttemptUncheckedUpdateManyWithoutTaskNestedInput
   note?: Prisma.ClientNoteUncheckedUpdateOneWithoutFollowUpNestedInput
 }
 
@@ -1675,6 +1836,7 @@ export type TaskUpdateWithoutBranchInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lead?: Prisma.LeadUpdateOneWithoutCallTasksNestedInput
   visit?: Prisma.LeadVisitUpdateOneWithoutTasksNestedInput
+  callAttempts?: Prisma.LeadCallAttemptUpdateManyWithoutTaskNestedInput
   assignee?: Prisma.UserUpdateOneRequiredWithoutTasksAssignedNestedInput
   createdBy?: Prisma.UserUpdateOneWithoutTasksCreatedNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutTaskNestedInput
@@ -1702,6 +1864,7 @@ export type TaskUncheckedUpdateWithoutBranchInput = {
   escalatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  callAttempts?: Prisma.LeadCallAttemptUncheckedUpdateManyWithoutTaskNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutTaskNestedInput
   note?: Prisma.ClientNoteUncheckedUpdateOneWithoutFollowUpNestedInput
 }
@@ -1794,6 +1957,7 @@ export type TaskUpdateWithoutAssigneeInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lead?: Prisma.LeadUpdateOneWithoutCallTasksNestedInput
   visit?: Prisma.LeadVisitUpdateOneWithoutTasksNestedInput
+  callAttempts?: Prisma.LeadCallAttemptUpdateManyWithoutTaskNestedInput
   createdBy?: Prisma.UserUpdateOneWithoutTasksCreatedNestedInput
   branch?: Prisma.BranchUpdateOneRequiredWithoutTasksNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutTaskNestedInput
@@ -1821,6 +1985,7 @@ export type TaskUncheckedUpdateWithoutAssigneeInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   branchId?: Prisma.StringFieldUpdateOperationsInput | string
+  callAttempts?: Prisma.LeadCallAttemptUncheckedUpdateManyWithoutTaskNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutTaskNestedInput
   note?: Prisma.ClientNoteUncheckedUpdateOneWithoutFollowUpNestedInput
 }
@@ -1867,6 +2032,7 @@ export type TaskUpdateWithoutCreatedByInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lead?: Prisma.LeadUpdateOneWithoutCallTasksNestedInput
   visit?: Prisma.LeadVisitUpdateOneWithoutTasksNestedInput
+  callAttempts?: Prisma.LeadCallAttemptUpdateManyWithoutTaskNestedInput
   assignee?: Prisma.UserUpdateOneRequiredWithoutTasksAssignedNestedInput
   branch?: Prisma.BranchUpdateOneRequiredWithoutTasksNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutTaskNestedInput
@@ -1894,6 +2060,7 @@ export type TaskUncheckedUpdateWithoutCreatedByInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   branchId?: Prisma.StringFieldUpdateOperationsInput | string
+  callAttempts?: Prisma.LeadCallAttemptUncheckedUpdateManyWithoutTaskNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutTaskNestedInput
   note?: Prisma.ClientNoteUncheckedUpdateOneWithoutFollowUpNestedInput
 }
@@ -1962,6 +2129,7 @@ export type TaskUpdateWithoutLeadInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   visit?: Prisma.LeadVisitUpdateOneWithoutTasksNestedInput
+  callAttempts?: Prisma.LeadCallAttemptUpdateManyWithoutTaskNestedInput
   assignee?: Prisma.UserUpdateOneRequiredWithoutTasksAssignedNestedInput
   createdBy?: Prisma.UserUpdateOneWithoutTasksCreatedNestedInput
   branch?: Prisma.BranchUpdateOneRequiredWithoutTasksNestedInput
@@ -1990,6 +2158,7 @@ export type TaskUncheckedUpdateWithoutLeadInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   branchId?: Prisma.StringFieldUpdateOperationsInput | string
+  callAttempts?: Prisma.LeadCallAttemptUncheckedUpdateManyWithoutTaskNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutTaskNestedInput
   note?: Prisma.ClientNoteUncheckedUpdateOneWithoutFollowUpNestedInput
 }
@@ -2058,6 +2227,7 @@ export type TaskUpdateWithoutVisitInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lead?: Prisma.LeadUpdateOneWithoutCallTasksNestedInput
+  callAttempts?: Prisma.LeadCallAttemptUpdateManyWithoutTaskNestedInput
   assignee?: Prisma.UserUpdateOneRequiredWithoutTasksAssignedNestedInput
   createdBy?: Prisma.UserUpdateOneWithoutTasksCreatedNestedInput
   branch?: Prisma.BranchUpdateOneRequiredWithoutTasksNestedInput
@@ -2086,6 +2256,7 @@ export type TaskUncheckedUpdateWithoutVisitInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   branchId?: Prisma.StringFieldUpdateOperationsInput | string
+  callAttempts?: Prisma.LeadCallAttemptUncheckedUpdateManyWithoutTaskNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutTaskNestedInput
   note?: Prisma.ClientNoteUncheckedUpdateOneWithoutFollowUpNestedInput
 }
@@ -2119,10 +2290,12 @@ export type TaskUncheckedUpdateManyWithoutVisitInput = {
  */
 
 export type TaskCountOutputType = {
+  callAttempts: number
   notifications: number
 }
 
 export type TaskCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  callAttempts?: boolean | TaskCountOutputTypeCountCallAttemptsArgs
   notifications?: boolean | TaskCountOutputTypeCountNotificationsArgs
 }
 
@@ -2134,6 +2307,13 @@ export type TaskCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensi
    * Select specific fields to fetch from the TaskCountOutputType
    */
   select?: Prisma.TaskCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * TaskCountOutputType without action
+ */
+export type TaskCountOutputTypeCountCallAttemptsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.LeadCallAttemptWhereInput
 }
 
 /**
@@ -2168,6 +2348,7 @@ export type TaskSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   branchId?: boolean
   lead?: boolean | Prisma.Task$leadArgs<ExtArgs>
   visit?: boolean | Prisma.Task$visitArgs<ExtArgs>
+  callAttempts?: boolean | Prisma.Task$callAttemptsArgs<ExtArgs>
   assignee?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   createdBy?: boolean | Prisma.Task$createdByArgs<ExtArgs>
   branch?: boolean | Prisma.BranchDefaultArgs<ExtArgs>
@@ -2262,6 +2443,7 @@ export type TaskOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = run
 export type TaskInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   lead?: boolean | Prisma.Task$leadArgs<ExtArgs>
   visit?: boolean | Prisma.Task$visitArgs<ExtArgs>
+  callAttempts?: boolean | Prisma.Task$callAttemptsArgs<ExtArgs>
   assignee?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   createdBy?: boolean | Prisma.Task$createdByArgs<ExtArgs>
   branch?: boolean | Prisma.BranchDefaultArgs<ExtArgs>
@@ -2289,6 +2471,7 @@ export type $TaskPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   objects: {
     lead: Prisma.$LeadPayload<ExtArgs> | null
     visit: Prisma.$LeadVisitPayload<ExtArgs> | null
+    callAttempts: Prisma.$LeadCallAttemptPayload<ExtArgs>[]
     assignee: Prisma.$UserPayload<ExtArgs>
     createdBy: Prisma.$UserPayload<ExtArgs> | null
     branch: Prisma.$BranchPayload<ExtArgs>
@@ -2713,6 +2896,7 @@ export interface Prisma__TaskClient<T, Null = never, ExtArgs extends runtime.Typ
   readonly [Symbol.toStringTag]: "PrismaPromise"
   lead<T extends Prisma.Task$leadArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Task$leadArgs<ExtArgs>>): Prisma.Prisma__LeadClient<runtime.Types.Result.GetResult<Prisma.$LeadPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   visit<T extends Prisma.Task$visitArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Task$visitArgs<ExtArgs>>): Prisma.Prisma__LeadVisitClient<runtime.Types.Result.GetResult<Prisma.$LeadVisitPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  callAttempts<T extends Prisma.Task$callAttemptsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Task$callAttemptsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LeadCallAttemptPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   assignee<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   createdBy<T extends Prisma.Task$createdByArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Task$createdByArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   branch<T extends Prisma.BranchDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.BranchDefaultArgs<ExtArgs>>): Prisma.Prisma__BranchClient<runtime.Types.Result.GetResult<Prisma.$BranchPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
@@ -3204,6 +3388,30 @@ export type Task$visitArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs
    */
   include?: Prisma.LeadVisitInclude<ExtArgs> | null
   where?: Prisma.LeadVisitWhereInput
+}
+
+/**
+ * Task.callAttempts
+ */
+export type Task$callAttemptsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the LeadCallAttempt
+   */
+  select?: Prisma.LeadCallAttemptSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the LeadCallAttempt
+   */
+  omit?: Prisma.LeadCallAttemptOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.LeadCallAttemptInclude<ExtArgs> | null
+  where?: Prisma.LeadCallAttemptWhereInput
+  orderBy?: Prisma.LeadCallAttemptOrderByWithRelationInput | Prisma.LeadCallAttemptOrderByWithRelationInput[]
+  cursor?: Prisma.LeadCallAttemptWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.LeadCallAttemptScalarFieldEnum | Prisma.LeadCallAttemptScalarFieldEnum[]
 }
 
 /**

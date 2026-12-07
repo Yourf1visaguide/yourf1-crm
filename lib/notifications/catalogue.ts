@@ -12,7 +12,8 @@ export type NotificationCategoryKey = "LEADS" | "APPLICATIONS" | "FINANCE" | "TA
 export type NotificationPriorityKey = "LOW" | "NORMAL" | "HIGH" | "URGENT";
 // Sidebar badge keys (must match nav-config `badge` values). INBOX (conversations waiting for a
 // reply) and OFFICE_REPORTS (open office issues) are counts of work, not of notifications.
-export type NotificationSection = "CLIENTS" | "TELECALLING" | "COUNSELLING" | "FILING" | "INBOX" | "OFFICE_REPORTS";
+// ACTION_CENTER = open required actions (also a work count).
+export type NotificationSection = "CLIENTS" | "TELECALLING" | "COUNSELLING" | "FILING" | "INBOX" | "OFFICE_REPORTS" | "ACTION_CENTER";
 
 export type NotificationEventDefinition = {
   label: string;
@@ -94,6 +95,52 @@ export const NOTIFICATION_EVENTS = {
     recipientRoles: [],
     includeAssignee: true, // the lead's counsellor
     includeAdmins: true,
+    available: true,
+  },
+  // Documents (owner's rule): Filing is chased first (high priority, Filing badge); Reception and
+  // Admin get a normal reminder. Sent every N days (Settings → General → Documents), office hours only.
+  DOCUMENTS_MISSING_FILING: {
+    label: "Documents missing (Filing)",
+    description: "Documents marked “Alert when missing” are still not received for an application.",
+    category: "APPLICATIONS",
+    section: "FILING",
+    priority: "HIGH",
+    recipientRoles: ["FILING"],
+    includeAssignee: false,
+    includeAdmins: false,
+    available: true,
+  },
+  DOCUMENTS_MISSING: {
+    label: "Documents missing (Reception, Admin)",
+    description: "Same reminder for Reception of the branch and Admin, so someone collects them from the student.",
+    category: "APPLICATIONS",
+    section: null,
+    priority: "NORMAL",
+    recipientRoles: ["RECEPTION"],
+    includeAssignee: false,
+    includeAdmins: true,
+    available: true,
+  },
+  DOCUMENT_UPLOADED: {
+    label: "Document uploaded (to check)",
+    description: "A document was uploaded to an application and is waiting for Filing to verify it.",
+    category: "APPLICATIONS",
+    section: "FILING",
+    priority: "NORMAL",
+    recipientRoles: ["FILING"],
+    includeAssignee: false,
+    includeAdmins: false,
+    available: true,
+  },
+  DOCUMENT_REJECTED: {
+    label: "Document rejected",
+    description: "Filing rejected an uploaded document (blurry, expired...). A new file is needed from the student.",
+    category: "APPLICATIONS",
+    section: null,
+    priority: "HIGH",
+    recipientRoles: ["RECEPTION"],
+    includeAssignee: false,
+    includeAdmins: false,
     available: true,
   },
   VISIT_REMINDER: {

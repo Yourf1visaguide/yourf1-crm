@@ -30,8 +30,9 @@ export function callTaskKind(task: MyCallTask) {
 /** What "log it" opens: the visit dialog for visit calls, the call dialog for call backs. */
 export function callTaskRequests(task: MyCallTask): { primary: ActionRequest; secondary: ActionRequest | null } {
   const lead = { id: task.lead.id, clientName: task.lead.clientName, leadCode: task.lead.leadCode, openVisit: task.visit };
-  if (task.type === "VISIT_CONFIRMATION") return { primary: { kind: "visit", lead }, secondary: null };
-  return { primary: { kind: "log_call", lead }, secondary: task.missedVisit ? { kind: "visit", lead } : null };
+  // taskId: the dialog clears this alert and asks for the call-log screenshot.
+  if (task.type === "VISIT_CONFIRMATION") return { primary: { kind: "visit", lead, taskId: task.id }, secondary: null };
+  return { primary: { kind: "log_call", lead, taskId: task.id }, secondary: task.missedVisit ? { kind: "visit", lead, taskId: task.id } : null };
 }
 
 /**

@@ -1,6 +1,10 @@
 import "server-only";
 
 import type { Prisma } from "@/prisma/generated/prisma/client";
+import type { ROLES } from "@/prisma/generated/prisma/enums";
+import { ApiError } from "@/lib/api-error";
+import { isAdmin } from "@/lib/auth/admin-guard";
+import { attachStoredFile } from "@/lib/uploads/upload-service";
 import { istDay, previousShiftStart, shiftStart } from "@/lib/work-time/calendar";
 import { loadWorkTime } from "@/lib/work-time/working-hours";
 
@@ -30,7 +34,7 @@ export const callTaskKey = (taskId: string, kind: "due" | "escalated") => `call-
 /** Closes open call tasks (done or no longer needed) and clears their notifications. */
 export async function closeCallTasks(
   tx: Tx,
-  filter: { leadId: string; types?: readonly CallTaskType[]; visitId?: string },
+  filter: { leadId: string; types?: readonly CallTaskType[]; visitId?: string; taskId?: string },
   outcome: "COMPLETED" | "CANCELLED",
 ) {
   const tasks = await tx.task.findMany({
@@ -39,6 +43,7 @@ export async function closeCallTasks(
       type: { in: [...(filter.types ?? CALL_TASK_TYPES)] },
       status: { in: [...OPEN] },
       ...(filter.visitId ? { visitId: filter.visitId } : {}),
+      ...(filter.taskId ? { id: filter.taskId } : {}),
     },
     select: { id: true },
   });
@@ -55,6 +60,41 @@ export async function closeCallTasks(
     data: { readAt: now, archivedAt: now, resolvedAt: now },
   });
   return ids.length;
+}
+
+/**
+ * A call made to clear a due alert: checks the alert (open, this lead, assigned to this person or
+ * an admin) and attaches the screenshot of the phone's call log. "Reused" = the exact same image
+ * file (same SHA-256 fingerprint, saved on every upload) was already proof for another call; a new
+ * screenshot of a similar screen always has a different fingerprint, so it is never flagged.
+ */
+export async function alertCallProof(
+  tx: Tx,
+  input: { leadId: string; actor: { id: string; roles: readonly ROLES[] }; taskId?: string; proofFileId?: string },
+) {
+  let taskId: string | null = null;
+  if (input.taskId) {
+    const task = await tx.task.findFirst({
+      where: { id: input.taskId, leadId: input.leadId, type: { in: [...CALL_TASK_TYPES] }, status: { in: [...OPEN] } },
+      select: { id: true, assigneeId: true },
+    });
+    if (!task) throw new ApiError("BAD_REQUEST", "This call alert is no longer open. Refresh the page.", 400);
+    if (task.assigneeId !== input.actor.id && !isAdmin(input.actor.roles)) throw new ApiError("FORBIDDEN", "This call alert is not yours.", 403);
+    taskId = task.id;
+  }
+
+  let proofFileId: string | null = null;
+  let proofReused = false;
+  if (input.proofFileId) {
+    await attachStoredFile(tx, { fileId: input.proofFileId, purpose: "CALL_PROOF", actorId: input.actor.id });
+    const file = await tx.storedFile.findUniqueOrThrow({ where: { id: input.proofFileId }, select: { sha256: true } });
+    const sameImage = await tx.storedFile.count({
+      where: { purpose: "CALL_PROOF", sha256: file.sha256, id: { not: input.proofFileId }, attachedAt: { not: null } },
+    });
+    proofFileId = input.proofFileId;
+    proofReused = sameImage > 0;
+  }
+  return { taskId, proofFileId, proofReused };
 }
 
 /** The lead's telecaller changed: their open call tasks move with the lead. */

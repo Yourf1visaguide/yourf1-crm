@@ -31,6 +31,9 @@ export type LeadCallAttemptMinAggregateOutputType = {
   attemptedAt: Date | null
   outcome: $Enums.LeadCallOutcome | null
   notes: string | null
+  taskId: string | null
+  proofFileId: string | null
+  proofReused: boolean | null
   createdAt: Date | null
 }
 
@@ -41,6 +44,9 @@ export type LeadCallAttemptMaxAggregateOutputType = {
   attemptedAt: Date | null
   outcome: $Enums.LeadCallOutcome | null
   notes: string | null
+  taskId: string | null
+  proofFileId: string | null
+  proofReused: boolean | null
   createdAt: Date | null
 }
 
@@ -51,6 +57,9 @@ export type LeadCallAttemptCountAggregateOutputType = {
   attemptedAt: number
   outcome: number
   notes: number
+  taskId: number
+  proofFileId: number
+  proofReused: number
   createdAt: number
   _all: number
 }
@@ -63,6 +72,9 @@ export type LeadCallAttemptMinAggregateInputType = {
   attemptedAt?: true
   outcome?: true
   notes?: true
+  taskId?: true
+  proofFileId?: true
+  proofReused?: true
   createdAt?: true
 }
 
@@ -73,6 +85,9 @@ export type LeadCallAttemptMaxAggregateInputType = {
   attemptedAt?: true
   outcome?: true
   notes?: true
+  taskId?: true
+  proofFileId?: true
+  proofReused?: true
   createdAt?: true
 }
 
@@ -83,6 +98,9 @@ export type LeadCallAttemptCountAggregateInputType = {
   attemptedAt?: true
   outcome?: true
   notes?: true
+  taskId?: true
+  proofFileId?: true
+  proofReused?: true
   createdAt?: true
   _all?: true
 }
@@ -166,6 +184,9 @@ export type LeadCallAttemptGroupByOutputType = {
   attemptedAt: Date
   outcome: $Enums.LeadCallOutcome
   notes: string | null
+  taskId: string | null
+  proofFileId: string | null
+  proofReused: boolean
   createdAt: Date
   _count: LeadCallAttemptCountAggregateOutputType | null
   _min: LeadCallAttemptMinAggregateOutputType | null
@@ -197,9 +218,14 @@ export type LeadCallAttemptWhereInput = {
   attemptedAt?: Prisma.DateTimeFilter<"LeadCallAttempt"> | Date | string
   outcome?: Prisma.EnumLeadCallOutcomeFilter<"LeadCallAttempt"> | $Enums.LeadCallOutcome
   notes?: Prisma.StringNullableFilter<"LeadCallAttempt"> | string | null
+  taskId?: Prisma.StringNullableFilter<"LeadCallAttempt"> | string | null
+  proofFileId?: Prisma.StringNullableFilter<"LeadCallAttempt"> | string | null
+  proofReused?: Prisma.BoolFilter<"LeadCallAttempt"> | boolean
   createdAt?: Prisma.DateTimeFilter<"LeadCallAttempt"> | Date | string
   lead?: Prisma.XOR<Prisma.LeadScalarRelationFilter, Prisma.LeadWhereInput>
   attemptedBy?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
+  task?: Prisma.XOR<Prisma.TaskNullableScalarRelationFilter, Prisma.TaskWhereInput> | null
+  proofFile?: Prisma.XOR<Prisma.StoredFileNullableScalarRelationFilter, Prisma.StoredFileWhereInput> | null
 }
 
 export type LeadCallAttemptOrderByWithRelationInput = {
@@ -209,13 +235,19 @@ export type LeadCallAttemptOrderByWithRelationInput = {
   attemptedAt?: Prisma.SortOrder
   outcome?: Prisma.SortOrder
   notes?: Prisma.SortOrderInput | Prisma.SortOrder
+  taskId?: Prisma.SortOrderInput | Prisma.SortOrder
+  proofFileId?: Prisma.SortOrderInput | Prisma.SortOrder
+  proofReused?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   lead?: Prisma.LeadOrderByWithRelationInput
   attemptedBy?: Prisma.UserOrderByWithRelationInput
+  task?: Prisma.TaskOrderByWithRelationInput
+  proofFile?: Prisma.StoredFileOrderByWithRelationInput
 }
 
 export type LeadCallAttemptWhereUniqueInput = Prisma.AtLeast<{
   id?: string
+  proofFileId?: string
   AND?: Prisma.LeadCallAttemptWhereInput | Prisma.LeadCallAttemptWhereInput[]
   OR?: Prisma.LeadCallAttemptWhereInput[]
   NOT?: Prisma.LeadCallAttemptWhereInput | Prisma.LeadCallAttemptWhereInput[]
@@ -224,10 +256,14 @@ export type LeadCallAttemptWhereUniqueInput = Prisma.AtLeast<{
   attemptedAt?: Prisma.DateTimeFilter<"LeadCallAttempt"> | Date | string
   outcome?: Prisma.EnumLeadCallOutcomeFilter<"LeadCallAttempt"> | $Enums.LeadCallOutcome
   notes?: Prisma.StringNullableFilter<"LeadCallAttempt"> | string | null
+  taskId?: Prisma.StringNullableFilter<"LeadCallAttempt"> | string | null
+  proofReused?: Prisma.BoolFilter<"LeadCallAttempt"> | boolean
   createdAt?: Prisma.DateTimeFilter<"LeadCallAttempt"> | Date | string
   lead?: Prisma.XOR<Prisma.LeadScalarRelationFilter, Prisma.LeadWhereInput>
   attemptedBy?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
-}, "id">
+  task?: Prisma.XOR<Prisma.TaskNullableScalarRelationFilter, Prisma.TaskWhereInput> | null
+  proofFile?: Prisma.XOR<Prisma.StoredFileNullableScalarRelationFilter, Prisma.StoredFileWhereInput> | null
+}, "id" | "proofFileId">
 
 export type LeadCallAttemptOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
@@ -236,6 +272,9 @@ export type LeadCallAttemptOrderByWithAggregationInput = {
   attemptedAt?: Prisma.SortOrder
   outcome?: Prisma.SortOrder
   notes?: Prisma.SortOrderInput | Prisma.SortOrder
+  taskId?: Prisma.SortOrderInput | Prisma.SortOrder
+  proofFileId?: Prisma.SortOrderInput | Prisma.SortOrder
+  proofReused?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   _count?: Prisma.LeadCallAttemptCountOrderByAggregateInput
   _max?: Prisma.LeadCallAttemptMaxOrderByAggregateInput
@@ -252,6 +291,9 @@ export type LeadCallAttemptScalarWhereWithAggregatesInput = {
   attemptedAt?: Prisma.DateTimeWithAggregatesFilter<"LeadCallAttempt"> | Date | string
   outcome?: Prisma.EnumLeadCallOutcomeWithAggregatesFilter<"LeadCallAttempt"> | $Enums.LeadCallOutcome
   notes?: Prisma.StringNullableWithAggregatesFilter<"LeadCallAttempt"> | string | null
+  taskId?: Prisma.StringNullableWithAggregatesFilter<"LeadCallAttempt"> | string | null
+  proofFileId?: Prisma.StringNullableWithAggregatesFilter<"LeadCallAttempt"> | string | null
+  proofReused?: Prisma.BoolWithAggregatesFilter<"LeadCallAttempt"> | boolean
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"LeadCallAttempt"> | Date | string
 }
 
@@ -260,9 +302,12 @@ export type LeadCallAttemptCreateInput = {
   attemptedAt?: Date | string
   outcome: $Enums.LeadCallOutcome
   notes?: string | null
+  proofReused?: boolean
   createdAt?: Date | string
   lead: Prisma.LeadCreateNestedOneWithoutLeadCallAttemptsInput
   attemptedBy: Prisma.UserCreateNestedOneWithoutLeadCallAttemptByInput
+  task?: Prisma.TaskCreateNestedOneWithoutCallAttemptsInput
+  proofFile?: Prisma.StoredFileCreateNestedOneWithoutCallProofInput
 }
 
 export type LeadCallAttemptUncheckedCreateInput = {
@@ -272,6 +317,9 @@ export type LeadCallAttemptUncheckedCreateInput = {
   attemptedAt?: Date | string
   outcome: $Enums.LeadCallOutcome
   notes?: string | null
+  taskId?: string | null
+  proofFileId?: string | null
+  proofReused?: boolean
   createdAt?: Date | string
 }
 
@@ -280,9 +328,12 @@ export type LeadCallAttemptUpdateInput = {
   attemptedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   outcome?: Prisma.EnumLeadCallOutcomeFieldUpdateOperationsInput | $Enums.LeadCallOutcome
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  proofReused?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lead?: Prisma.LeadUpdateOneRequiredWithoutLeadCallAttemptsNestedInput
   attemptedBy?: Prisma.UserUpdateOneRequiredWithoutLeadCallAttemptByNestedInput
+  task?: Prisma.TaskUpdateOneWithoutCallAttemptsNestedInput
+  proofFile?: Prisma.StoredFileUpdateOneWithoutCallProofNestedInput
 }
 
 export type LeadCallAttemptUncheckedUpdateInput = {
@@ -292,6 +343,9 @@ export type LeadCallAttemptUncheckedUpdateInput = {
   attemptedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   outcome?: Prisma.EnumLeadCallOutcomeFieldUpdateOperationsInput | $Enums.LeadCallOutcome
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  taskId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  proofFileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  proofReused?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -302,6 +356,9 @@ export type LeadCallAttemptCreateManyInput = {
   attemptedAt?: Date | string
   outcome: $Enums.LeadCallOutcome
   notes?: string | null
+  taskId?: string | null
+  proofFileId?: string | null
+  proofReused?: boolean
   createdAt?: Date | string
 }
 
@@ -310,6 +367,7 @@ export type LeadCallAttemptUpdateManyMutationInput = {
   attemptedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   outcome?: Prisma.EnumLeadCallOutcomeFieldUpdateOperationsInput | $Enums.LeadCallOutcome
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  proofReused?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -320,7 +378,15 @@ export type LeadCallAttemptUncheckedUpdateManyInput = {
   attemptedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   outcome?: Prisma.EnumLeadCallOutcomeFieldUpdateOperationsInput | $Enums.LeadCallOutcome
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  taskId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  proofFileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  proofReused?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type LeadCallAttemptNullableScalarRelationFilter = {
+  is?: Prisma.LeadCallAttemptWhereInput | null
+  isNot?: Prisma.LeadCallAttemptWhereInput | null
 }
 
 export type LeadCallAttemptListRelationFilter = {
@@ -340,6 +406,9 @@ export type LeadCallAttemptCountOrderByAggregateInput = {
   attemptedAt?: Prisma.SortOrder
   outcome?: Prisma.SortOrder
   notes?: Prisma.SortOrder
+  taskId?: Prisma.SortOrder
+  proofFileId?: Prisma.SortOrder
+  proofReused?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
@@ -350,6 +419,9 @@ export type LeadCallAttemptMaxOrderByAggregateInput = {
   attemptedAt?: Prisma.SortOrder
   outcome?: Prisma.SortOrder
   notes?: Prisma.SortOrder
+  taskId?: Prisma.SortOrder
+  proofFileId?: Prisma.SortOrder
+  proofReused?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
@@ -360,7 +432,42 @@ export type LeadCallAttemptMinOrderByAggregateInput = {
   attemptedAt?: Prisma.SortOrder
   outcome?: Prisma.SortOrder
   notes?: Prisma.SortOrder
+  taskId?: Prisma.SortOrder
+  proofFileId?: Prisma.SortOrder
+  proofReused?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+}
+
+export type LeadCallAttemptCreateNestedOneWithoutProofFileInput = {
+  create?: Prisma.XOR<Prisma.LeadCallAttemptCreateWithoutProofFileInput, Prisma.LeadCallAttemptUncheckedCreateWithoutProofFileInput>
+  connectOrCreate?: Prisma.LeadCallAttemptCreateOrConnectWithoutProofFileInput
+  connect?: Prisma.LeadCallAttemptWhereUniqueInput
+}
+
+export type LeadCallAttemptUncheckedCreateNestedOneWithoutProofFileInput = {
+  create?: Prisma.XOR<Prisma.LeadCallAttemptCreateWithoutProofFileInput, Prisma.LeadCallAttemptUncheckedCreateWithoutProofFileInput>
+  connectOrCreate?: Prisma.LeadCallAttemptCreateOrConnectWithoutProofFileInput
+  connect?: Prisma.LeadCallAttemptWhereUniqueInput
+}
+
+export type LeadCallAttemptUpdateOneWithoutProofFileNestedInput = {
+  create?: Prisma.XOR<Prisma.LeadCallAttemptCreateWithoutProofFileInput, Prisma.LeadCallAttemptUncheckedCreateWithoutProofFileInput>
+  connectOrCreate?: Prisma.LeadCallAttemptCreateOrConnectWithoutProofFileInput
+  upsert?: Prisma.LeadCallAttemptUpsertWithoutProofFileInput
+  disconnect?: Prisma.LeadCallAttemptWhereInput | boolean
+  delete?: Prisma.LeadCallAttemptWhereInput | boolean
+  connect?: Prisma.LeadCallAttemptWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.LeadCallAttemptUpdateToOneWithWhereWithoutProofFileInput, Prisma.LeadCallAttemptUpdateWithoutProofFileInput>, Prisma.LeadCallAttemptUncheckedUpdateWithoutProofFileInput>
+}
+
+export type LeadCallAttemptUncheckedUpdateOneWithoutProofFileNestedInput = {
+  create?: Prisma.XOR<Prisma.LeadCallAttemptCreateWithoutProofFileInput, Prisma.LeadCallAttemptUncheckedCreateWithoutProofFileInput>
+  connectOrCreate?: Prisma.LeadCallAttemptCreateOrConnectWithoutProofFileInput
+  upsert?: Prisma.LeadCallAttemptUpsertWithoutProofFileInput
+  disconnect?: Prisma.LeadCallAttemptWhereInput | boolean
+  delete?: Prisma.LeadCallAttemptWhereInput | boolean
+  connect?: Prisma.LeadCallAttemptWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.LeadCallAttemptUpdateToOneWithWhereWithoutProofFileInput, Prisma.LeadCallAttemptUpdateWithoutProofFileInput>, Prisma.LeadCallAttemptUncheckedUpdateWithoutProofFileInput>
 }
 
 export type LeadCallAttemptCreateNestedManyWithoutAttemptedByInput = {
@@ -451,13 +558,122 @@ export type EnumLeadCallOutcomeFieldUpdateOperationsInput = {
   set?: $Enums.LeadCallOutcome
 }
 
+export type LeadCallAttemptCreateNestedManyWithoutTaskInput = {
+  create?: Prisma.XOR<Prisma.LeadCallAttemptCreateWithoutTaskInput, Prisma.LeadCallAttemptUncheckedCreateWithoutTaskInput> | Prisma.LeadCallAttemptCreateWithoutTaskInput[] | Prisma.LeadCallAttemptUncheckedCreateWithoutTaskInput[]
+  connectOrCreate?: Prisma.LeadCallAttemptCreateOrConnectWithoutTaskInput | Prisma.LeadCallAttemptCreateOrConnectWithoutTaskInput[]
+  createMany?: Prisma.LeadCallAttemptCreateManyTaskInputEnvelope
+  connect?: Prisma.LeadCallAttemptWhereUniqueInput | Prisma.LeadCallAttemptWhereUniqueInput[]
+}
+
+export type LeadCallAttemptUncheckedCreateNestedManyWithoutTaskInput = {
+  create?: Prisma.XOR<Prisma.LeadCallAttemptCreateWithoutTaskInput, Prisma.LeadCallAttemptUncheckedCreateWithoutTaskInput> | Prisma.LeadCallAttemptCreateWithoutTaskInput[] | Prisma.LeadCallAttemptUncheckedCreateWithoutTaskInput[]
+  connectOrCreate?: Prisma.LeadCallAttemptCreateOrConnectWithoutTaskInput | Prisma.LeadCallAttemptCreateOrConnectWithoutTaskInput[]
+  createMany?: Prisma.LeadCallAttemptCreateManyTaskInputEnvelope
+  connect?: Prisma.LeadCallAttemptWhereUniqueInput | Prisma.LeadCallAttemptWhereUniqueInput[]
+}
+
+export type LeadCallAttemptUpdateManyWithoutTaskNestedInput = {
+  create?: Prisma.XOR<Prisma.LeadCallAttemptCreateWithoutTaskInput, Prisma.LeadCallAttemptUncheckedCreateWithoutTaskInput> | Prisma.LeadCallAttemptCreateWithoutTaskInput[] | Prisma.LeadCallAttemptUncheckedCreateWithoutTaskInput[]
+  connectOrCreate?: Prisma.LeadCallAttemptCreateOrConnectWithoutTaskInput | Prisma.LeadCallAttemptCreateOrConnectWithoutTaskInput[]
+  upsert?: Prisma.LeadCallAttemptUpsertWithWhereUniqueWithoutTaskInput | Prisma.LeadCallAttemptUpsertWithWhereUniqueWithoutTaskInput[]
+  createMany?: Prisma.LeadCallAttemptCreateManyTaskInputEnvelope
+  set?: Prisma.LeadCallAttemptWhereUniqueInput | Prisma.LeadCallAttemptWhereUniqueInput[]
+  disconnect?: Prisma.LeadCallAttemptWhereUniqueInput | Prisma.LeadCallAttemptWhereUniqueInput[]
+  delete?: Prisma.LeadCallAttemptWhereUniqueInput | Prisma.LeadCallAttemptWhereUniqueInput[]
+  connect?: Prisma.LeadCallAttemptWhereUniqueInput | Prisma.LeadCallAttemptWhereUniqueInput[]
+  update?: Prisma.LeadCallAttemptUpdateWithWhereUniqueWithoutTaskInput | Prisma.LeadCallAttemptUpdateWithWhereUniqueWithoutTaskInput[]
+  updateMany?: Prisma.LeadCallAttemptUpdateManyWithWhereWithoutTaskInput | Prisma.LeadCallAttemptUpdateManyWithWhereWithoutTaskInput[]
+  deleteMany?: Prisma.LeadCallAttemptScalarWhereInput | Prisma.LeadCallAttemptScalarWhereInput[]
+}
+
+export type LeadCallAttemptUncheckedUpdateManyWithoutTaskNestedInput = {
+  create?: Prisma.XOR<Prisma.LeadCallAttemptCreateWithoutTaskInput, Prisma.LeadCallAttemptUncheckedCreateWithoutTaskInput> | Prisma.LeadCallAttemptCreateWithoutTaskInput[] | Prisma.LeadCallAttemptUncheckedCreateWithoutTaskInput[]
+  connectOrCreate?: Prisma.LeadCallAttemptCreateOrConnectWithoutTaskInput | Prisma.LeadCallAttemptCreateOrConnectWithoutTaskInput[]
+  upsert?: Prisma.LeadCallAttemptUpsertWithWhereUniqueWithoutTaskInput | Prisma.LeadCallAttemptUpsertWithWhereUniqueWithoutTaskInput[]
+  createMany?: Prisma.LeadCallAttemptCreateManyTaskInputEnvelope
+  set?: Prisma.LeadCallAttemptWhereUniqueInput | Prisma.LeadCallAttemptWhereUniqueInput[]
+  disconnect?: Prisma.LeadCallAttemptWhereUniqueInput | Prisma.LeadCallAttemptWhereUniqueInput[]
+  delete?: Prisma.LeadCallAttemptWhereUniqueInput | Prisma.LeadCallAttemptWhereUniqueInput[]
+  connect?: Prisma.LeadCallAttemptWhereUniqueInput | Prisma.LeadCallAttemptWhereUniqueInput[]
+  update?: Prisma.LeadCallAttemptUpdateWithWhereUniqueWithoutTaskInput | Prisma.LeadCallAttemptUpdateWithWhereUniqueWithoutTaskInput[]
+  updateMany?: Prisma.LeadCallAttemptUpdateManyWithWhereWithoutTaskInput | Prisma.LeadCallAttemptUpdateManyWithWhereWithoutTaskInput[]
+  deleteMany?: Prisma.LeadCallAttemptScalarWhereInput | Prisma.LeadCallAttemptScalarWhereInput[]
+}
+
+export type LeadCallAttemptCreateWithoutProofFileInput = {
+  id?: string
+  attemptedAt?: Date | string
+  outcome: $Enums.LeadCallOutcome
+  notes?: string | null
+  proofReused?: boolean
+  createdAt?: Date | string
+  lead: Prisma.LeadCreateNestedOneWithoutLeadCallAttemptsInput
+  attemptedBy: Prisma.UserCreateNestedOneWithoutLeadCallAttemptByInput
+  task?: Prisma.TaskCreateNestedOneWithoutCallAttemptsInput
+}
+
+export type LeadCallAttemptUncheckedCreateWithoutProofFileInput = {
+  id?: string
+  leadId: string
+  attemptedById: string
+  attemptedAt?: Date | string
+  outcome: $Enums.LeadCallOutcome
+  notes?: string | null
+  taskId?: string | null
+  proofReused?: boolean
+  createdAt?: Date | string
+}
+
+export type LeadCallAttemptCreateOrConnectWithoutProofFileInput = {
+  where: Prisma.LeadCallAttemptWhereUniqueInput
+  create: Prisma.XOR<Prisma.LeadCallAttemptCreateWithoutProofFileInput, Prisma.LeadCallAttemptUncheckedCreateWithoutProofFileInput>
+}
+
+export type LeadCallAttemptUpsertWithoutProofFileInput = {
+  update: Prisma.XOR<Prisma.LeadCallAttemptUpdateWithoutProofFileInput, Prisma.LeadCallAttemptUncheckedUpdateWithoutProofFileInput>
+  create: Prisma.XOR<Prisma.LeadCallAttemptCreateWithoutProofFileInput, Prisma.LeadCallAttemptUncheckedCreateWithoutProofFileInput>
+  where?: Prisma.LeadCallAttemptWhereInput
+}
+
+export type LeadCallAttemptUpdateToOneWithWhereWithoutProofFileInput = {
+  where?: Prisma.LeadCallAttemptWhereInput
+  data: Prisma.XOR<Prisma.LeadCallAttemptUpdateWithoutProofFileInput, Prisma.LeadCallAttemptUncheckedUpdateWithoutProofFileInput>
+}
+
+export type LeadCallAttemptUpdateWithoutProofFileInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  attemptedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  outcome?: Prisma.EnumLeadCallOutcomeFieldUpdateOperationsInput | $Enums.LeadCallOutcome
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  proofReused?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  lead?: Prisma.LeadUpdateOneRequiredWithoutLeadCallAttemptsNestedInput
+  attemptedBy?: Prisma.UserUpdateOneRequiredWithoutLeadCallAttemptByNestedInput
+  task?: Prisma.TaskUpdateOneWithoutCallAttemptsNestedInput
+}
+
+export type LeadCallAttemptUncheckedUpdateWithoutProofFileInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  leadId?: Prisma.StringFieldUpdateOperationsInput | string
+  attemptedById?: Prisma.StringFieldUpdateOperationsInput | string
+  attemptedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  outcome?: Prisma.EnumLeadCallOutcomeFieldUpdateOperationsInput | $Enums.LeadCallOutcome
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  taskId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  proofReused?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
 export type LeadCallAttemptCreateWithoutAttemptedByInput = {
   id?: string
   attemptedAt?: Date | string
   outcome: $Enums.LeadCallOutcome
   notes?: string | null
+  proofReused?: boolean
   createdAt?: Date | string
   lead: Prisma.LeadCreateNestedOneWithoutLeadCallAttemptsInput
+  task?: Prisma.TaskCreateNestedOneWithoutCallAttemptsInput
+  proofFile?: Prisma.StoredFileCreateNestedOneWithoutCallProofInput
 }
 
 export type LeadCallAttemptUncheckedCreateWithoutAttemptedByInput = {
@@ -466,6 +682,9 @@ export type LeadCallAttemptUncheckedCreateWithoutAttemptedByInput = {
   attemptedAt?: Date | string
   outcome: $Enums.LeadCallOutcome
   notes?: string | null
+  taskId?: string | null
+  proofFileId?: string | null
+  proofReused?: boolean
   createdAt?: Date | string
 }
 
@@ -505,6 +724,9 @@ export type LeadCallAttemptScalarWhereInput = {
   attemptedAt?: Prisma.DateTimeFilter<"LeadCallAttempt"> | Date | string
   outcome?: Prisma.EnumLeadCallOutcomeFilter<"LeadCallAttempt"> | $Enums.LeadCallOutcome
   notes?: Prisma.StringNullableFilter<"LeadCallAttempt"> | string | null
+  taskId?: Prisma.StringNullableFilter<"LeadCallAttempt"> | string | null
+  proofFileId?: Prisma.StringNullableFilter<"LeadCallAttempt"> | string | null
+  proofReused?: Prisma.BoolFilter<"LeadCallAttempt"> | boolean
   createdAt?: Prisma.DateTimeFilter<"LeadCallAttempt"> | Date | string
 }
 
@@ -513,8 +735,11 @@ export type LeadCallAttemptCreateWithoutLeadInput = {
   attemptedAt?: Date | string
   outcome: $Enums.LeadCallOutcome
   notes?: string | null
+  proofReused?: boolean
   createdAt?: Date | string
   attemptedBy: Prisma.UserCreateNestedOneWithoutLeadCallAttemptByInput
+  task?: Prisma.TaskCreateNestedOneWithoutCallAttemptsInput
+  proofFile?: Prisma.StoredFileCreateNestedOneWithoutCallProofInput
 }
 
 export type LeadCallAttemptUncheckedCreateWithoutLeadInput = {
@@ -523,6 +748,9 @@ export type LeadCallAttemptUncheckedCreateWithoutLeadInput = {
   attemptedAt?: Date | string
   outcome: $Enums.LeadCallOutcome
   notes?: string | null
+  taskId?: string | null
+  proofFileId?: string | null
+  proofReused?: boolean
   createdAt?: Date | string
 }
 
@@ -552,12 +780,65 @@ export type LeadCallAttemptUpdateManyWithWhereWithoutLeadInput = {
   data: Prisma.XOR<Prisma.LeadCallAttemptUpdateManyMutationInput, Prisma.LeadCallAttemptUncheckedUpdateManyWithoutLeadInput>
 }
 
+export type LeadCallAttemptCreateWithoutTaskInput = {
+  id?: string
+  attemptedAt?: Date | string
+  outcome: $Enums.LeadCallOutcome
+  notes?: string | null
+  proofReused?: boolean
+  createdAt?: Date | string
+  lead: Prisma.LeadCreateNestedOneWithoutLeadCallAttemptsInput
+  attemptedBy: Prisma.UserCreateNestedOneWithoutLeadCallAttemptByInput
+  proofFile?: Prisma.StoredFileCreateNestedOneWithoutCallProofInput
+}
+
+export type LeadCallAttemptUncheckedCreateWithoutTaskInput = {
+  id?: string
+  leadId: string
+  attemptedById: string
+  attemptedAt?: Date | string
+  outcome: $Enums.LeadCallOutcome
+  notes?: string | null
+  proofFileId?: string | null
+  proofReused?: boolean
+  createdAt?: Date | string
+}
+
+export type LeadCallAttemptCreateOrConnectWithoutTaskInput = {
+  where: Prisma.LeadCallAttemptWhereUniqueInput
+  create: Prisma.XOR<Prisma.LeadCallAttemptCreateWithoutTaskInput, Prisma.LeadCallAttemptUncheckedCreateWithoutTaskInput>
+}
+
+export type LeadCallAttemptCreateManyTaskInputEnvelope = {
+  data: Prisma.LeadCallAttemptCreateManyTaskInput | Prisma.LeadCallAttemptCreateManyTaskInput[]
+  skipDuplicates?: boolean
+}
+
+export type LeadCallAttemptUpsertWithWhereUniqueWithoutTaskInput = {
+  where: Prisma.LeadCallAttemptWhereUniqueInput
+  update: Prisma.XOR<Prisma.LeadCallAttemptUpdateWithoutTaskInput, Prisma.LeadCallAttemptUncheckedUpdateWithoutTaskInput>
+  create: Prisma.XOR<Prisma.LeadCallAttemptCreateWithoutTaskInput, Prisma.LeadCallAttemptUncheckedCreateWithoutTaskInput>
+}
+
+export type LeadCallAttemptUpdateWithWhereUniqueWithoutTaskInput = {
+  where: Prisma.LeadCallAttemptWhereUniqueInput
+  data: Prisma.XOR<Prisma.LeadCallAttemptUpdateWithoutTaskInput, Prisma.LeadCallAttemptUncheckedUpdateWithoutTaskInput>
+}
+
+export type LeadCallAttemptUpdateManyWithWhereWithoutTaskInput = {
+  where: Prisma.LeadCallAttemptScalarWhereInput
+  data: Prisma.XOR<Prisma.LeadCallAttemptUpdateManyMutationInput, Prisma.LeadCallAttemptUncheckedUpdateManyWithoutTaskInput>
+}
+
 export type LeadCallAttemptCreateManyAttemptedByInput = {
   id?: string
   leadId: string
   attemptedAt?: Date | string
   outcome: $Enums.LeadCallOutcome
   notes?: string | null
+  taskId?: string | null
+  proofFileId?: string | null
+  proofReused?: boolean
   createdAt?: Date | string
 }
 
@@ -566,8 +847,11 @@ export type LeadCallAttemptUpdateWithoutAttemptedByInput = {
   attemptedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   outcome?: Prisma.EnumLeadCallOutcomeFieldUpdateOperationsInput | $Enums.LeadCallOutcome
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  proofReused?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lead?: Prisma.LeadUpdateOneRequiredWithoutLeadCallAttemptsNestedInput
+  task?: Prisma.TaskUpdateOneWithoutCallAttemptsNestedInput
+  proofFile?: Prisma.StoredFileUpdateOneWithoutCallProofNestedInput
 }
 
 export type LeadCallAttemptUncheckedUpdateWithoutAttemptedByInput = {
@@ -576,6 +860,9 @@ export type LeadCallAttemptUncheckedUpdateWithoutAttemptedByInput = {
   attemptedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   outcome?: Prisma.EnumLeadCallOutcomeFieldUpdateOperationsInput | $Enums.LeadCallOutcome
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  taskId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  proofFileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  proofReused?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -585,6 +872,9 @@ export type LeadCallAttemptUncheckedUpdateManyWithoutAttemptedByInput = {
   attemptedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   outcome?: Prisma.EnumLeadCallOutcomeFieldUpdateOperationsInput | $Enums.LeadCallOutcome
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  taskId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  proofFileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  proofReused?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -594,6 +884,9 @@ export type LeadCallAttemptCreateManyLeadInput = {
   attemptedAt?: Date | string
   outcome: $Enums.LeadCallOutcome
   notes?: string | null
+  taskId?: string | null
+  proofFileId?: string | null
+  proofReused?: boolean
   createdAt?: Date | string
 }
 
@@ -602,8 +895,11 @@ export type LeadCallAttemptUpdateWithoutLeadInput = {
   attemptedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   outcome?: Prisma.EnumLeadCallOutcomeFieldUpdateOperationsInput | $Enums.LeadCallOutcome
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  proofReused?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   attemptedBy?: Prisma.UserUpdateOneRequiredWithoutLeadCallAttemptByNestedInput
+  task?: Prisma.TaskUpdateOneWithoutCallAttemptsNestedInput
+  proofFile?: Prisma.StoredFileUpdateOneWithoutCallProofNestedInput
 }
 
 export type LeadCallAttemptUncheckedUpdateWithoutLeadInput = {
@@ -612,6 +908,9 @@ export type LeadCallAttemptUncheckedUpdateWithoutLeadInput = {
   attemptedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   outcome?: Prisma.EnumLeadCallOutcomeFieldUpdateOperationsInput | $Enums.LeadCallOutcome
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  taskId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  proofFileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  proofReused?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -621,6 +920,57 @@ export type LeadCallAttemptUncheckedUpdateManyWithoutLeadInput = {
   attemptedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   outcome?: Prisma.EnumLeadCallOutcomeFieldUpdateOperationsInput | $Enums.LeadCallOutcome
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  taskId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  proofFileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  proofReused?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type LeadCallAttemptCreateManyTaskInput = {
+  id?: string
+  leadId: string
+  attemptedById: string
+  attemptedAt?: Date | string
+  outcome: $Enums.LeadCallOutcome
+  notes?: string | null
+  proofFileId?: string | null
+  proofReused?: boolean
+  createdAt?: Date | string
+}
+
+export type LeadCallAttemptUpdateWithoutTaskInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  attemptedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  outcome?: Prisma.EnumLeadCallOutcomeFieldUpdateOperationsInput | $Enums.LeadCallOutcome
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  proofReused?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  lead?: Prisma.LeadUpdateOneRequiredWithoutLeadCallAttemptsNestedInput
+  attemptedBy?: Prisma.UserUpdateOneRequiredWithoutLeadCallAttemptByNestedInput
+  proofFile?: Prisma.StoredFileUpdateOneWithoutCallProofNestedInput
+}
+
+export type LeadCallAttemptUncheckedUpdateWithoutTaskInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  leadId?: Prisma.StringFieldUpdateOperationsInput | string
+  attemptedById?: Prisma.StringFieldUpdateOperationsInput | string
+  attemptedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  outcome?: Prisma.EnumLeadCallOutcomeFieldUpdateOperationsInput | $Enums.LeadCallOutcome
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  proofFileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  proofReused?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type LeadCallAttemptUncheckedUpdateManyWithoutTaskInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  leadId?: Prisma.StringFieldUpdateOperationsInput | string
+  attemptedById?: Prisma.StringFieldUpdateOperationsInput | string
+  attemptedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  outcome?: Prisma.EnumLeadCallOutcomeFieldUpdateOperationsInput | $Enums.LeadCallOutcome
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  proofFileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  proofReused?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -633,9 +983,14 @@ export type LeadCallAttemptSelect<ExtArgs extends runtime.Types.Extensions.Inter
   attemptedAt?: boolean
   outcome?: boolean
   notes?: boolean
+  taskId?: boolean
+  proofFileId?: boolean
+  proofReused?: boolean
   createdAt?: boolean
   lead?: boolean | Prisma.LeadDefaultArgs<ExtArgs>
   attemptedBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  task?: boolean | Prisma.LeadCallAttempt$taskArgs<ExtArgs>
+  proofFile?: boolean | Prisma.LeadCallAttempt$proofFileArgs<ExtArgs>
 }, ExtArgs["result"]["leadCallAttempt"]>
 
 export type LeadCallAttemptSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -645,9 +1000,14 @@ export type LeadCallAttemptSelectCreateManyAndReturn<ExtArgs extends runtime.Typ
   attemptedAt?: boolean
   outcome?: boolean
   notes?: boolean
+  taskId?: boolean
+  proofFileId?: boolean
+  proofReused?: boolean
   createdAt?: boolean
   lead?: boolean | Prisma.LeadDefaultArgs<ExtArgs>
   attemptedBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  task?: boolean | Prisma.LeadCallAttempt$taskArgs<ExtArgs>
+  proofFile?: boolean | Prisma.LeadCallAttempt$proofFileArgs<ExtArgs>
 }, ExtArgs["result"]["leadCallAttempt"]>
 
 export type LeadCallAttemptSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -657,9 +1017,14 @@ export type LeadCallAttemptSelectUpdateManyAndReturn<ExtArgs extends runtime.Typ
   attemptedAt?: boolean
   outcome?: boolean
   notes?: boolean
+  taskId?: boolean
+  proofFileId?: boolean
+  proofReused?: boolean
   createdAt?: boolean
   lead?: boolean | Prisma.LeadDefaultArgs<ExtArgs>
   attemptedBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  task?: boolean | Prisma.LeadCallAttempt$taskArgs<ExtArgs>
+  proofFile?: boolean | Prisma.LeadCallAttempt$proofFileArgs<ExtArgs>
 }, ExtArgs["result"]["leadCallAttempt"]>
 
 export type LeadCallAttemptSelectScalar = {
@@ -669,21 +1034,30 @@ export type LeadCallAttemptSelectScalar = {
   attemptedAt?: boolean
   outcome?: boolean
   notes?: boolean
+  taskId?: boolean
+  proofFileId?: boolean
+  proofReused?: boolean
   createdAt?: boolean
 }
 
-export type LeadCallAttemptOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "leadId" | "attemptedById" | "attemptedAt" | "outcome" | "notes" | "createdAt", ExtArgs["result"]["leadCallAttempt"]>
+export type LeadCallAttemptOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "leadId" | "attemptedById" | "attemptedAt" | "outcome" | "notes" | "taskId" | "proofFileId" | "proofReused" | "createdAt", ExtArgs["result"]["leadCallAttempt"]>
 export type LeadCallAttemptInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   lead?: boolean | Prisma.LeadDefaultArgs<ExtArgs>
   attemptedBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  task?: boolean | Prisma.LeadCallAttempt$taskArgs<ExtArgs>
+  proofFile?: boolean | Prisma.LeadCallAttempt$proofFileArgs<ExtArgs>
 }
 export type LeadCallAttemptIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   lead?: boolean | Prisma.LeadDefaultArgs<ExtArgs>
   attemptedBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  task?: boolean | Prisma.LeadCallAttempt$taskArgs<ExtArgs>
+  proofFile?: boolean | Prisma.LeadCallAttempt$proofFileArgs<ExtArgs>
 }
 export type LeadCallAttemptIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   lead?: boolean | Prisma.LeadDefaultArgs<ExtArgs>
   attemptedBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  task?: boolean | Prisma.LeadCallAttempt$taskArgs<ExtArgs>
+  proofFile?: boolean | Prisma.LeadCallAttempt$proofFileArgs<ExtArgs>
 }
 
 export type $LeadCallAttemptPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -691,6 +1065,8 @@ export type $LeadCallAttemptPayload<ExtArgs extends runtime.Types.Extensions.Int
   objects: {
     lead: Prisma.$LeadPayload<ExtArgs>
     attemptedBy: Prisma.$UserPayload<ExtArgs>
+    task: Prisma.$TaskPayload<ExtArgs> | null
+    proofFile: Prisma.$StoredFilePayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -699,6 +1075,9 @@ export type $LeadCallAttemptPayload<ExtArgs extends runtime.Types.Extensions.Int
     attemptedAt: Date
     outcome: $Enums.LeadCallOutcome
     notes: string | null
+    taskId: string | null
+    proofFileId: string | null
+    proofReused: boolean
     createdAt: Date
   }, ExtArgs["result"]["leadCallAttempt"]>
   composites: {}
@@ -1096,6 +1475,8 @@ export interface Prisma__LeadCallAttemptClient<T, Null = never, ExtArgs extends 
   readonly [Symbol.toStringTag]: "PrismaPromise"
   lead<T extends Prisma.LeadDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.LeadDefaultArgs<ExtArgs>>): Prisma.Prisma__LeadClient<runtime.Types.Result.GetResult<Prisma.$LeadPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   attemptedBy<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  task<T extends Prisma.LeadCallAttempt$taskArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.LeadCallAttempt$taskArgs<ExtArgs>>): Prisma.Prisma__TaskClient<runtime.Types.Result.GetResult<Prisma.$TaskPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  proofFile<T extends Prisma.LeadCallAttempt$proofFileArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.LeadCallAttempt$proofFileArgs<ExtArgs>>): Prisma.Prisma__StoredFileClient<runtime.Types.Result.GetResult<Prisma.$StoredFilePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1131,6 +1512,9 @@ export interface LeadCallAttemptFieldRefs {
   readonly attemptedAt: Prisma.FieldRef<"LeadCallAttempt", 'DateTime'>
   readonly outcome: Prisma.FieldRef<"LeadCallAttempt", 'LeadCallOutcome'>
   readonly notes: Prisma.FieldRef<"LeadCallAttempt", 'String'>
+  readonly taskId: Prisma.FieldRef<"LeadCallAttempt", 'String'>
+  readonly proofFileId: Prisma.FieldRef<"LeadCallAttempt", 'String'>
+  readonly proofReused: Prisma.FieldRef<"LeadCallAttempt", 'Boolean'>
   readonly createdAt: Prisma.FieldRef<"LeadCallAttempt", 'DateTime'>
 }
     
@@ -1530,6 +1914,44 @@ export type LeadCallAttemptDeleteManyArgs<ExtArgs extends runtime.Types.Extensio
    * Limit how many LeadCallAttempts to delete.
    */
   limit?: number
+}
+
+/**
+ * LeadCallAttempt.task
+ */
+export type LeadCallAttempt$taskArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Task
+   */
+  select?: Prisma.TaskSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Task
+   */
+  omit?: Prisma.TaskOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TaskInclude<ExtArgs> | null
+  where?: Prisma.TaskWhereInput
+}
+
+/**
+ * LeadCallAttempt.proofFile
+ */
+export type LeadCallAttempt$proofFileArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the StoredFile
+   */
+  select?: Prisma.StoredFileSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the StoredFile
+   */
+  omit?: Prisma.StoredFileOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.StoredFileInclude<ExtArgs> | null
+  where?: Prisma.StoredFileWhereInput
 }
 
 /**

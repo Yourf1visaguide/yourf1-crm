@@ -7,6 +7,9 @@ const DATE_FILTER_HIDDEN_ROUTES = [
   "/counselling",
   "/filing",
   "/notifications",
+  // To-do lists: everything still open, whatever its date.
+  "/action-center",
+  "/chat",
 ] as const;
 
 // Pages whose date filter starts at "All time" instead of the last 7 days (e.g. the staff list).

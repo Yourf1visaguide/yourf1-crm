@@ -9,11 +9,12 @@ import { z } from "zod";
  * it is created, so changing a setting never rewrites history.
  */
 
-export type SettingGroup = "OFFICE" | "TELECALLING" | "FINANCE";
+export type SettingGroup = "OFFICE" | "TELECALLING" | "DOCUMENTS" | "FINANCE";
 
 export const SETTING_GROUPS: Record<SettingGroup, { label: string; description: string }> = {
   OFFICE: { label: "Office hours", description: "Used when a person has no work schedule, and for weekly offs." },
   TELECALLING: { label: "Telecalling alerts", description: "Call backs and visit confirmations: reminders, snooze and escalation." },
+  DOCUMENTS: { label: "Documents", description: "Alerts for documents still missing (only those marked “Alert when missing” in Settings → Documents)." },
   FINANCE: { label: "Fees & commissions", description: "Used when Finance is built. Changes apply to new records only." },
 };
 
@@ -26,7 +27,7 @@ export const shiftSchema = z
 // 0 = Sunday ... 6 = Saturday (JavaScript getDay()).
 const weekdays = z.array(z.number().int().min(0).max(6)).max(6, "At least one working day is needed.");
 
-type Kind = "shift" | "weekdays" | "minutes" | "hours" | "count" | "money" | "percent";
+type Kind = "shift" | "weekdays" | "minutes" | "hours" | "days" | "count" | "money" | "percent";
 
 type Definition<T> = {
   group: SettingGroup;
@@ -97,6 +98,14 @@ export const SETTINGS = {
     kind: "count",
     schema: z.number().int().min(0).max(5),
     default: 2,
+  }),
+  "documents.alertEveryDays": define({
+    group: "DOCUMENTS",
+    label: "Alert about missing documents every",
+    description: "Days. Filing (high priority), Reception and Admin are reminded until the document is received.",
+    kind: "days",
+    schema: z.number().int().min(1).max(30),
+    default: 5,
   }),
   "finance.registrationFee": define({
     group: "FINANCE",

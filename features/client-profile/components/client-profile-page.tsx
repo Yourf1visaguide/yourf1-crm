@@ -25,6 +25,8 @@ import {
 } from "../fields";
 import type { ProfileLead } from "../types";
 import { Eyebrow } from "./field-controls";
+import { CredentialsPanel } from "./credentials-panel";
+import { DocumentsPanel } from "@/features/documents/components/documents-panel";
 import { NotesPanel } from "./notes-panel";
 import { ProfileHeader, currentStatus } from "./profile-header";
 import { leadSourceLabel } from "@/features/clients/components/lead-source-badge";
@@ -114,8 +116,13 @@ export function ClientProfilePage({ clientId }: { clientId: string }) {
         {active === "overview" && <Overview data={data} lead={lead} />}
         {active === "notes" && <NotesPanel clientId={clientId} leadId={lead.id} canAdd={data.rules.notes.add} seesAll={data.rules.notes.seeAll} focusNoteId={focusNoteId} />}
         {active === "timeline" && <TimelinePanel clientId={clientId} leadId={lead.id} leadCount={data.leads.length} />}
-        {active === "documents" && <ComingNext icon={FolderOpen} title="Documents" text="The document checklist with uploads, verification and versions is the next step. Reception and Filing will upload here." />}
-        {active === "credentials" && <ComingNext icon={FileLock2} title="Credentials vault" text="University portal, VFS and DS-160 logins, encrypted and visible to Filing and Admin only. Every reveal is recorded." />}
+        {active === "documents" && <DocumentsPanel clientId={clientId} leadId={lead.id} />}
+        {active === "credentials" &&
+          (lead.application ? (
+            <CredentialsPanel clientId={clientId} leadId={lead.id} />
+          ) : (
+            <ComingNext icon={FileLock2} title="No application yet" text="Credentials belong to the application, which is created when the lead is converted." />
+          ))}
       </div>
     </div>
   );

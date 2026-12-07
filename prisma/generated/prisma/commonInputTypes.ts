@@ -1004,23 +1004,6 @@ export type JsonNullableWithAggregatesFilterBase<$PrismaModel = never> = {
   _max?: Prisma.NestedJsonNullableFilter<$PrismaModel>
 }
 
-export type EnumApplicationTypeNullableFilter<$PrismaModel = never> = {
-  equals?: $Enums.ApplicationType | Prisma.EnumApplicationTypeFieldRefInput<$PrismaModel> | null
-  in?: $Enums.ApplicationType[] | Prisma.ListEnumApplicationTypeFieldRefInput<$PrismaModel> | null
-  notIn?: $Enums.ApplicationType[] | Prisma.ListEnumApplicationTypeFieldRefInput<$PrismaModel> | null
-  not?: Prisma.NestedEnumApplicationTypeNullableFilter<$PrismaModel> | $Enums.ApplicationType | null
-}
-
-export type EnumApplicationTypeNullableWithAggregatesFilter<$PrismaModel = never> = {
-  equals?: $Enums.ApplicationType | Prisma.EnumApplicationTypeFieldRefInput<$PrismaModel> | null
-  in?: $Enums.ApplicationType[] | Prisma.ListEnumApplicationTypeFieldRefInput<$PrismaModel> | null
-  notIn?: $Enums.ApplicationType[] | Prisma.ListEnumApplicationTypeFieldRefInput<$PrismaModel> | null
-  not?: Prisma.NestedEnumApplicationTypeNullableWithAggregatesFilter<$PrismaModel> | $Enums.ApplicationType | null
-  _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
-  _min?: Prisma.NestedEnumApplicationTypeNullableFilter<$PrismaModel>
-  _max?: Prisma.NestedEnumApplicationTypeNullableFilter<$PrismaModel>
-}
-
 export type EnumApplicationDocumentStatusFilter<$PrismaModel = never> = {
   equals?: $Enums.ApplicationDocumentStatus | Prisma.EnumApplicationDocumentStatusFieldRefInput<$PrismaModel>
   in?: $Enums.ApplicationDocumentStatus[] | Prisma.ListEnumApplicationDocumentStatusFieldRefInput<$PrismaModel>
@@ -2495,23 +2478,6 @@ export type NestedJsonNullableFilterBase<$PrismaModel = never> = {
   gt?: runtime.InputJsonValue | Prisma.JsonFieldRefInput<$PrismaModel>
   gte?: runtime.InputJsonValue | Prisma.JsonFieldRefInput<$PrismaModel>
   not?: runtime.InputJsonValue | Prisma.JsonFieldRefInput<$PrismaModel> | Prisma.JsonNullValueFilter
-}
-
-export type NestedEnumApplicationTypeNullableFilter<$PrismaModel = never> = {
-  equals?: $Enums.ApplicationType | Prisma.EnumApplicationTypeFieldRefInput<$PrismaModel> | null
-  in?: $Enums.ApplicationType[] | Prisma.ListEnumApplicationTypeFieldRefInput<$PrismaModel> | null
-  notIn?: $Enums.ApplicationType[] | Prisma.ListEnumApplicationTypeFieldRefInput<$PrismaModel> | null
-  not?: Prisma.NestedEnumApplicationTypeNullableFilter<$PrismaModel> | $Enums.ApplicationType | null
-}
-
-export type NestedEnumApplicationTypeNullableWithAggregatesFilter<$PrismaModel = never> = {
-  equals?: $Enums.ApplicationType | Prisma.EnumApplicationTypeFieldRefInput<$PrismaModel> | null
-  in?: $Enums.ApplicationType[] | Prisma.ListEnumApplicationTypeFieldRefInput<$PrismaModel> | null
-  notIn?: $Enums.ApplicationType[] | Prisma.ListEnumApplicationTypeFieldRefInput<$PrismaModel> | null
-  not?: Prisma.NestedEnumApplicationTypeNullableWithAggregatesFilter<$PrismaModel> | $Enums.ApplicationType | null
-  _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
-  _min?: Prisma.NestedEnumApplicationTypeNullableFilter<$PrismaModel>
-  _max?: Prisma.NestedEnumApplicationTypeNullableFilter<$PrismaModel>
 }
 
 export type NestedEnumApplicationDocumentStatusFilter<$PrismaModel = never> = {

@@ -47,6 +47,42 @@ export const UPLOAD_PURPOSES = {
     viewPermission: PERMISSIONS.CONVERSATION_REPLY,
     previewOnly: true,
   },
+  // Application checklist documents (passport, marksheets, bank statements…). After saving they are
+  // served only by /api/clients/[id]/documents/files/[versionId] (profile + document access).
+  APPLICATION_DOCUMENT: {
+    label: "Application document",
+    folder: "applications/documents",
+    accept: { "application/pdf": [".pdf"], "image/jpeg": [".jpg", ".jpeg"], "image/png": [".png"], "image/webp": [".webp"] },
+    maxSizeBytes: 15 * MB,
+    maxFiles: 1,
+    uploadPermission: PERMISSIONS.DOCUMENT_UPLOAD,
+    viewPermission: PERMISSIONS.DOCUMENT_READ,
+    previewOnly: true,
+  },
+  // Staff chat: a photo or PDF in a message. After sending, served only by
+  // /api/chat/files/[messageId] to the two people in that conversation.
+  CHAT_FILE: {
+    label: "Chat attachment",
+    folder: "chat/files",
+    accept: { "image/jpeg": [".jpg", ".jpeg"], "image/png": [".png"], "image/webp": [".webp"], "application/pdf": [".pdf"] },
+    maxSizeBytes: 10 * MB,
+    maxFiles: 1,
+    uploadPermission: PERMISSIONS.CHAT_USE,
+    viewPermission: PERMISSIONS.CHAT_USE,
+    previewOnly: true,
+  },
+  // Screenshot of the phone's call log, proving a due call was made. After saving it is shown only
+  // through /api/call-performance/proofs/[callId] (the telecaller who made the call, or Admin).
+  CALL_PROOF: {
+    label: "Call screenshot",
+    folder: "calls/proofs",
+    accept: { "image/png": [".png"], "image/jpeg": [".jpg", ".jpeg"], "image/webp": [".webp"] },
+    maxSizeBytes: 5 * MB,
+    maxFiles: 1,
+    uploadPermission: PERMISSIONS.LEAD_UPDATE,
+    viewPermission: PERMISSIONS.LEAD_UPDATE,
+    previewOnly: true,
+  },
 } as const satisfies Record<string, UploadPurposeConfig>;
 
 export type UploadPurpose = keyof typeof UPLOAD_PURPOSES;
