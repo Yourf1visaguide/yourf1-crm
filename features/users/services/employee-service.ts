@@ -1,3 +1,5 @@
+import { logError } from "@/lib/log-error";
+import { refreshChatAccess } from "@/features/chat/server/refresh-access";
 import "server-only";
 
 import { Prisma, ROLES } from "@/prisma/generated/prisma/client";
@@ -45,10 +47,7 @@ async function cleanupAuthUser(userId: string) {
      * if cleanup itself fails, we need a server-side log because
      * an orphaned authentication account may now exist.
      */
-    console.error("CRITICAL: Failed to clean up auth user", {
-      userId,
-      error,
-    });
+    logError("employee.cleanup", error);
   }
 }
 
@@ -154,10 +153,7 @@ export async function createEmployee(
       throw error;
     }
 
-    console.error("Better Auth employee signup failed", {
-      email: normalizedEmail,
-      error,
-    });
+    logError("employee.signup", error);
 
     throw new ApiError(
       "AUTH_USER_CREATE_FAILED",
@@ -232,7 +228,7 @@ export async function createEmployee(
           roles: {
             set: data.roles,
           },
-          isActive: true,
+          isActive: data.employmentStatus === "ACTIVE",
           branchId: data.branchId,
         },
       });
@@ -374,10 +370,7 @@ export async function createEmployee(
       }
     }
 
-    console.error("CRM employee creation failed", {
-      authUserId,
-      error,
-    });
+    logError("employee.create", error);
 
     throw new ApiError(
       "EMPLOYEE_CREATE_FAILED",
@@ -402,7 +395,8 @@ export async function updateEmployee(
   const name = data.name.trim();
   const employeeCode = data.employeeCode.trim().toUpperCase();
 
-  return prisma.$transaction(async (tx) => {
+  const result = await prisma.$transaction(async (tx) => {
+    await tx.$queryRaw`SELECT id FROM "Employee" WHERE id = ${employeeId} FOR UPDATE`;
     const employee = await tx.employee.findUnique({
       where: {
         id: employeeId,
@@ -506,6 +500,10 @@ export async function updateEmployee(
      * Do not allow someone to change their own account
      * into an inactive/terminated state through this form.
      */
+    if ((data.employmentStatus !== employee.employmentStatus || employee.user.isActive !== (data.employmentStatus === "ACTIVE"))
+      && !hasPermission(actor.roles, "EMPLOYEE_DEACTIVE")) {
+      throw new ApiError("FORBIDDEN", "You do not have permission to change account access.", 403);
+    }
     if (
       actor.employeeId === employeeId &&
       data.employmentStatus !== employee.employmentStatus
@@ -550,6 +548,7 @@ export async function updateEmployee(
       data: {
         name,
         email,
+        isActive: data.employmentStatus === "ACTIVE",
         ...(currentBranchId === null ? { branchId: data.branchId } : {}),
         roles: {
           set: data.roles,
@@ -634,6 +633,7 @@ export async function updateEmployee(
     /*
      * Optional password update.
      */
+    const revokeSessions = Boolean(data.password) || data.employmentStatus !== "ACTIVE" || !employee.user.isActive || employee.employmentStatus !== "ACTIVE";
     if (data.password) {
       const passwordHash = await hashPassword(data.password);
 
@@ -666,9 +666,9 @@ export async function updateEmployee(
         },
       });
 
-      /*
-       * A password reset should invalidate existing sessions.
-       */
+    }
+
+    if (revokeSessions) {
       await tx.session.deleteMany({
         where: {
           userId: employee.userId,
@@ -725,7 +725,7 @@ export async function updateEmployee(
       });
     }
 
-    return tx.employee.findUniqueOrThrow({
+    const updated = await tx.employee.findUniqueOrThrow({
       where: {
         id: employeeId,
       },
@@ -749,7 +749,10 @@ export async function updateEmployee(
         },
       },
     });
+    return { updated, refreshAccess: revokeSessions || rolesChanged || addedBranchIds.length > 0 || removedBranchIds.length > 0 };
   });
+  if (result.refreshAccess) await refreshChatAccess(result.updated.user.id);
+  return result.updated;
 }
 
 export async function changeEmployeeSalary(

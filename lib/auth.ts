@@ -1,3 +1,4 @@
+import { canUseAccount } from "@/lib/auth/account-status";
 import { betterAuth } from "better-auth";
 import { prismaAdapter } from "better-auth/adapters/prisma";
 import { username } from "better-auth/plugins";
@@ -12,6 +13,7 @@ export const auth = betterAuth({
 
   emailAndPassword: {
     enabled: true,
+    autoSignIn: false, // Provisioned staff sign in after the employee transaction commits.
   },
 
   // No public sign-up: accounts are created only by HR/Admin in Users (createEmployee calls
@@ -30,8 +32,8 @@ export const auth = betterAuth({
     session: {
       create: {
         async before(session) {
-          const user = await prisma.user.findUnique({ where: { id: session.userId }, select: { isActive: true } });
-          if (!user?.isActive) {
+          const user = await prisma.user.findUnique({ where: { id: session.userId }, select: { isActive: true, employee: { select: { employmentStatus: true } } } });
+          if (!canUseAccount(user)) {
             throw APIError.from("FORBIDDEN", { message: "This account is deactivated. Contact your administrator.", code: "ACCOUNT_DEACTIVATED" });
           }
         },

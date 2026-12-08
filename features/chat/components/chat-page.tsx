@@ -33,7 +33,7 @@ export function ChatPage() {
   const items = list.data?.items ?? [];
   const query = search.trim().toLowerCase();
   const shown = query ? items.filter((item) => `${item.name} ${item.handle} ${item.branchName ?? ""}`.toLowerCase().includes(query)) : items;
-  const selected = items.find((item) => item.id === selectedId) ?? null;
+  const selected = items.find((item) => item.id === selectedId && item.available) ?? null;
 
   return (
     <div className="mx-auto flex h-[calc(100dvh-7.5rem)] min-h-[28rem] w-full max-w-[1320px] overflow-hidden rounded-2xl border border-border/80 bg-card shadow-sm">
@@ -92,13 +92,14 @@ function ChatListRow({ item, active, onOpen }: { item: ChatListItem; active: boo
     <li>
       <button
         type="button"
+        disabled={!item.available}
         onClick={onOpen}
-        className={cn("flex w-full items-center gap-3 px-3 py-2.5 text-left transition-colors hover:bg-muted/60", active && "bg-muted")}
+        className={cn("flex w-full items-center gap-3 px-3 py-2.5 text-left transition-colors enabled:hover:bg-muted/60 disabled:opacity-55", active && "bg-muted")}
         aria-current={active ? "true" : undefined}
       >
         <span className="relative shrink-0">
           <InitialsAvatar text={item.name} />
-          {online && <span className="absolute -bottom-0.5 -right-0.5 size-3 rounded-full border-2 border-card bg-emerald-500" aria-label="Online" />}
+          {item.available && online && <span className="absolute -bottom-0.5 -right-0.5 size-3 rounded-full border-2 border-card bg-emerald-500" aria-label="Online" />}
         </span>
         <span className="min-w-0 flex-1">
           <span className="flex items-baseline justify-between gap-2">
@@ -109,7 +110,7 @@ function ChatListRow({ item, active, onOpen }: { item: ChatListItem; active: boo
           </span>
           <span className="flex items-center justify-between gap-2">
             <span className={cn("truncate text-xs", item.unread > 0 ? "text-foreground" : "text-muted-foreground")}>
-              {item.preview ? `${item.previewFromMe ? "You: " : ""}${item.preview}` : [item.role?.toLowerCase(), item.branchName].filter(Boolean).join(" · ")}
+              {!item.available ? "Offline · Chat unavailable" : item.preview ? `${item.previewFromMe ? "You: " : ""}${item.preview}` : [item.role?.toLowerCase(), item.branchName].filter(Boolean).join(" · ")}
             </span>
             {item.unread > 0 && (
               <span className="flex h-5 min-w-5 shrink-0 items-center justify-center rounded-full bg-primary px-1.5 text-[11px] font-semibold text-primary-foreground">

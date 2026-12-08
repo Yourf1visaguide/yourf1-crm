@@ -1,3 +1,4 @@
+import { readJson } from "@/lib/http/read-body";
 import { NextRequest } from "next/server";
 import { z } from "zod";
 
@@ -33,12 +34,7 @@ const bodySchema = z.union([
 export async function PATCH(request: NextRequest) {
   try {
     const actor = await requirePermission("SETTINGS_MANAGE");
-    let body: unknown;
-    try {
-      body = await request.json();
-    } catch {
-      throw new ApiError("INVALID_JSON", "Invalid JSON request body.", 400);
-    }
+    const body = await readJson(request);
     const input = bodySchema.parse(body);
     if (!isSettingKey(input.key)) throw new ApiError("NOT_FOUND", "Unknown setting.", 404);
 

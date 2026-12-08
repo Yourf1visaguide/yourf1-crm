@@ -16,7 +16,7 @@ const phoneNumberIdSchema = z.string().regex(/^\d{5,30}$/, "Invalid Meta Phone N
 
 /** A failed Cloud API call, already explained in plain English. */
 export class WhatsAppApiError extends Error {
-  constructor(public readonly explanation: MetaErrorExplanation) {
+  constructor(public readonly explanation: MetaErrorExplanation, public readonly definitelyRejected: boolean) {
     super(explanation.summary);
     this.name = "WhatsAppApiError";
   }
@@ -31,7 +31,7 @@ function endpointUrl(phoneNumberId: string, path: "messages" | "media", accessTo
 
 async function call<T>(url: URL, accessToken: string, body: string | FormData): Promise<T> {
   try {
-    return await providerFetchJson<T>(url, {
+    return await providerFetchJson<T>("graph", url, {
       method: "POST",
       headers: {
         Authorization: `Bearer ${accessToken}`,
@@ -41,7 +41,7 @@ async function call<T>(url: URL, accessToken: string, body: string | FormData): 
       timeoutMs: 20_000,
     });
   } catch (error) {
-    if (error instanceof ProviderHttpError) throw new WhatsAppApiError(explainMetaError(error.body, error.status));
+    if (error instanceof ProviderHttpError) throw new WhatsAppApiError(explainMetaError(error.body, error.status), error.status !== null && error.status >= 400 && error.status < 500 && error.status !== 408);
     throw error;
   }
 }

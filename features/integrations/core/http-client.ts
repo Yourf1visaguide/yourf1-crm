@@ -1,3 +1,5 @@
+import { readBytes } from "@/lib/http/read-body";
+import { ApiError } from "@/lib/api-error";
 import "server-only";
 
 /**
@@ -8,7 +10,11 @@ import "server-only";
 
 // lookaside.fbsbx.com: where Meta serves WhatsApp media downloads (URL comes from the Graph API).
 // mycalls / mycalls2: Sukam API servers (accounts live on one of them).
-const ALLOWED_HOSTS = new Set(["graph.facebook.com", "lookaside.fbsbx.com", "mycalls.sukamapps.com", "mycalls2.sukamapps.com"]);
+const ORIGINS = {
+  graph: ["https://graph.facebook.com"],
+  media: ["https://lookaside.fbsbx.com", "https://graph.facebook.com"],
+  sukam: ["https://mycalls.sukamapps.com", "https://mycalls2.sukamapps.com"],
+};
 
 const DEFAULT_TIMEOUT_MS = 10_000;
 const MAX_RESPONSE_BYTES = 2 * 1024 * 1024;
@@ -33,15 +39,15 @@ type ProviderRequest = {
   timeoutMs?: number;
 };
 
-function assertAllowed(url: URL) {
-  if (url.protocol !== "https:" || !ALLOWED_HOSTS.has(url.hostname) || url.username || url.password) {
+export function assertAllowed(url: URL, provider: keyof typeof ORIGINS) {
+  if (!ORIGINS[provider].includes(url.origin) || url.username || url.password) {
     throw new ProviderHttpError(`Blocked outbound request to ${url.hostname}`, null);
   }
 }
 
 /** Binary download (WhatsApp media) with the same SSRF rules and a size cap. */
 export async function providerFetchBytes(url: URL, request: { headers?: Record<string, string>; maxBytes: number; timeoutMs?: number }): Promise<{ bytes: Uint8Array; contentType: string | null }> {
-  assertAllowed(url);
+  assertAllowed(url, "media");
 
   let response: Response;
   try {
@@ -57,16 +63,12 @@ export async function providerFetchBytes(url: URL, request: { headers?: Record<s
 
   if (!response.ok) throw new ProviderHttpError(`${url.hostname} responded ${response.status}`, response.status);
 
-  const declared = Number(response.headers.get("content-length") ?? "0");
-  if (declared > request.maxBytes) throw new ProviderHttpError("File too large", response.status);
-
-  const bytes = new Uint8Array(await response.arrayBuffer());
-  if (bytes.byteLength > request.maxBytes) throw new ProviderHttpError("File too large", response.status);
+  const bytes = await limitedResponse(response, request.maxBytes);
   return { bytes, contentType: response.headers.get("content-type") };
 }
 
-export async function providerFetchJson<T = unknown>(url: URL, request: ProviderRequest = {}): Promise<T> {
-  assertAllowed(url);
+export async function providerFetchJson<T = unknown>(provider: "graph" | "sukam", url: URL, request: ProviderRequest = {}): Promise<T> {
+  assertAllowed(url, provider);
 
   let response: Response;
   try {
@@ -87,7 +89,7 @@ export async function providerFetchJson<T = unknown>(url: URL, request: Provider
     throw new ProviderHttpError(`Unexpected redirect from ${url.hostname}`, response.status);
   }
 
-  const text = await readLimitedText(response);
+  const text = (await limitedResponse(response, MAX_RESPONSE_BYTES)).toString("utf8");
   const body = parseJson(text);
 
   if (!response.ok) {
@@ -97,13 +99,13 @@ export async function providerFetchJson<T = unknown>(url: URL, request: Provider
   return body as T;
 }
 
-async function readLimitedText(response: Response): Promise<string> {
-  const declared = Number(response.headers.get("content-length") ?? "0");
-  if (declared > MAX_RESPONSE_BYTES) throw new ProviderHttpError("Provider response too large", response.status);
-
-  const buffer = Buffer.from(await response.arrayBuffer());
-  if (buffer.byteLength > MAX_RESPONSE_BYTES) throw new ProviderHttpError("Provider response too large", response.status);
-  return buffer.toString("utf8");
+async function limitedResponse(response: Response, limit: number) {
+  try {
+    return await readBytes(response, limit);
+  } catch (error) {
+    if (error instanceof ApiError) throw new ProviderHttpError("Provider response too large", response.status);
+    throw error;
+  }
 }
 
 function parseJson(text: string): unknown {

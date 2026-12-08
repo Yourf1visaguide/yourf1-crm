@@ -1,3 +1,4 @@
+import { logError } from "@/lib/log-error";
 import { purgeOldInboundPayloads } from "@/features/integrations/core/inbound-event-store";
 import { getIntegrationSecret } from "@/features/integrations/core/integration-env";
 import { processDueInboundEvents } from "@/features/integrations/core/processor";
@@ -47,7 +48,7 @@ async function handle(request: Request) {
       { headers: { "Cache-Control": "no-store" } },
     );
   } catch (error) {
-    console.error("[jobs] tick failed:", error instanceof Error ? error.message : error);
+    logError("jobs.tick", error);
     return webhookResponse(500);
   }
 }

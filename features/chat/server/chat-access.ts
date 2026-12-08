@@ -45,7 +45,7 @@ export function toChatPerson(row: PersonRow): ChatPerson {
 
 /** The people this person may chat with (active only, never themselves). */
 export function chatPartnersWhere(actor: ChatActor): Prisma.UserWhereInput {
-  const base: Prisma.UserWhereInput = { isActive: true, id: { not: actor.id } };
+  const base: Prisma.UserWhereInput = { isActive: true, employee: { isNot: { employmentStatus: { in: ["INACTIVE", "TERMINATED"] } } }, id: { not: actor.id } };
   if (actor.seesEveryone) return base;
   return {
     ...base,

@@ -1,3 +1,4 @@
+import { logError } from "@/lib/log-error";
 import "server-only";
 
 import { prisma } from "@/lib/prisma";
@@ -73,7 +74,7 @@ export async function pollSukamCalls(): Promise<string[]> {
       await clearIntegrationProblem(endpoint.id);
     } catch (error) {
       const message = error instanceof ProviderHttpError ? error.message : "Sukam poll failed.";
-      console.error(`[integrations] sukam poll for endpoint ${endpoint.id} failed: ${error instanceof Error ? error.message : error}`);
+      logError("sukam.poll", error);
       await reportIntegrationProblem(endpoint.id, message).catch(() => undefined);
     }
   }

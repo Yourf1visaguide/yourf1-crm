@@ -26,12 +26,13 @@ export function MessageComposer({ conversation, replyTo, onClearReply }: Props) 
   const [mode, setMode] = React.useState<"message" | "template">(windowOpen ? "message" : "template");
   // One key per message being written; kept after a failure so a retry never double-sends,
   // cleared after success so the next message gets a new one.
-  const keyRef = React.useRef<string | null>(null);
+  const keyRef = React.useRef<{ fingerprint: string; id: string } | null>(null);
 
   async function submit(content: WhatsAppContent): Promise<boolean> {
-    keyRef.current ??= crypto.randomUUID();
+    const fingerprint = JSON.stringify([conversation.id, replyTo?.id, content]);
+    if (keyRef.current?.fingerprint !== fingerprint) keyRef.current = { fingerprint, id: crypto.randomUUID() };
     try {
-      await send.mutateAsync({ content, idempotencyKey: keyRef.current, replyToMessageId: replyTo?.id });
+      await send.mutateAsync({ content, idempotencyKey: keyRef.current.id, replyToMessageId: replyTo?.id });
       keyRef.current = null;
       onClearReply();
       return true;

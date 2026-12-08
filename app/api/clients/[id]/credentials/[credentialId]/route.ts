@@ -1,3 +1,4 @@
+import { requireBrowserOrigin } from "@/lib/http/browser-origin";
 import { NextRequest } from "next/server";
 
 import { handleApiError, successResponse } from "@/lib/api-response";
@@ -21,6 +22,7 @@ export async function PATCH(request: NextRequest, { params }: RouteContext) {
 /** DELETE /api/clients/:id/credentials/:credentialId — remove an account (audited). */
 export async function DELETE(_request: NextRequest, { params }: RouteContext) {
   try {
+    requireBrowserOrigin(_request);
     const { id, credentialId } = await params;
     return successResponse(await deleteCredential(routeId(id), routeId(credentialId, "Credential")), { message: "Credential deleted." });
   } catch (error) {

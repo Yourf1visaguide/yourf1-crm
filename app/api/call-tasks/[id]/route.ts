@@ -1,3 +1,4 @@
+import { readJson } from "@/lib/http/read-body";
 import { NextRequest } from "next/server";
 import { z } from "zod";
 
@@ -18,12 +19,7 @@ export async function PATCH(request: NextRequest, { params }: RouteContext) {
     const { id } = await params;
     if (!id || id.length > 64) throw new ApiError("NOT_FOUND", "Call not found.", 404);
 
-    let body: unknown;
-    try {
-      body = await request.json();
-    } catch {
-      throw new ApiError("INVALID_JSON", "Invalid JSON request body.", 400);
-    }
+    const body = await readJson(request);
     bodySchema.parse(body);
 
     return successResponse(await snoozeCallTask(id, actor.id), { message: "Snoozed." });

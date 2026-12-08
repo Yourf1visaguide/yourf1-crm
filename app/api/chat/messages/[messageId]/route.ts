@@ -1,3 +1,4 @@
+import { requireBrowserOrigin } from "@/lib/http/browser-origin";
 import { NextRequest } from "next/server";
 
 import { handleApiError, successResponse } from "@/lib/api-response";
@@ -27,6 +28,7 @@ export async function PATCH(request: NextRequest, { params }: RouteContext) {
 /** DELETE /api/chat/messages/:id — delete my own message for everyone. */
 export async function DELETE(_request: NextRequest, { params }: RouteContext) {
   try {
+    requireBrowserOrigin(_request);
     const actor = await requireChatUser();
     return successResponse(await deleteMessage(actor, messageId((await params).messageId)));
   } catch (error) {

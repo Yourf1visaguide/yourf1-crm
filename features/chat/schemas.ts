@@ -37,6 +37,7 @@ export type ChatPerson = {
 };
 
 export type ChatListItem = ChatPerson & {
+  available: boolean;
   conversationId: string | null;
   lastMessageAt: string | null;
   preview: string | null; // short text, "Photo", "PDF" or "Message deleted"

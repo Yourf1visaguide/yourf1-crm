@@ -101,6 +101,7 @@ export type WhatsAppMessage = z.infer<typeof whatsappMessageSchema>;
 
 // Delivery status of a message WE sent (sent -> delivered -> read, or failed).
 export const whatsappStatusSchema = z.object({
+  biz_opaque_callback_data: z.string().max(512).optional(),
   id: z.string().min(1).max(200), // wamid of our outbound message
   status: z.enum(["sent", "delivered", "read", "failed"]),
   timestamp: z.string().regex(/^\d{1,12}$/),

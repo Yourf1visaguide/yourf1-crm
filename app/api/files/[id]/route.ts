@@ -1,3 +1,4 @@
+import { requireBrowserOrigin } from "@/lib/http/browser-origin";
 import type { NextRequest } from "next/server";
 
 import { prisma } from "@/lib/prisma";
@@ -84,6 +85,7 @@ export async function GET(request: NextRequest, { params }: RouteContext) {
 /** DELETE /api/files/:id - only your own upload that no record uses yet. */
 export async function DELETE(_request: NextRequest, { params }: RouteContext) {
   try {
+    requireBrowserOrigin(_request);
     const user = await requireViewer();
     const { id } = await params;
 

@@ -37,6 +37,9 @@ export async function apiFetch<T>( input: RequestInfo | URL, init?: RequestInit,
   if (!response.ok) {
     const errorBody = body as Partial<ApiErrorResponse>;
 
+    if (response.status === 401 && typeof window !== "undefined" && window.location.pathname !== "/login") {
+      window.location.replace("/login");
+    }
     throw new ApiClientError(
       errorBody.error?.message ??
         `Request failed with status ${response.status}`,

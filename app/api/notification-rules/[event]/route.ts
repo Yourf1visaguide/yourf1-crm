@@ -1,3 +1,4 @@
+import { readJson } from "@/lib/http/read-body";
 import { NextRequest } from "next/server";
 
 import { ApiError } from "@/lib/api-error";
@@ -15,12 +16,7 @@ export async function PUT(request: NextRequest, { params }: RouteContext) {
     const { event } = await params;
     if (!isNotificationEventType(event)) throw new ApiError("NOT_FOUND", "Unknown notification type.", 404);
 
-    let body: unknown;
-    try {
-      body = await request.json();
-    } catch {
-      throw new ApiError("INVALID_JSON", "Invalid JSON request body.", 400);
-    }
+    const body = await readJson(request);
 
     await saveNotificationRule(event, notificationRuleInputSchema.parse(body), actor.id);
     return successResponse({ eventType: event }, { message: "Notification rule saved." });

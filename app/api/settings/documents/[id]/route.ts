@@ -1,3 +1,4 @@
+import { requireBrowserOrigin } from "@/lib/http/browser-origin";
 import { NextRequest } from "next/server";
 
 import { handleApiError, successResponse } from "@/lib/api-response";
@@ -20,6 +21,7 @@ export async function PATCH(request: NextRequest, { params }: RouteContext) {
 /** DELETE /api/settings/documents/:id — remove from the list (existing checklists keep their copy). */
 export async function DELETE(_request: NextRequest, { params }: RouteContext) {
   try {
+    requireBrowserOrigin(_request);
     const id = routeId((await params).id, "Document");
     return successResponse(await deleteRequirement(id), { message: "Removed from the list." });
   } catch (error) {

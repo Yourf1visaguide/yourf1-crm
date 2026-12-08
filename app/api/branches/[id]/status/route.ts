@@ -1,6 +1,6 @@
+import { readJson } from "@/lib/http/read-body";
 import type { NextRequest } from "next/server";
 
-import { ApiError } from "@/lib/api-error";
 import { handleApiError, successResponse } from "@/lib/api-response";
 import { requirePermission } from "@/lib/auth/require-permission";
 import { branchStatusSchema } from "@/features/branches/schemas/branch-schema";
@@ -17,12 +17,7 @@ export async function POST(request: NextRequest, { params }: RouteContext) {
     const actor = await requirePermission("BRANCH_DEACTIVATE");
     const { id } = await params;
 
-    let body: unknown;
-    try {
-      body = await request.json();
-    } catch {
-      throw new ApiError("INVALID_JSON", "Invalid JSON body.", 400);
-    }
+    const body = await readJson(request);
 
     const input = branchStatusSchema.parse(body);
     const branch = await setBranchStatus(id, input, actor);

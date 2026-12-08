@@ -1,3 +1,4 @@
+import { requireBrowserOrigin } from "@/lib/http/browser-origin";
 import { NextResponse } from "next/server";
 
 import { ApiError } from "@/lib/api-error";
@@ -13,8 +14,9 @@ import { requireChatUser } from "@/features/chat/server/chat-access";
  *
  * `url`: where the browser connects. Empty in production = same site (nginx forwards /socket.io/).
  */
-export async function POST() {
+export async function POST(request: Request) {
   try {
+    requireBrowserOrigin(request);
     const actor = await requireChatUser();
     const secret = process.env.REALTIME_SECRET;
     if (!validSecret(secret)) throw new ApiError("BAD_REQUEST", "Real-time updates are not set up on this server.", 503);

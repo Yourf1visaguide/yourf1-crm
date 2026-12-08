@@ -1,3 +1,4 @@
+import { confirmWhatsAppAcceptance } from "@/features/messaging/whatsapp-acceptance";
 import "server-only";
 
 import { prisma } from "@/lib/prisma";
@@ -35,15 +36,17 @@ export const whatsappStatusHandler: InboundEventHandler = {
     return parsed.success ? { provider: "META_WHATSAPP", providerEndpointId: parsed.data.phoneNumberId } : null;
   },
 
-  async normalize(event) {
+  async normalize(event, { endpoint }) {
     const { status } = storedWhatsAppStatusEventSchema.parse(event.payload);
 
+    const callback = status.biz_opaque_callback_data?.match(/^([A-Za-z0-9_-]{1,64}):([a-f0-9-]{36})$/);
+    if (callback) await confirmWhatsAppAcceptance(callback[1], callback[2], endpoint.id, status.id, new Date(Number(status.timestamp) * 1000));
     const message = await prisma.conversationMessage.findUnique({
       where: { channel_externalMessageId: { channel: "WHATSAPP", externalMessageId: status.id } },
-      select: { id: true, direction: true },
+      select: { id: true, direction: true, endpointId: true },
     });
 
-    if (!message || message.direction !== "OUTBOUND") {
+    if (!message || message.endpointId !== endpoint.id || message.direction !== "OUTBOUND") {
       if (event.attempts < MAX_ATTEMPTS_FOR_UNKNOWN_MESSAGE) throw new Error("Message not saved yet; retrying status.");
       return { action: "ignore", reason: "Status for a message not sent from the CRM." };
     }

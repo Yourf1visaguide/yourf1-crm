@@ -161,3 +161,47 @@ Last updated: **7 Dec 2026**. Updated at the end of every phase.
 8. **HR payroll**: biometric attendance, salary run
 9. Dashboard per role, follow-ups page, marketing report
 10. Going live
+
+## Security and performance review, 8 December 2026
+
+| Severity | Finding and consequence | Change |
+| --- | --- | --- |
+| High | Terminated staff could sign in and disabled staff could keep using an existing session. Reactivated staff could remain locked out. | Sign-in and protected requests check current account and employment status. Staff updates synchronize the two records and revoke sessions. Apply the historical session cleanup migration before release. |
+| High | Removing extra branch access could leave old conversations or files accessible. | Check current chat partner access and refresh realtime permissions. Preserve the primary branch, message history and attachments. An unavailable historical contact appears offline and disabled. |
+| Medium | A related website could submit a change with a signed-in employee's browser credentials. | The CRM checks its own configured origin on browser mutations alongside server-side permission checks. |
+| Medium | Large uploads could consume server memory before rejection. | Check the chosen file in the UI and count bytes during the server read, including when the size header is missing. |
+| Medium | An uncertain WhatsApp send result could cause a duplicate message. Provider media retrieval also needed tighter boundaries. | Bind each send attempt to its content and destination, reconcile signed receipts and retain pending status for uncertain sends. Restrict media hosts, redirects and response sizes. |
+| Medium | Account editing permitted shorter passwords than account creation. | Enforce the same eight-character minimum on both paths. An empty edit keeps the saved password. |
+| Medium | Console errors could expose request or provider details. | Log an operation and error category. The Activity feed keeps its existing behavior. |
+
+Next.js and its ESLint configuration were updated to 16.5.0. The post-update npm audit still reported one critical, 15 high and 14 moderate advisories across the dependency tree. Review the dependency paths and production reachability before release.
+
+The lead summary reuses status totals and computes the unassigned count in the same database snapshot. This reduces seven database operations to five. Primary branch and additional branch memberships are distinct relationships. Changing extra access does not require moving the employee or deleting message records. Profile timeline reads still need pagination assessment against realistic client histories. Capture query plans and response times on staging before deciding which indexes to add.
+
+Chat loads the socket client on demand, avoids duplicate presence updates and reuses the sorted thread during unrelated renders. Browser timing and database timings have yet to be measured. On staging, measure initial chat loading and typing with a long thread, and verify that losing and regaining branch access hides and restores history and files across two browser sessions.
+
+Before launch, verify sign-in, revocation and reactivation with a real database, reconcile a delayed WhatsApp receipt in a test integration, and exercise near-limit uploads through the deployment proxy. A send with an uncertain outcome can remain pending if no receipt arrives. Confirm delivery with the provider before sending it again. Salary concurrency review is deferred until salary development resumes.
+
+### Additional review coverage
+
+Checks against the OWASP web and API risk categories covered sign-in, object and branch permissions, request validation, resource limits, configuration, dependencies, logging and third-party API responses. A source search of app, features and lib found no use of Prisma's unsafe raw-query methods, direct child-process calls, eval, or React's raw HTML insertion API. The credential and integration vaults use AES-256-GCM. These checks cannot establish production key quality, validate every role combination or account for external proxy settings.
+
+**Medium, conditional on deployment topology.** Webhook and credential-reveal limits use process-local counters. Multiple replicas have separate budgets and restarting a process clears its budget. For a multi-instance deployment, enforce a shared limit in the reverse proxy or a shared store. A per-file upload cap also needs an operational storage budget. Verify the trusted proxy boundary, per-user limits on repeated uploads, and disk monitoring before launch.
+
+**Remaining acceptance checks.** Test every privileged mutation with an allowed role, a denied role and a user in another branch. Check session revocation with two open browsers, simultaneous sign-in and status edits, and two concurrent sends with the same WhatsApp request key. Exercise provider timeouts and late receipts in a test Meta integration. The automated attachment and receipt tests cover the application logic with database doubles.
+
+Verification after resuming on 8 December 2026: the production build and TypeScript passed. A local production server served the login page with HTTP 200 and rejected an anonymous account request with HTTP 401. The full test suite had 157 passes and seven failures in the demo sidebar expectations. All 14 added tests passed. Repository lint reported 11 errors and 43 warnings. The tracked README and project status and the local project guide have been updated. The migration has not been applied. Staging acceptance checks and remaining dependency advisories are listed in docs/PROJECT-STATUS.md.
+
+Account access follow-up. The login screen verifies the CRM session before opening the dashboard. Open CRM tabs check again when the realtime server disconnects them, when the tab regains focus or connectivity, and every 15 seconds while visible. A confirmed loss of access returns the employee to login. A temporary network error is retried. The sign-in regression test uses the real Better Auth email handler with isolated in-memory records and covers both disabled statuses, inconsistent historical records, and fresh sign-in after reactivation. Production browsers must load the updated app to receive the tab monitor.
+
+### Staff status and CRM access
+
+| Status selected on the employee | Meaning | Login |
+| --- | --- | --- |
+| Active | The employee works for the company and should have CRM access. | Enables the linked user login. After reactivation the employee signs in again. |
+| Inactive | The employee is still employed. CRM access is temporarily suspended. | Disables login and revokes sessions. Select Active to restore access. |
+| Terminated | Employment has ended. The employee record and work history are retained. | Disables login and revokes sessions. Restoring Active also restores login, so use it only for an authorized return to work or to correct a mistake. |
+
+In the CRM, save the status in Edit Employee. The status save and login update commit together. The database migration `20261209090000_sync_employee_status_to_login` also synchronizes explicit updates to the Employee employmentStatus column, including saving Active again to repair a historical disabled login. Installing the migration alone does not enable any accounts. Direct database edits bypass CRM permissions, activity logging and immediate socket notifications. Use the CRM for normal staff changes.
+
+These statuses control CRM access and eligibility for work such as new lead assignments. Changing status does not calculate salary deductions, mark attendance, end a compensation record, or delete a schedule. Payroll policy is a separate decision.

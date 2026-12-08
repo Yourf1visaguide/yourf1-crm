@@ -1,3 +1,4 @@
+import { logError } from "@/lib/log-error";
 import "server-only";
 
 import type { RealtimeEvent } from "./events";
@@ -27,7 +28,7 @@ async function post(path: string, body: unknown) {
     });
     return response.ok;
   } catch (error) {
-    console.warn(`[realtime] ${path} failed:`, error instanceof Error ? error.message : error);
+    logError("realtime.publish", error);
     return false;
   }
 }

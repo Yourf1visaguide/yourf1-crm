@@ -1,3 +1,4 @@
+import { readJson } from "@/lib/http/read-body";
 import { NextRequest } from "next/server";
 
 import {
@@ -24,17 +25,7 @@ export async function POST(
         "OFFICE_REPORT_CREATE",
       );
 
-    let body: unknown;
-
-    try {
-      body = await request.json();
-    } catch {
-      throw new ApiError(
-        "INVALID_JSON",
-        "Invalid JSON body.",
-        400,
-      );
-    }
+    const body = await readJson(request);
 
     // A report always belongs to the creator's own office (primary branch).
     if (!currentUser.branchId) {

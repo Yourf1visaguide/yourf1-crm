@@ -1,3 +1,5 @@
+import { readBytes } from "@/lib/http/read-body";
+import { ApiError } from "@/lib/api-error";
 import "server-only";
 
 import { createHash, createHmac, timingSafeEqual } from "node:crypto";
@@ -17,27 +19,12 @@ export class WebhookRejection extends Error {
  * Checks Content-Length first, then counts real bytes, so a lying header cannot bypass the limit.
  */
 export async function readRawBody(request: Request, maxBytes = MAX_WEBHOOK_BODY_BYTES): Promise<Buffer> {
-  const declared = Number(request.headers.get("content-length") ?? "0");
-  if (Number.isFinite(declared) && declared > maxBytes) throw new WebhookRejection(413);
-
-  if (!request.body) return Buffer.alloc(0);
-
-  const reader = request.body.getReader();
-  const chunks: Uint8Array[] = [];
-  let total = 0;
-
-  for (;;) {
-    const { done, value } = await reader.read();
-    if (done) break;
-    total += value.byteLength;
-    if (total > maxBytes) {
-      await reader.cancel();
-      throw new WebhookRejection(413);
-    }
-    chunks.push(value);
+  try {
+    return await readBytes(request, maxBytes);
+  } catch (error) {
+    if (error instanceof ApiError && error.status === 413) throw new WebhookRejection(413);
+    throw error;
   }
-
-  return Buffer.concat(chunks);
 }
 
 /** Rejects anything but the expected content type (e.g. "application/json"). */

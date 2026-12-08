@@ -1,3 +1,4 @@
+import { requireBrowserOrigin } from "@/lib/http/browser-origin";
 import { after } from "next/server";
 
 import { ApiError } from "@/lib/api-error";
@@ -17,6 +18,7 @@ type RouteContext = { params: Promise<{ id: string }> };
  */
 export async function POST(_request: Request, { params }: RouteContext) {
   try {
+    requireBrowserOrigin(_request);
     const actor = await requirePermission("BRANCH_UPDATE");
     const { id } = await params;
 

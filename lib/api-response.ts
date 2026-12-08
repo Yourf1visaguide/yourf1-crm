@@ -1,3 +1,4 @@
+import { logError } from "@/lib/log-error";
 import "server-only";
 
 import { ZodError } from "zod";
@@ -63,7 +64,7 @@ export function handleApiError(error: unknown): Response {
     );
   }
 
-  console.error("Unhandled API error:", error);
+  logError("api.unhandled", error);
 
   return errorResponse(
     {

@@ -3,7 +3,10 @@ import "server-only";
 import { z } from "zod";
 
 import { prisma } from "@/lib/prisma";
-import { auditData } from "@/lib/audit/audit";
+import { randomUUID } from "node:crypto";
+import { isDeepStrictEqual } from "node:util";
+import { confirmWhatsAppAcceptance } from "./whatsapp-acceptance";
+import { logError } from "@/lib/log-error";
 import { normalizePhone } from "@/lib/phone/normalize-phone";
 import { getStorage } from "@/lib/storage";
 import { Prisma } from "@/prisma/generated/prisma/client";
@@ -83,6 +86,7 @@ export type SendWhatsAppErrorCode =
   | "NO_RECIPIENT" // client has no number and no WhatsApp user id
   | "OUTSIDE_24H_WINDOW"
   | "INVALID_MEDIA"
+  | "DELIVERY_PENDING"
   | "PROVIDER_ERROR";
 
 export class SendWhatsAppError extends Error {
@@ -114,18 +118,28 @@ export async function sendWhatsAppMessage(rawInput: SendWhatsAppInput): Promise<
   }
   const input = parsed.data;
 
-  // 1. Idempotency: an earlier attempt with this key decides what happens.
-  const previous = input.idempotencyKey ? await findByIdempotencyKey(input.idempotencyKey) : null;
-  if (previous && previous.status !== "FAILED") {
-    return { messageId: previous.id, wamid: previous.externalMessageId, status: asResultStatus(previous.status), duplicate: true };
-  }
-  if (previous && !isRetryableMetaCode(previous.failureCode)) {
-    throw new SendWhatsAppError("PROVIDER_ERROR", previous.failureReason ?? "Sending failed.", 502, false, previous.id);
-  }
-
   // 2. Who and from where.
   const client = await loadClient(input.to);
   if (!client.branch.isActive) throw new SendWhatsAppError("BRANCH_READ_ONLY", "This branch is inactive. Its data is read-only.", 403);
+
+  // Idempotency: an earlier attempt with this key decides what happens.
+  const previous = input.idempotencyKey ? await findByIdempotencyKey(input.idempotencyKey) : null;
+  if (previous) {
+    const details = previous.details as { content?: unknown; sentBy?: string; replyToMessageId?: string } | null;
+    const same = previous.conversationId === client.conversation?.id
+      && previous.sentById === (input.sender.type === "user" ? input.sender.userId : null)
+      && details?.sentBy === (input.sender.type === "user" ? "user" : "system:" + input.sender.reason)
+      && details.replyToMessageId === input.replyToMessageId && isDeepStrictEqual(details.content, input.content)
+      && previous.entityType === (input.reference?.entityType ?? null) && previous.entityId === (input.reference?.entityId ?? null);
+    if (!same) throw new SendWhatsAppError("INVALID_INPUT", "This send key belongs to a different message.", 409);
+    if (previous.status === "PENDING") throw new SendWhatsAppError("DELIVERY_PENDING", "Delivery is awaiting confirmation. Check the thread before sending again.", 409);
+  }
+  if (previous && previous.status !== "FAILED") {
+    return { messageId: previous.id, wamid: previous.externalMessageId, status: asResultStatus(previous.status), duplicate: true };
+  }
+  if (previous && (previous.externalMessageId || !isRetryableMetaCode(previous.failureCode) || (previous.failureCode === null && !(previous.details as { attempt?: string } | null)?.attempt))) {
+    throw new SendWhatsAppError("PROVIDER_ERROR", previous.failureReason ?? "Sending failed.", 502, false, previous.id);
+  }
 
   // Re-normalized here so a number stored in an older format ("9876543210") is still sent with
   // its country code (+91...), never misread by Meta as another country.
@@ -149,9 +163,11 @@ export async function sendWhatsAppMessage(rawInput: SendWhatsAppInput): Promise<
   const files = await loadFiles(input.content, input.sender);
 
   // 4. Save first (status PENDING). The unique idempotencyKey makes a concurrent duplicate fail here.
-  const messageId = await saveOutgoing(input, client, endpoint.id, previous?.id ?? null);
+  const attempt = randomUUID();
+  const messageId = await saveOutgoing(input, client, endpoint.id, previous?.id ?? null, attempt, files);
 
-  // 5. Send.
+  let dispatched = false;
+  let accepted = false;
   try {
     const { credentials } = await getDecryptedIntegrationCredentials(endpoint.id);
     if (!credentials.accessToken) throw new SendWhatsAppError("NO_WHATSAPP_NUMBER", "The WhatsApp integration has no access token.", 422);
@@ -165,55 +181,21 @@ export async function sendWhatsAppMessage(rawInput: SendWhatsAppInput): Promise<
       });
     }
 
-    const wamid = await postWhatsAppMessage(endpoint.providerEndpointId, credentials.accessToken, {
+    const payload = {
+      biz_opaque_callback_data: messageId + ":" + attempt,
       ...recipient,
       ...buildWhatsAppPayload(input.content, mediaIds, replyToWamid),
-    });
-
-    const sentAt = new Date();
-    // A sent attachment is shown in the chat from our storage, and kept (no longer a temp upload).
-    const mainFile = input.content.type === "media" ? files[0] : null;
-    // Audit: who sent what kind of message (never the text itself). Built first: a batch cannot await.
-    const audit = await auditData(prisma, {
-      actorId: input.sender.type === "user" ? input.sender.userId : null,
-      action: "WHATSAPP_MESSAGE_SENT",
-      entityType: "Client",
-      entityId: client.id,
-      branchId: client.branchId,
-      metadata: {
-        messageId,
-        contentType: input.content.type,
-        attachments: files.length,
-        ...(input.sender.type === "system" ? { automatic: input.sender.reason } : {}),
-      },
-    });
-    await prisma.$transaction([
-      prisma.conversationMessage.update({
-        where: { id: messageId },
-        // Statuses from the webhook may already be further along; only move PENDING forward.
-        data: {
-          externalMessageId: wamid,
-          sentAt,
-          ...(mainFile ? { storageKey: mainFile.storageKey, fileName: mainFile.originalName, mimeType: mainFile.mimeType } : {}),
-        },
-      }),
-      ...(files.length > 0
-        ? [prisma.storedFile.updateMany({ where: { id: { in: files.map((file) => file.id) }, attachedAt: null }, data: { attachedAt: sentAt } })]
-        : []),
-      prisma.conversationMessage.updateMany({ where: { id: messageId, status: "PENDING" }, data: { status: "SENT" } }),
-      prisma.conversation.update({
-        where: { clientId: client.id },
-        data: { lastOutboundAt: sentAt, lastMessageAt: sentAt, lastMessagePreview: contentPreview(input.content).slice(0, 120) },
-      }),
-      // First human reply time (SLA), set once.
-      ...(input.sender.type === "user"
-        ? [prisma.conversation.updateMany({ where: { clientId: client.id, firstResponseAt: null }, data: { firstResponseAt: sentAt } })]
-        : []),
-      prisma.auditLog.create({ data: audit }),
-    ]);
-
+    };
+    dispatched = true;
+    const wamid = await postWhatsAppMessage(endpoint.providerEndpointId, credentials.accessToken, payload);
+    accepted = true;
+    await confirmWhatsAppAcceptance(messageId, attempt, endpoint.id, wamid, new Date());
     return { messageId, wamid, status: "SENT", duplicate: false };
   } catch (error) {
+    if (dispatched && (accepted || !(error instanceof WhatsAppApiError && error.definitelyRejected))) {
+      // The provider may have accepted this send. Only a signed delivery receipt may settle it.
+      throw new SendWhatsAppError("DELIVERY_PENDING", "Delivery is awaiting confirmation. Check the thread before sending again.", 503, false, messageId);
+    }
     await recordFailure(messageId, endpoint.id, error);
     if (error instanceof SendWhatsAppError) throw error;
     if (error instanceof WhatsAppApiError) {
@@ -228,7 +210,7 @@ export async function sendWhatsAppMessage(rawInput: SendWhatsAppInput): Promise<
 async function findByIdempotencyKey(key: string) {
   return prisma.conversationMessage.findUnique({
     where: { idempotencyKey: key },
-    select: { id: true, status: true, externalMessageId: true, failureCode: true, failureReason: true },
+    select: { id: true, status: true, externalMessageId: true, failureCode: true, failureReason: true, conversationId: true, details: true, sentById: true, entityId: true, entityType: true },
   });
 }
 
@@ -357,14 +339,18 @@ async function saveOutgoing(
   client: { id: string; branchId: string },
   endpointId: string,
   retryOfMessageId: string | null,
+  attempt: string,
+  files: SendableFile[],
 ): Promise<string> {
   const data = {
     endpointId,
+    ...(input.content.type === "media" && files[0] ? { storageKey: files[0].storageKey, fileName: files[0].originalName, mimeType: files[0].mimeType } : {}),
     type: messageTypeOf(input.content),
     body: contentPreview(input.content),
     templateName: input.content.type === "template" ? input.content.name : null,
     // What was sent (no secrets, no file bytes) + who/why for automatic sends.
     details: {
+      attempt,
       content: input.content,
       sentBy: input.sender.type === "system" ? `system:${input.sender.reason}` : "user",
       ...(input.replyToMessageId ? { replyToMessageId: input.replyToMessageId } : {}),
@@ -393,6 +379,7 @@ async function saveOutgoing(
         update: {},
         select: { id: true },
       });
+      if (files.length) await tx.storedFile.updateMany({ where: { id: { in: files.map((file) => file.id) }, attachedAt: null }, data: { attachedAt: new Date() } });
       const message = await tx.conversationMessage.create({
         data: {
           ...data,
@@ -421,11 +408,11 @@ async function recordFailure(messageId: string, endpointId: string, error: unkno
     explanation?.summary ?? (error instanceof SendWhatsAppError ? error.message : "Sending failed (network or unexpected error).");
 
   await prisma.conversationMessage
-    .update({
-      where: { id: messageId },
+    .updateMany({
+      where: { id: messageId, status: "PENDING", externalMessageId: null },
       data: { status: "FAILED", failedAt: new Date(), failureCode: explanation?.code ?? null, failureReason: reason },
     })
-    .catch((storeError) => console.error(`[messaging] could not record failure for message ${messageId}:`, storeError));
+    .catch((storeError) => logError("whatsapp.record_failure", storeError));
 
   // Token/permission/registration problems show on the integrations page.
   if (explanation?.integrationProblem) {

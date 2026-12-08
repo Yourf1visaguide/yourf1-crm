@@ -1,3 +1,6 @@
+import { requireBrowserOrigin } from "@/lib/http/browser-origin";
+import { logError } from "@/lib/log-error";
+import { readBytes } from "@/lib/http/read-body";
 import { after, type NextRequest } from "next/server";
 
 import { ApiError } from "@/lib/api-error";
@@ -15,6 +18,7 @@ const MULTIPART_OVERHEAD_BYTES = 64 * 1024;
  */
 export async function POST(request: NextRequest) {
   try {
+    requireBrowserOrigin(request);
     const purpose = request.nextUrl.searchParams.get("purpose");
 
     if (!isUploadPurpose(purpose)) {
@@ -24,14 +28,14 @@ export async function POST(request: NextRequest) {
     const rules = getUploadPurpose(purpose);
     const actor = await requirePermission(rules.uploadPermission);
 
-    const declaredLength = Number(request.headers.get("content-length") ?? 0);
-    if (declaredLength > rules.maxSizeBytes + MULTIPART_OVERHEAD_BYTES) {
-      throw new ApiError("PAYLOAD_TOO_LARGE", "The file is too large.", 413);
+    const contentType = request.headers.get("content-type") ?? "";
+    if (contentType.split(";")[0].trim().toLowerCase() !== "multipart/form-data") {
+      throw new ApiError("BAD_REQUEST", "Send the file as multipart form data.", 415);
     }
-
+    const bytes = await readBytes(request, rules.maxSizeBytes + MULTIPART_OVERHEAD_BYTES);
     let formData: FormData;
     try {
-      formData = await request.formData();
+      formData = await new Response(new Uint8Array(bytes), { headers: { "Content-Type": contentType } }).formData();
     } catch {
       throw new ApiError("BAD_REQUEST", "Invalid upload request.", 400);
     }
@@ -46,7 +50,7 @@ export async function POST(request: NextRequest) {
     // Housekeeping after the response: remove abandoned uploads older than 24h.
     after(() =>
       deleteStaleUploads().catch((error) =>
-        console.error("Stale upload cleanup failed", error),
+        logError("upload.cleanup", error),
       ),
     );
 

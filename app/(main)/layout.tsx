@@ -1,3 +1,4 @@
+import { SessionMonitor } from "@/components/layout/session-monitor";
 import { redirect } from "next/navigation";
 import { ThemeProvider } from "next-themes";
 
@@ -21,7 +22,7 @@ export default async function DashboardLayout({
   }
 
   if (user.branchLocked) {
-    return <BranchInactiveScreen branchName={user.branch?.name ?? null} />;
+    return <><SessionMonitor /><BranchInactiveScreen branchName={user.branch?.name ?? null} /></>;
   }
 
   return (
@@ -30,6 +31,7 @@ export default async function DashboardLayout({
       defaultTheme="dark"
       enableSystem
     >
+      <SessionMonitor />
       {/* Roles from the server session: buttons and links know permissions on first render. */}
       <PermissionProvider roles={user.roles} name={user.name} email={user.email}>
         <BranchProvider userId={user.id} primaryBranchId={user.branchId}>

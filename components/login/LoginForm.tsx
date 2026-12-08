@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { useRouter } from "next/navigation";
 import { z } from "zod";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -47,7 +46,6 @@ type LoginFormValues = z.infer<typeof loginSchema>;
 /* -------------------------------------------------------------------------- */
 
 export default function LoginForm() {
-  const router = useRouter();
 
   const [showPassword, setShowPassword] = useState(false);
   const [serverError, setServerError] = useState<string | null>(null);
@@ -83,7 +81,6 @@ export default function LoginForm() {
         email: values.email,
         password: values.password,
         rememberMe: values.rememberMe,
-        callbackURL: "/",
       });
 
       if (result.error) {
@@ -94,8 +91,13 @@ export default function LoginForm() {
         return;
       }
 
-      router.replace("/dashboard");
-      router.refresh();
+      const access = await fetch("/api/me/status", { cache: "no-store" });
+      if (access.status === 401) {
+        setServerError("This account cannot access the CRM. Contact your administrator.");
+        return;
+      }
+      if (access.status !== 204) throw new Error("Could not verify session");
+      window.location.replace("/dashboard");
     } catch {
       setServerError(
         "Unable to sign in right now. Please try again."

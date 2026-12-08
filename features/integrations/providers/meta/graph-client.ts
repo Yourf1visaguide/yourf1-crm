@@ -52,7 +52,7 @@ export async function fetchMetaLead(leadgenId: string, accessToken: string): Pro
   url.searchParams.set("appsecret_proof", appSecretProof(accessToken));
 
   try {
-    const body = await providerFetchJson(url, { headers: { Authorization: `Bearer ${accessToken}` } });
+    const body = await providerFetchJson("graph", url, { headers: { Authorization: `Bearer ${accessToken}` } });
     return leadSchema.parse(body);
   } catch (error) {
     throw describeGraphError(error);

@@ -1,3 +1,5 @@
+import { requireBrowserOrigin } from "@/lib/http/browser-origin";
+import { readJson } from "@/lib/http/read-body";
 import { NextRequest } from "next/server";
 
 import { prisma } from "@/lib/prisma";
@@ -24,18 +26,6 @@ import {
 type RouteContext = {
   params: Promise<{ id: string }>;
 };
-
-async function getRequestBody(request: NextRequest) {
-  try {
-    return await request.json();
-  } catch {
-    throw new ApiError(
-      "INVALID_JSON",
-      "Invalid JSON request body.",
-      400,
-    );
-  }
-}
 
 async function getAuthorizedIntegrationBranch(
   id: string,
@@ -83,7 +73,7 @@ export async function PATCH(
 
     await getAuthorizedIntegrationBranch(id, actor);
 
-    const body = await getRequestBody(request);
+    const body = await readJson(request);
 
     const input = updateBranchIntegrationSchema.parse(body);
 
@@ -114,6 +104,7 @@ export async function DELETE(
   { params }: RouteContext,
 ) {
   try {
+    requireBrowserOrigin(_request);
     const actor = await requirePermission("BRANCH_UPDATE");
 
     const { id } = await params;

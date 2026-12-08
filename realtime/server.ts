@@ -29,7 +29,7 @@ import { Server, type Socket } from "socket.io";
 
 import { CLIENT_EVENTS, REALTIME_EVENTS, isPublishableEvent, type PresenceEvent } from "../lib/realtime/events";
 import { canSeePresence, presenceRooms } from "../lib/realtime/presence";
-import { validSecret, verifyTicket, type Identity } from "../lib/realtime/ticket";
+import { TICKET_TTL_SECONDS, validSecret, verifyTicket, type Identity } from "../lib/realtime/ticket";
 
 // ----------------------------------------------------------------------------- configuration
 
@@ -95,18 +95,24 @@ const attemptAllowed = createLimiter(MAX_ATTEMPTS_PER_IP_PER_MINUTE);
 const eventAllowed = createLimiter(MAX_CLIENT_EVENTS_PER_MINUTE);
 
 // Tickets already used (single use). Kept until they would have expired anyway.
+const revokedAt = new Map<string, number>();
 const usedTickets = new Map<string, number>();
 setInterval(() => {
   const now = Date.now();
+  for (const [id, at] of revokedAt) if (at + TICKET_TTL_SECONDS * 1000 < now) revokedAt.delete(id);
   for (const [jti, expiresAt] of usedTickets) if (expiresAt <= now) usedTickets.delete(jti);
 }, 60_000).unref();
 
 /** Verifies a ticket and burns it. */
-function redeemTicket(ticket: unknown): Identity | null {
+type ConnectionIdentity = Identity & { issuedAt: number; expiresAt: number };
+
+function redeemTicket(ticket: unknown): ConnectionIdentity | null {
   const payload = verifyTicket(ticket, SECRET as string);
   if (!payload || usedTickets.has(payload.jti)) return null;
+  const issuedAt = (payload.exp - TICKET_TTL_SECONDS) * 1000;
+  if (issuedAt <= (revokedAt.get(payload.sub) ?? 0)) return null;
   usedTickets.set(payload.jti, payload.exp * 1000);
-  return { sub: payload.sub, admin: payload.admin, branches: payload.branches };
+  return { sub: payload.sub, admin: payload.admin, branches: payload.branches, issuedAt, expiresAt: payload.exp * 1000 };
 }
 
 // ------------------------------------------------------------------------------ presence
@@ -156,7 +162,7 @@ const publicServer = createServer((_req, res) => {
   res.writeHead(404).end();
 });
 
-type AuthedRequest = IncomingMessage & { identity?: Identity };
+type AuthedRequest = IncomingMessage & { identity?: ConnectionIdentity };
 
 const io = new Server(publicServer, {
   path: "/socket.io/",
@@ -187,7 +193,7 @@ const io = new Server(publicServer, {
 
 io.on("connection", (socket) => {
   const identity = (socket.request as AuthedRequest).identity;
-  if (!identity) {
+  if (!identity || identity.expiresAt <= Date.now() || identity.issuedAt <= (revokedAt.get(identity.sub) ?? 0)) {
     socket.disconnect(true);
     return;
   }
@@ -206,7 +212,8 @@ io.on("connection", (socket) => {
   // The one allowed event: a fresh ticket (same person) keeps the connection alive.
   socket.on(CLIENT_EVENTS.authRefresh, (ticket: unknown, ack?: unknown) => {
     const renewed = redeemTicket(ticket);
-    const ok = renewed !== null && renewed.sub === identity.sub;
+    const ok = renewed !== null && renewed.sub === identity.sub && renewed.admin === identity.admin
+      && renewed.branches.length === identity.branches.length && renewed.branches.every((id) => identity.branches.includes(id));
     if (ok) socket.data.validUntil = Date.now() + SESSION_RECHECK_MS;
     if (typeof ack === "function") ack({ ok });
     if (!ok) socket.disconnect(true);
@@ -270,6 +277,13 @@ const privateServer = createServer(async (req, res) => {
     // "Disconnect this person now" (signed out, deactivated).
     if (req.url === "/kick") {
       if (!isId(body.userId)) return reply(res, 400, { ok: false });
+      revokedAt.set(body.userId, Date.now());
+      const entry = online.get(body.userId);
+      if (entry) {
+        if (entry.offlineTimer) clearTimeout(entry.offlineTimer);
+        online.delete(body.userId);
+        announce(entry.identity, false);
+      }
       io.in(`user:${body.userId}`).disconnectSockets(true);
       return reply(res, 200, { ok: true });
     }

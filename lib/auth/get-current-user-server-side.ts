@@ -1,3 +1,5 @@
+import { cache } from "react";
+import { canUseAccount } from "@/lib/auth/account-status";
 // lib/auth/get-current-user.ts
 
 import "server-only";
@@ -6,7 +8,7 @@ import { headers } from "next/headers";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 
-export async function getCurrentUser() {
+export const getCurrentUser = cache(async function getCurrentUser() {
   const session = await auth.api.getSession({
     headers: await headers(),
   });
@@ -43,7 +45,7 @@ export async function getCurrentUser() {
     },
   });
 
-  if (!user || !user.isActive) {
+  if (!user || !canUseAccount(user)) {
     return null;
   }
 
@@ -52,4 +54,4 @@ export async function getCurrentUser() {
     Boolean(user.branch && !user.branch.isActive) && !user.roles.includes("ADMIN");
 
   return { ...user, branchLocked };
-}
+});

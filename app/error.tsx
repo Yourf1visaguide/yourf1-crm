@@ -1,5 +1,7 @@
 "use client";
 
+import { logError } from "@/lib/log-error";
+
 import { useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { AlertTriangle } from "lucide-react";
@@ -15,7 +17,7 @@ export default function Error({ error, reset }: Props) {
 
   useEffect(() => {
     // In a real CRM, you would send this to your error tracking service (e.g., Sentry) here.
-    console.error("Route Error:", error);
+    logError("browser.route", error);
   }, [error]);
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
@@ -56,7 +58,7 @@ export default function Error({ error, reset }: Props) {
 
         <div className="space-y-2 animate-in fade-in slide-in-from-bottom-4 duration-700 delay-100">
           <p className="text-sm leading-6 text-muted-foreground max-w-xs mx-auto">
-            We couldn't complete this request. The system encountered an unexpected error.
+            We couldn&apos;t complete this request. The system encountered an unexpected error.
           </p>
           {isDev && error.digest && (
             <p className="text-xs font-mono text-muted-foreground/70 mt-2">

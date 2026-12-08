@@ -1,3 +1,4 @@
+import { readJson } from "@/lib/http/read-body";
 import { NextRequest } from "next/server";
 
 import {
@@ -55,12 +56,7 @@ export async function PUT(request: NextRequest, { params }: RouteContext) {
     const { id } = await params;
     if (!id || id.length > 64) throw new ApiError("NOT_FOUND", "Office report not found.", 404);
 
-    let body: unknown;
-    try {
-      body = await request.json();
-    } catch {
-      throw new ApiError("INVALID_JSON", "Invalid JSON body.", 400);
-    }
+    const body = await readJson(request);
     // Same rules as a new report; the session itself cannot change.
     const data = createOfficeReportSchema.parse(body);
     const report = await updateOfficeReport(id, { generalNotes: data.generalNotes, checks: data.checks }, actor.id, getAccessibleBranchIds(actor));

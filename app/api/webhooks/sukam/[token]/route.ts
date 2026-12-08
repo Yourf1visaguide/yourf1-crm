@@ -1,3 +1,4 @@
+import { logError } from "@/lib/log-error";
 import { after } from "next/server";
 
 import { saveInboundEvents } from "@/features/integrations/core/inbound-event-store";
@@ -50,7 +51,7 @@ export async function POST(request: Request, { params }: RouteContext) {
     if (hook.kind === "ignore") return webhookResponse(200, "OK");
     if (hook.kind === "unknown") {
       // Field NAMES only (never values / phone numbers), so the format can be adapted.
-      console.warn(`[integrations] sukam hook: unrecognised body (${contentType ?? "no content-type"}), fields: ${hook.fields.join(", ") || "(none)"}`);
+      console.warn("[integrations] Unrecognized Sukam hook format");
       return webhookResponse(200, "OK");
     }
 
@@ -65,7 +66,7 @@ export async function POST(request: Request, { params }: RouteContext) {
     return webhookResponse(200, "OK");
   } catch (error) {
     if (error instanceof WebhookRejection) return webhookResponse(error.status);
-    console.error("[integrations] sukam webhook error:", error instanceof Error ? error.message : error);
+    logError("webhook.sukam", error);
     return webhookResponse(500);
   }
 }

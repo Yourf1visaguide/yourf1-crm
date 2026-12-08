@@ -70,7 +70,7 @@ export async function ensureMessageMedia(messageId: string): Promise<MessageMedi
   const infoUrl = new URL(`https://graph.facebook.com/${graphVersion()}/${message.providerMediaId}`);
   infoUrl.searchParams.set("phone_number_id", endpoint.providerEndpointId);
   infoUrl.searchParams.set("appsecret_proof", appSecretProof(token));
-  const info = mediaInfoSchema.parse(await providerFetchJson(infoUrl, { headers: { Authorization: `Bearer ${token}` } }));
+  const info = mediaInfoSchema.parse(await providerFetchJson("graph", infoUrl, { headers: { Authorization: `Bearer ${token}` } }));
   if (info.file_size && info.file_size > MAX_MEDIA_BYTES) throw new Error("File is larger than 25 MB.");
 
   // 2. Download it (host must be on the allow-list; size capped).

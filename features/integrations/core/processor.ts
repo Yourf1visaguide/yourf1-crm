@@ -1,3 +1,4 @@
+import { logError } from "@/lib/log-error";
 import "server-only";
 
 import { ZodError } from "zod";
@@ -133,10 +134,10 @@ export async function processInboundEvent(id: string): Promise<void> {
     const message = describeError(error);
 
     // Safe to log: id + our own message, no payload, phone or secret.
-    console.error(`[integrations] event ${id} (${event.source}:${event.eventType}) attempt ${event.attempts} failed: ${message}`);
+    logError("integration.process", error);
 
     await failInboundEvent(id, event.attempts, message, permanent).catch((storeError) =>
-      console.error(`[integrations] could not record failure for event ${id}:`, storeError),
+      logError("integration.persist_failure", storeError),
     );
 
     // Provider API problems (expired token, Sukam down): integrations page + admin notification.

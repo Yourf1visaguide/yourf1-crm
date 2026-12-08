@@ -1,3 +1,4 @@
+import { logError } from "@/lib/log-error";
 import { after } from "next/server";
 
 import { saveInboundEvents } from "@/features/integrations/core/inbound-event-store";
@@ -78,7 +79,7 @@ export async function POST(request: Request) {
     return webhookResponse(200, "OK");
   } catch (error) {
     if (error instanceof WebhookRejection) return webhookResponse(error.status);
-    console.error("[integrations] meta webhook error:", error instanceof Error ? error.message : error);
+    logError("webhook.meta", error);
     return webhookResponse(500);
   }
 }

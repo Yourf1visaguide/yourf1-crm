@@ -1,3 +1,4 @@
+import { readJson } from "@/lib/http/read-body";
 import { NextRequest } from "next/server";
 
 import { prisma } from "@/lib/prisma";
@@ -18,18 +19,6 @@ import {
 import {
   createBranchIntegration,
 } from "@/features/branch-integrations/services/branch-integration-service";
-
-async function getRequestBody(request: NextRequest) {
-  try {
-    return await request.json();
-  } catch {
-    throw new ApiError(
-      "INVALID_JSON",
-      "Invalid JSON request body.",
-      400,
-    );
-  }
-}
 
 /**
  * GET /api/branch-integrations?branchId=...
@@ -108,7 +97,7 @@ export async function POST(request: NextRequest) {
   try {
     const actor = await requirePermission("BRANCH_UPDATE");
 
-    const body = await getRequestBody(request);
+    const body = await readJson(request);
 
     const input = createBranchIntegrationSchema.parse(body);
 

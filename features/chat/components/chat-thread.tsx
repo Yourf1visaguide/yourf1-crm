@@ -46,11 +46,13 @@ export function ChatThread({ partner, me, myHandle, onBack }: { partner: ChatPer
   const inputs = React.useRef(new Map<string, SendInput>());
   const [editing, setEditing] = React.useState<DisplayMessage | null>(null);
 
-  const pages = thread.data?.pages ?? [];
-  const saved = [...pages].reverse().flatMap((page) => page.messages);
-  const savedIds = new Set(saved.map((message) => message.id));
-  const messages: DisplayMessage[] = [...saved, ...pending.filter((message) => !savedIds.has(message.id))];
-  const partnerReadAt = pages[0]?.partnerReadAt ?? null;
+  const pages = thread.data?.pages;
+  const saved = React.useMemo(() => [...(pages ?? [])].reverse().flatMap((page) => page.messages), [pages]);
+  const messages = React.useMemo<DisplayMessage[]>(() => {
+    const savedIds = new Set(saved.map((message) => message.id));
+    return [...saved, ...pending.filter((message) => !savedIds.has(message.id))];
+  }, [saved, pending]);
+  const partnerReadAt = pages?.[0]?.partnerReadAt ?? null;
   const lastIncoming = saved.filter((message) => message.senderId !== me).at(-1)?.id ?? null;
   // Each message with its day, and whether a "Today / Yesterday / date" separator goes above it.
   const rows = messages.map((message, index) => {

@@ -1,3 +1,5 @@
+import { Prisma } from "@/prisma/generated/prisma/client";
+import { readJson } from "@/lib/http/read-body";
 import { NextRequest } from "next/server";
 
 import { z } from "zod";
@@ -11,7 +13,7 @@ import { ApiError } from "@/lib/api-error";
 import { requirePermission } from "@/lib/auth/require-permission";
 import { prisma } from "@/lib/prisma";
 import { writeAudit } from "@/lib/audit/audit";
-import { kickUser } from "@/lib/realtime/publish";
+import { refreshChatAccess } from "@/features/chat/server/refresh-access";
 import { isAdmin } from "@/lib/auth/admin-guard";
 import { assertEmployeesInActorBranches } from "@/features/users/services/employee-access";
 
@@ -32,17 +34,7 @@ export async function POST(request: NextRequest) {
       "EMPLOYEE_DEACTIVE",
     );
 
-    let body: unknown;
-
-    try {
-      body = await request.json();
-    } catch {
-      throw new ApiError(
-        "INVALID_JSON",
-        "Invalid JSON body.",
-        400,
-      );
-    }
+    const body = await readJson(request);
 
     const { employeeIds } =
       deactivateUsersSchema.parse(body);
@@ -51,6 +43,7 @@ export async function POST(request: NextRequest) {
 
     const result = await prisma.$transaction(
       async (tx) => {
+        await tx.$queryRaw`SELECT id FROM "Employee" WHERE id IN (${Prisma.join(employeeIds)}) ORDER BY id FOR UPDATE`;
         const employees =
           await tx.employee.findMany({
             where: {
@@ -65,6 +58,7 @@ export async function POST(request: NextRequest) {
               user: {
                 select: {
                   roles: true,
+                  isActive: true,
                 },
               },
             },
@@ -106,7 +100,7 @@ export async function POST(request: NextRequest) {
 
         const activeEmployees = employees.filter(
           (employee) =>
-            employee.employmentStatus === "ACTIVE",
+            employee.employmentStatus === "ACTIVE" || employee.user.isActive,
         );
 
         if (activeEmployees.length === 0) {
@@ -130,6 +124,7 @@ export async function POST(request: NextRequest) {
             id: {
               in: activeEmployeeIds,
             },
+            employmentStatus: "ACTIVE",
           },
           data: {
             employmentStatus: "INACTIVE",
@@ -176,7 +171,7 @@ export async function POST(request: NextRequest) {
     );
 
     // Close their live chat connections now (after the commit).
-    await Promise.all((result.userIds ?? []).map((userId) => kickUser(userId)));
+    await Promise.all((result.userIds ?? []).map((userId) => refreshChatAccess(userId)));
 
     return successResponse({ count: result.count }, {
       message: `${result.count} employee${

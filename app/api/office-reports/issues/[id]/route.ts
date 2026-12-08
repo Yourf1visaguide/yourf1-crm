@@ -1,3 +1,4 @@
+import { readJson } from "@/lib/http/read-body";
 import { NextRequest } from "next/server";
 
 import { ApiError } from "@/lib/api-error";
@@ -16,12 +17,7 @@ export async function PATCH(request: NextRequest, { params }: RouteContext) {
     const { id } = await params;
     if (!id || id.length > 64) throw new ApiError("NOT_FOUND", "Issue not found.", 404);
 
-    let body: unknown;
-    try {
-      body = await request.json();
-    } catch {
-      throw new ApiError("INVALID_JSON", "Invalid JSON body.", 400);
-    }
+    const body = await readJson(request);
     const { note } = resolveOfficeIssueSchema.parse(body);
     return successResponse(await resolveOfficeIssue(id, note, actor.id, getAccessibleBranchIds(actor)), { message: "Issue resolved." });
   } catch (error) {

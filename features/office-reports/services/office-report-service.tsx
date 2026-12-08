@@ -1,3 +1,4 @@
+import { logError } from "@/lib/log-error";
 import "server-only";
 
 import { Prisma } from "@/prisma/generated/prisma/client";
@@ -200,7 +201,7 @@ export async function createOfficeReport(
       throw new ApiError("CONFLICT", `Today's ${label} report is already submitted. You can correct it instead.`, 409);
     }
     if (error instanceof ApiError) throw error;
-    console.error("Office report creation failed", { createdById, reportDate, error });
+    logError("report.create", error);
     throw new ApiError("INTERNAL_SERVER_ERROR", "The office report could not be created. Please try again.", 500);
   }
 }

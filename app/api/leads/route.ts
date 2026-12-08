@@ -1,7 +1,7 @@
+import { readJson } from "@/lib/http/read-body";
 import { NextRequest } from "next/server";
 
 import { handleApiError, successResponse } from "@/lib/api-response";
-import { ApiError } from "@/lib/api-error";
 import { requireBranchPermission } from "@/lib/auth/require-branch-permission";
 import { assertCanAccessBranch } from "@/lib/auth/branch-access";
 import { createLeadSchema } from "@/features/clients/schemas/leads-schema";
@@ -12,12 +12,7 @@ export async function POST(request: NextRequest) {
     // Refuses writes when the selected branch is inactive (read-only).
     const { actor } = await requireBranchPermission("LEAD_CREATE", request);
 
-    let body: unknown;
-    try {
-      body = await request.json();
-    } catch {
-      return handleApiError(new ApiError("INVALID_JSON", "Invalid JSON body.", 400));
-    }
+    const body = await readJson(request);
 
     const data = createLeadSchema.parse(body);
 

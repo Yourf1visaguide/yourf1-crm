@@ -1,6 +1,6 @@
+import { readJson } from "@/lib/http/read-body";
 import { NextRequest } from "next/server";
 
-import { ApiError } from "@/lib/api-error";
 import { handleApiError, successResponse } from "@/lib/api-response";
 import { notificationActionSchema, notificationListQuerySchema } from "@/features/notifications/schemas";
 import {
@@ -25,12 +25,7 @@ export async function PATCH(request: NextRequest) {
   try {
     const user = await requireNotificationUser();
 
-    let body: unknown;
-    try {
-      body = await request.json();
-    } catch {
-      throw new ApiError("INVALID_JSON", "Invalid JSON request body.", 400);
-    }
+    const body = await readJson(request);
 
     const action = notificationActionSchema.parse(body);
     const changed = await applyNotificationAction(user.id, action);

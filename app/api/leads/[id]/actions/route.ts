@@ -1,3 +1,4 @@
+import { readJson } from "@/lib/http/read-body";
 import { NextRequest } from "next/server";
 
 import { ApiError } from "@/lib/api-error";
@@ -16,12 +17,7 @@ export async function POST(request: NextRequest, { params }: RouteContext) {
     const { id } = await params;
     if (!id || id.length > 64) throw new ApiError("NOT_FOUND", "Lead not found.", 404);
 
-    let body: unknown;
-    try {
-      body = await request.json();
-    } catch {
-      throw new ApiError("INVALID_JSON", "Invalid JSON request body.", 400);
-    }
+    const body = await readJson(request);
 
     const result = await runLeadAction(id, leadActionSchema.parse(body));
     return successResponse(result, { message: "Lead updated." });

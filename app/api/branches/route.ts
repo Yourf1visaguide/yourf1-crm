@@ -1,5 +1,5 @@
+import { readJson } from "@/lib/http/read-body";
 import { NextRequest } from "next/server";
-import { ApiError } from "@/lib/api-error";
 import { handleApiError, successResponse } from "@/lib/api-response";
 import { requirePermission } from "@/lib/auth/require-permission";
 import { prisma } from "@/lib/prisma";
@@ -36,12 +36,7 @@ export async function POST(request: NextRequest) {
   try {
     const actor = await requirePermission("BRANCH_CREATE");
 
-    let body: unknown;
-    try {
-      body = await request.json();
-    } catch {
-      throw new ApiError("INVALID_JSON", "Invalid JSON body.", 400);
-    }
+    const body = await readJson(request);
 
     // "settingsFrom" (company defaults, or copy another branch's own settings) sits next to the
     // branch fields, which are validated by the shared, strict branch form schema.

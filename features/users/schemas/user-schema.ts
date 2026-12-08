@@ -6,11 +6,14 @@ import {
 } from "@/prisma/generated/prisma/enums";
 import { isPersonName, PERSON_NAME_MESSAGE, personName } from "@/lib/validation/text";
 
+const staffPassword = z.string().min(8, "Password must be at least 8 characters").max(128, "Password is too long");
+const staffRoles = z.array(z.enum(ROLES)).min(1).max(Object.keys(ROLES).length).refine((roles) => new Set(roles).size === roles.length, "Duplicate roles are not allowed");
+
 export const userAccountSchema = z.object({
   email: z.string().trim().email("Enter a valid email"),
 
-  password: z.string().min(8, "Password must be at least 8 characters"),
-  roles: z.array(z.enum(ROLES)),
+  password: staffPassword,
+  roles: staffRoles,
   name: personName(120),
 });
 
@@ -23,7 +26,7 @@ export const employeeSchema = z.object({
 
   designation: z.string().trim(),
 
-  joiningDate: z.string().min(1, "Joining date is required"),
+  joiningDate: z.iso.date(),
 
   employmentStatus: z.enum(EmploymentStatus),
   branchId: z.string().trim().min(1, "Select a primary branch"),
@@ -54,7 +57,7 @@ const scheduleTime = (label: string) =>
 const workScheduleFields = {
   startTime: scheduleTime("Start time"),
   endTime: scheduleTime("End time"),
-  scheduleEffectiveFrom: z.string().min(1, "Schedule start date is required"),
+  scheduleEffectiveFrom: z.iso.date(),
 };
 
 // Same-day shifts only: the end must be after the start (no night shifts in this office).
@@ -99,26 +102,18 @@ export const editEmployeeFormSchema = z
 
     department: z.enum(DEPARTMENT),
 
-    roles: z
-      .array(z.enum(ROLES))
-      .min(1, "Select at least one role"),
+    roles: staffRoles,
 
     designation: z
       .string()
       .trim(),
 
-    joiningDate: z
-      .string()
-      .min(1, "Joining date is required"),
+    joiningDate: z.iso.date(),
 
     employmentStatus: z.enum(EmploymentStatus),
 
-    password: z
-      .string()
-      .max(128, "Password is too long")
-      .optional()
-      .or(z.literal("")),
-      branchId: z.string().trim().min(1, "Select a primary branch"),
+    password: z.union([z.literal(""), staffPassword]).optional(),
+    branchId: z.string().trim().min(1, "Select a primary branch"),
 
     // Extra branches (view/work access). The primary branch itself never changes.
     additionalBranchIds: z.array(z.string().trim().min(1)).max(100),

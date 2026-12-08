@@ -1,3 +1,4 @@
+import { readJson } from "@/lib/http/read-body";
 import { NextRequest } from "next/server";
 
 import { ApiError } from "@/lib/api-error";
@@ -34,12 +35,7 @@ export async function POST(request: NextRequest, { params }: RouteContext) {
       throw new ApiError("RATE_LIMITED", "Too many messages in a minute. Please wait a moment.", 429);
     }
 
-    let body: unknown;
-    try {
-      body = await request.json();
-    } catch {
-      throw new ApiError("INVALID_JSON", "Invalid JSON request body.", 400);
-    }
+    const body = await readJson(request);
     const input = sendMessageBodySchema.parse(body);
 
     const result = await sendWhatsAppMessage({

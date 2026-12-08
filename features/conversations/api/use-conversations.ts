@@ -1,5 +1,7 @@
 "use client";
 
+import { ApiClientError } from "@/lib/api-client-response";
+
 import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
 import { apiFetch } from "@/lib/api-fetch";
@@ -87,7 +89,7 @@ export function useSendMessage(conversationId: string) {
     },
 
     onError: (error) => {
-      toast.add({ title: "Message not sent", description: error.message });
+      toast.add({ title: error instanceof ApiClientError && error.code === "DELIVERY_PENDING" ? "Awaiting delivery confirmation" : "Message not sent", description: error.message });
     },
   });
 }

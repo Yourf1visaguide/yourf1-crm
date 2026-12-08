@@ -62,7 +62,7 @@ export async function fetchSukamCall(guid: string, uid: string, apiKey: string):
   const url = appUrl(guid, "call");
   url.searchParams.set("uid", sukamUidSchema.parse(uid));
 
-  const body = await providerFetchJson(url, { headers: { "X-APIKey": apiKey } });
+  const body = await providerFetchJson("sukam", url, { headers: { "X-APIKey": apiKey } });
 
   // New API: { page, data: [call] }. Older servers may return the call or { data: call }.
   const candidate = unwrapCall(body);
@@ -91,7 +91,7 @@ export async function listSukamCalls(
   url.searchParams.set("pageNo", String(page));
   url.searchParams.set("pg", String(page));
 
-  const body = callListSchema.parse(await providerFetchJson(url, { headers: { "X-APIKey": apiKey } }));
+  const body = callListSchema.parse(await providerFetchJson("sukam", url, { headers: { "X-APIKey": apiKey } }));
   const calls = body.data.flatMap((item) => {
     const call = sukamCallSchema.safeParse(item);
     return call.success ? [call.data] : [];

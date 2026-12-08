@@ -1,3 +1,4 @@
+import { canUseAccount } from "@/lib/auth/account-status";
 import { headers } from "next/headers";
 
 import { auth } from "@/lib/auth";
@@ -55,11 +56,11 @@ export async function GET() {
       );
     }
 
-    if (!user.isActive) {
+    if (!canUseAccount(user)) {
       throw new ApiError(
-        "FORBIDDEN",
+        "UNAUTHENTICATED",
         "Your account has been disabled.",
-        403,
+        401,
       );
     }
 

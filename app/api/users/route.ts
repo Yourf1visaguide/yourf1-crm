@@ -1,8 +1,8 @@
+import { readJson } from "@/lib/http/read-body";
 import { NextRequest } from "next/server";
 
 import { handleApiError, successResponse } from "@/lib/api-response";
 
-import { ApiError } from "@/lib/api-error";
 import { requirePermission } from "@/lib/auth/require-permission";
 import { resolveRequestBranchContext } from "@/lib/auth/resolve-branch-context";
 import { assertCanAccessBranch } from "@/lib/auth/branch-access";
@@ -17,15 +17,7 @@ export async function POST(request: NextRequest) {
   try {
     const actor = await requirePermission("EMPLOYEE_CREATE");
 
-    let body: unknown;
-
-    try {
-      body = await request.json();
-    } catch {
-      return handleApiError(
-        new ApiError("INVALID_JSON", "Invalid JSON body.", 400),
-      );
-    }
+    const body = await readJson(request);
 
     const data = employeeFormSchema.parse(body);
 

@@ -10,13 +10,7 @@ export function routeId(value: string | undefined, what = "Client") {
   return value;
 }
 
-export async function readJson(request: NextRequest): Promise<unknown> {
-  try {
-    return await request.json();
-  } catch {
-    throw new ApiError("INVALID_JSON", "Invalid JSON request body.", 400);
-  }
-}
+export { readJson } from "@/lib/http/read-body";
 
 export function optionalParam(request: NextRequest, name: string) {
   const value = request.nextUrl.searchParams.get(name)?.trim();

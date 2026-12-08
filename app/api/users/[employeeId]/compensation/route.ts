@@ -1,3 +1,4 @@
+import { readJson } from "@/lib/http/read-body";
 import { NextRequest } from "next/server";
 
 import {
@@ -33,7 +34,7 @@ export async function POST(
 
     await assertEmployeesInActorBranches(actor, [employeeId], "write");
 
-    const body = await request.json();
+    const body = await readJson(request);
 
     const data = compensationSchema.parse(body);
 

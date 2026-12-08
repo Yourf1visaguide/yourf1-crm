@@ -1,6 +1,6 @@
+import { readJson } from "@/lib/http/read-body";
 import { NextRequest } from "next/server";
 
-import { ApiError } from "@/lib/api-error";
 import {
   handleApiError,
   successResponse,
@@ -33,7 +33,7 @@ export async function PATCH(
 
     await assertEmployeesInActorBranches(actor, [employeeId], "write");
 
-    const body = await request.json();
+    const body = await readJson(request);
 
     const data = editEmployeeFormSchema.parse(body);
 

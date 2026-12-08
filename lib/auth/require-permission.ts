@@ -1,51 +1,14 @@
 import "server-only";
 
-import { prisma } from "@/lib/prisma";
-import { getCurrentUserId } from "./get-current-user-id";
+import { getCurrentUser } from "./get-current-user-server-side";
 import { ApiError } from "@/lib/api-error";
 import { type Permission } from "./permissions";
 import { ROLE_PERMISSIONS } from "./role-permission-mapping";
-import { isAdmin } from "./admin-guard";
 
 export async function requirePermission(permission: Permission) {
-  const userId = await getCurrentUserId();
+  const user = await getCurrentUser();
 
-  if (!userId) {
-    throw new ApiError(
-      "UNAUTHENTICATED",
-      "Authentication is required.",
-      401,
-    );
-  }
-
-  const user = await prisma.user.findUnique({
-    where: {
-      id: userId,
-    },
-
-    select: {
-      id: true,
-      email: true,
-      isActive: true,
-      roles: true,
-      branchId: true,
-      branch: { select: { isActive: true } },
-
-      branchAccesses: {
-        select: {
-          branchId: true,
-        },
-      },
-
-      employee: {
-        select: {
-          id: true,
-        },
-      },
-    },
-  });
-
-  if (!user || !user.isActive) {
+  if (!user) {
     throw new ApiError(
       "UNAUTHENTICATED",
       "User is not authenticated or active",
@@ -53,10 +16,10 @@ export async function requirePermission(permission: Permission) {
     );
   }
 
-  const roles = user?.roles ?? [];
+  const roles = user.roles;
 
   // Non-admins are locked out while their primary branch is inactive. Admins never are.
-  if (user.branch && !user.branch.isActive && !isAdmin(roles)) {
+  if (user.branchLocked) {
     throw new ApiError(
       "BRANCH_INACTIVE",
       "Your branch has been deactivated. Please contact an administrator.",
@@ -79,6 +42,8 @@ export async function requirePermission(permission: Permission) {
   return {
     id: user.id,
     email: user.email,
+    name: user.name,
+    username: user.username,
     employeeId: user.employee?.id ?? null,
     roles,
     branchId: user.branchId,

@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { io, type Socket } from "socket.io-client";
+import type { Socket } from "socket.io-client";
 
 import { ApiClientError } from "@/lib/api-client-response";
 import { apiFetch } from "@/lib/api-fetch";
@@ -29,10 +29,11 @@ type Listener = (data: unknown) => void;
 
 type RealtimeContextValue = {
   status: RealtimeStatus;
-  online: ReadonlySet<string>;
   subscribe: (event: RealtimeEvent | "reconnected", listener: Listener) => () => void;
 };
 
+const emptyOnline = new Set<string>();
+const PresenceContext = React.createContext<ReadonlySet<string>>(emptyOnline);
 const RealtimeContext = React.createContext<RealtimeContextValue | null>(null);
 
 const RENEW_EVERY_MS = 8 * 60_000;
@@ -57,6 +58,7 @@ export function RealtimeProvider({ children }: { children: React.ReactNode }) {
     if (!allowed) return;
     let socket: Socket | null = null;
     let stopped = false;
+    let connecting = false;
     let attempt = 0;
     let retryTimer: ReturnType<typeof setTimeout> | undefined;
     let renewTimer: ReturnType<typeof setInterval> | undefined;
@@ -83,14 +85,17 @@ export function RealtimeProvider({ children }: { children: React.ReactNode }) {
     };
 
     async function connect() {
-      if (stopped || socket) return;
+      if (stopped || socket || connecting) return;
+      connecting = true;
+      let openSocket: typeof import("socket.io-client").io;
       let ticket: { ticket: string; url: string };
       try {
         ticket = await fetchTicket();
+        openSocket = (await import("socket.io-client")).io;
       } catch (error) {
         if (stopped) return;
         if (error instanceof ApiClientError && error.status === 401) {
-          stopped = true; // signed out: stop quietly
+          stopped = true;
           return;
         }
         // 503 = real-time not set up on this server: polling only, check again much later.
@@ -98,10 +103,12 @@ export function RealtimeProvider({ children }: { children: React.ReactNode }) {
         setStatus(disabled ? "disabled" : "offline");
         scheduleRetry(disabled ? DISABLED_RETRY_MS : undefined);
         return;
+      } finally {
+        connecting = false;
       }
       if (stopped) return;
 
-      const current = io(ticket.url || undefined, {
+      const current = openSocket(ticket.url || undefined, {
         path: "/socket.io/",
         transports: ["websocket"],
         query: { ticket: ticket.ticket },
@@ -131,9 +138,13 @@ export function RealtimeProvider({ children }: { children: React.ReactNode }) {
         if (socket !== current) return;
         dropSocket();
         setStatus("offline");
+        setOnline(new Set());
         scheduleRetry();
       };
-      current.on("disconnect", lost);
+      current.on("disconnect", (reason) => {
+        if (reason === "io server disconnect") window.dispatchEvent(new Event("crm:session-check"));
+        lost();
+      });
       current.on("connect_error", lost);
 
       current.on(REALTIME_EVENTS.presenceSnapshot, (data: PresenceSnapshotEvent) => {
@@ -142,13 +153,14 @@ export function RealtimeProvider({ children }: { children: React.ReactNode }) {
       current.on(REALTIME_EVENTS.presence, (data: PresenceEvent) => {
         if (typeof data?.userId !== "string") return;
         setOnline((previous) => {
+          if (previous.has(data.userId) === data.online) return previous;
           const next = new Set(previous);
           if (data.online) next.add(data.userId);
           else next.delete(data.userId);
           return next;
         });
       });
-      for (const event of [REALTIME_EVENTS.chatMessage, REALTIME_EVENTS.chatUpdated, REALTIME_EVENTS.chatRead]) {
+      for (const event of [REALTIME_EVENTS.chatMessage, REALTIME_EVENTS.chatUpdated, REALTIME_EVENTS.chatRead, REALTIME_EVENTS.chatAccess]) {
         current.on(event, (data: unknown) => emitLocal(event, data));
       }
     }
@@ -183,10 +195,10 @@ export function RealtimeProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const value = React.useMemo<RealtimeContextValue>(
-    () => ({ status: allowed ? status : "disabled", online: status === "connected" ? online : new Set(), subscribe }),
-    [allowed, status, online, subscribe],
+    () => ({ status: allowed ? status : "disabled", subscribe }),
+    [allowed, status, subscribe],
   );
-  return <RealtimeContext.Provider value={value}>{children}</RealtimeContext.Provider>;
+  return <RealtimeContext.Provider value={value}><PresenceContext.Provider value={allowed && status === "connected" ? online : emptyOnline}>{children}</PresenceContext.Provider></RealtimeContext.Provider>;
 }
 
 function useRealtime() {
@@ -200,7 +212,7 @@ export function useRealtimeStatus(): RealtimeStatus {
 }
 
 export function useIsOnline(userId: string | null | undefined): boolean {
-  const { online } = useRealtime();
+  const online = React.useContext(PresenceContext);
   return Boolean(userId && online.has(userId));
 }
 

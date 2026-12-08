@@ -228,9 +228,7 @@ export async function getLeads(
   const [
     leads,
     total,
-    allCount,
     assignedCount,
-    unassignedCount,
     noCounsellorCount,
     statusGroups,
   ] = await prisma.$transaction([
@@ -279,8 +277,6 @@ export async function getLeads(
 
     prisma.lead.count({ where: filteredWhere }),
 
-    prisma.lead.count({ where: commonWhere }),
-
     prisma.lead.count({
       where: {
         AND: [
@@ -288,22 +284,6 @@ export async function getLeads(
           {
             assignments: {
               some: {
-                endedAt: null,
-                ...activeAssignmentType,
-              },
-            },
-          },
-        ],
-      },
-    }),
-
-    prisma.lead.count({
-      where: {
-        AND: [
-          commonWhere,
-          {
-            assignments: {
-              none: {
                 endedAt: null,
                 ...activeAssignmentType,
               },
@@ -325,7 +305,7 @@ export async function getLeads(
         status: "asc",
       },
     }),
-  ]);
+  ], { isolationLevel: "RepeatableRead" });
 
   const statusCountMap = Object.fromEntries(
     Object.values(LeadStatus).map((status) => [status, 0]),
@@ -341,6 +321,7 @@ export async function getLeads(
     }
   }
 
+  const allCount = Object.values(statusCountMap).reduce((sum, count) => sum + count, 0);
   return {
     leads: leads.map((lead) => {
       const name = [
@@ -377,7 +358,7 @@ export async function getLeads(
     counts: {
       all: allCount,
       assigned: assignedCount,
-      unassigned: unassignedCount,
+      unassigned: allCount - assignedCount,
       noCounsellor: noCounsellorCount,
       status: statusCountMap,
     },

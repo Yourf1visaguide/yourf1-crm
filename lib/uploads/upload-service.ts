@@ -1,3 +1,4 @@
+import { logError } from "@/lib/log-error";
 import "server-only";
 
 import { createHash, randomUUID } from "node:crypto";
@@ -185,7 +186,7 @@ export async function deleteStoredFile(
 
   await getStorage(file.driver)
     .delete(file.storageKey)
-    .catch((error) => console.error("Failed to delete stored file bytes", { fileId, error }));
+    .catch((error) => logError("file.delete", error));
 
   return true;
 }

@@ -1,3 +1,5 @@
+import { requireBrowserOrigin } from "@/lib/http/browser-origin";
+import { readJson } from "@/lib/http/read-body";
 import type { NextRequest } from "next/server";
 
 import { ApiError } from "@/lib/api-error";
@@ -27,6 +29,7 @@ export async function GET(_request: NextRequest, { params }: RouteContext) {
 /** DELETE /api/branches/:id - only an empty branch (admins). */
 export async function DELETE(_request: NextRequest, { params }: RouteContext) {
   try {
+    requireBrowserOrigin(_request);
     const actor = await requirePermission("BRANCH_DELETE");
     const { id } = await params;
 
@@ -44,12 +47,7 @@ export async function PATCH(request: NextRequest, { params }: RouteContext) {
     const actor = await requirePermission("BRANCH_UPDATE");
     const { id } = await params;
 
-    let body: unknown;
-    try {
-      body = await request.json();
-    } catch {
-      throw new ApiError("INVALID_JSON", "Invalid JSON body.", 400);
-    }
+    const body = await readJson(request);
 
     const data = branchFormSchema.parse(body);
     const branch = await updateBranch(id, data, actor);

@@ -12,6 +12,7 @@ export const REALTIME_EVENTS = {
   chatMessage: "chat:message",
   // A message was edited or deleted.
   chatUpdated: "chat:updated",
+  chatAccess: "chat:access",
   // The other person read the conversation up to `readAt` (seen ticks).
   chatRead: "chat:read",
   // A colleague came online / went offline.
@@ -32,7 +33,7 @@ export type PresenceEvent = { userId: string; online: boolean };
 export type PresenceSnapshotEvent = { userIds: string[] };
 
 // Events Next.js may ask the real-time server to send (anything else is refused there).
-export const PUBLISHABLE_EVENTS: readonly RealtimeEvent[] = [REALTIME_EVENTS.chatMessage, REALTIME_EVENTS.chatUpdated, REALTIME_EVENTS.chatRead];
+export const PUBLISHABLE_EVENTS: readonly RealtimeEvent[] = [REALTIME_EVENTS.chatMessage, REALTIME_EVENTS.chatUpdated, REALTIME_EVENTS.chatRead, REALTIME_EVENTS.chatAccess];
 
 export function isPublishableEvent(value: unknown): value is RealtimeEvent {
   return typeof value === "string" && (PUBLISHABLE_EVENTS as readonly string[]).includes(value);

@@ -1,4 +1,4 @@
-import type { UploadPurpose, UploadedFile } from "@/lib/uploads/upload-purposes";
+import { formatBytes, getUploadPurpose, type UploadPurpose, type UploadedFile } from "@/lib/uploads/upload-purposes";
 
 export class UploadAbortedError extends Error {
   constructor() {
@@ -16,6 +16,11 @@ export function uploadFile(
   const xhr = new XMLHttpRequest();
 
   const promise = new Promise<UploadedFile>((resolve, reject) => {
+    const { maxSizeBytes } = getUploadPurpose(purpose);
+    if (file.size > maxSizeBytes) {
+      reject(new Error("Choose a file of " + formatBytes(maxSizeBytes) + " or smaller."));
+      return;
+    }
     xhr.open("POST", `/api/uploads?purpose=${encodeURIComponent(purpose)}`);
     xhr.responseType = "json";
 
@@ -37,6 +42,7 @@ export function uploadFile(
       }
 
       const message = body && !body.success ? body.error?.message : undefined;
+      if (xhr.status === 413) return reject(new Error("Upload too large. The limit for this file is " + formatBytes(maxSizeBytes) + "."));
       reject(new Error(message ?? `Upload failed (${xhr.status}).`));
     };
 

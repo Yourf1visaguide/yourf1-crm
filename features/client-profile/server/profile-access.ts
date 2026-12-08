@@ -2,7 +2,7 @@ import "server-only";
 
 import type { Prisma } from "@/prisma/generated/prisma/client";
 import { ApiError } from "@/lib/api-error";
-import { getAccessibleBranchIds } from "@/lib/auth/branch-access";
+import { getAccessibleBranchIds, hasPermission } from "@/lib/auth/branch-access";
 import type { Permission } from "@/lib/auth/permissions";
 import { requirePermission } from "@/lib/auth/require-permission";
 import { prisma } from "@/lib/prisma";
@@ -50,7 +50,7 @@ async function loadClientLeads(db: Db, clientId: string) {
  */
 export async function requireProfileAccess(clientId: string, permission: Permission = "CLIENT_PROFILE_READ", db: Db = prisma) {
   const actor = await requirePermission(permission);
-  if (permission !== "CLIENT_PROFILE_READ") await requirePermission("CLIENT_PROFILE_READ");
+  if (!hasPermission(actor.roles, "CLIENT_PROFILE_READ")) throw new ApiError("FORBIDDEN", "You do not have permission to open client profiles.", 403);
   const client = await loadClientLeads(db, clientId);
   if (!client) throw new ApiError("NOT_FOUND", "Client not found.", 404);
 

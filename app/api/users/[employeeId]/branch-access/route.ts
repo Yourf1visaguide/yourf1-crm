@@ -1,3 +1,5 @@
+import { refreshChatAccess } from "@/features/chat/server/refresh-access";
+import { readJson } from "@/lib/http/read-body";
 import { NextRequest } from "next/server";
 
 import { prisma } from "@/lib/prisma";
@@ -127,7 +129,7 @@ export async function PUT(
 
     const { employeeId } = await params;
 
-    const body: unknown = await request.json();
+    const body: unknown = await readJson(request);
     const data = branchAccessSchema.parse(body);
 
     const result = await prisma.$transaction(
@@ -289,11 +291,14 @@ export async function PUT(
         return {
           primaryBranchId: data.primaryBranchId,
           additionalBranchIds: nextAdditional,
+          refreshUserId: previousPrimary !== data.primaryBranchId || added.length || removed.length ? employee.userId : null,
         };
       },
     );
 
-    return successResponse(result, {
+    const { refreshUserId, ...access } = result;
+    if (refreshUserId) await refreshChatAccess(refreshUserId);
+    return successResponse(access, {
       message: "Employee branch access updated successfully.",
     });
   } catch (error) {

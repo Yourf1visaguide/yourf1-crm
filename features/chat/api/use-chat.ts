@@ -68,6 +68,7 @@ export function useChatRealtimeSync(onIncoming?: (event: { fromUserId: string; c
   useRealtimeEvent(REALTIME_EVENTS.chatUpdated, () => void refreshAll());
   useRealtimeEvent(REALTIME_EVENTS.chatRead, () => void refreshAll());
   // Back online: fetch anything missed while disconnected.
+  useRealtimeEvent(REALTIME_EVENTS.chatAccess, () => void refreshAll());
   useRealtimeEvent("reconnected", () => void refreshAll());
 }
 
@@ -77,8 +78,7 @@ export function useSendMessage() {
     mutationFn: async (input: { id: string; toUserId: string; body: string; fileId?: string }) =>
       (await apiFetch<ChatMessage>("/api/chat/messages", { method: "POST", body: JSON.stringify(input) })).data,
     onSuccess: async (_message, input) => {
-      await queryClient.invalidateQueries({ queryKey: chatKeys.thread(input.toUserId) });
-      await queryClient.invalidateQueries({ queryKey: chatKeys.list });
+      await Promise.all([queryClient.invalidateQueries({ queryKey: chatKeys.thread(input.toUserId) }), queryClient.invalidateQueries({ queryKey: chatKeys.list })]);
     },
   });
 }
@@ -111,8 +111,7 @@ export function useMarkRead() {
     mutationFn: async (partnerId: string) => (await apiFetch<{ updated: boolean }>(`/api/chat/with/${partnerId}/read`, { method: "POST" })).data,
     onSuccess: async (result) => {
       if (!result.updated) return;
-      await queryClient.invalidateQueries({ queryKey: chatKeys.list });
-      await queryClient.invalidateQueries({ queryKey: chatKeys.unread });
+      await Promise.all([queryClient.invalidateQueries({ queryKey: chatKeys.list }), queryClient.invalidateQueries({ queryKey: chatKeys.unread })]);
     },
   });
 }

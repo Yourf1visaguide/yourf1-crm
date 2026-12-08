@@ -9,6 +9,7 @@ import { attachStoredFile, deleteStoredFile } from "@/lib/uploads/upload-service
 import { Prisma } from "@/prisma/generated/prisma/client";
 import { requireProfileAccess } from "@/features/client-profile/server/profile-access";
 
+import { personHandle } from "@/features/activity/describe";
 import { EDIT_WINDOW_MS, type ChatClientCard, type ChatList, type ChatMessage, type ChatThread, type SendMessageInput } from "../schemas";
 import { chatPartnersWhere, chatPersonSelect, requireChatPartner, sortedPair, toChatPerson, type ChatActor } from "./chat-access";
 
@@ -80,16 +81,22 @@ async function unreadByConversation(me: string): Promise<Map<string, number>> {
 
 /** Sidebar badge. */
 export async function chatUnreadTotal(actor: ChatActor) {
-  const counts = await unreadByConversation(actor.id);
-  return [...counts.values()].reduce((sum, value) => sum + value, 0);
+  const partner = chatPartnersWhere(actor);
+  const [eligible, counts] = await Promise.all([
+    prisma.chatConversation.findMany({
+      where: { OR: [{ userAId: actor.id, userB: partner }, { userBId: actor.id, userA: partner }] },
+      select: { id: true },
+    }),
+    unreadByConversation(actor.id),
+  ]);
+  return eligible.reduce((sum, row) => sum + (counts.get(row.id) ?? 0), 0);
 }
 
 // ------------------------------------------------------------------------------------ list
 
 /** Everyone I may chat with, with the last message and unread count. Recent chats first. */
 export async function listChats(actor: ChatActor): Promise<ChatList> {
-  const [self, people, conversations, unread] = await Promise.all([
-    prisma.user.findUniqueOrThrow({ where: { id: actor.id }, select: chatPersonSelect }),
+  const [people, conversations, unread] = await Promise.all([
     prisma.user.findMany({ where: chatPartnersWhere(actor), select: chatPersonSelect, orderBy: { name: "asc" } }),
     prisma.chatConversation.findMany({
       where: { OR: [{ userAId: actor.id }, { userBId: actor.id }] },
@@ -98,6 +105,8 @@ export async function listChats(actor: ChatActor): Promise<ChatList> {
         userAId: true,
         userBId: true,
         lastMessageAt: true,
+        userA: { select: { id: true, name: true, username: true } },
+        userB: { select: { id: true, name: true, username: true } },
         messages: { orderBy: { createdAt: "desc" }, take: 1, select: { senderId: true, body: true, deletedAt: true, file: { select: { mimeType: true } } } },
       },
     }),
@@ -105,11 +114,12 @@ export async function listChats(actor: ChatActor): Promise<ChatList> {
   ]);
 
   const byPartner = new Map(conversations.map((row) => [row.userAId === actor.id ? row.userBId : row.userAId, row]));
-  const items = people.map((person) => {
+  const items: ChatList["items"] = people.map((person) => {
     const conversation = byPartner.get(person.id);
     const last = conversation?.messages[0];
     return {
       ...toChatPerson(person),
+      available: true,
       conversationId: conversation?.id ?? null,
       lastMessageAt: conversation?.lastMessageAt?.toISOString() ?? null,
       preview: last ? previewOf(last) : null,
@@ -117,9 +127,17 @@ export async function listChats(actor: ChatActor): Promise<ChatList> {
       unread: conversation ? (unread.get(conversation.id) ?? 0) : 0,
     };
   });
+  const allowedIds = new Set(people.map((person) => person.id));
+  for (const conversation of conversations) {
+    const partner = conversation.userAId === actor.id ? conversation.userB : conversation.userA;
+    if (!allowedIds.has(partner.id)) {
+      items.push({ id: partner.id, name: partner.name, handle: partner.username ?? "", role: null, branchName: null,
+        available: false, conversationId: conversation.id, lastMessageAt: null, preview: null, previewFromMe: false, unread: 0 });
+    }
+  }
   // Recent conversations first, then everyone else A–Z.
   items.sort((a, b) => (b.lastMessageAt ?? "").localeCompare(a.lastMessageAt ?? "") || a.name.localeCompare(b.name));
-  return { me: actor.id, myHandle: toChatPerson(self).handle, items, unreadTotal: items.reduce((sum, item) => sum + item.unread, 0) };
+  return { me: actor.id, myHandle: personHandle(actor), items, unreadTotal: items.reduce((sum, item) => sum + item.unread, 0) };
 }
 
 // ---------------------------------------------------------------------------------- thread
@@ -157,14 +175,14 @@ export async function getThread(actor: ChatActor, partnerId: string, before: str
 // ------------------------------------------------------------------------------------ send
 
 export async function sendMessage(actor: ChatActor, input: SendMessageInput): Promise<ChatMessage> {
+  const partner = await requireChatPartner(actor, input.toUserId);
   // Same id sent again (retry after a timeout): return what was saved, never a duplicate.
-  const existing = await prisma.chatMessage.findUnique({ where: { id: input.id }, select: { ...messageSelect, conversationId: true } });
+  const existing = await prisma.chatMessage.findUnique({ where: { id: input.id }, select: { ...messageSelect, conversation: { select: { userAId: true, userBId: true } } } });
   if (existing) {
-    if (existing.senderId !== actor.id) throw new ApiError("CONFLICT", "Message id already used.", 409);
+    if (existing.senderId !== actor.id || ![existing.conversation.userAId, existing.conversation.userBId].includes(partner.id)) throw new ApiError("CONFLICT", "Message id already used.", 409);
     return toMessage(existing);
   }
 
-  const partner = await requireChatPartner(actor, input.toUserId);
   const now = new Date();
   const pair = sortedPair(actor.id, partner.id);
   const iAmA = pair.userAId === actor.id;
@@ -189,7 +207,7 @@ export async function sendMessage(actor: ChatActor, input: SendMessageInput): Pr
   } catch (error) {
     // Two identical retries at the same moment: the second one loses the race; return the first.
     if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === "P2002") {
-      const winner = await prisma.chatMessage.findUnique({ where: { id: input.id }, select: messageSelect });
+      const winner = await prisma.chatMessage.findUnique({ where: { id: input.id, conversation: sortedPair(actor.id, partner.id) }, select: messageSelect });
       if (winner && winner.senderId === actor.id) return toMessage(winner);
     }
     throw error;
@@ -209,6 +227,7 @@ async function ownMessage(actor: ChatActor, messageId: string) {
   });
   // Someone else's message looks like "not found".
   if (!message || message.senderId !== actor.id) throw new ApiError("NOT_FOUND", "Message not found.", 404);
+  await requireChatPartner(actor, message.conversation.userAId === actor.id ? message.conversation.userBId : message.conversation.userAId);
   if (message.deletedAt) throw new ApiError("BAD_REQUEST", "This message was deleted.", 400);
   return message;
 }
@@ -285,6 +304,7 @@ export async function getChatFile(actor: ChatActor, messageId: string) {
   });
   const participant = message && (message.conversation.userAId === actor.id || message.conversation.userBId === actor.id);
   if (!message || !participant || message.deletedAt || !message.file) throw new ApiError("NOT_FOUND", "File not found.", 404);
+  await requireChatPartner(actor, message.conversation.userAId === actor.id ? message.conversation.userBId : message.conversation.userAId);
   return message.file;
 }
 

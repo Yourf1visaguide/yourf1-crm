@@ -1,8 +1,10 @@
 "use client";
 
+import { logError } from "@/lib/log-error";
+
 import { Button } from "@/components/ui/button";
 import { AlertOctagon } from "lucide-react";
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 // CRITICAL: You MUST import your global CSS here, because global-error 
 // bypasses the root layout where this is normally imported.
 import "@/app/globals.css"; 
@@ -15,7 +17,7 @@ export default function GlobalError({
   const containerRef = useRef<HTMLDivElement>(null);
 
   // Log to your error tracking service (e.g., Sentry, LogRocket)
-  console.error("Global Fatal Error:", error);
+  useEffect(() => { logError("browser.global", error); }, [error]);
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     if (!containerRef.current) return;

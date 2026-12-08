@@ -1,36 +1,18 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+﻿# YourF1 CRM
 
-## Getting Started
+This CRM uses Next.js, PostgreSQL, Prisma and a separate Socket.IO process for staff chat and presence.
 
-First, run the development server:
+## Local setup
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+1. Install the locked dependencies with `npm ci`.
+2. Copy `.env.example` to `.env`. Set the database connection, exact public CRM origin and secrets. Use independent random keys for authentication, encryption and realtime. Keep encryption keys with the backups needed to restore encrypted records.
+3. Generate the client with `npx prisma generate --config prisma7.config.ts`. The database owner can apply pending migrations to the intended database with `npx prisma migrate deploy --config prisma7.config.ts`.
+4. Run `npm run dev` to start Next.js and realtime together. Run `npm test -- --maxWorkers=1` for the tests and `npm run lint` for lint checks.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Deployment
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Build with `npm run build`. Supervise both `npm start` and `npm run realtime`. Keep the tsx executable available to the realtime process. See [realtime deployment](realtime/README.md) for the public socket and private listener configuration. Serve the CRM over HTTPS. Configure the reverse proxy to overwrite forwarded headers, omit ticket and webhook credentials from access logs, and accept a 17 MiB request body for the largest supported multipart upload. Store uploads on persistent storage and back them up alongside the database.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Before deploying the account changes, back up the database and apply pending migrations in a maintenance window. The session cleanup migration removes old sessions for disabled staff and corrects inconsistent accounts. If a staff record already shows Active but login is blocked, an authorized administrator can save Active again and ask the employee to sign in. The development admin setup script is scheduled for removal by the owner before launch.
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+See [project status](docs/PROJECT-STATUS.md) for security findings and remaining verification.

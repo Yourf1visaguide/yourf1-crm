@@ -1,3 +1,4 @@
+import { logError } from "@/lib/log-error";
 // No "server-only" import: lib/auth.ts (which uses this) is also loaded by scripts/create-admin.ts
 // outside Next.js, where that marker throws. It is still only ever imported by server code.
 import { createAuthMiddleware, getSessionFromCtx, isAPIError } from "better-auth/api";
@@ -39,7 +40,7 @@ async function record(action: string, userId: string | null, metadata: Record<st
       data: { actorId: userId, action, entityType: "User", entityId: userId ?? "unknown", metadata: { ...metadata, ...branch } as object },
     });
   } catch (error) {
-    console.error("[audit] could not record", action, error instanceof Error ? error.message : error);
+    logError("audit.persist", error);
   }
 }
 

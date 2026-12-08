@@ -1,3 +1,4 @@
+import { readJson } from "@/lib/http/read-body";
 import { NextRequest } from "next/server";
 
 import { ApiError } from "@/lib/api-error";
@@ -28,12 +29,7 @@ export async function PATCH(request: NextRequest, { params }: RouteContext) {
     const { id } = await params;
     const { actor } = await requireConversationAccess(id, "reply");
 
-    let body: unknown;
-    try {
-      body = await request.json();
-    } catch {
-      throw new ApiError("INVALID_JSON", "Invalid JSON request body.", 400);
-    }
+    const body = await readJson(request);
     const { status } = updateConversationSchema.parse(body);
 
     await prisma.$transaction(async (tx) => {
