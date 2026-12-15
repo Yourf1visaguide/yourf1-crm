@@ -7,6 +7,16 @@ import type {
   MessageType,
 } from "@/prisma/generated/prisma/enums";
 
+import type { InboxTag, RouteDepartment } from "./routing";
+
+/** Routed to Filing / Teaching / Finance (null = not routed). */
+export type ConversationRoute = {
+  department: RouteDepartment;
+  routedBy: string | null;
+  routedAt: string | null;
+  answeredAt: string | null; // the department answered with an internal note
+};
+
 export type ConversationListItem = {
   id: string;
   displayName: string;
@@ -19,6 +29,10 @@ export type ConversationListItem = {
   needsReply: boolean;
   lead: { id: string; leadCode: string; status: LeadStatus } | null;
   assignedTo: { id: string; name: string } | null;
+  tags: InboxTag[];
+  route: ConversationRoute | null;
+  // Past the reply time (Admin alerted).
+  replyOverdue: boolean;
 };
 
 export type ConversationListResponse = {
@@ -43,6 +57,23 @@ export type ConversationDetail = {
   canSend: boolean;
   // Why sending is not possible (no number, read-only branch, no permission...).
   sendBlockedReason: string | null;
+  tags: InboxTag[];
+  route: ConversationRoute | null;
+  // Reply-time clock: due time while the student waits for a staff reply (null = not waiting).
+  replyDueAt: string | null;
+  replyOverdue: boolean;
+  canNote: boolean; // write internal notes
+  canTag: boolean;
+  canRoute: boolean;
+};
+
+/** Internal note: staff only, never sent to WhatsApp. routedTo = the note that routed the chat. */
+export type ConversationNoteItem = {
+  id: string;
+  body: string;
+  routedTo: RouteDepartment | null;
+  createdAt: string;
+  author: { id: string; name: string };
 };
 
 export type MessageItem = {

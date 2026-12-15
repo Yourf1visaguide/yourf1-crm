@@ -42,7 +42,8 @@ export const NAVIGATION: NavSection[] = [
       { title: "Action center", href: "/action-center", icon: ListTodo, access: ["ACTION_CENTER_READ"], status: "ready" /* DEMO: hidden until reviewed; set back to "ready" */, badge: "ACTION_CENTER" },
       // Every lead (manual, WhatsApp, Facebook, IVR): Admin + Reception.
       { title: "Clients", href: "/clients", icon: UserRoundPlus, access: ["LEAD_READ_ALL"], status: "ready", badge: "CLIENTS" },
-      { title: "Inbox", href: "/inbox", icon: MessageCircle, access: ["CONVERSATION_READ_ALL", "CONVERSATION_READ_ASSIGNED"], status: "ready", badge: "INBOX" },
+      // Filing / Teaching / Finance: only chats routed to them (answer with internal notes).
+      { title: "Inbox", href: "/inbox", icon: MessageCircle, access: ["CONVERSATION_READ_ALL", "CONVERSATION_READ_ASSIGNED", "CONVERSATION_READ_ROUTED"], status: "ready", badge: "INBOX" },
       { title: "Notifications", href: "/notifications", icon: Bell, access: "signed-in", status: "ready", badge: "NOTIFICATIONS" },
       // Staff chat: one-to-one with colleagues of the same branch (Admin with everyone).
       { title: "Chat", href: "/chat", icon: MessagesSquare, access: ["CHAT_USE"], status: "ready" /* DEMO: hidden until reviewed; set back to "ready" */, badge: "CHAT" },

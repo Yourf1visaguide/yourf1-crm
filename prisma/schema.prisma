@@ -206,6 +206,8 @@ model User {
   postVisaTasksCompleted       PostVisaTask[]        @relation("PostVisaTaskCompletedBy")
   conversationsAssigned Conversation[] @relation("ConversationAssignedTo")
   conversationsClosed Conversation[] @relation("ConversationClosedBy")
+  conversationsRouted Conversation[] @relation("ConversationRoutedBy")
+  conversationNotes   ConversationNote[]
   conversationMessagesSent ConversationMessage[] @relation("ConversationMessageSentBy")
   teachingEnrollments TeachingEnrollment[] @relation("TeachingEnrollmentTeacher")
 
@@ -2158,6 +2160,13 @@ model Conversation {
   assignedDepartment DEPARTMENT?
   assignedToId       String?
   assignedAt         DateTime?
+  // Routed to Filing / Teaching / Finance (assignedDepartment) with a question as an internal note.
+  // The department answers with an internal note (routeAnsweredAt); Reception replies to the student.
+  routedById      String?
+  routeAnsweredAt DateTime?
+
+  // Internal tags (fixed list in features/conversations/tags.ts). Never shown to the student.
+  tags String[] @default([])
 
   // SLA / response tracking
   slaDueAt        DateTime?
@@ -2183,6 +2192,8 @@ model Conversation {
   assignedTo User? @relation("ConversationAssignedTo", fields: [assignedToId], references: [id], onDelete: SetNull)
 
   closedBy User?                @relation("ConversationClosedBy", fields: [closedById], references: [id], onDelete: SetNull)
+  routedBy User?                @relation("ConversationRoutedBy", fields: [routedById], references: [id], onDelete: SetNull)
+  notes    ConversationNote[]
   branchId String
   branch   Branch               @relation(fields: [branchId], references: [id], onDelete: Restrict)
   messages ConversationMessage[]
@@ -2221,6 +2232,26 @@ enum MessageStatus {
   DELIVERED
   READ
   FAILED
+}
+
+/// Internal note on a conversation: staff only, never sent to WhatsApp, never counts as a reply.
+/// routedTo is set on the note that routed the chat to a department (the question asked).
+model ConversationNote {
+  id String @id @default(cuid())
+
+  conversationId String
+  conversation   Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+
+  authorId String
+  author   User   @relation(fields: [authorId], references: [id], onDelete: Restrict)
+
+  body     String
+  routedTo DEPARTMENT?
+
+  createdAt DateTime @default(now())
+
+  @@index([conversationId, createdAt])
+  @@index([authorId])
 }
 
 model ConversationMessage {

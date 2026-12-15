@@ -9,6 +9,7 @@ import { runCallTaskJobs } from "@/features/lead-work/server/call-task-jobs";
 import { sendFollowUpReminders } from "@/features/client-profile/server/follow-up-reminders";
 import { sendDocumentReminders } from "@/features/documents/server/document-reminders";
 import { tidyNotifications } from "@/features/notifications/server/notification-service";
+import { runInboxSlaJobs } from "@/features/conversations/server/inbox-sla";
 import { clientIp, safeEqual, webhookResponse } from "@/features/integrations/core/webhook-security";
 
 /**
@@ -42,9 +43,11 @@ async function handle(request: Request) {
     const followUpReminders = await sendFollowUpReminders();
     // Missing documents of converted clients (every N days, office hours) + missing checklists.
     const documents = await sendDocumentReminders();
+    // Student WhatsApp messages past the reply time (24 h, Sundays skipped): alert Admin once.
+    const inboxSla = await runInboxSlaJobs();
 
     return Response.json(
-      { ok: true, polledCalls, processed, mediaCopied, purged, notifications, callTasks, followUpReminders, documents },
+      { ok: true, polledCalls, processed, mediaCopied, purged, notifications, callTasks, followUpReminders, documents, inboxSla },
       { headers: { "Cache-Control": "no-store" } },
     );
   } catch (error) {

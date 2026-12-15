@@ -1,6 +1,7 @@
 import "server-only";
 
 import { publishInboxChange } from "@/features/conversations/server/inbox-realtime";
+import { stopReplyClock } from "@/features/conversations/server/inbox-sla";
 import { prisma } from "@/lib/prisma";
 import { writeAudit } from "@/lib/audit/audit";
 import { contentFileIds, whatsappContentSchema } from "./whatsapp-message-content";
@@ -27,7 +28,11 @@ export async function confirmWhatsAppAcceptance(id: string, attempt: string, end
       where: { id: row.conversationId, OR: [{ lastMessageAt: null }, { lastMessageAt: { lte: at } }] },
       data: { lastMessageAt: at, lastMessagePreview: row.body?.slice(0, 120) ?? null },
     });
-    if (row.sentById) await tx.conversation.updateMany({ where: { id: row.conversationId, firstResponseAt: null }, data: { firstResponseAt: at } });
+    if (row.sentById) {
+      await tx.conversation.updateMany({ where: { id: row.conversationId, firstResponseAt: null }, data: { firstResponseAt: at } });
+      // A staff reply (not an automatic message) stops the inbox reply clock.
+      await stopReplyClock(tx, row.conversationId);
+    }
     await writeAudit(tx, {
       actorId: row.sentById, action: "WHATSAPP_MESSAGE_SENT", entityType: "Client",
       entityId: row.conversation.clientId, branchId: row.conversation.branchId,

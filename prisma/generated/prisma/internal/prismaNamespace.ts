@@ -451,6 +451,7 @@ export const ModelName = {
   FinancialEntry: 'FinancialEntry',
   PostVisaTask: 'PostVisaTask',
   Conversation: 'Conversation',
+  ConversationNote: 'ConversationNote',
   ConversationMessage: 'ConversationMessage',
   TeachingEnrollment: 'TeachingEnrollment',
   TeachingDailyRecord: 'TeachingDailyRecord',
@@ -475,7 +476,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "branch" | "storedFile" | "userBranchAccess" | "user" | "session" | "account" | "verification" | "employee" | "employeeCompensation" | "employeeWorkSchedule" | "payrollEntry" | "employeeAttendance" | "employeeSalaryAdvance" | "officeDailyReport" | "officeIssue" | "officeDailyReportCheck" | "client" | "lead" | "leadStatusHistory" | "leadAssignment" | "leadCallAttempt" | "leadVisit" | "leadVisitEvent" | "clientAddress" | "clientFamilyMember" | "clientEducation" | "clientTest" | "clientTravelHistory" | "clientVisaRefusal" | "clientWorkExperience" | "clientPassport" | "application" | "applicationCredential" | "clientNote" | "clientNoteMention" | "registration" | "commissionEntry" | "task" | "appSetting" | "notification" | "notificationRule" | "auditLog" | "documentRequirement" | "applicationDocument" | "applicationDocumentVersion" | "chatConversation" | "chatMessage" | "invoice" | "payment" | "refund" | "expense" | "financialEntry" | "postVisaTask" | "conversation" | "conversationMessage" | "teachingEnrollment" | "teachingDailyRecord" | "teachingMockTest" | "teacherDailyProgress" | "touristPrep" | "branchIntegrationEndpoint" | "inboundEvent" | "leadSourceRef"
+    modelProps: "branch" | "storedFile" | "userBranchAccess" | "user" | "session" | "account" | "verification" | "employee" | "employeeCompensation" | "employeeWorkSchedule" | "payrollEntry" | "employeeAttendance" | "employeeSalaryAdvance" | "officeDailyReport" | "officeIssue" | "officeDailyReportCheck" | "client" | "lead" | "leadStatusHistory" | "leadAssignment" | "leadCallAttempt" | "leadVisit" | "leadVisitEvent" | "clientAddress" | "clientFamilyMember" | "clientEducation" | "clientTest" | "clientTravelHistory" | "clientVisaRefusal" | "clientWorkExperience" | "clientPassport" | "application" | "applicationCredential" | "clientNote" | "clientNoteMention" | "registration" | "commissionEntry" | "task" | "appSetting" | "notification" | "notificationRule" | "auditLog" | "documentRequirement" | "applicationDocument" | "applicationDocumentVersion" | "chatConversation" | "chatMessage" | "invoice" | "payment" | "refund" | "expense" | "financialEntry" | "postVisaTask" | "conversation" | "conversationNote" | "conversationMessage" | "teachingEnrollment" | "teachingDailyRecord" | "teachingMockTest" | "teacherDailyProgress" | "touristPrep" | "branchIntegrationEndpoint" | "inboundEvent" | "leadSourceRef"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -4475,6 +4476,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    ConversationNote: {
+      payload: Prisma.$ConversationNotePayload<ExtArgs>
+      fields: Prisma.ConversationNoteFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ConversationNoteFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ConversationNotePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ConversationNoteFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ConversationNotePayload>
+        }
+        findFirst: {
+          args: Prisma.ConversationNoteFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ConversationNotePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ConversationNoteFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ConversationNotePayload>
+        }
+        findMany: {
+          args: Prisma.ConversationNoteFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ConversationNotePayload>[]
+        }
+        create: {
+          args: Prisma.ConversationNoteCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ConversationNotePayload>
+        }
+        createMany: {
+          args: Prisma.ConversationNoteCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.ConversationNoteCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ConversationNotePayload>[]
+        }
+        delete: {
+          args: Prisma.ConversationNoteDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ConversationNotePayload>
+        }
+        update: {
+          args: Prisma.ConversationNoteUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ConversationNotePayload>
+        }
+        deleteMany: {
+          args: Prisma.ConversationNoteDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ConversationNoteUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.ConversationNoteUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ConversationNotePayload>[]
+        }
+        upsert: {
+          args: Prisma.ConversationNoteUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ConversationNotePayload>
+        }
+        aggregate: {
+          args: Prisma.ConversationNoteAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateConversationNote>
+        }
+        groupBy: {
+          args: Prisma.ConversationNoteGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ConversationNoteGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ConversationNoteCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ConversationNoteCountAggregateOutputType> | number
+        }
+      }
+    }
     ConversationMessage: {
       payload: Prisma.$ConversationMessagePayload<ExtArgs>
       fields: Prisma.ConversationMessageFieldRefs
@@ -6111,6 +6186,9 @@ export const ConversationScalarFieldEnum = {
   assignedDepartment: 'assignedDepartment',
   assignedToId: 'assignedToId',
   assignedAt: 'assignedAt',
+  routedById: 'routedById',
+  routeAnsweredAt: 'routeAnsweredAt',
+  tags: 'tags',
   slaDueAt: 'slaDueAt',
   firstResponseAt: 'firstResponseAt',
   slaBreachedAt: 'slaBreachedAt',
@@ -6126,6 +6204,18 @@ export const ConversationScalarFieldEnum = {
 } as const
 
 export type ConversationScalarFieldEnum = (typeof ConversationScalarFieldEnum)[keyof typeof ConversationScalarFieldEnum]
+
+
+export const ConversationNoteScalarFieldEnum = {
+  id: 'id',
+  conversationId: 'conversationId',
+  authorId: 'authorId',
+  body: 'body',
+  routedTo: 'routedTo',
+  createdAt: 'createdAt'
+} as const
+
+export type ConversationNoteScalarFieldEnum = (typeof ConversationNoteScalarFieldEnum)[keyof typeof ConversationNoteScalarFieldEnum]
 
 
 export const ConversationMessageScalarFieldEnum = {
@@ -7587,6 +7677,7 @@ export type GlobalOmitConfig = {
   financialEntry?: Prisma.FinancialEntryOmit
   postVisaTask?: Prisma.PostVisaTaskOmit
   conversation?: Prisma.ConversationOmit
+  conversationNote?: Prisma.ConversationNoteOmit
   conversationMessage?: Prisma.ConversationMessageOmit
   teachingEnrollment?: Prisma.TeachingEnrollmentOmit
   teachingDailyRecord?: Prisma.TeachingDailyRecordOmit

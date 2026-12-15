@@ -2,18 +2,20 @@
 
 import * as React from "react";
 import { format, isToday, isYesterday } from "date-fns";
-import { AlertCircle, Loader2, MessageCircle, Search } from "lucide-react";
+import { AlertCircle, Forward, Loader2, MessageCircle, Search } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
 
 import { useConversationList, type ConversationFilter } from "../api/use-conversations";
+import { INBOX_TAG_LABEL, ROUTE_DEPARTMENT_LABEL } from "../routing";
 import type { ConversationListItem } from "../types";
 
 const FILTERS: { value: ConversationFilter; label: string }[] = [
   { value: "all", label: "All" },
   { value: "needs_reply", label: "Needs reply" },
+  { value: "routed", label: "Routed" },
   { value: "open", label: "Open" },
   { value: "closed", label: "Closed" },
 ];
@@ -133,6 +135,20 @@ function ConversationRow({ conversation, selected, onSelect }: { conversation: C
           <p className="min-w-0 flex-1 truncate text-xs text-muted-foreground">{conversation.lastMessagePreview ?? conversation.handle}</p>
           {conversation.needsReply && <span className="size-2 shrink-0 rounded-full bg-emerald-500" aria-label="Needs reply" />}
         </div>
+
+        {(conversation.route || conversation.tags.length > 0 || conversation.replyOverdue) && (
+          <div className="mt-1 flex flex-wrap items-center gap-1">
+            {conversation.replyOverdue && <span className="rounded bg-rose-500/10 px-1.5 py-0.5 text-[10px] font-medium text-rose-700 dark:text-rose-400">Reply overdue</span>}
+            {conversation.route && (
+              <span className={cn("inline-flex items-center gap-0.5 rounded px-1.5 py-0.5 text-[10px] font-medium", conversation.route.answeredAt ? "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400" : "bg-amber-500/15 text-amber-800 dark:text-amber-300")}>
+                <Forward className="size-2.5" /> {ROUTE_DEPARTMENT_LABEL[conversation.route.department]}{conversation.route.answeredAt ? " · answered" : ""}
+              </span>
+            )}
+            {conversation.tags.map((tag) => (
+              <span key={tag} className="rounded bg-muted px-1.5 py-0.5 text-[10px] text-muted-foreground">{INBOX_TAG_LABEL[tag]}</span>
+            ))}
+          </div>
+        )}
 
         {(conversation.lead || conversation.assignedTo) && (
           <p className="mt-1 truncate text-[11px] text-muted-foreground">

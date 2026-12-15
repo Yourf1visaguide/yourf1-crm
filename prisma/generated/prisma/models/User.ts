@@ -259,6 +259,8 @@ export type UserWhereInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskListRelationFilter
   conversationsAssigned?: Prisma.ConversationListRelationFilter
   conversationsClosed?: Prisma.ConversationListRelationFilter
+  conversationsRouted?: Prisma.ConversationListRelationFilter
+  conversationNotes?: Prisma.ConversationNoteListRelationFilter
   conversationMessagesSent?: Prisma.ConversationMessageListRelationFilter
   teachingEnrollments?: Prisma.TeachingEnrollmentListRelationFilter
   teachingExamBookings?: Prisma.TeachingEnrollmentListRelationFilter
@@ -327,6 +329,8 @@ export type UserOrderByWithRelationInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskOrderByRelationAggregateInput
   conversationsAssigned?: Prisma.ConversationOrderByRelationAggregateInput
   conversationsClosed?: Prisma.ConversationOrderByRelationAggregateInput
+  conversationsRouted?: Prisma.ConversationOrderByRelationAggregateInput
+  conversationNotes?: Prisma.ConversationNoteOrderByRelationAggregateInput
   conversationMessagesSent?: Prisma.ConversationMessageOrderByRelationAggregateInput
   teachingEnrollments?: Prisma.TeachingEnrollmentOrderByRelationAggregateInput
   teachingExamBookings?: Prisma.TeachingEnrollmentOrderByRelationAggregateInput
@@ -398,6 +402,8 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   postVisaTasksCompleted?: Prisma.PostVisaTaskListRelationFilter
   conversationsAssigned?: Prisma.ConversationListRelationFilter
   conversationsClosed?: Prisma.ConversationListRelationFilter
+  conversationsRouted?: Prisma.ConversationListRelationFilter
+  conversationNotes?: Prisma.ConversationNoteListRelationFilter
   conversationMessagesSent?: Prisma.ConversationMessageListRelationFilter
   teachingEnrollments?: Prisma.TeachingEnrollmentListRelationFilter
   teachingExamBookings?: Prisma.TeachingEnrollmentListRelationFilter
@@ -499,6 +505,8 @@ export type UserCreateInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskCreateNestedManyWithoutCompletedByInput
   conversationsAssigned?: Prisma.ConversationCreateNestedManyWithoutAssignedToInput
   conversationsClosed?: Prisma.ConversationCreateNestedManyWithoutClosedByInput
+  conversationsRouted?: Prisma.ConversationCreateNestedManyWithoutRoutedByInput
+  conversationNotes?: Prisma.ConversationNoteCreateNestedManyWithoutAuthorInput
   conversationMessagesSent?: Prisma.ConversationMessageCreateNestedManyWithoutSentByInput
   teachingEnrollments?: Prisma.TeachingEnrollmentCreateNestedManyWithoutTeacherInput
   teachingExamBookings?: Prisma.TeachingEnrollmentCreateNestedManyWithoutExamBookedByInput
@@ -566,6 +574,8 @@ export type UserUncheckedCreateInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskUncheckedCreateNestedManyWithoutCompletedByInput
   conversationsAssigned?: Prisma.ConversationUncheckedCreateNestedManyWithoutAssignedToInput
   conversationsClosed?: Prisma.ConversationUncheckedCreateNestedManyWithoutClosedByInput
+  conversationsRouted?: Prisma.ConversationUncheckedCreateNestedManyWithoutRoutedByInput
+  conversationNotes?: Prisma.ConversationNoteUncheckedCreateNestedManyWithoutAuthorInput
   conversationMessagesSent?: Prisma.ConversationMessageUncheckedCreateNestedManyWithoutSentByInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutTeacherInput
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutExamBookedByInput
@@ -633,6 +643,8 @@ export type UserUpdateInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskUpdateManyWithoutCompletedByNestedInput
   conversationsAssigned?: Prisma.ConversationUpdateManyWithoutAssignedToNestedInput
   conversationsClosed?: Prisma.ConversationUpdateManyWithoutClosedByNestedInput
+  conversationsRouted?: Prisma.ConversationUpdateManyWithoutRoutedByNestedInput
+  conversationNotes?: Prisma.ConversationNoteUpdateManyWithoutAuthorNestedInput
   conversationMessagesSent?: Prisma.ConversationMessageUpdateManyWithoutSentByNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUpdateManyWithoutTeacherNestedInput
   teachingExamBookings?: Prisma.TeachingEnrollmentUpdateManyWithoutExamBookedByNestedInput
@@ -700,6 +712,8 @@ export type UserUncheckedUpdateInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskUncheckedUpdateManyWithoutCompletedByNestedInput
   conversationsAssigned?: Prisma.ConversationUncheckedUpdateManyWithoutAssignedToNestedInput
   conversationsClosed?: Prisma.ConversationUncheckedUpdateManyWithoutClosedByNestedInput
+  conversationsRouted?: Prisma.ConversationUncheckedUpdateManyWithoutRoutedByNestedInput
+  conversationNotes?: Prisma.ConversationNoteUncheckedUpdateManyWithoutAuthorNestedInput
   conversationMessagesSent?: Prisma.ConversationMessageUncheckedUpdateManyWithoutSentByNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutTeacherNestedInput
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutExamBookedByNestedInput
@@ -1539,6 +1553,12 @@ export type UserCreateNestedOneWithoutConversationsClosedInput = {
   connect?: Prisma.UserWhereUniqueInput
 }
 
+export type UserCreateNestedOneWithoutConversationsRoutedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutConversationsRoutedInput, Prisma.UserUncheckedCreateWithoutConversationsRoutedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutConversationsRoutedInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
 export type UserUpdateOneWithoutConversationsAssignedNestedInput = {
   create?: Prisma.XOR<Prisma.UserCreateWithoutConversationsAssignedInput, Prisma.UserUncheckedCreateWithoutConversationsAssignedInput>
   connectOrCreate?: Prisma.UserCreateOrConnectWithoutConversationsAssignedInput
@@ -1557,6 +1577,30 @@ export type UserUpdateOneWithoutConversationsClosedNestedInput = {
   delete?: Prisma.UserWhereInput | boolean
   connect?: Prisma.UserWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutConversationsClosedInput, Prisma.UserUpdateWithoutConversationsClosedInput>, Prisma.UserUncheckedUpdateWithoutConversationsClosedInput>
+}
+
+export type UserUpdateOneWithoutConversationsRoutedNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutConversationsRoutedInput, Prisma.UserUncheckedCreateWithoutConversationsRoutedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutConversationsRoutedInput
+  upsert?: Prisma.UserUpsertWithoutConversationsRoutedInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutConversationsRoutedInput, Prisma.UserUpdateWithoutConversationsRoutedInput>, Prisma.UserUncheckedUpdateWithoutConversationsRoutedInput>
+}
+
+export type UserCreateNestedOneWithoutConversationNotesInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutConversationNotesInput, Prisma.UserUncheckedCreateWithoutConversationNotesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutConversationNotesInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutConversationNotesNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutConversationNotesInput, Prisma.UserUncheckedCreateWithoutConversationNotesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutConversationNotesInput
+  upsert?: Prisma.UserUpsertWithoutConversationNotesInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutConversationNotesInput, Prisma.UserUpdateWithoutConversationNotesInput>, Prisma.UserUncheckedUpdateWithoutConversationNotesInput>
 }
 
 export type UserCreateNestedOneWithoutConversationMessagesSentInput = {
@@ -1720,6 +1764,8 @@ export type UserCreateWithoutBranchesDeactivatedInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskCreateNestedManyWithoutCompletedByInput
   conversationsAssigned?: Prisma.ConversationCreateNestedManyWithoutAssignedToInput
   conversationsClosed?: Prisma.ConversationCreateNestedManyWithoutClosedByInput
+  conversationsRouted?: Prisma.ConversationCreateNestedManyWithoutRoutedByInput
+  conversationNotes?: Prisma.ConversationNoteCreateNestedManyWithoutAuthorInput
   conversationMessagesSent?: Prisma.ConversationMessageCreateNestedManyWithoutSentByInput
   teachingEnrollments?: Prisma.TeachingEnrollmentCreateNestedManyWithoutTeacherInput
   teachingExamBookings?: Prisma.TeachingEnrollmentCreateNestedManyWithoutExamBookedByInput
@@ -1786,6 +1832,8 @@ export type UserUncheckedCreateWithoutBranchesDeactivatedInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskUncheckedCreateNestedManyWithoutCompletedByInput
   conversationsAssigned?: Prisma.ConversationUncheckedCreateNestedManyWithoutAssignedToInput
   conversationsClosed?: Prisma.ConversationUncheckedCreateNestedManyWithoutClosedByInput
+  conversationsRouted?: Prisma.ConversationUncheckedCreateNestedManyWithoutRoutedByInput
+  conversationNotes?: Prisma.ConversationNoteUncheckedCreateNestedManyWithoutAuthorInput
   conversationMessagesSent?: Prisma.ConversationMessageUncheckedCreateNestedManyWithoutSentByInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutTeacherInput
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutExamBookedByInput
@@ -1857,6 +1905,8 @@ export type UserCreateWithoutBranchInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskCreateNestedManyWithoutCompletedByInput
   conversationsAssigned?: Prisma.ConversationCreateNestedManyWithoutAssignedToInput
   conversationsClosed?: Prisma.ConversationCreateNestedManyWithoutClosedByInput
+  conversationsRouted?: Prisma.ConversationCreateNestedManyWithoutRoutedByInput
+  conversationNotes?: Prisma.ConversationNoteCreateNestedManyWithoutAuthorInput
   conversationMessagesSent?: Prisma.ConversationMessageCreateNestedManyWithoutSentByInput
   teachingEnrollments?: Prisma.TeachingEnrollmentCreateNestedManyWithoutTeacherInput
   teachingExamBookings?: Prisma.TeachingEnrollmentCreateNestedManyWithoutExamBookedByInput
@@ -1923,6 +1973,8 @@ export type UserUncheckedCreateWithoutBranchInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskUncheckedCreateNestedManyWithoutCompletedByInput
   conversationsAssigned?: Prisma.ConversationUncheckedCreateNestedManyWithoutAssignedToInput
   conversationsClosed?: Prisma.ConversationUncheckedCreateNestedManyWithoutClosedByInput
+  conversationsRouted?: Prisma.ConversationUncheckedCreateNestedManyWithoutRoutedByInput
+  conversationNotes?: Prisma.ConversationNoteUncheckedCreateNestedManyWithoutAuthorInput
   conversationMessagesSent?: Prisma.ConversationMessageUncheckedCreateNestedManyWithoutSentByInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutTeacherInput
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutExamBookedByInput
@@ -2010,6 +2062,8 @@ export type UserUpdateWithoutBranchesDeactivatedInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskUpdateManyWithoutCompletedByNestedInput
   conversationsAssigned?: Prisma.ConversationUpdateManyWithoutAssignedToNestedInput
   conversationsClosed?: Prisma.ConversationUpdateManyWithoutClosedByNestedInput
+  conversationsRouted?: Prisma.ConversationUpdateManyWithoutRoutedByNestedInput
+  conversationNotes?: Prisma.ConversationNoteUpdateManyWithoutAuthorNestedInput
   conversationMessagesSent?: Prisma.ConversationMessageUpdateManyWithoutSentByNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUpdateManyWithoutTeacherNestedInput
   teachingExamBookings?: Prisma.TeachingEnrollmentUpdateManyWithoutExamBookedByNestedInput
@@ -2076,6 +2130,8 @@ export type UserUncheckedUpdateWithoutBranchesDeactivatedInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskUncheckedUpdateManyWithoutCompletedByNestedInput
   conversationsAssigned?: Prisma.ConversationUncheckedUpdateManyWithoutAssignedToNestedInput
   conversationsClosed?: Prisma.ConversationUncheckedUpdateManyWithoutClosedByNestedInput
+  conversationsRouted?: Prisma.ConversationUncheckedUpdateManyWithoutRoutedByNestedInput
+  conversationNotes?: Prisma.ConversationNoteUncheckedUpdateManyWithoutAuthorNestedInput
   conversationMessagesSent?: Prisma.ConversationMessageUncheckedUpdateManyWithoutSentByNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutTeacherNestedInput
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutExamBookedByNestedInput
@@ -2175,6 +2231,8 @@ export type UserCreateWithoutFilesUploadedInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskCreateNestedManyWithoutCompletedByInput
   conversationsAssigned?: Prisma.ConversationCreateNestedManyWithoutAssignedToInput
   conversationsClosed?: Prisma.ConversationCreateNestedManyWithoutClosedByInput
+  conversationsRouted?: Prisma.ConversationCreateNestedManyWithoutRoutedByInput
+  conversationNotes?: Prisma.ConversationNoteCreateNestedManyWithoutAuthorInput
   conversationMessagesSent?: Prisma.ConversationMessageCreateNestedManyWithoutSentByInput
   teachingEnrollments?: Prisma.TeachingEnrollmentCreateNestedManyWithoutTeacherInput
   teachingExamBookings?: Prisma.TeachingEnrollmentCreateNestedManyWithoutExamBookedByInput
@@ -2241,6 +2299,8 @@ export type UserUncheckedCreateWithoutFilesUploadedInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskUncheckedCreateNestedManyWithoutCompletedByInput
   conversationsAssigned?: Prisma.ConversationUncheckedCreateNestedManyWithoutAssignedToInput
   conversationsClosed?: Prisma.ConversationUncheckedCreateNestedManyWithoutClosedByInput
+  conversationsRouted?: Prisma.ConversationUncheckedCreateNestedManyWithoutRoutedByInput
+  conversationNotes?: Prisma.ConversationNoteUncheckedCreateNestedManyWithoutAuthorInput
   conversationMessagesSent?: Prisma.ConversationMessageUncheckedCreateNestedManyWithoutSentByInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutTeacherInput
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutExamBookedByInput
@@ -2323,6 +2383,8 @@ export type UserUpdateWithoutFilesUploadedInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskUpdateManyWithoutCompletedByNestedInput
   conversationsAssigned?: Prisma.ConversationUpdateManyWithoutAssignedToNestedInput
   conversationsClosed?: Prisma.ConversationUpdateManyWithoutClosedByNestedInput
+  conversationsRouted?: Prisma.ConversationUpdateManyWithoutRoutedByNestedInput
+  conversationNotes?: Prisma.ConversationNoteUpdateManyWithoutAuthorNestedInput
   conversationMessagesSent?: Prisma.ConversationMessageUpdateManyWithoutSentByNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUpdateManyWithoutTeacherNestedInput
   teachingExamBookings?: Prisma.TeachingEnrollmentUpdateManyWithoutExamBookedByNestedInput
@@ -2389,6 +2451,8 @@ export type UserUncheckedUpdateWithoutFilesUploadedInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskUncheckedUpdateManyWithoutCompletedByNestedInput
   conversationsAssigned?: Prisma.ConversationUncheckedUpdateManyWithoutAssignedToNestedInput
   conversationsClosed?: Prisma.ConversationUncheckedUpdateManyWithoutClosedByNestedInput
+  conversationsRouted?: Prisma.ConversationUncheckedUpdateManyWithoutRoutedByNestedInput
+  conversationNotes?: Prisma.ConversationNoteUncheckedUpdateManyWithoutAuthorNestedInput
   conversationMessagesSent?: Prisma.ConversationMessageUncheckedUpdateManyWithoutSentByNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutTeacherNestedInput
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutExamBookedByNestedInput
@@ -2455,6 +2519,8 @@ export type UserCreateWithoutBranchAccessesInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskCreateNestedManyWithoutCompletedByInput
   conversationsAssigned?: Prisma.ConversationCreateNestedManyWithoutAssignedToInput
   conversationsClosed?: Prisma.ConversationCreateNestedManyWithoutClosedByInput
+  conversationsRouted?: Prisma.ConversationCreateNestedManyWithoutRoutedByInput
+  conversationNotes?: Prisma.ConversationNoteCreateNestedManyWithoutAuthorInput
   conversationMessagesSent?: Prisma.ConversationMessageCreateNestedManyWithoutSentByInput
   teachingEnrollments?: Prisma.TeachingEnrollmentCreateNestedManyWithoutTeacherInput
   teachingExamBookings?: Prisma.TeachingEnrollmentCreateNestedManyWithoutExamBookedByInput
@@ -2521,6 +2587,8 @@ export type UserUncheckedCreateWithoutBranchAccessesInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskUncheckedCreateNestedManyWithoutCompletedByInput
   conversationsAssigned?: Prisma.ConversationUncheckedCreateNestedManyWithoutAssignedToInput
   conversationsClosed?: Prisma.ConversationUncheckedCreateNestedManyWithoutClosedByInput
+  conversationsRouted?: Prisma.ConversationUncheckedCreateNestedManyWithoutRoutedByInput
+  conversationNotes?: Prisma.ConversationNoteUncheckedCreateNestedManyWithoutAuthorInput
   conversationMessagesSent?: Prisma.ConversationMessageUncheckedCreateNestedManyWithoutSentByInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutTeacherInput
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutExamBookedByInput
@@ -2603,6 +2671,8 @@ export type UserUpdateWithoutBranchAccessesInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskUpdateManyWithoutCompletedByNestedInput
   conversationsAssigned?: Prisma.ConversationUpdateManyWithoutAssignedToNestedInput
   conversationsClosed?: Prisma.ConversationUpdateManyWithoutClosedByNestedInput
+  conversationsRouted?: Prisma.ConversationUpdateManyWithoutRoutedByNestedInput
+  conversationNotes?: Prisma.ConversationNoteUpdateManyWithoutAuthorNestedInput
   conversationMessagesSent?: Prisma.ConversationMessageUpdateManyWithoutSentByNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUpdateManyWithoutTeacherNestedInput
   teachingExamBookings?: Prisma.TeachingEnrollmentUpdateManyWithoutExamBookedByNestedInput
@@ -2669,6 +2739,8 @@ export type UserUncheckedUpdateWithoutBranchAccessesInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskUncheckedUpdateManyWithoutCompletedByNestedInput
   conversationsAssigned?: Prisma.ConversationUncheckedUpdateManyWithoutAssignedToNestedInput
   conversationsClosed?: Prisma.ConversationUncheckedUpdateManyWithoutClosedByNestedInput
+  conversationsRouted?: Prisma.ConversationUncheckedUpdateManyWithoutRoutedByNestedInput
+  conversationNotes?: Prisma.ConversationNoteUncheckedUpdateManyWithoutAuthorNestedInput
   conversationMessagesSent?: Prisma.ConversationMessageUncheckedUpdateManyWithoutSentByNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutTeacherNestedInput
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutExamBookedByNestedInput
@@ -2735,6 +2807,8 @@ export type UserCreateWithoutSessionsInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskCreateNestedManyWithoutCompletedByInput
   conversationsAssigned?: Prisma.ConversationCreateNestedManyWithoutAssignedToInput
   conversationsClosed?: Prisma.ConversationCreateNestedManyWithoutClosedByInput
+  conversationsRouted?: Prisma.ConversationCreateNestedManyWithoutRoutedByInput
+  conversationNotes?: Prisma.ConversationNoteCreateNestedManyWithoutAuthorInput
   conversationMessagesSent?: Prisma.ConversationMessageCreateNestedManyWithoutSentByInput
   teachingEnrollments?: Prisma.TeachingEnrollmentCreateNestedManyWithoutTeacherInput
   teachingExamBookings?: Prisma.TeachingEnrollmentCreateNestedManyWithoutExamBookedByInput
@@ -2801,6 +2875,8 @@ export type UserUncheckedCreateWithoutSessionsInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskUncheckedCreateNestedManyWithoutCompletedByInput
   conversationsAssigned?: Prisma.ConversationUncheckedCreateNestedManyWithoutAssignedToInput
   conversationsClosed?: Prisma.ConversationUncheckedCreateNestedManyWithoutClosedByInput
+  conversationsRouted?: Prisma.ConversationUncheckedCreateNestedManyWithoutRoutedByInput
+  conversationNotes?: Prisma.ConversationNoteUncheckedCreateNestedManyWithoutAuthorInput
   conversationMessagesSent?: Prisma.ConversationMessageUncheckedCreateNestedManyWithoutSentByInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutTeacherInput
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutExamBookedByInput
@@ -2883,6 +2959,8 @@ export type UserUpdateWithoutSessionsInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskUpdateManyWithoutCompletedByNestedInput
   conversationsAssigned?: Prisma.ConversationUpdateManyWithoutAssignedToNestedInput
   conversationsClosed?: Prisma.ConversationUpdateManyWithoutClosedByNestedInput
+  conversationsRouted?: Prisma.ConversationUpdateManyWithoutRoutedByNestedInput
+  conversationNotes?: Prisma.ConversationNoteUpdateManyWithoutAuthorNestedInput
   conversationMessagesSent?: Prisma.ConversationMessageUpdateManyWithoutSentByNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUpdateManyWithoutTeacherNestedInput
   teachingExamBookings?: Prisma.TeachingEnrollmentUpdateManyWithoutExamBookedByNestedInput
@@ -2949,6 +3027,8 @@ export type UserUncheckedUpdateWithoutSessionsInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskUncheckedUpdateManyWithoutCompletedByNestedInput
   conversationsAssigned?: Prisma.ConversationUncheckedUpdateManyWithoutAssignedToNestedInput
   conversationsClosed?: Prisma.ConversationUncheckedUpdateManyWithoutClosedByNestedInput
+  conversationsRouted?: Prisma.ConversationUncheckedUpdateManyWithoutRoutedByNestedInput
+  conversationNotes?: Prisma.ConversationNoteUncheckedUpdateManyWithoutAuthorNestedInput
   conversationMessagesSent?: Prisma.ConversationMessageUncheckedUpdateManyWithoutSentByNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutTeacherNestedInput
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutExamBookedByNestedInput
@@ -3015,6 +3095,8 @@ export type UserCreateWithoutAccountsInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskCreateNestedManyWithoutCompletedByInput
   conversationsAssigned?: Prisma.ConversationCreateNestedManyWithoutAssignedToInput
   conversationsClosed?: Prisma.ConversationCreateNestedManyWithoutClosedByInput
+  conversationsRouted?: Prisma.ConversationCreateNestedManyWithoutRoutedByInput
+  conversationNotes?: Prisma.ConversationNoteCreateNestedManyWithoutAuthorInput
   conversationMessagesSent?: Prisma.ConversationMessageCreateNestedManyWithoutSentByInput
   teachingEnrollments?: Prisma.TeachingEnrollmentCreateNestedManyWithoutTeacherInput
   teachingExamBookings?: Prisma.TeachingEnrollmentCreateNestedManyWithoutExamBookedByInput
@@ -3081,6 +3163,8 @@ export type UserUncheckedCreateWithoutAccountsInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskUncheckedCreateNestedManyWithoutCompletedByInput
   conversationsAssigned?: Prisma.ConversationUncheckedCreateNestedManyWithoutAssignedToInput
   conversationsClosed?: Prisma.ConversationUncheckedCreateNestedManyWithoutClosedByInput
+  conversationsRouted?: Prisma.ConversationUncheckedCreateNestedManyWithoutRoutedByInput
+  conversationNotes?: Prisma.ConversationNoteUncheckedCreateNestedManyWithoutAuthorInput
   conversationMessagesSent?: Prisma.ConversationMessageUncheckedCreateNestedManyWithoutSentByInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutTeacherInput
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutExamBookedByInput
@@ -3163,6 +3247,8 @@ export type UserUpdateWithoutAccountsInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskUpdateManyWithoutCompletedByNestedInput
   conversationsAssigned?: Prisma.ConversationUpdateManyWithoutAssignedToNestedInput
   conversationsClosed?: Prisma.ConversationUpdateManyWithoutClosedByNestedInput
+  conversationsRouted?: Prisma.ConversationUpdateManyWithoutRoutedByNestedInput
+  conversationNotes?: Prisma.ConversationNoteUpdateManyWithoutAuthorNestedInput
   conversationMessagesSent?: Prisma.ConversationMessageUpdateManyWithoutSentByNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUpdateManyWithoutTeacherNestedInput
   teachingExamBookings?: Prisma.TeachingEnrollmentUpdateManyWithoutExamBookedByNestedInput
@@ -3229,6 +3315,8 @@ export type UserUncheckedUpdateWithoutAccountsInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskUncheckedUpdateManyWithoutCompletedByNestedInput
   conversationsAssigned?: Prisma.ConversationUncheckedUpdateManyWithoutAssignedToNestedInput
   conversationsClosed?: Prisma.ConversationUncheckedUpdateManyWithoutClosedByNestedInput
+  conversationsRouted?: Prisma.ConversationUncheckedUpdateManyWithoutRoutedByNestedInput
+  conversationNotes?: Prisma.ConversationNoteUncheckedUpdateManyWithoutAuthorNestedInput
   conversationMessagesSent?: Prisma.ConversationMessageUncheckedUpdateManyWithoutSentByNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutTeacherNestedInput
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutExamBookedByNestedInput
@@ -3295,6 +3383,8 @@ export type UserCreateWithoutEmployeeInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskCreateNestedManyWithoutCompletedByInput
   conversationsAssigned?: Prisma.ConversationCreateNestedManyWithoutAssignedToInput
   conversationsClosed?: Prisma.ConversationCreateNestedManyWithoutClosedByInput
+  conversationsRouted?: Prisma.ConversationCreateNestedManyWithoutRoutedByInput
+  conversationNotes?: Prisma.ConversationNoteCreateNestedManyWithoutAuthorInput
   conversationMessagesSent?: Prisma.ConversationMessageCreateNestedManyWithoutSentByInput
   teachingEnrollments?: Prisma.TeachingEnrollmentCreateNestedManyWithoutTeacherInput
   teachingExamBookings?: Prisma.TeachingEnrollmentCreateNestedManyWithoutExamBookedByInput
@@ -3361,6 +3451,8 @@ export type UserUncheckedCreateWithoutEmployeeInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskUncheckedCreateNestedManyWithoutCompletedByInput
   conversationsAssigned?: Prisma.ConversationUncheckedCreateNestedManyWithoutAssignedToInput
   conversationsClosed?: Prisma.ConversationUncheckedCreateNestedManyWithoutClosedByInput
+  conversationsRouted?: Prisma.ConversationUncheckedCreateNestedManyWithoutRoutedByInput
+  conversationNotes?: Prisma.ConversationNoteUncheckedCreateNestedManyWithoutAuthorInput
   conversationMessagesSent?: Prisma.ConversationMessageUncheckedCreateNestedManyWithoutSentByInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutTeacherInput
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutExamBookedByInput
@@ -3443,6 +3535,8 @@ export type UserUpdateWithoutEmployeeInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskUpdateManyWithoutCompletedByNestedInput
   conversationsAssigned?: Prisma.ConversationUpdateManyWithoutAssignedToNestedInput
   conversationsClosed?: Prisma.ConversationUpdateManyWithoutClosedByNestedInput
+  conversationsRouted?: Prisma.ConversationUpdateManyWithoutRoutedByNestedInput
+  conversationNotes?: Prisma.ConversationNoteUpdateManyWithoutAuthorNestedInput
   conversationMessagesSent?: Prisma.ConversationMessageUpdateManyWithoutSentByNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUpdateManyWithoutTeacherNestedInput
   teachingExamBookings?: Prisma.TeachingEnrollmentUpdateManyWithoutExamBookedByNestedInput
@@ -3509,6 +3603,8 @@ export type UserUncheckedUpdateWithoutEmployeeInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskUncheckedUpdateManyWithoutCompletedByNestedInput
   conversationsAssigned?: Prisma.ConversationUncheckedUpdateManyWithoutAssignedToNestedInput
   conversationsClosed?: Prisma.ConversationUncheckedUpdateManyWithoutClosedByNestedInput
+  conversationsRouted?: Prisma.ConversationUncheckedUpdateManyWithoutRoutedByNestedInput
+  conversationNotes?: Prisma.ConversationNoteUncheckedUpdateManyWithoutAuthorNestedInput
   conversationMessagesSent?: Prisma.ConversationMessageUncheckedUpdateManyWithoutSentByNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutTeacherNestedInput
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutExamBookedByNestedInput
@@ -3576,6 +3672,8 @@ export type UserCreateWithoutEmployeeAttendancesRecordedInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskCreateNestedManyWithoutCompletedByInput
   conversationsAssigned?: Prisma.ConversationCreateNestedManyWithoutAssignedToInput
   conversationsClosed?: Prisma.ConversationCreateNestedManyWithoutClosedByInput
+  conversationsRouted?: Prisma.ConversationCreateNestedManyWithoutRoutedByInput
+  conversationNotes?: Prisma.ConversationNoteCreateNestedManyWithoutAuthorInput
   conversationMessagesSent?: Prisma.ConversationMessageCreateNestedManyWithoutSentByInput
   teachingEnrollments?: Prisma.TeachingEnrollmentCreateNestedManyWithoutTeacherInput
   teachingExamBookings?: Prisma.TeachingEnrollmentCreateNestedManyWithoutExamBookedByInput
@@ -3642,6 +3740,8 @@ export type UserUncheckedCreateWithoutEmployeeAttendancesRecordedInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskUncheckedCreateNestedManyWithoutCompletedByInput
   conversationsAssigned?: Prisma.ConversationUncheckedCreateNestedManyWithoutAssignedToInput
   conversationsClosed?: Prisma.ConversationUncheckedCreateNestedManyWithoutClosedByInput
+  conversationsRouted?: Prisma.ConversationUncheckedCreateNestedManyWithoutRoutedByInput
+  conversationNotes?: Prisma.ConversationNoteUncheckedCreateNestedManyWithoutAuthorInput
   conversationMessagesSent?: Prisma.ConversationMessageUncheckedCreateNestedManyWithoutSentByInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutTeacherInput
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutExamBookedByInput
@@ -3724,6 +3824,8 @@ export type UserUpdateWithoutEmployeeAttendancesRecordedInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskUpdateManyWithoutCompletedByNestedInput
   conversationsAssigned?: Prisma.ConversationUpdateManyWithoutAssignedToNestedInput
   conversationsClosed?: Prisma.ConversationUpdateManyWithoutClosedByNestedInput
+  conversationsRouted?: Prisma.ConversationUpdateManyWithoutRoutedByNestedInput
+  conversationNotes?: Prisma.ConversationNoteUpdateManyWithoutAuthorNestedInput
   conversationMessagesSent?: Prisma.ConversationMessageUpdateManyWithoutSentByNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUpdateManyWithoutTeacherNestedInput
   teachingExamBookings?: Prisma.TeachingEnrollmentUpdateManyWithoutExamBookedByNestedInput
@@ -3790,6 +3892,8 @@ export type UserUncheckedUpdateWithoutEmployeeAttendancesRecordedInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskUncheckedUpdateManyWithoutCompletedByNestedInput
   conversationsAssigned?: Prisma.ConversationUncheckedUpdateManyWithoutAssignedToNestedInput
   conversationsClosed?: Prisma.ConversationUncheckedUpdateManyWithoutClosedByNestedInput
+  conversationsRouted?: Prisma.ConversationUncheckedUpdateManyWithoutRoutedByNestedInput
+  conversationNotes?: Prisma.ConversationNoteUncheckedUpdateManyWithoutAuthorNestedInput
   conversationMessagesSent?: Prisma.ConversationMessageUncheckedUpdateManyWithoutSentByNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutTeacherNestedInput
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutExamBookedByNestedInput
@@ -3856,6 +3960,8 @@ export type UserCreateWithoutSalaryAdvancesRecordedInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskCreateNestedManyWithoutCompletedByInput
   conversationsAssigned?: Prisma.ConversationCreateNestedManyWithoutAssignedToInput
   conversationsClosed?: Prisma.ConversationCreateNestedManyWithoutClosedByInput
+  conversationsRouted?: Prisma.ConversationCreateNestedManyWithoutRoutedByInput
+  conversationNotes?: Prisma.ConversationNoteCreateNestedManyWithoutAuthorInput
   conversationMessagesSent?: Prisma.ConversationMessageCreateNestedManyWithoutSentByInput
   teachingEnrollments?: Prisma.TeachingEnrollmentCreateNestedManyWithoutTeacherInput
   teachingExamBookings?: Prisma.TeachingEnrollmentCreateNestedManyWithoutExamBookedByInput
@@ -3922,6 +4028,8 @@ export type UserUncheckedCreateWithoutSalaryAdvancesRecordedInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskUncheckedCreateNestedManyWithoutCompletedByInput
   conversationsAssigned?: Prisma.ConversationUncheckedCreateNestedManyWithoutAssignedToInput
   conversationsClosed?: Prisma.ConversationUncheckedCreateNestedManyWithoutClosedByInput
+  conversationsRouted?: Prisma.ConversationUncheckedCreateNestedManyWithoutRoutedByInput
+  conversationNotes?: Prisma.ConversationNoteUncheckedCreateNestedManyWithoutAuthorInput
   conversationMessagesSent?: Prisma.ConversationMessageUncheckedCreateNestedManyWithoutSentByInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutTeacherInput
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutExamBookedByInput
@@ -4004,6 +4112,8 @@ export type UserUpdateWithoutSalaryAdvancesRecordedInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskUpdateManyWithoutCompletedByNestedInput
   conversationsAssigned?: Prisma.ConversationUpdateManyWithoutAssignedToNestedInput
   conversationsClosed?: Prisma.ConversationUpdateManyWithoutClosedByNestedInput
+  conversationsRouted?: Prisma.ConversationUpdateManyWithoutRoutedByNestedInput
+  conversationNotes?: Prisma.ConversationNoteUpdateManyWithoutAuthorNestedInput
   conversationMessagesSent?: Prisma.ConversationMessageUpdateManyWithoutSentByNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUpdateManyWithoutTeacherNestedInput
   teachingExamBookings?: Prisma.TeachingEnrollmentUpdateManyWithoutExamBookedByNestedInput
@@ -4070,6 +4180,8 @@ export type UserUncheckedUpdateWithoutSalaryAdvancesRecordedInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskUncheckedUpdateManyWithoutCompletedByNestedInput
   conversationsAssigned?: Prisma.ConversationUncheckedUpdateManyWithoutAssignedToNestedInput
   conversationsClosed?: Prisma.ConversationUncheckedUpdateManyWithoutClosedByNestedInput
+  conversationsRouted?: Prisma.ConversationUncheckedUpdateManyWithoutRoutedByNestedInput
+  conversationNotes?: Prisma.ConversationNoteUncheckedUpdateManyWithoutAuthorNestedInput
   conversationMessagesSent?: Prisma.ConversationMessageUncheckedUpdateManyWithoutSentByNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutTeacherNestedInput
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutExamBookedByNestedInput
@@ -4135,6 +4247,8 @@ export type UserCreateWithoutOfficeReportsCreatedInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskCreateNestedManyWithoutCompletedByInput
   conversationsAssigned?: Prisma.ConversationCreateNestedManyWithoutAssignedToInput
   conversationsClosed?: Prisma.ConversationCreateNestedManyWithoutClosedByInput
+  conversationsRouted?: Prisma.ConversationCreateNestedManyWithoutRoutedByInput
+  conversationNotes?: Prisma.ConversationNoteCreateNestedManyWithoutAuthorInput
   conversationMessagesSent?: Prisma.ConversationMessageCreateNestedManyWithoutSentByInput
   teachingEnrollments?: Prisma.TeachingEnrollmentCreateNestedManyWithoutTeacherInput
   teachingExamBookings?: Prisma.TeachingEnrollmentCreateNestedManyWithoutExamBookedByInput
@@ -4201,6 +4315,8 @@ export type UserUncheckedCreateWithoutOfficeReportsCreatedInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskUncheckedCreateNestedManyWithoutCompletedByInput
   conversationsAssigned?: Prisma.ConversationUncheckedCreateNestedManyWithoutAssignedToInput
   conversationsClosed?: Prisma.ConversationUncheckedCreateNestedManyWithoutClosedByInput
+  conversationsRouted?: Prisma.ConversationUncheckedCreateNestedManyWithoutRoutedByInput
+  conversationNotes?: Prisma.ConversationNoteUncheckedCreateNestedManyWithoutAuthorInput
   conversationMessagesSent?: Prisma.ConversationMessageUncheckedCreateNestedManyWithoutSentByInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutTeacherInput
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutExamBookedByInput
@@ -4272,6 +4388,8 @@ export type UserCreateWithoutOfficeReportsEditedInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskCreateNestedManyWithoutCompletedByInput
   conversationsAssigned?: Prisma.ConversationCreateNestedManyWithoutAssignedToInput
   conversationsClosed?: Prisma.ConversationCreateNestedManyWithoutClosedByInput
+  conversationsRouted?: Prisma.ConversationCreateNestedManyWithoutRoutedByInput
+  conversationNotes?: Prisma.ConversationNoteCreateNestedManyWithoutAuthorInput
   conversationMessagesSent?: Prisma.ConversationMessageCreateNestedManyWithoutSentByInput
   teachingEnrollments?: Prisma.TeachingEnrollmentCreateNestedManyWithoutTeacherInput
   teachingExamBookings?: Prisma.TeachingEnrollmentCreateNestedManyWithoutExamBookedByInput
@@ -4338,6 +4456,8 @@ export type UserUncheckedCreateWithoutOfficeReportsEditedInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskUncheckedCreateNestedManyWithoutCompletedByInput
   conversationsAssigned?: Prisma.ConversationUncheckedCreateNestedManyWithoutAssignedToInput
   conversationsClosed?: Prisma.ConversationUncheckedCreateNestedManyWithoutClosedByInput
+  conversationsRouted?: Prisma.ConversationUncheckedCreateNestedManyWithoutRoutedByInput
+  conversationNotes?: Prisma.ConversationNoteUncheckedCreateNestedManyWithoutAuthorInput
   conversationMessagesSent?: Prisma.ConversationMessageUncheckedCreateNestedManyWithoutSentByInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutTeacherInput
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutExamBookedByInput
@@ -4420,6 +4540,8 @@ export type UserUpdateWithoutOfficeReportsCreatedInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskUpdateManyWithoutCompletedByNestedInput
   conversationsAssigned?: Prisma.ConversationUpdateManyWithoutAssignedToNestedInput
   conversationsClosed?: Prisma.ConversationUpdateManyWithoutClosedByNestedInput
+  conversationsRouted?: Prisma.ConversationUpdateManyWithoutRoutedByNestedInput
+  conversationNotes?: Prisma.ConversationNoteUpdateManyWithoutAuthorNestedInput
   conversationMessagesSent?: Prisma.ConversationMessageUpdateManyWithoutSentByNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUpdateManyWithoutTeacherNestedInput
   teachingExamBookings?: Prisma.TeachingEnrollmentUpdateManyWithoutExamBookedByNestedInput
@@ -4486,6 +4608,8 @@ export type UserUncheckedUpdateWithoutOfficeReportsCreatedInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskUncheckedUpdateManyWithoutCompletedByNestedInput
   conversationsAssigned?: Prisma.ConversationUncheckedUpdateManyWithoutAssignedToNestedInput
   conversationsClosed?: Prisma.ConversationUncheckedUpdateManyWithoutClosedByNestedInput
+  conversationsRouted?: Prisma.ConversationUncheckedUpdateManyWithoutRoutedByNestedInput
+  conversationNotes?: Prisma.ConversationNoteUncheckedUpdateManyWithoutAuthorNestedInput
   conversationMessagesSent?: Prisma.ConversationMessageUncheckedUpdateManyWithoutSentByNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutTeacherNestedInput
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutExamBookedByNestedInput
@@ -4563,6 +4687,8 @@ export type UserUpdateWithoutOfficeReportsEditedInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskUpdateManyWithoutCompletedByNestedInput
   conversationsAssigned?: Prisma.ConversationUpdateManyWithoutAssignedToNestedInput
   conversationsClosed?: Prisma.ConversationUpdateManyWithoutClosedByNestedInput
+  conversationsRouted?: Prisma.ConversationUpdateManyWithoutRoutedByNestedInput
+  conversationNotes?: Prisma.ConversationNoteUpdateManyWithoutAuthorNestedInput
   conversationMessagesSent?: Prisma.ConversationMessageUpdateManyWithoutSentByNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUpdateManyWithoutTeacherNestedInput
   teachingExamBookings?: Prisma.TeachingEnrollmentUpdateManyWithoutExamBookedByNestedInput
@@ -4629,6 +4755,8 @@ export type UserUncheckedUpdateWithoutOfficeReportsEditedInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskUncheckedUpdateManyWithoutCompletedByNestedInput
   conversationsAssigned?: Prisma.ConversationUncheckedUpdateManyWithoutAssignedToNestedInput
   conversationsClosed?: Prisma.ConversationUncheckedUpdateManyWithoutClosedByNestedInput
+  conversationsRouted?: Prisma.ConversationUncheckedUpdateManyWithoutRoutedByNestedInput
+  conversationNotes?: Prisma.ConversationNoteUncheckedUpdateManyWithoutAuthorNestedInput
   conversationMessagesSent?: Prisma.ConversationMessageUncheckedUpdateManyWithoutSentByNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutTeacherNestedInput
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutExamBookedByNestedInput
@@ -4695,6 +4823,8 @@ export type UserCreateWithoutOfficeIssuesResolvedInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskCreateNestedManyWithoutCompletedByInput
   conversationsAssigned?: Prisma.ConversationCreateNestedManyWithoutAssignedToInput
   conversationsClosed?: Prisma.ConversationCreateNestedManyWithoutClosedByInput
+  conversationsRouted?: Prisma.ConversationCreateNestedManyWithoutRoutedByInput
+  conversationNotes?: Prisma.ConversationNoteCreateNestedManyWithoutAuthorInput
   conversationMessagesSent?: Prisma.ConversationMessageCreateNestedManyWithoutSentByInput
   teachingEnrollments?: Prisma.TeachingEnrollmentCreateNestedManyWithoutTeacherInput
   teachingExamBookings?: Prisma.TeachingEnrollmentCreateNestedManyWithoutExamBookedByInput
@@ -4761,6 +4891,8 @@ export type UserUncheckedCreateWithoutOfficeIssuesResolvedInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskUncheckedCreateNestedManyWithoutCompletedByInput
   conversationsAssigned?: Prisma.ConversationUncheckedCreateNestedManyWithoutAssignedToInput
   conversationsClosed?: Prisma.ConversationUncheckedCreateNestedManyWithoutClosedByInput
+  conversationsRouted?: Prisma.ConversationUncheckedCreateNestedManyWithoutRoutedByInput
+  conversationNotes?: Prisma.ConversationNoteUncheckedCreateNestedManyWithoutAuthorInput
   conversationMessagesSent?: Prisma.ConversationMessageUncheckedCreateNestedManyWithoutSentByInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutTeacherInput
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutExamBookedByInput
@@ -4843,6 +4975,8 @@ export type UserUpdateWithoutOfficeIssuesResolvedInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskUpdateManyWithoutCompletedByNestedInput
   conversationsAssigned?: Prisma.ConversationUpdateManyWithoutAssignedToNestedInput
   conversationsClosed?: Prisma.ConversationUpdateManyWithoutClosedByNestedInput
+  conversationsRouted?: Prisma.ConversationUpdateManyWithoutRoutedByNestedInput
+  conversationNotes?: Prisma.ConversationNoteUpdateManyWithoutAuthorNestedInput
   conversationMessagesSent?: Prisma.ConversationMessageUpdateManyWithoutSentByNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUpdateManyWithoutTeacherNestedInput
   teachingExamBookings?: Prisma.TeachingEnrollmentUpdateManyWithoutExamBookedByNestedInput
@@ -4909,6 +5043,8 @@ export type UserUncheckedUpdateWithoutOfficeIssuesResolvedInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskUncheckedUpdateManyWithoutCompletedByNestedInput
   conversationsAssigned?: Prisma.ConversationUncheckedUpdateManyWithoutAssignedToNestedInput
   conversationsClosed?: Prisma.ConversationUncheckedUpdateManyWithoutClosedByNestedInput
+  conversationsRouted?: Prisma.ConversationUncheckedUpdateManyWithoutRoutedByNestedInput
+  conversationNotes?: Prisma.ConversationNoteUncheckedUpdateManyWithoutAuthorNestedInput
   conversationMessagesSent?: Prisma.ConversationMessageUncheckedUpdateManyWithoutSentByNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutTeacherNestedInput
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutExamBookedByNestedInput
@@ -4976,6 +5112,8 @@ export type UserCreateWithoutLeadStatusHistoryChangedInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskCreateNestedManyWithoutCompletedByInput
   conversationsAssigned?: Prisma.ConversationCreateNestedManyWithoutAssignedToInput
   conversationsClosed?: Prisma.ConversationCreateNestedManyWithoutClosedByInput
+  conversationsRouted?: Prisma.ConversationCreateNestedManyWithoutRoutedByInput
+  conversationNotes?: Prisma.ConversationNoteCreateNestedManyWithoutAuthorInput
   conversationMessagesSent?: Prisma.ConversationMessageCreateNestedManyWithoutSentByInput
   teachingEnrollments?: Prisma.TeachingEnrollmentCreateNestedManyWithoutTeacherInput
   teachingExamBookings?: Prisma.TeachingEnrollmentCreateNestedManyWithoutExamBookedByInput
@@ -5042,6 +5180,8 @@ export type UserUncheckedCreateWithoutLeadStatusHistoryChangedInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskUncheckedCreateNestedManyWithoutCompletedByInput
   conversationsAssigned?: Prisma.ConversationUncheckedCreateNestedManyWithoutAssignedToInput
   conversationsClosed?: Prisma.ConversationUncheckedCreateNestedManyWithoutClosedByInput
+  conversationsRouted?: Prisma.ConversationUncheckedCreateNestedManyWithoutRoutedByInput
+  conversationNotes?: Prisma.ConversationNoteUncheckedCreateNestedManyWithoutAuthorInput
   conversationMessagesSent?: Prisma.ConversationMessageUncheckedCreateNestedManyWithoutSentByInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutTeacherInput
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutExamBookedByInput
@@ -5124,6 +5264,8 @@ export type UserUpdateWithoutLeadStatusHistoryChangedInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskUpdateManyWithoutCompletedByNestedInput
   conversationsAssigned?: Prisma.ConversationUpdateManyWithoutAssignedToNestedInput
   conversationsClosed?: Prisma.ConversationUpdateManyWithoutClosedByNestedInput
+  conversationsRouted?: Prisma.ConversationUpdateManyWithoutRoutedByNestedInput
+  conversationNotes?: Prisma.ConversationNoteUpdateManyWithoutAuthorNestedInput
   conversationMessagesSent?: Prisma.ConversationMessageUpdateManyWithoutSentByNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUpdateManyWithoutTeacherNestedInput
   teachingExamBookings?: Prisma.TeachingEnrollmentUpdateManyWithoutExamBookedByNestedInput
@@ -5190,6 +5332,8 @@ export type UserUncheckedUpdateWithoutLeadStatusHistoryChangedInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskUncheckedUpdateManyWithoutCompletedByNestedInput
   conversationsAssigned?: Prisma.ConversationUncheckedUpdateManyWithoutAssignedToNestedInput
   conversationsClosed?: Prisma.ConversationUncheckedUpdateManyWithoutClosedByNestedInput
+  conversationsRouted?: Prisma.ConversationUncheckedUpdateManyWithoutRoutedByNestedInput
+  conversationNotes?: Prisma.ConversationNoteUncheckedUpdateManyWithoutAuthorNestedInput
   conversationMessagesSent?: Prisma.ConversationMessageUncheckedUpdateManyWithoutSentByNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutTeacherNestedInput
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutExamBookedByNestedInput
@@ -5255,6 +5399,8 @@ export type UserCreateWithoutLeadAssignedToInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskCreateNestedManyWithoutCompletedByInput
   conversationsAssigned?: Prisma.ConversationCreateNestedManyWithoutAssignedToInput
   conversationsClosed?: Prisma.ConversationCreateNestedManyWithoutClosedByInput
+  conversationsRouted?: Prisma.ConversationCreateNestedManyWithoutRoutedByInput
+  conversationNotes?: Prisma.ConversationNoteCreateNestedManyWithoutAuthorInput
   conversationMessagesSent?: Prisma.ConversationMessageCreateNestedManyWithoutSentByInput
   teachingEnrollments?: Prisma.TeachingEnrollmentCreateNestedManyWithoutTeacherInput
   teachingExamBookings?: Prisma.TeachingEnrollmentCreateNestedManyWithoutExamBookedByInput
@@ -5321,6 +5467,8 @@ export type UserUncheckedCreateWithoutLeadAssignedToInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskUncheckedCreateNestedManyWithoutCompletedByInput
   conversationsAssigned?: Prisma.ConversationUncheckedCreateNestedManyWithoutAssignedToInput
   conversationsClosed?: Prisma.ConversationUncheckedCreateNestedManyWithoutClosedByInput
+  conversationsRouted?: Prisma.ConversationUncheckedCreateNestedManyWithoutRoutedByInput
+  conversationNotes?: Prisma.ConversationNoteUncheckedCreateNestedManyWithoutAuthorInput
   conversationMessagesSent?: Prisma.ConversationMessageUncheckedCreateNestedManyWithoutSentByInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutTeacherInput
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutExamBookedByInput
@@ -5392,6 +5540,8 @@ export type UserCreateWithoutLeadAssignedByInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskCreateNestedManyWithoutCompletedByInput
   conversationsAssigned?: Prisma.ConversationCreateNestedManyWithoutAssignedToInput
   conversationsClosed?: Prisma.ConversationCreateNestedManyWithoutClosedByInput
+  conversationsRouted?: Prisma.ConversationCreateNestedManyWithoutRoutedByInput
+  conversationNotes?: Prisma.ConversationNoteCreateNestedManyWithoutAuthorInput
   conversationMessagesSent?: Prisma.ConversationMessageCreateNestedManyWithoutSentByInput
   teachingEnrollments?: Prisma.TeachingEnrollmentCreateNestedManyWithoutTeacherInput
   teachingExamBookings?: Prisma.TeachingEnrollmentCreateNestedManyWithoutExamBookedByInput
@@ -5458,6 +5608,8 @@ export type UserUncheckedCreateWithoutLeadAssignedByInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskUncheckedCreateNestedManyWithoutCompletedByInput
   conversationsAssigned?: Prisma.ConversationUncheckedCreateNestedManyWithoutAssignedToInput
   conversationsClosed?: Prisma.ConversationUncheckedCreateNestedManyWithoutClosedByInput
+  conversationsRouted?: Prisma.ConversationUncheckedCreateNestedManyWithoutRoutedByInput
+  conversationNotes?: Prisma.ConversationNoteUncheckedCreateNestedManyWithoutAuthorInput
   conversationMessagesSent?: Prisma.ConversationMessageUncheckedCreateNestedManyWithoutSentByInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutTeacherInput
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutExamBookedByInput
@@ -5540,6 +5692,8 @@ export type UserUpdateWithoutLeadAssignedToInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskUpdateManyWithoutCompletedByNestedInput
   conversationsAssigned?: Prisma.ConversationUpdateManyWithoutAssignedToNestedInput
   conversationsClosed?: Prisma.ConversationUpdateManyWithoutClosedByNestedInput
+  conversationsRouted?: Prisma.ConversationUpdateManyWithoutRoutedByNestedInput
+  conversationNotes?: Prisma.ConversationNoteUpdateManyWithoutAuthorNestedInput
   conversationMessagesSent?: Prisma.ConversationMessageUpdateManyWithoutSentByNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUpdateManyWithoutTeacherNestedInput
   teachingExamBookings?: Prisma.TeachingEnrollmentUpdateManyWithoutExamBookedByNestedInput
@@ -5606,6 +5760,8 @@ export type UserUncheckedUpdateWithoutLeadAssignedToInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskUncheckedUpdateManyWithoutCompletedByNestedInput
   conversationsAssigned?: Prisma.ConversationUncheckedUpdateManyWithoutAssignedToNestedInput
   conversationsClosed?: Prisma.ConversationUncheckedUpdateManyWithoutClosedByNestedInput
+  conversationsRouted?: Prisma.ConversationUncheckedUpdateManyWithoutRoutedByNestedInput
+  conversationNotes?: Prisma.ConversationNoteUncheckedUpdateManyWithoutAuthorNestedInput
   conversationMessagesSent?: Prisma.ConversationMessageUncheckedUpdateManyWithoutSentByNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutTeacherNestedInput
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutExamBookedByNestedInput
@@ -5683,6 +5839,8 @@ export type UserUpdateWithoutLeadAssignedByInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskUpdateManyWithoutCompletedByNestedInput
   conversationsAssigned?: Prisma.ConversationUpdateManyWithoutAssignedToNestedInput
   conversationsClosed?: Prisma.ConversationUpdateManyWithoutClosedByNestedInput
+  conversationsRouted?: Prisma.ConversationUpdateManyWithoutRoutedByNestedInput
+  conversationNotes?: Prisma.ConversationNoteUpdateManyWithoutAuthorNestedInput
   conversationMessagesSent?: Prisma.ConversationMessageUpdateManyWithoutSentByNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUpdateManyWithoutTeacherNestedInput
   teachingExamBookings?: Prisma.TeachingEnrollmentUpdateManyWithoutExamBookedByNestedInput
@@ -5749,6 +5907,8 @@ export type UserUncheckedUpdateWithoutLeadAssignedByInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskUncheckedUpdateManyWithoutCompletedByNestedInput
   conversationsAssigned?: Prisma.ConversationUncheckedUpdateManyWithoutAssignedToNestedInput
   conversationsClosed?: Prisma.ConversationUncheckedUpdateManyWithoutClosedByNestedInput
+  conversationsRouted?: Prisma.ConversationUncheckedUpdateManyWithoutRoutedByNestedInput
+  conversationNotes?: Prisma.ConversationNoteUncheckedUpdateManyWithoutAuthorNestedInput
   conversationMessagesSent?: Prisma.ConversationMessageUncheckedUpdateManyWithoutSentByNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutTeacherNestedInput
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutExamBookedByNestedInput
@@ -5815,6 +5975,8 @@ export type UserCreateWithoutLeadCallAttemptByInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskCreateNestedManyWithoutCompletedByInput
   conversationsAssigned?: Prisma.ConversationCreateNestedManyWithoutAssignedToInput
   conversationsClosed?: Prisma.ConversationCreateNestedManyWithoutClosedByInput
+  conversationsRouted?: Prisma.ConversationCreateNestedManyWithoutRoutedByInput
+  conversationNotes?: Prisma.ConversationNoteCreateNestedManyWithoutAuthorInput
   conversationMessagesSent?: Prisma.ConversationMessageCreateNestedManyWithoutSentByInput
   teachingEnrollments?: Prisma.TeachingEnrollmentCreateNestedManyWithoutTeacherInput
   teachingExamBookings?: Prisma.TeachingEnrollmentCreateNestedManyWithoutExamBookedByInput
@@ -5881,6 +6043,8 @@ export type UserUncheckedCreateWithoutLeadCallAttemptByInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskUncheckedCreateNestedManyWithoutCompletedByInput
   conversationsAssigned?: Prisma.ConversationUncheckedCreateNestedManyWithoutAssignedToInput
   conversationsClosed?: Prisma.ConversationUncheckedCreateNestedManyWithoutClosedByInput
+  conversationsRouted?: Prisma.ConversationUncheckedCreateNestedManyWithoutRoutedByInput
+  conversationNotes?: Prisma.ConversationNoteUncheckedCreateNestedManyWithoutAuthorInput
   conversationMessagesSent?: Prisma.ConversationMessageUncheckedCreateNestedManyWithoutSentByInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutTeacherInput
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutExamBookedByInput
@@ -5963,6 +6127,8 @@ export type UserUpdateWithoutLeadCallAttemptByInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskUpdateManyWithoutCompletedByNestedInput
   conversationsAssigned?: Prisma.ConversationUpdateManyWithoutAssignedToNestedInput
   conversationsClosed?: Prisma.ConversationUpdateManyWithoutClosedByNestedInput
+  conversationsRouted?: Prisma.ConversationUpdateManyWithoutRoutedByNestedInput
+  conversationNotes?: Prisma.ConversationNoteUpdateManyWithoutAuthorNestedInput
   conversationMessagesSent?: Prisma.ConversationMessageUpdateManyWithoutSentByNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUpdateManyWithoutTeacherNestedInput
   teachingExamBookings?: Prisma.TeachingEnrollmentUpdateManyWithoutExamBookedByNestedInput
@@ -6029,6 +6195,8 @@ export type UserUncheckedUpdateWithoutLeadCallAttemptByInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskUncheckedUpdateManyWithoutCompletedByNestedInput
   conversationsAssigned?: Prisma.ConversationUncheckedUpdateManyWithoutAssignedToNestedInput
   conversationsClosed?: Prisma.ConversationUncheckedUpdateManyWithoutClosedByNestedInput
+  conversationsRouted?: Prisma.ConversationUncheckedUpdateManyWithoutRoutedByNestedInput
+  conversationNotes?: Prisma.ConversationNoteUncheckedUpdateManyWithoutAuthorNestedInput
   conversationMessagesSent?: Prisma.ConversationMessageUncheckedUpdateManyWithoutSentByNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutTeacherNestedInput
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutExamBookedByNestedInput
@@ -6096,6 +6264,8 @@ export type UserCreateWithoutLeadVisitsCreatedInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskCreateNestedManyWithoutCompletedByInput
   conversationsAssigned?: Prisma.ConversationCreateNestedManyWithoutAssignedToInput
   conversationsClosed?: Prisma.ConversationCreateNestedManyWithoutClosedByInput
+  conversationsRouted?: Prisma.ConversationCreateNestedManyWithoutRoutedByInput
+  conversationNotes?: Prisma.ConversationNoteCreateNestedManyWithoutAuthorInput
   conversationMessagesSent?: Prisma.ConversationMessageCreateNestedManyWithoutSentByInput
   teachingEnrollments?: Prisma.TeachingEnrollmentCreateNestedManyWithoutTeacherInput
   teachingExamBookings?: Prisma.TeachingEnrollmentCreateNestedManyWithoutExamBookedByInput
@@ -6162,6 +6332,8 @@ export type UserUncheckedCreateWithoutLeadVisitsCreatedInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskUncheckedCreateNestedManyWithoutCompletedByInput
   conversationsAssigned?: Prisma.ConversationUncheckedCreateNestedManyWithoutAssignedToInput
   conversationsClosed?: Prisma.ConversationUncheckedCreateNestedManyWithoutClosedByInput
+  conversationsRouted?: Prisma.ConversationUncheckedCreateNestedManyWithoutRoutedByInput
+  conversationNotes?: Prisma.ConversationNoteUncheckedCreateNestedManyWithoutAuthorInput
   conversationMessagesSent?: Prisma.ConversationMessageUncheckedCreateNestedManyWithoutSentByInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutTeacherInput
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutExamBookedByInput
@@ -6244,6 +6416,8 @@ export type UserUpdateWithoutLeadVisitsCreatedInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskUpdateManyWithoutCompletedByNestedInput
   conversationsAssigned?: Prisma.ConversationUpdateManyWithoutAssignedToNestedInput
   conversationsClosed?: Prisma.ConversationUpdateManyWithoutClosedByNestedInput
+  conversationsRouted?: Prisma.ConversationUpdateManyWithoutRoutedByNestedInput
+  conversationNotes?: Prisma.ConversationNoteUpdateManyWithoutAuthorNestedInput
   conversationMessagesSent?: Prisma.ConversationMessageUpdateManyWithoutSentByNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUpdateManyWithoutTeacherNestedInput
   teachingExamBookings?: Prisma.TeachingEnrollmentUpdateManyWithoutExamBookedByNestedInput
@@ -6310,6 +6484,8 @@ export type UserUncheckedUpdateWithoutLeadVisitsCreatedInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskUncheckedUpdateManyWithoutCompletedByNestedInput
   conversationsAssigned?: Prisma.ConversationUncheckedUpdateManyWithoutAssignedToNestedInput
   conversationsClosed?: Prisma.ConversationUncheckedUpdateManyWithoutClosedByNestedInput
+  conversationsRouted?: Prisma.ConversationUncheckedUpdateManyWithoutRoutedByNestedInput
+  conversationNotes?: Prisma.ConversationNoteUncheckedUpdateManyWithoutAuthorNestedInput
   conversationMessagesSent?: Prisma.ConversationMessageUncheckedUpdateManyWithoutSentByNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutTeacherNestedInput
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutExamBookedByNestedInput
@@ -6376,6 +6552,8 @@ export type UserCreateWithoutLeadVisitEventsInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskCreateNestedManyWithoutCompletedByInput
   conversationsAssigned?: Prisma.ConversationCreateNestedManyWithoutAssignedToInput
   conversationsClosed?: Prisma.ConversationCreateNestedManyWithoutClosedByInput
+  conversationsRouted?: Prisma.ConversationCreateNestedManyWithoutRoutedByInput
+  conversationNotes?: Prisma.ConversationNoteCreateNestedManyWithoutAuthorInput
   conversationMessagesSent?: Prisma.ConversationMessageCreateNestedManyWithoutSentByInput
   teachingEnrollments?: Prisma.TeachingEnrollmentCreateNestedManyWithoutTeacherInput
   teachingExamBookings?: Prisma.TeachingEnrollmentCreateNestedManyWithoutExamBookedByInput
@@ -6442,6 +6620,8 @@ export type UserUncheckedCreateWithoutLeadVisitEventsInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskUncheckedCreateNestedManyWithoutCompletedByInput
   conversationsAssigned?: Prisma.ConversationUncheckedCreateNestedManyWithoutAssignedToInput
   conversationsClosed?: Prisma.ConversationUncheckedCreateNestedManyWithoutClosedByInput
+  conversationsRouted?: Prisma.ConversationUncheckedCreateNestedManyWithoutRoutedByInput
+  conversationNotes?: Prisma.ConversationNoteUncheckedCreateNestedManyWithoutAuthorInput
   conversationMessagesSent?: Prisma.ConversationMessageUncheckedCreateNestedManyWithoutSentByInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutTeacherInput
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutExamBookedByInput
@@ -6524,6 +6704,8 @@ export type UserUpdateWithoutLeadVisitEventsInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskUpdateManyWithoutCompletedByNestedInput
   conversationsAssigned?: Prisma.ConversationUpdateManyWithoutAssignedToNestedInput
   conversationsClosed?: Prisma.ConversationUpdateManyWithoutClosedByNestedInput
+  conversationsRouted?: Prisma.ConversationUpdateManyWithoutRoutedByNestedInput
+  conversationNotes?: Prisma.ConversationNoteUpdateManyWithoutAuthorNestedInput
   conversationMessagesSent?: Prisma.ConversationMessageUpdateManyWithoutSentByNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUpdateManyWithoutTeacherNestedInput
   teachingExamBookings?: Prisma.TeachingEnrollmentUpdateManyWithoutExamBookedByNestedInput
@@ -6590,6 +6772,8 @@ export type UserUncheckedUpdateWithoutLeadVisitEventsInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskUncheckedUpdateManyWithoutCompletedByNestedInput
   conversationsAssigned?: Prisma.ConversationUncheckedUpdateManyWithoutAssignedToNestedInput
   conversationsClosed?: Prisma.ConversationUncheckedUpdateManyWithoutClosedByNestedInput
+  conversationsRouted?: Prisma.ConversationUncheckedUpdateManyWithoutRoutedByNestedInput
+  conversationNotes?: Prisma.ConversationNoteUncheckedUpdateManyWithoutAuthorNestedInput
   conversationMessagesSent?: Prisma.ConversationMessageUncheckedUpdateManyWithoutSentByNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutTeacherNestedInput
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutExamBookedByNestedInput
@@ -6656,6 +6840,8 @@ export type UserCreateWithoutCredentialsCreatedInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskCreateNestedManyWithoutCompletedByInput
   conversationsAssigned?: Prisma.ConversationCreateNestedManyWithoutAssignedToInput
   conversationsClosed?: Prisma.ConversationCreateNestedManyWithoutClosedByInput
+  conversationsRouted?: Prisma.ConversationCreateNestedManyWithoutRoutedByInput
+  conversationNotes?: Prisma.ConversationNoteCreateNestedManyWithoutAuthorInput
   conversationMessagesSent?: Prisma.ConversationMessageCreateNestedManyWithoutSentByInput
   teachingEnrollments?: Prisma.TeachingEnrollmentCreateNestedManyWithoutTeacherInput
   teachingExamBookings?: Prisma.TeachingEnrollmentCreateNestedManyWithoutExamBookedByInput
@@ -6722,6 +6908,8 @@ export type UserUncheckedCreateWithoutCredentialsCreatedInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskUncheckedCreateNestedManyWithoutCompletedByInput
   conversationsAssigned?: Prisma.ConversationUncheckedCreateNestedManyWithoutAssignedToInput
   conversationsClosed?: Prisma.ConversationUncheckedCreateNestedManyWithoutClosedByInput
+  conversationsRouted?: Prisma.ConversationUncheckedCreateNestedManyWithoutRoutedByInput
+  conversationNotes?: Prisma.ConversationNoteUncheckedCreateNestedManyWithoutAuthorInput
   conversationMessagesSent?: Prisma.ConversationMessageUncheckedCreateNestedManyWithoutSentByInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutTeacherInput
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutExamBookedByInput
@@ -6793,6 +6981,8 @@ export type UserCreateWithoutCredentialsUpdatedInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskCreateNestedManyWithoutCompletedByInput
   conversationsAssigned?: Prisma.ConversationCreateNestedManyWithoutAssignedToInput
   conversationsClosed?: Prisma.ConversationCreateNestedManyWithoutClosedByInput
+  conversationsRouted?: Prisma.ConversationCreateNestedManyWithoutRoutedByInput
+  conversationNotes?: Prisma.ConversationNoteCreateNestedManyWithoutAuthorInput
   conversationMessagesSent?: Prisma.ConversationMessageCreateNestedManyWithoutSentByInput
   teachingEnrollments?: Prisma.TeachingEnrollmentCreateNestedManyWithoutTeacherInput
   teachingExamBookings?: Prisma.TeachingEnrollmentCreateNestedManyWithoutExamBookedByInput
@@ -6859,6 +7049,8 @@ export type UserUncheckedCreateWithoutCredentialsUpdatedInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskUncheckedCreateNestedManyWithoutCompletedByInput
   conversationsAssigned?: Prisma.ConversationUncheckedCreateNestedManyWithoutAssignedToInput
   conversationsClosed?: Prisma.ConversationUncheckedCreateNestedManyWithoutClosedByInput
+  conversationsRouted?: Prisma.ConversationUncheckedCreateNestedManyWithoutRoutedByInput
+  conversationNotes?: Prisma.ConversationNoteUncheckedCreateNestedManyWithoutAuthorInput
   conversationMessagesSent?: Prisma.ConversationMessageUncheckedCreateNestedManyWithoutSentByInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutTeacherInput
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutExamBookedByInput
@@ -6941,6 +7133,8 @@ export type UserUpdateWithoutCredentialsCreatedInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskUpdateManyWithoutCompletedByNestedInput
   conversationsAssigned?: Prisma.ConversationUpdateManyWithoutAssignedToNestedInput
   conversationsClosed?: Prisma.ConversationUpdateManyWithoutClosedByNestedInput
+  conversationsRouted?: Prisma.ConversationUpdateManyWithoutRoutedByNestedInput
+  conversationNotes?: Prisma.ConversationNoteUpdateManyWithoutAuthorNestedInput
   conversationMessagesSent?: Prisma.ConversationMessageUpdateManyWithoutSentByNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUpdateManyWithoutTeacherNestedInput
   teachingExamBookings?: Prisma.TeachingEnrollmentUpdateManyWithoutExamBookedByNestedInput
@@ -7007,6 +7201,8 @@ export type UserUncheckedUpdateWithoutCredentialsCreatedInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskUncheckedUpdateManyWithoutCompletedByNestedInput
   conversationsAssigned?: Prisma.ConversationUncheckedUpdateManyWithoutAssignedToNestedInput
   conversationsClosed?: Prisma.ConversationUncheckedUpdateManyWithoutClosedByNestedInput
+  conversationsRouted?: Prisma.ConversationUncheckedUpdateManyWithoutRoutedByNestedInput
+  conversationNotes?: Prisma.ConversationNoteUncheckedUpdateManyWithoutAuthorNestedInput
   conversationMessagesSent?: Prisma.ConversationMessageUncheckedUpdateManyWithoutSentByNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutTeacherNestedInput
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutExamBookedByNestedInput
@@ -7084,6 +7280,8 @@ export type UserUpdateWithoutCredentialsUpdatedInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskUpdateManyWithoutCompletedByNestedInput
   conversationsAssigned?: Prisma.ConversationUpdateManyWithoutAssignedToNestedInput
   conversationsClosed?: Prisma.ConversationUpdateManyWithoutClosedByNestedInput
+  conversationsRouted?: Prisma.ConversationUpdateManyWithoutRoutedByNestedInput
+  conversationNotes?: Prisma.ConversationNoteUpdateManyWithoutAuthorNestedInput
   conversationMessagesSent?: Prisma.ConversationMessageUpdateManyWithoutSentByNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUpdateManyWithoutTeacherNestedInput
   teachingExamBookings?: Prisma.TeachingEnrollmentUpdateManyWithoutExamBookedByNestedInput
@@ -7150,6 +7348,8 @@ export type UserUncheckedUpdateWithoutCredentialsUpdatedInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskUncheckedUpdateManyWithoutCompletedByNestedInput
   conversationsAssigned?: Prisma.ConversationUncheckedUpdateManyWithoutAssignedToNestedInput
   conversationsClosed?: Prisma.ConversationUncheckedUpdateManyWithoutClosedByNestedInput
+  conversationsRouted?: Prisma.ConversationUncheckedUpdateManyWithoutRoutedByNestedInput
+  conversationNotes?: Prisma.ConversationNoteUncheckedUpdateManyWithoutAuthorNestedInput
   conversationMessagesSent?: Prisma.ConversationMessageUncheckedUpdateManyWithoutSentByNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutTeacherNestedInput
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutExamBookedByNestedInput
@@ -7216,6 +7416,8 @@ export type UserCreateWithoutClientNotesWrittenInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskCreateNestedManyWithoutCompletedByInput
   conversationsAssigned?: Prisma.ConversationCreateNestedManyWithoutAssignedToInput
   conversationsClosed?: Prisma.ConversationCreateNestedManyWithoutClosedByInput
+  conversationsRouted?: Prisma.ConversationCreateNestedManyWithoutRoutedByInput
+  conversationNotes?: Prisma.ConversationNoteCreateNestedManyWithoutAuthorInput
   conversationMessagesSent?: Prisma.ConversationMessageCreateNestedManyWithoutSentByInput
   teachingEnrollments?: Prisma.TeachingEnrollmentCreateNestedManyWithoutTeacherInput
   teachingExamBookings?: Prisma.TeachingEnrollmentCreateNestedManyWithoutExamBookedByInput
@@ -7282,6 +7484,8 @@ export type UserUncheckedCreateWithoutClientNotesWrittenInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskUncheckedCreateNestedManyWithoutCompletedByInput
   conversationsAssigned?: Prisma.ConversationUncheckedCreateNestedManyWithoutAssignedToInput
   conversationsClosed?: Prisma.ConversationUncheckedCreateNestedManyWithoutClosedByInput
+  conversationsRouted?: Prisma.ConversationUncheckedCreateNestedManyWithoutRoutedByInput
+  conversationNotes?: Prisma.ConversationNoteUncheckedCreateNestedManyWithoutAuthorInput
   conversationMessagesSent?: Prisma.ConversationMessageUncheckedCreateNestedManyWithoutSentByInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutTeacherInput
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutExamBookedByInput
@@ -7364,6 +7568,8 @@ export type UserUpdateWithoutClientNotesWrittenInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskUpdateManyWithoutCompletedByNestedInput
   conversationsAssigned?: Prisma.ConversationUpdateManyWithoutAssignedToNestedInput
   conversationsClosed?: Prisma.ConversationUpdateManyWithoutClosedByNestedInput
+  conversationsRouted?: Prisma.ConversationUpdateManyWithoutRoutedByNestedInput
+  conversationNotes?: Prisma.ConversationNoteUpdateManyWithoutAuthorNestedInput
   conversationMessagesSent?: Prisma.ConversationMessageUpdateManyWithoutSentByNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUpdateManyWithoutTeacherNestedInput
   teachingExamBookings?: Prisma.TeachingEnrollmentUpdateManyWithoutExamBookedByNestedInput
@@ -7430,6 +7636,8 @@ export type UserUncheckedUpdateWithoutClientNotesWrittenInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskUncheckedUpdateManyWithoutCompletedByNestedInput
   conversationsAssigned?: Prisma.ConversationUncheckedUpdateManyWithoutAssignedToNestedInput
   conversationsClosed?: Prisma.ConversationUncheckedUpdateManyWithoutClosedByNestedInput
+  conversationsRouted?: Prisma.ConversationUncheckedUpdateManyWithoutRoutedByNestedInput
+  conversationNotes?: Prisma.ConversationNoteUncheckedUpdateManyWithoutAuthorNestedInput
   conversationMessagesSent?: Prisma.ConversationMessageUncheckedUpdateManyWithoutSentByNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutTeacherNestedInput
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutExamBookedByNestedInput
@@ -7496,6 +7704,8 @@ export type UserCreateWithoutClientNoteMentionsInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskCreateNestedManyWithoutCompletedByInput
   conversationsAssigned?: Prisma.ConversationCreateNestedManyWithoutAssignedToInput
   conversationsClosed?: Prisma.ConversationCreateNestedManyWithoutClosedByInput
+  conversationsRouted?: Prisma.ConversationCreateNestedManyWithoutRoutedByInput
+  conversationNotes?: Prisma.ConversationNoteCreateNestedManyWithoutAuthorInput
   conversationMessagesSent?: Prisma.ConversationMessageCreateNestedManyWithoutSentByInput
   teachingEnrollments?: Prisma.TeachingEnrollmentCreateNestedManyWithoutTeacherInput
   teachingExamBookings?: Prisma.TeachingEnrollmentCreateNestedManyWithoutExamBookedByInput
@@ -7562,6 +7772,8 @@ export type UserUncheckedCreateWithoutClientNoteMentionsInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskUncheckedCreateNestedManyWithoutCompletedByInput
   conversationsAssigned?: Prisma.ConversationUncheckedCreateNestedManyWithoutAssignedToInput
   conversationsClosed?: Prisma.ConversationUncheckedCreateNestedManyWithoutClosedByInput
+  conversationsRouted?: Prisma.ConversationUncheckedCreateNestedManyWithoutRoutedByInput
+  conversationNotes?: Prisma.ConversationNoteUncheckedCreateNestedManyWithoutAuthorInput
   conversationMessagesSent?: Prisma.ConversationMessageUncheckedCreateNestedManyWithoutSentByInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutTeacherInput
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutExamBookedByInput
@@ -7644,6 +7856,8 @@ export type UserUpdateWithoutClientNoteMentionsInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskUpdateManyWithoutCompletedByNestedInput
   conversationsAssigned?: Prisma.ConversationUpdateManyWithoutAssignedToNestedInput
   conversationsClosed?: Prisma.ConversationUpdateManyWithoutClosedByNestedInput
+  conversationsRouted?: Prisma.ConversationUpdateManyWithoutRoutedByNestedInput
+  conversationNotes?: Prisma.ConversationNoteUpdateManyWithoutAuthorNestedInput
   conversationMessagesSent?: Prisma.ConversationMessageUpdateManyWithoutSentByNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUpdateManyWithoutTeacherNestedInput
   teachingExamBookings?: Prisma.TeachingEnrollmentUpdateManyWithoutExamBookedByNestedInput
@@ -7710,6 +7924,8 @@ export type UserUncheckedUpdateWithoutClientNoteMentionsInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskUncheckedUpdateManyWithoutCompletedByNestedInput
   conversationsAssigned?: Prisma.ConversationUncheckedUpdateManyWithoutAssignedToNestedInput
   conversationsClosed?: Prisma.ConversationUncheckedUpdateManyWithoutClosedByNestedInput
+  conversationsRouted?: Prisma.ConversationUncheckedUpdateManyWithoutRoutedByNestedInput
+  conversationNotes?: Prisma.ConversationNoteUncheckedUpdateManyWithoutAuthorNestedInput
   conversationMessagesSent?: Prisma.ConversationMessageUncheckedUpdateManyWithoutSentByNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutTeacherNestedInput
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutExamBookedByNestedInput
@@ -7775,6 +7991,8 @@ export type UserCreateWithoutRegistrationsInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskCreateNestedManyWithoutCompletedByInput
   conversationsAssigned?: Prisma.ConversationCreateNestedManyWithoutAssignedToInput
   conversationsClosed?: Prisma.ConversationCreateNestedManyWithoutClosedByInput
+  conversationsRouted?: Prisma.ConversationCreateNestedManyWithoutRoutedByInput
+  conversationNotes?: Prisma.ConversationNoteCreateNestedManyWithoutAuthorInput
   conversationMessagesSent?: Prisma.ConversationMessageCreateNestedManyWithoutSentByInput
   teachingEnrollments?: Prisma.TeachingEnrollmentCreateNestedManyWithoutTeacherInput
   teachingExamBookings?: Prisma.TeachingEnrollmentCreateNestedManyWithoutExamBookedByInput
@@ -7841,6 +8059,8 @@ export type UserUncheckedCreateWithoutRegistrationsInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskUncheckedCreateNestedManyWithoutCompletedByInput
   conversationsAssigned?: Prisma.ConversationUncheckedCreateNestedManyWithoutAssignedToInput
   conversationsClosed?: Prisma.ConversationUncheckedCreateNestedManyWithoutClosedByInput
+  conversationsRouted?: Prisma.ConversationUncheckedCreateNestedManyWithoutRoutedByInput
+  conversationNotes?: Prisma.ConversationNoteUncheckedCreateNestedManyWithoutAuthorInput
   conversationMessagesSent?: Prisma.ConversationMessageUncheckedCreateNestedManyWithoutSentByInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutTeacherInput
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutExamBookedByInput
@@ -7912,6 +8132,8 @@ export type UserCreateWithoutRegistrationsCancelledInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskCreateNestedManyWithoutCompletedByInput
   conversationsAssigned?: Prisma.ConversationCreateNestedManyWithoutAssignedToInput
   conversationsClosed?: Prisma.ConversationCreateNestedManyWithoutClosedByInput
+  conversationsRouted?: Prisma.ConversationCreateNestedManyWithoutRoutedByInput
+  conversationNotes?: Prisma.ConversationNoteCreateNestedManyWithoutAuthorInput
   conversationMessagesSent?: Prisma.ConversationMessageCreateNestedManyWithoutSentByInput
   teachingEnrollments?: Prisma.TeachingEnrollmentCreateNestedManyWithoutTeacherInput
   teachingExamBookings?: Prisma.TeachingEnrollmentCreateNestedManyWithoutExamBookedByInput
@@ -7978,6 +8200,8 @@ export type UserUncheckedCreateWithoutRegistrationsCancelledInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskUncheckedCreateNestedManyWithoutCompletedByInput
   conversationsAssigned?: Prisma.ConversationUncheckedCreateNestedManyWithoutAssignedToInput
   conversationsClosed?: Prisma.ConversationUncheckedCreateNestedManyWithoutClosedByInput
+  conversationsRouted?: Prisma.ConversationUncheckedCreateNestedManyWithoutRoutedByInput
+  conversationNotes?: Prisma.ConversationNoteUncheckedCreateNestedManyWithoutAuthorInput
   conversationMessagesSent?: Prisma.ConversationMessageUncheckedCreateNestedManyWithoutSentByInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutTeacherInput
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutExamBookedByInput
@@ -8060,6 +8284,8 @@ export type UserUpdateWithoutRegistrationsInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskUpdateManyWithoutCompletedByNestedInput
   conversationsAssigned?: Prisma.ConversationUpdateManyWithoutAssignedToNestedInput
   conversationsClosed?: Prisma.ConversationUpdateManyWithoutClosedByNestedInput
+  conversationsRouted?: Prisma.ConversationUpdateManyWithoutRoutedByNestedInput
+  conversationNotes?: Prisma.ConversationNoteUpdateManyWithoutAuthorNestedInput
   conversationMessagesSent?: Prisma.ConversationMessageUpdateManyWithoutSentByNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUpdateManyWithoutTeacherNestedInput
   teachingExamBookings?: Prisma.TeachingEnrollmentUpdateManyWithoutExamBookedByNestedInput
@@ -8126,6 +8352,8 @@ export type UserUncheckedUpdateWithoutRegistrationsInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskUncheckedUpdateManyWithoutCompletedByNestedInput
   conversationsAssigned?: Prisma.ConversationUncheckedUpdateManyWithoutAssignedToNestedInput
   conversationsClosed?: Prisma.ConversationUncheckedUpdateManyWithoutClosedByNestedInput
+  conversationsRouted?: Prisma.ConversationUncheckedUpdateManyWithoutRoutedByNestedInput
+  conversationNotes?: Prisma.ConversationNoteUncheckedUpdateManyWithoutAuthorNestedInput
   conversationMessagesSent?: Prisma.ConversationMessageUncheckedUpdateManyWithoutSentByNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutTeacherNestedInput
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutExamBookedByNestedInput
@@ -8203,6 +8431,8 @@ export type UserUpdateWithoutRegistrationsCancelledInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskUpdateManyWithoutCompletedByNestedInput
   conversationsAssigned?: Prisma.ConversationUpdateManyWithoutAssignedToNestedInput
   conversationsClosed?: Prisma.ConversationUpdateManyWithoutClosedByNestedInput
+  conversationsRouted?: Prisma.ConversationUpdateManyWithoutRoutedByNestedInput
+  conversationNotes?: Prisma.ConversationNoteUpdateManyWithoutAuthorNestedInput
   conversationMessagesSent?: Prisma.ConversationMessageUpdateManyWithoutSentByNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUpdateManyWithoutTeacherNestedInput
   teachingExamBookings?: Prisma.TeachingEnrollmentUpdateManyWithoutExamBookedByNestedInput
@@ -8269,6 +8499,8 @@ export type UserUncheckedUpdateWithoutRegistrationsCancelledInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskUncheckedUpdateManyWithoutCompletedByNestedInput
   conversationsAssigned?: Prisma.ConversationUncheckedUpdateManyWithoutAssignedToNestedInput
   conversationsClosed?: Prisma.ConversationUncheckedUpdateManyWithoutClosedByNestedInput
+  conversationsRouted?: Prisma.ConversationUncheckedUpdateManyWithoutRoutedByNestedInput
+  conversationNotes?: Prisma.ConversationNoteUncheckedUpdateManyWithoutAuthorNestedInput
   conversationMessagesSent?: Prisma.ConversationMessageUncheckedUpdateManyWithoutSentByNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutTeacherNestedInput
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutExamBookedByNestedInput
@@ -8335,6 +8567,8 @@ export type UserCreateWithoutTasksAssignedInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskCreateNestedManyWithoutCompletedByInput
   conversationsAssigned?: Prisma.ConversationCreateNestedManyWithoutAssignedToInput
   conversationsClosed?: Prisma.ConversationCreateNestedManyWithoutClosedByInput
+  conversationsRouted?: Prisma.ConversationCreateNestedManyWithoutRoutedByInput
+  conversationNotes?: Prisma.ConversationNoteCreateNestedManyWithoutAuthorInput
   conversationMessagesSent?: Prisma.ConversationMessageCreateNestedManyWithoutSentByInput
   teachingEnrollments?: Prisma.TeachingEnrollmentCreateNestedManyWithoutTeacherInput
   teachingExamBookings?: Prisma.TeachingEnrollmentCreateNestedManyWithoutExamBookedByInput
@@ -8401,6 +8635,8 @@ export type UserUncheckedCreateWithoutTasksAssignedInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskUncheckedCreateNestedManyWithoutCompletedByInput
   conversationsAssigned?: Prisma.ConversationUncheckedCreateNestedManyWithoutAssignedToInput
   conversationsClosed?: Prisma.ConversationUncheckedCreateNestedManyWithoutClosedByInput
+  conversationsRouted?: Prisma.ConversationUncheckedCreateNestedManyWithoutRoutedByInput
+  conversationNotes?: Prisma.ConversationNoteUncheckedCreateNestedManyWithoutAuthorInput
   conversationMessagesSent?: Prisma.ConversationMessageUncheckedCreateNestedManyWithoutSentByInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutTeacherInput
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutExamBookedByInput
@@ -8472,6 +8708,8 @@ export type UserCreateWithoutTasksCreatedInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskCreateNestedManyWithoutCompletedByInput
   conversationsAssigned?: Prisma.ConversationCreateNestedManyWithoutAssignedToInput
   conversationsClosed?: Prisma.ConversationCreateNestedManyWithoutClosedByInput
+  conversationsRouted?: Prisma.ConversationCreateNestedManyWithoutRoutedByInput
+  conversationNotes?: Prisma.ConversationNoteCreateNestedManyWithoutAuthorInput
   conversationMessagesSent?: Prisma.ConversationMessageCreateNestedManyWithoutSentByInput
   teachingEnrollments?: Prisma.TeachingEnrollmentCreateNestedManyWithoutTeacherInput
   teachingExamBookings?: Prisma.TeachingEnrollmentCreateNestedManyWithoutExamBookedByInput
@@ -8538,6 +8776,8 @@ export type UserUncheckedCreateWithoutTasksCreatedInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskUncheckedCreateNestedManyWithoutCompletedByInput
   conversationsAssigned?: Prisma.ConversationUncheckedCreateNestedManyWithoutAssignedToInput
   conversationsClosed?: Prisma.ConversationUncheckedCreateNestedManyWithoutClosedByInput
+  conversationsRouted?: Prisma.ConversationUncheckedCreateNestedManyWithoutRoutedByInput
+  conversationNotes?: Prisma.ConversationNoteUncheckedCreateNestedManyWithoutAuthorInput
   conversationMessagesSent?: Prisma.ConversationMessageUncheckedCreateNestedManyWithoutSentByInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutTeacherInput
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutExamBookedByInput
@@ -8620,6 +8860,8 @@ export type UserUpdateWithoutTasksAssignedInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskUpdateManyWithoutCompletedByNestedInput
   conversationsAssigned?: Prisma.ConversationUpdateManyWithoutAssignedToNestedInput
   conversationsClosed?: Prisma.ConversationUpdateManyWithoutClosedByNestedInput
+  conversationsRouted?: Prisma.ConversationUpdateManyWithoutRoutedByNestedInput
+  conversationNotes?: Prisma.ConversationNoteUpdateManyWithoutAuthorNestedInput
   conversationMessagesSent?: Prisma.ConversationMessageUpdateManyWithoutSentByNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUpdateManyWithoutTeacherNestedInput
   teachingExamBookings?: Prisma.TeachingEnrollmentUpdateManyWithoutExamBookedByNestedInput
@@ -8686,6 +8928,8 @@ export type UserUncheckedUpdateWithoutTasksAssignedInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskUncheckedUpdateManyWithoutCompletedByNestedInput
   conversationsAssigned?: Prisma.ConversationUncheckedUpdateManyWithoutAssignedToNestedInput
   conversationsClosed?: Prisma.ConversationUncheckedUpdateManyWithoutClosedByNestedInput
+  conversationsRouted?: Prisma.ConversationUncheckedUpdateManyWithoutRoutedByNestedInput
+  conversationNotes?: Prisma.ConversationNoteUncheckedUpdateManyWithoutAuthorNestedInput
   conversationMessagesSent?: Prisma.ConversationMessageUncheckedUpdateManyWithoutSentByNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutTeacherNestedInput
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutExamBookedByNestedInput
@@ -8763,6 +9007,8 @@ export type UserUpdateWithoutTasksCreatedInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskUpdateManyWithoutCompletedByNestedInput
   conversationsAssigned?: Prisma.ConversationUpdateManyWithoutAssignedToNestedInput
   conversationsClosed?: Prisma.ConversationUpdateManyWithoutClosedByNestedInput
+  conversationsRouted?: Prisma.ConversationUpdateManyWithoutRoutedByNestedInput
+  conversationNotes?: Prisma.ConversationNoteUpdateManyWithoutAuthorNestedInput
   conversationMessagesSent?: Prisma.ConversationMessageUpdateManyWithoutSentByNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUpdateManyWithoutTeacherNestedInput
   teachingExamBookings?: Prisma.TeachingEnrollmentUpdateManyWithoutExamBookedByNestedInput
@@ -8829,6 +9075,8 @@ export type UserUncheckedUpdateWithoutTasksCreatedInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskUncheckedUpdateManyWithoutCompletedByNestedInput
   conversationsAssigned?: Prisma.ConversationUncheckedUpdateManyWithoutAssignedToNestedInput
   conversationsClosed?: Prisma.ConversationUncheckedUpdateManyWithoutClosedByNestedInput
+  conversationsRouted?: Prisma.ConversationUncheckedUpdateManyWithoutRoutedByNestedInput
+  conversationNotes?: Prisma.ConversationNoteUncheckedUpdateManyWithoutAuthorNestedInput
   conversationMessagesSent?: Prisma.ConversationMessageUncheckedUpdateManyWithoutSentByNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutTeacherNestedInput
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutExamBookedByNestedInput
@@ -8896,6 +9144,8 @@ export type UserCreateWithoutAppSettingsUpdatedInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskCreateNestedManyWithoutCompletedByInput
   conversationsAssigned?: Prisma.ConversationCreateNestedManyWithoutAssignedToInput
   conversationsClosed?: Prisma.ConversationCreateNestedManyWithoutClosedByInput
+  conversationsRouted?: Prisma.ConversationCreateNestedManyWithoutRoutedByInput
+  conversationNotes?: Prisma.ConversationNoteCreateNestedManyWithoutAuthorInput
   conversationMessagesSent?: Prisma.ConversationMessageCreateNestedManyWithoutSentByInput
   teachingEnrollments?: Prisma.TeachingEnrollmentCreateNestedManyWithoutTeacherInput
   teachingExamBookings?: Prisma.TeachingEnrollmentCreateNestedManyWithoutExamBookedByInput
@@ -8962,6 +9212,8 @@ export type UserUncheckedCreateWithoutAppSettingsUpdatedInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskUncheckedCreateNestedManyWithoutCompletedByInput
   conversationsAssigned?: Prisma.ConversationUncheckedCreateNestedManyWithoutAssignedToInput
   conversationsClosed?: Prisma.ConversationUncheckedCreateNestedManyWithoutClosedByInput
+  conversationsRouted?: Prisma.ConversationUncheckedCreateNestedManyWithoutRoutedByInput
+  conversationNotes?: Prisma.ConversationNoteUncheckedCreateNestedManyWithoutAuthorInput
   conversationMessagesSent?: Prisma.ConversationMessageUncheckedCreateNestedManyWithoutSentByInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutTeacherInput
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutExamBookedByInput
@@ -9044,6 +9296,8 @@ export type UserUpdateWithoutAppSettingsUpdatedInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskUpdateManyWithoutCompletedByNestedInput
   conversationsAssigned?: Prisma.ConversationUpdateManyWithoutAssignedToNestedInput
   conversationsClosed?: Prisma.ConversationUpdateManyWithoutClosedByNestedInput
+  conversationsRouted?: Prisma.ConversationUpdateManyWithoutRoutedByNestedInput
+  conversationNotes?: Prisma.ConversationNoteUpdateManyWithoutAuthorNestedInput
   conversationMessagesSent?: Prisma.ConversationMessageUpdateManyWithoutSentByNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUpdateManyWithoutTeacherNestedInput
   teachingExamBookings?: Prisma.TeachingEnrollmentUpdateManyWithoutExamBookedByNestedInput
@@ -9110,6 +9364,8 @@ export type UserUncheckedUpdateWithoutAppSettingsUpdatedInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskUncheckedUpdateManyWithoutCompletedByNestedInput
   conversationsAssigned?: Prisma.ConversationUncheckedUpdateManyWithoutAssignedToNestedInput
   conversationsClosed?: Prisma.ConversationUncheckedUpdateManyWithoutClosedByNestedInput
+  conversationsRouted?: Prisma.ConversationUncheckedUpdateManyWithoutRoutedByNestedInput
+  conversationNotes?: Prisma.ConversationNoteUncheckedUpdateManyWithoutAuthorNestedInput
   conversationMessagesSent?: Prisma.ConversationMessageUncheckedUpdateManyWithoutSentByNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutTeacherNestedInput
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutExamBookedByNestedInput
@@ -9175,6 +9431,8 @@ export type UserCreateWithoutNotificationsInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskCreateNestedManyWithoutCompletedByInput
   conversationsAssigned?: Prisma.ConversationCreateNestedManyWithoutAssignedToInput
   conversationsClosed?: Prisma.ConversationCreateNestedManyWithoutClosedByInput
+  conversationsRouted?: Prisma.ConversationCreateNestedManyWithoutRoutedByInput
+  conversationNotes?: Prisma.ConversationNoteCreateNestedManyWithoutAuthorInput
   conversationMessagesSent?: Prisma.ConversationMessageCreateNestedManyWithoutSentByInput
   teachingEnrollments?: Prisma.TeachingEnrollmentCreateNestedManyWithoutTeacherInput
   teachingExamBookings?: Prisma.TeachingEnrollmentCreateNestedManyWithoutExamBookedByInput
@@ -9241,6 +9499,8 @@ export type UserUncheckedCreateWithoutNotificationsInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskUncheckedCreateNestedManyWithoutCompletedByInput
   conversationsAssigned?: Prisma.ConversationUncheckedCreateNestedManyWithoutAssignedToInput
   conversationsClosed?: Prisma.ConversationUncheckedCreateNestedManyWithoutClosedByInput
+  conversationsRouted?: Prisma.ConversationUncheckedCreateNestedManyWithoutRoutedByInput
+  conversationNotes?: Prisma.ConversationNoteUncheckedCreateNestedManyWithoutAuthorInput
   conversationMessagesSent?: Prisma.ConversationMessageUncheckedCreateNestedManyWithoutSentByInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutTeacherInput
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutExamBookedByInput
@@ -9312,6 +9572,8 @@ export type UserCreateWithoutNotificationsResolvedInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskCreateNestedManyWithoutCompletedByInput
   conversationsAssigned?: Prisma.ConversationCreateNestedManyWithoutAssignedToInput
   conversationsClosed?: Prisma.ConversationCreateNestedManyWithoutClosedByInput
+  conversationsRouted?: Prisma.ConversationCreateNestedManyWithoutRoutedByInput
+  conversationNotes?: Prisma.ConversationNoteCreateNestedManyWithoutAuthorInput
   conversationMessagesSent?: Prisma.ConversationMessageCreateNestedManyWithoutSentByInput
   teachingEnrollments?: Prisma.TeachingEnrollmentCreateNestedManyWithoutTeacherInput
   teachingExamBookings?: Prisma.TeachingEnrollmentCreateNestedManyWithoutExamBookedByInput
@@ -9378,6 +9640,8 @@ export type UserUncheckedCreateWithoutNotificationsResolvedInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskUncheckedCreateNestedManyWithoutCompletedByInput
   conversationsAssigned?: Prisma.ConversationUncheckedCreateNestedManyWithoutAssignedToInput
   conversationsClosed?: Prisma.ConversationUncheckedCreateNestedManyWithoutClosedByInput
+  conversationsRouted?: Prisma.ConversationUncheckedCreateNestedManyWithoutRoutedByInput
+  conversationNotes?: Prisma.ConversationNoteUncheckedCreateNestedManyWithoutAuthorInput
   conversationMessagesSent?: Prisma.ConversationMessageUncheckedCreateNestedManyWithoutSentByInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutTeacherInput
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutExamBookedByInput
@@ -9460,6 +9724,8 @@ export type UserUpdateWithoutNotificationsInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskUpdateManyWithoutCompletedByNestedInput
   conversationsAssigned?: Prisma.ConversationUpdateManyWithoutAssignedToNestedInput
   conversationsClosed?: Prisma.ConversationUpdateManyWithoutClosedByNestedInput
+  conversationsRouted?: Prisma.ConversationUpdateManyWithoutRoutedByNestedInput
+  conversationNotes?: Prisma.ConversationNoteUpdateManyWithoutAuthorNestedInput
   conversationMessagesSent?: Prisma.ConversationMessageUpdateManyWithoutSentByNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUpdateManyWithoutTeacherNestedInput
   teachingExamBookings?: Prisma.TeachingEnrollmentUpdateManyWithoutExamBookedByNestedInput
@@ -9526,6 +9792,8 @@ export type UserUncheckedUpdateWithoutNotificationsInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskUncheckedUpdateManyWithoutCompletedByNestedInput
   conversationsAssigned?: Prisma.ConversationUncheckedUpdateManyWithoutAssignedToNestedInput
   conversationsClosed?: Prisma.ConversationUncheckedUpdateManyWithoutClosedByNestedInput
+  conversationsRouted?: Prisma.ConversationUncheckedUpdateManyWithoutRoutedByNestedInput
+  conversationNotes?: Prisma.ConversationNoteUncheckedUpdateManyWithoutAuthorNestedInput
   conversationMessagesSent?: Prisma.ConversationMessageUncheckedUpdateManyWithoutSentByNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutTeacherNestedInput
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutExamBookedByNestedInput
@@ -9603,6 +9871,8 @@ export type UserUpdateWithoutNotificationsResolvedInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskUpdateManyWithoutCompletedByNestedInput
   conversationsAssigned?: Prisma.ConversationUpdateManyWithoutAssignedToNestedInput
   conversationsClosed?: Prisma.ConversationUpdateManyWithoutClosedByNestedInput
+  conversationsRouted?: Prisma.ConversationUpdateManyWithoutRoutedByNestedInput
+  conversationNotes?: Prisma.ConversationNoteUpdateManyWithoutAuthorNestedInput
   conversationMessagesSent?: Prisma.ConversationMessageUpdateManyWithoutSentByNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUpdateManyWithoutTeacherNestedInput
   teachingExamBookings?: Prisma.TeachingEnrollmentUpdateManyWithoutExamBookedByNestedInput
@@ -9669,6 +9939,8 @@ export type UserUncheckedUpdateWithoutNotificationsResolvedInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskUncheckedUpdateManyWithoutCompletedByNestedInput
   conversationsAssigned?: Prisma.ConversationUncheckedUpdateManyWithoutAssignedToNestedInput
   conversationsClosed?: Prisma.ConversationUncheckedUpdateManyWithoutClosedByNestedInput
+  conversationsRouted?: Prisma.ConversationUncheckedUpdateManyWithoutRoutedByNestedInput
+  conversationNotes?: Prisma.ConversationNoteUncheckedUpdateManyWithoutAuthorNestedInput
   conversationMessagesSent?: Prisma.ConversationMessageUncheckedUpdateManyWithoutSentByNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutTeacherNestedInput
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutExamBookedByNestedInput
@@ -9735,6 +10007,8 @@ export type UserCreateWithoutNotificationRulesUpdatedInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskCreateNestedManyWithoutCompletedByInput
   conversationsAssigned?: Prisma.ConversationCreateNestedManyWithoutAssignedToInput
   conversationsClosed?: Prisma.ConversationCreateNestedManyWithoutClosedByInput
+  conversationsRouted?: Prisma.ConversationCreateNestedManyWithoutRoutedByInput
+  conversationNotes?: Prisma.ConversationNoteCreateNestedManyWithoutAuthorInput
   conversationMessagesSent?: Prisma.ConversationMessageCreateNestedManyWithoutSentByInput
   teachingEnrollments?: Prisma.TeachingEnrollmentCreateNestedManyWithoutTeacherInput
   teachingExamBookings?: Prisma.TeachingEnrollmentCreateNestedManyWithoutExamBookedByInput
@@ -9801,6 +10075,8 @@ export type UserUncheckedCreateWithoutNotificationRulesUpdatedInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskUncheckedCreateNestedManyWithoutCompletedByInput
   conversationsAssigned?: Prisma.ConversationUncheckedCreateNestedManyWithoutAssignedToInput
   conversationsClosed?: Prisma.ConversationUncheckedCreateNestedManyWithoutClosedByInput
+  conversationsRouted?: Prisma.ConversationUncheckedCreateNestedManyWithoutRoutedByInput
+  conversationNotes?: Prisma.ConversationNoteUncheckedCreateNestedManyWithoutAuthorInput
   conversationMessagesSent?: Prisma.ConversationMessageUncheckedCreateNestedManyWithoutSentByInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutTeacherInput
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutExamBookedByInput
@@ -9883,6 +10159,8 @@ export type UserUpdateWithoutNotificationRulesUpdatedInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskUpdateManyWithoutCompletedByNestedInput
   conversationsAssigned?: Prisma.ConversationUpdateManyWithoutAssignedToNestedInput
   conversationsClosed?: Prisma.ConversationUpdateManyWithoutClosedByNestedInput
+  conversationsRouted?: Prisma.ConversationUpdateManyWithoutRoutedByNestedInput
+  conversationNotes?: Prisma.ConversationNoteUpdateManyWithoutAuthorNestedInput
   conversationMessagesSent?: Prisma.ConversationMessageUpdateManyWithoutSentByNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUpdateManyWithoutTeacherNestedInput
   teachingExamBookings?: Prisma.TeachingEnrollmentUpdateManyWithoutExamBookedByNestedInput
@@ -9949,6 +10227,8 @@ export type UserUncheckedUpdateWithoutNotificationRulesUpdatedInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskUncheckedUpdateManyWithoutCompletedByNestedInput
   conversationsAssigned?: Prisma.ConversationUncheckedUpdateManyWithoutAssignedToNestedInput
   conversationsClosed?: Prisma.ConversationUncheckedUpdateManyWithoutClosedByNestedInput
+  conversationsRouted?: Prisma.ConversationUncheckedUpdateManyWithoutRoutedByNestedInput
+  conversationNotes?: Prisma.ConversationNoteUncheckedUpdateManyWithoutAuthorNestedInput
   conversationMessagesSent?: Prisma.ConversationMessageUncheckedUpdateManyWithoutSentByNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutTeacherNestedInput
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutExamBookedByNestedInput
@@ -10015,6 +10295,8 @@ export type UserCreateWithoutAuditLogsInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskCreateNestedManyWithoutCompletedByInput
   conversationsAssigned?: Prisma.ConversationCreateNestedManyWithoutAssignedToInput
   conversationsClosed?: Prisma.ConversationCreateNestedManyWithoutClosedByInput
+  conversationsRouted?: Prisma.ConversationCreateNestedManyWithoutRoutedByInput
+  conversationNotes?: Prisma.ConversationNoteCreateNestedManyWithoutAuthorInput
   conversationMessagesSent?: Prisma.ConversationMessageCreateNestedManyWithoutSentByInput
   teachingEnrollments?: Prisma.TeachingEnrollmentCreateNestedManyWithoutTeacherInput
   teachingExamBookings?: Prisma.TeachingEnrollmentCreateNestedManyWithoutExamBookedByInput
@@ -10081,6 +10363,8 @@ export type UserUncheckedCreateWithoutAuditLogsInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskUncheckedCreateNestedManyWithoutCompletedByInput
   conversationsAssigned?: Prisma.ConversationUncheckedCreateNestedManyWithoutAssignedToInput
   conversationsClosed?: Prisma.ConversationUncheckedCreateNestedManyWithoutClosedByInput
+  conversationsRouted?: Prisma.ConversationUncheckedCreateNestedManyWithoutRoutedByInput
+  conversationNotes?: Prisma.ConversationNoteUncheckedCreateNestedManyWithoutAuthorInput
   conversationMessagesSent?: Prisma.ConversationMessageUncheckedCreateNestedManyWithoutSentByInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutTeacherInput
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutExamBookedByInput
@@ -10163,6 +10447,8 @@ export type UserUpdateWithoutAuditLogsInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskUpdateManyWithoutCompletedByNestedInput
   conversationsAssigned?: Prisma.ConversationUpdateManyWithoutAssignedToNestedInput
   conversationsClosed?: Prisma.ConversationUpdateManyWithoutClosedByNestedInput
+  conversationsRouted?: Prisma.ConversationUpdateManyWithoutRoutedByNestedInput
+  conversationNotes?: Prisma.ConversationNoteUpdateManyWithoutAuthorNestedInput
   conversationMessagesSent?: Prisma.ConversationMessageUpdateManyWithoutSentByNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUpdateManyWithoutTeacherNestedInput
   teachingExamBookings?: Prisma.TeachingEnrollmentUpdateManyWithoutExamBookedByNestedInput
@@ -10229,6 +10515,8 @@ export type UserUncheckedUpdateWithoutAuditLogsInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskUncheckedUpdateManyWithoutCompletedByNestedInput
   conversationsAssigned?: Prisma.ConversationUncheckedUpdateManyWithoutAssignedToNestedInput
   conversationsClosed?: Prisma.ConversationUncheckedUpdateManyWithoutClosedByNestedInput
+  conversationsRouted?: Prisma.ConversationUncheckedUpdateManyWithoutRoutedByNestedInput
+  conversationNotes?: Prisma.ConversationNoteUncheckedUpdateManyWithoutAuthorNestedInput
   conversationMessagesSent?: Prisma.ConversationMessageUncheckedUpdateManyWithoutSentByNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutTeacherNestedInput
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutExamBookedByNestedInput
@@ -10295,6 +10583,8 @@ export type UserCreateWithoutApplicationDocumentsVerifiedInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskCreateNestedManyWithoutCompletedByInput
   conversationsAssigned?: Prisma.ConversationCreateNestedManyWithoutAssignedToInput
   conversationsClosed?: Prisma.ConversationCreateNestedManyWithoutClosedByInput
+  conversationsRouted?: Prisma.ConversationCreateNestedManyWithoutRoutedByInput
+  conversationNotes?: Prisma.ConversationNoteCreateNestedManyWithoutAuthorInput
   conversationMessagesSent?: Prisma.ConversationMessageCreateNestedManyWithoutSentByInput
   teachingEnrollments?: Prisma.TeachingEnrollmentCreateNestedManyWithoutTeacherInput
   teachingExamBookings?: Prisma.TeachingEnrollmentCreateNestedManyWithoutExamBookedByInput
@@ -10361,6 +10651,8 @@ export type UserUncheckedCreateWithoutApplicationDocumentsVerifiedInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskUncheckedCreateNestedManyWithoutCompletedByInput
   conversationsAssigned?: Prisma.ConversationUncheckedCreateNestedManyWithoutAssignedToInput
   conversationsClosed?: Prisma.ConversationUncheckedCreateNestedManyWithoutClosedByInput
+  conversationsRouted?: Prisma.ConversationUncheckedCreateNestedManyWithoutRoutedByInput
+  conversationNotes?: Prisma.ConversationNoteUncheckedCreateNestedManyWithoutAuthorInput
   conversationMessagesSent?: Prisma.ConversationMessageUncheckedCreateNestedManyWithoutSentByInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutTeacherInput
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutExamBookedByInput
@@ -10443,6 +10735,8 @@ export type UserUpdateWithoutApplicationDocumentsVerifiedInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskUpdateManyWithoutCompletedByNestedInput
   conversationsAssigned?: Prisma.ConversationUpdateManyWithoutAssignedToNestedInput
   conversationsClosed?: Prisma.ConversationUpdateManyWithoutClosedByNestedInput
+  conversationsRouted?: Prisma.ConversationUpdateManyWithoutRoutedByNestedInput
+  conversationNotes?: Prisma.ConversationNoteUpdateManyWithoutAuthorNestedInput
   conversationMessagesSent?: Prisma.ConversationMessageUpdateManyWithoutSentByNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUpdateManyWithoutTeacherNestedInput
   teachingExamBookings?: Prisma.TeachingEnrollmentUpdateManyWithoutExamBookedByNestedInput
@@ -10509,6 +10803,8 @@ export type UserUncheckedUpdateWithoutApplicationDocumentsVerifiedInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskUncheckedUpdateManyWithoutCompletedByNestedInput
   conversationsAssigned?: Prisma.ConversationUncheckedUpdateManyWithoutAssignedToNestedInput
   conversationsClosed?: Prisma.ConversationUncheckedUpdateManyWithoutClosedByNestedInput
+  conversationsRouted?: Prisma.ConversationUncheckedUpdateManyWithoutRoutedByNestedInput
+  conversationNotes?: Prisma.ConversationNoteUncheckedUpdateManyWithoutAuthorNestedInput
   conversationMessagesSent?: Prisma.ConversationMessageUncheckedUpdateManyWithoutSentByNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutTeacherNestedInput
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutExamBookedByNestedInput
@@ -10575,6 +10871,8 @@ export type UserCreateWithoutDocumentVersionsUploadedInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskCreateNestedManyWithoutCompletedByInput
   conversationsAssigned?: Prisma.ConversationCreateNestedManyWithoutAssignedToInput
   conversationsClosed?: Prisma.ConversationCreateNestedManyWithoutClosedByInput
+  conversationsRouted?: Prisma.ConversationCreateNestedManyWithoutRoutedByInput
+  conversationNotes?: Prisma.ConversationNoteCreateNestedManyWithoutAuthorInput
   conversationMessagesSent?: Prisma.ConversationMessageCreateNestedManyWithoutSentByInput
   teachingEnrollments?: Prisma.TeachingEnrollmentCreateNestedManyWithoutTeacherInput
   teachingExamBookings?: Prisma.TeachingEnrollmentCreateNestedManyWithoutExamBookedByInput
@@ -10641,6 +10939,8 @@ export type UserUncheckedCreateWithoutDocumentVersionsUploadedInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskUncheckedCreateNestedManyWithoutCompletedByInput
   conversationsAssigned?: Prisma.ConversationUncheckedCreateNestedManyWithoutAssignedToInput
   conversationsClosed?: Prisma.ConversationUncheckedCreateNestedManyWithoutClosedByInput
+  conversationsRouted?: Prisma.ConversationUncheckedCreateNestedManyWithoutRoutedByInput
+  conversationNotes?: Prisma.ConversationNoteUncheckedCreateNestedManyWithoutAuthorInput
   conversationMessagesSent?: Prisma.ConversationMessageUncheckedCreateNestedManyWithoutSentByInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutTeacherInput
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutExamBookedByInput
@@ -10712,6 +11012,8 @@ export type UserCreateWithoutDocumentVersionsRejectedInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskCreateNestedManyWithoutCompletedByInput
   conversationsAssigned?: Prisma.ConversationCreateNestedManyWithoutAssignedToInput
   conversationsClosed?: Prisma.ConversationCreateNestedManyWithoutClosedByInput
+  conversationsRouted?: Prisma.ConversationCreateNestedManyWithoutRoutedByInput
+  conversationNotes?: Prisma.ConversationNoteCreateNestedManyWithoutAuthorInput
   conversationMessagesSent?: Prisma.ConversationMessageCreateNestedManyWithoutSentByInput
   teachingEnrollments?: Prisma.TeachingEnrollmentCreateNestedManyWithoutTeacherInput
   teachingExamBookings?: Prisma.TeachingEnrollmentCreateNestedManyWithoutExamBookedByInput
@@ -10778,6 +11080,8 @@ export type UserUncheckedCreateWithoutDocumentVersionsRejectedInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskUncheckedCreateNestedManyWithoutCompletedByInput
   conversationsAssigned?: Prisma.ConversationUncheckedCreateNestedManyWithoutAssignedToInput
   conversationsClosed?: Prisma.ConversationUncheckedCreateNestedManyWithoutClosedByInput
+  conversationsRouted?: Prisma.ConversationUncheckedCreateNestedManyWithoutRoutedByInput
+  conversationNotes?: Prisma.ConversationNoteUncheckedCreateNestedManyWithoutAuthorInput
   conversationMessagesSent?: Prisma.ConversationMessageUncheckedCreateNestedManyWithoutSentByInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutTeacherInput
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutExamBookedByInput
@@ -10860,6 +11164,8 @@ export type UserUpdateWithoutDocumentVersionsUploadedInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskUpdateManyWithoutCompletedByNestedInput
   conversationsAssigned?: Prisma.ConversationUpdateManyWithoutAssignedToNestedInput
   conversationsClosed?: Prisma.ConversationUpdateManyWithoutClosedByNestedInput
+  conversationsRouted?: Prisma.ConversationUpdateManyWithoutRoutedByNestedInput
+  conversationNotes?: Prisma.ConversationNoteUpdateManyWithoutAuthorNestedInput
   conversationMessagesSent?: Prisma.ConversationMessageUpdateManyWithoutSentByNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUpdateManyWithoutTeacherNestedInput
   teachingExamBookings?: Prisma.TeachingEnrollmentUpdateManyWithoutExamBookedByNestedInput
@@ -10926,6 +11232,8 @@ export type UserUncheckedUpdateWithoutDocumentVersionsUploadedInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskUncheckedUpdateManyWithoutCompletedByNestedInput
   conversationsAssigned?: Prisma.ConversationUncheckedUpdateManyWithoutAssignedToNestedInput
   conversationsClosed?: Prisma.ConversationUncheckedUpdateManyWithoutClosedByNestedInput
+  conversationsRouted?: Prisma.ConversationUncheckedUpdateManyWithoutRoutedByNestedInput
+  conversationNotes?: Prisma.ConversationNoteUncheckedUpdateManyWithoutAuthorNestedInput
   conversationMessagesSent?: Prisma.ConversationMessageUncheckedUpdateManyWithoutSentByNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutTeacherNestedInput
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutExamBookedByNestedInput
@@ -11003,6 +11311,8 @@ export type UserUpdateWithoutDocumentVersionsRejectedInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskUpdateManyWithoutCompletedByNestedInput
   conversationsAssigned?: Prisma.ConversationUpdateManyWithoutAssignedToNestedInput
   conversationsClosed?: Prisma.ConversationUpdateManyWithoutClosedByNestedInput
+  conversationsRouted?: Prisma.ConversationUpdateManyWithoutRoutedByNestedInput
+  conversationNotes?: Prisma.ConversationNoteUpdateManyWithoutAuthorNestedInput
   conversationMessagesSent?: Prisma.ConversationMessageUpdateManyWithoutSentByNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUpdateManyWithoutTeacherNestedInput
   teachingExamBookings?: Prisma.TeachingEnrollmentUpdateManyWithoutExamBookedByNestedInput
@@ -11069,6 +11379,8 @@ export type UserUncheckedUpdateWithoutDocumentVersionsRejectedInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskUncheckedUpdateManyWithoutCompletedByNestedInput
   conversationsAssigned?: Prisma.ConversationUncheckedUpdateManyWithoutAssignedToNestedInput
   conversationsClosed?: Prisma.ConversationUncheckedUpdateManyWithoutClosedByNestedInput
+  conversationsRouted?: Prisma.ConversationUncheckedUpdateManyWithoutRoutedByNestedInput
+  conversationNotes?: Prisma.ConversationNoteUncheckedUpdateManyWithoutAuthorNestedInput
   conversationMessagesSent?: Prisma.ConversationMessageUncheckedUpdateManyWithoutSentByNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutTeacherNestedInput
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutExamBookedByNestedInput
@@ -11136,6 +11448,8 @@ export type UserCreateWithoutChatConversationsAsAInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskCreateNestedManyWithoutCompletedByInput
   conversationsAssigned?: Prisma.ConversationCreateNestedManyWithoutAssignedToInput
   conversationsClosed?: Prisma.ConversationCreateNestedManyWithoutClosedByInput
+  conversationsRouted?: Prisma.ConversationCreateNestedManyWithoutRoutedByInput
+  conversationNotes?: Prisma.ConversationNoteCreateNestedManyWithoutAuthorInput
   conversationMessagesSent?: Prisma.ConversationMessageCreateNestedManyWithoutSentByInput
   teachingEnrollments?: Prisma.TeachingEnrollmentCreateNestedManyWithoutTeacherInput
   teachingExamBookings?: Prisma.TeachingEnrollmentCreateNestedManyWithoutExamBookedByInput
@@ -11202,6 +11516,8 @@ export type UserUncheckedCreateWithoutChatConversationsAsAInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskUncheckedCreateNestedManyWithoutCompletedByInput
   conversationsAssigned?: Prisma.ConversationUncheckedCreateNestedManyWithoutAssignedToInput
   conversationsClosed?: Prisma.ConversationUncheckedCreateNestedManyWithoutClosedByInput
+  conversationsRouted?: Prisma.ConversationUncheckedCreateNestedManyWithoutRoutedByInput
+  conversationNotes?: Prisma.ConversationNoteUncheckedCreateNestedManyWithoutAuthorInput
   conversationMessagesSent?: Prisma.ConversationMessageUncheckedCreateNestedManyWithoutSentByInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutTeacherInput
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutExamBookedByInput
@@ -11273,6 +11589,8 @@ export type UserCreateWithoutChatConversationsAsBInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskCreateNestedManyWithoutCompletedByInput
   conversationsAssigned?: Prisma.ConversationCreateNestedManyWithoutAssignedToInput
   conversationsClosed?: Prisma.ConversationCreateNestedManyWithoutClosedByInput
+  conversationsRouted?: Prisma.ConversationCreateNestedManyWithoutRoutedByInput
+  conversationNotes?: Prisma.ConversationNoteCreateNestedManyWithoutAuthorInput
   conversationMessagesSent?: Prisma.ConversationMessageCreateNestedManyWithoutSentByInput
   teachingEnrollments?: Prisma.TeachingEnrollmentCreateNestedManyWithoutTeacherInput
   teachingExamBookings?: Prisma.TeachingEnrollmentCreateNestedManyWithoutExamBookedByInput
@@ -11339,6 +11657,8 @@ export type UserUncheckedCreateWithoutChatConversationsAsBInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskUncheckedCreateNestedManyWithoutCompletedByInput
   conversationsAssigned?: Prisma.ConversationUncheckedCreateNestedManyWithoutAssignedToInput
   conversationsClosed?: Prisma.ConversationUncheckedCreateNestedManyWithoutClosedByInput
+  conversationsRouted?: Prisma.ConversationUncheckedCreateNestedManyWithoutRoutedByInput
+  conversationNotes?: Prisma.ConversationNoteUncheckedCreateNestedManyWithoutAuthorInput
   conversationMessagesSent?: Prisma.ConversationMessageUncheckedCreateNestedManyWithoutSentByInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutTeacherInput
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutExamBookedByInput
@@ -11421,6 +11741,8 @@ export type UserUpdateWithoutChatConversationsAsAInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskUpdateManyWithoutCompletedByNestedInput
   conversationsAssigned?: Prisma.ConversationUpdateManyWithoutAssignedToNestedInput
   conversationsClosed?: Prisma.ConversationUpdateManyWithoutClosedByNestedInput
+  conversationsRouted?: Prisma.ConversationUpdateManyWithoutRoutedByNestedInput
+  conversationNotes?: Prisma.ConversationNoteUpdateManyWithoutAuthorNestedInput
   conversationMessagesSent?: Prisma.ConversationMessageUpdateManyWithoutSentByNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUpdateManyWithoutTeacherNestedInput
   teachingExamBookings?: Prisma.TeachingEnrollmentUpdateManyWithoutExamBookedByNestedInput
@@ -11487,6 +11809,8 @@ export type UserUncheckedUpdateWithoutChatConversationsAsAInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskUncheckedUpdateManyWithoutCompletedByNestedInput
   conversationsAssigned?: Prisma.ConversationUncheckedUpdateManyWithoutAssignedToNestedInput
   conversationsClosed?: Prisma.ConversationUncheckedUpdateManyWithoutClosedByNestedInput
+  conversationsRouted?: Prisma.ConversationUncheckedUpdateManyWithoutRoutedByNestedInput
+  conversationNotes?: Prisma.ConversationNoteUncheckedUpdateManyWithoutAuthorNestedInput
   conversationMessagesSent?: Prisma.ConversationMessageUncheckedUpdateManyWithoutSentByNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutTeacherNestedInput
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutExamBookedByNestedInput
@@ -11564,6 +11888,8 @@ export type UserUpdateWithoutChatConversationsAsBInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskUpdateManyWithoutCompletedByNestedInput
   conversationsAssigned?: Prisma.ConversationUpdateManyWithoutAssignedToNestedInput
   conversationsClosed?: Prisma.ConversationUpdateManyWithoutClosedByNestedInput
+  conversationsRouted?: Prisma.ConversationUpdateManyWithoutRoutedByNestedInput
+  conversationNotes?: Prisma.ConversationNoteUpdateManyWithoutAuthorNestedInput
   conversationMessagesSent?: Prisma.ConversationMessageUpdateManyWithoutSentByNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUpdateManyWithoutTeacherNestedInput
   teachingExamBookings?: Prisma.TeachingEnrollmentUpdateManyWithoutExamBookedByNestedInput
@@ -11630,6 +11956,8 @@ export type UserUncheckedUpdateWithoutChatConversationsAsBInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskUncheckedUpdateManyWithoutCompletedByNestedInput
   conversationsAssigned?: Prisma.ConversationUncheckedUpdateManyWithoutAssignedToNestedInput
   conversationsClosed?: Prisma.ConversationUncheckedUpdateManyWithoutClosedByNestedInput
+  conversationsRouted?: Prisma.ConversationUncheckedUpdateManyWithoutRoutedByNestedInput
+  conversationNotes?: Prisma.ConversationNoteUncheckedUpdateManyWithoutAuthorNestedInput
   conversationMessagesSent?: Prisma.ConversationMessageUncheckedUpdateManyWithoutSentByNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutTeacherNestedInput
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutExamBookedByNestedInput
@@ -11696,6 +12024,8 @@ export type UserCreateWithoutChatMessagesSentInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskCreateNestedManyWithoutCompletedByInput
   conversationsAssigned?: Prisma.ConversationCreateNestedManyWithoutAssignedToInput
   conversationsClosed?: Prisma.ConversationCreateNestedManyWithoutClosedByInput
+  conversationsRouted?: Prisma.ConversationCreateNestedManyWithoutRoutedByInput
+  conversationNotes?: Prisma.ConversationNoteCreateNestedManyWithoutAuthorInput
   conversationMessagesSent?: Prisma.ConversationMessageCreateNestedManyWithoutSentByInput
   teachingEnrollments?: Prisma.TeachingEnrollmentCreateNestedManyWithoutTeacherInput
   teachingExamBookings?: Prisma.TeachingEnrollmentCreateNestedManyWithoutExamBookedByInput
@@ -11762,6 +12092,8 @@ export type UserUncheckedCreateWithoutChatMessagesSentInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskUncheckedCreateNestedManyWithoutCompletedByInput
   conversationsAssigned?: Prisma.ConversationUncheckedCreateNestedManyWithoutAssignedToInput
   conversationsClosed?: Prisma.ConversationUncheckedCreateNestedManyWithoutClosedByInput
+  conversationsRouted?: Prisma.ConversationUncheckedCreateNestedManyWithoutRoutedByInput
+  conversationNotes?: Prisma.ConversationNoteUncheckedCreateNestedManyWithoutAuthorInput
   conversationMessagesSent?: Prisma.ConversationMessageUncheckedCreateNestedManyWithoutSentByInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutTeacherInput
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutExamBookedByInput
@@ -11844,6 +12176,8 @@ export type UserUpdateWithoutChatMessagesSentInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskUpdateManyWithoutCompletedByNestedInput
   conversationsAssigned?: Prisma.ConversationUpdateManyWithoutAssignedToNestedInput
   conversationsClosed?: Prisma.ConversationUpdateManyWithoutClosedByNestedInput
+  conversationsRouted?: Prisma.ConversationUpdateManyWithoutRoutedByNestedInput
+  conversationNotes?: Prisma.ConversationNoteUpdateManyWithoutAuthorNestedInput
   conversationMessagesSent?: Prisma.ConversationMessageUpdateManyWithoutSentByNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUpdateManyWithoutTeacherNestedInput
   teachingExamBookings?: Prisma.TeachingEnrollmentUpdateManyWithoutExamBookedByNestedInput
@@ -11910,6 +12244,8 @@ export type UserUncheckedUpdateWithoutChatMessagesSentInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskUncheckedUpdateManyWithoutCompletedByNestedInput
   conversationsAssigned?: Prisma.ConversationUncheckedUpdateManyWithoutAssignedToNestedInput
   conversationsClosed?: Prisma.ConversationUncheckedUpdateManyWithoutClosedByNestedInput
+  conversationsRouted?: Prisma.ConversationUncheckedUpdateManyWithoutRoutedByNestedInput
+  conversationNotes?: Prisma.ConversationNoteUncheckedUpdateManyWithoutAuthorNestedInput
   conversationMessagesSent?: Prisma.ConversationMessageUncheckedUpdateManyWithoutSentByNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutTeacherNestedInput
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutExamBookedByNestedInput
@@ -11975,6 +12311,8 @@ export type UserCreateWithoutPaymentsReceivedInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskCreateNestedManyWithoutCompletedByInput
   conversationsAssigned?: Prisma.ConversationCreateNestedManyWithoutAssignedToInput
   conversationsClosed?: Prisma.ConversationCreateNestedManyWithoutClosedByInput
+  conversationsRouted?: Prisma.ConversationCreateNestedManyWithoutRoutedByInput
+  conversationNotes?: Prisma.ConversationNoteCreateNestedManyWithoutAuthorInput
   conversationMessagesSent?: Prisma.ConversationMessageCreateNestedManyWithoutSentByInput
   teachingEnrollments?: Prisma.TeachingEnrollmentCreateNestedManyWithoutTeacherInput
   teachingExamBookings?: Prisma.TeachingEnrollmentCreateNestedManyWithoutExamBookedByInput
@@ -12041,6 +12379,8 @@ export type UserUncheckedCreateWithoutPaymentsReceivedInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskUncheckedCreateNestedManyWithoutCompletedByInput
   conversationsAssigned?: Prisma.ConversationUncheckedCreateNestedManyWithoutAssignedToInput
   conversationsClosed?: Prisma.ConversationUncheckedCreateNestedManyWithoutClosedByInput
+  conversationsRouted?: Prisma.ConversationUncheckedCreateNestedManyWithoutRoutedByInput
+  conversationNotes?: Prisma.ConversationNoteUncheckedCreateNestedManyWithoutAuthorInput
   conversationMessagesSent?: Prisma.ConversationMessageUncheckedCreateNestedManyWithoutSentByInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutTeacherInput
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutExamBookedByInput
@@ -12123,6 +12463,8 @@ export type UserUpdateWithoutPaymentsReceivedInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskUpdateManyWithoutCompletedByNestedInput
   conversationsAssigned?: Prisma.ConversationUpdateManyWithoutAssignedToNestedInput
   conversationsClosed?: Prisma.ConversationUpdateManyWithoutClosedByNestedInput
+  conversationsRouted?: Prisma.ConversationUpdateManyWithoutRoutedByNestedInput
+  conversationNotes?: Prisma.ConversationNoteUpdateManyWithoutAuthorNestedInput
   conversationMessagesSent?: Prisma.ConversationMessageUpdateManyWithoutSentByNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUpdateManyWithoutTeacherNestedInput
   teachingExamBookings?: Prisma.TeachingEnrollmentUpdateManyWithoutExamBookedByNestedInput
@@ -12189,6 +12531,8 @@ export type UserUncheckedUpdateWithoutPaymentsReceivedInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskUncheckedUpdateManyWithoutCompletedByNestedInput
   conversationsAssigned?: Prisma.ConversationUncheckedUpdateManyWithoutAssignedToNestedInput
   conversationsClosed?: Prisma.ConversationUncheckedUpdateManyWithoutClosedByNestedInput
+  conversationsRouted?: Prisma.ConversationUncheckedUpdateManyWithoutRoutedByNestedInput
+  conversationNotes?: Prisma.ConversationNoteUncheckedUpdateManyWithoutAuthorNestedInput
   conversationMessagesSent?: Prisma.ConversationMessageUncheckedUpdateManyWithoutSentByNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutTeacherNestedInput
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutExamBookedByNestedInput
@@ -12255,6 +12599,8 @@ export type UserCreateWithoutRefundsProcessedInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskCreateNestedManyWithoutCompletedByInput
   conversationsAssigned?: Prisma.ConversationCreateNestedManyWithoutAssignedToInput
   conversationsClosed?: Prisma.ConversationCreateNestedManyWithoutClosedByInput
+  conversationsRouted?: Prisma.ConversationCreateNestedManyWithoutRoutedByInput
+  conversationNotes?: Prisma.ConversationNoteCreateNestedManyWithoutAuthorInput
   conversationMessagesSent?: Prisma.ConversationMessageCreateNestedManyWithoutSentByInput
   teachingEnrollments?: Prisma.TeachingEnrollmentCreateNestedManyWithoutTeacherInput
   teachingExamBookings?: Prisma.TeachingEnrollmentCreateNestedManyWithoutExamBookedByInput
@@ -12321,6 +12667,8 @@ export type UserUncheckedCreateWithoutRefundsProcessedInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskUncheckedCreateNestedManyWithoutCompletedByInput
   conversationsAssigned?: Prisma.ConversationUncheckedCreateNestedManyWithoutAssignedToInput
   conversationsClosed?: Prisma.ConversationUncheckedCreateNestedManyWithoutClosedByInput
+  conversationsRouted?: Prisma.ConversationUncheckedCreateNestedManyWithoutRoutedByInput
+  conversationNotes?: Prisma.ConversationNoteUncheckedCreateNestedManyWithoutAuthorInput
   conversationMessagesSent?: Prisma.ConversationMessageUncheckedCreateNestedManyWithoutSentByInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutTeacherInput
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutExamBookedByInput
@@ -12403,6 +12751,8 @@ export type UserUpdateWithoutRefundsProcessedInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskUpdateManyWithoutCompletedByNestedInput
   conversationsAssigned?: Prisma.ConversationUpdateManyWithoutAssignedToNestedInput
   conversationsClosed?: Prisma.ConversationUpdateManyWithoutClosedByNestedInput
+  conversationsRouted?: Prisma.ConversationUpdateManyWithoutRoutedByNestedInput
+  conversationNotes?: Prisma.ConversationNoteUpdateManyWithoutAuthorNestedInput
   conversationMessagesSent?: Prisma.ConversationMessageUpdateManyWithoutSentByNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUpdateManyWithoutTeacherNestedInput
   teachingExamBookings?: Prisma.TeachingEnrollmentUpdateManyWithoutExamBookedByNestedInput
@@ -12469,6 +12819,8 @@ export type UserUncheckedUpdateWithoutRefundsProcessedInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskUncheckedUpdateManyWithoutCompletedByNestedInput
   conversationsAssigned?: Prisma.ConversationUncheckedUpdateManyWithoutAssignedToNestedInput
   conversationsClosed?: Prisma.ConversationUncheckedUpdateManyWithoutClosedByNestedInput
+  conversationsRouted?: Prisma.ConversationUncheckedUpdateManyWithoutRoutedByNestedInput
+  conversationNotes?: Prisma.ConversationNoteUncheckedUpdateManyWithoutAuthorNestedInput
   conversationMessagesSent?: Prisma.ConversationMessageUncheckedUpdateManyWithoutSentByNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutTeacherNestedInput
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutExamBookedByNestedInput
@@ -12535,6 +12887,8 @@ export type UserCreateWithoutExpensesRecordedInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskCreateNestedManyWithoutCompletedByInput
   conversationsAssigned?: Prisma.ConversationCreateNestedManyWithoutAssignedToInput
   conversationsClosed?: Prisma.ConversationCreateNestedManyWithoutClosedByInput
+  conversationsRouted?: Prisma.ConversationCreateNestedManyWithoutRoutedByInput
+  conversationNotes?: Prisma.ConversationNoteCreateNestedManyWithoutAuthorInput
   conversationMessagesSent?: Prisma.ConversationMessageCreateNestedManyWithoutSentByInput
   teachingEnrollments?: Prisma.TeachingEnrollmentCreateNestedManyWithoutTeacherInput
   teachingExamBookings?: Prisma.TeachingEnrollmentCreateNestedManyWithoutExamBookedByInput
@@ -12601,6 +12955,8 @@ export type UserUncheckedCreateWithoutExpensesRecordedInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskUncheckedCreateNestedManyWithoutCompletedByInput
   conversationsAssigned?: Prisma.ConversationUncheckedCreateNestedManyWithoutAssignedToInput
   conversationsClosed?: Prisma.ConversationUncheckedCreateNestedManyWithoutClosedByInput
+  conversationsRouted?: Prisma.ConversationUncheckedCreateNestedManyWithoutRoutedByInput
+  conversationNotes?: Prisma.ConversationNoteUncheckedCreateNestedManyWithoutAuthorInput
   conversationMessagesSent?: Prisma.ConversationMessageUncheckedCreateNestedManyWithoutSentByInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutTeacherInput
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutExamBookedByInput
@@ -12672,6 +13028,8 @@ export type UserCreateWithoutExpensesVoidedInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskCreateNestedManyWithoutCompletedByInput
   conversationsAssigned?: Prisma.ConversationCreateNestedManyWithoutAssignedToInput
   conversationsClosed?: Prisma.ConversationCreateNestedManyWithoutClosedByInput
+  conversationsRouted?: Prisma.ConversationCreateNestedManyWithoutRoutedByInput
+  conversationNotes?: Prisma.ConversationNoteCreateNestedManyWithoutAuthorInput
   conversationMessagesSent?: Prisma.ConversationMessageCreateNestedManyWithoutSentByInput
   teachingEnrollments?: Prisma.TeachingEnrollmentCreateNestedManyWithoutTeacherInput
   teachingExamBookings?: Prisma.TeachingEnrollmentCreateNestedManyWithoutExamBookedByInput
@@ -12738,6 +13096,8 @@ export type UserUncheckedCreateWithoutExpensesVoidedInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskUncheckedCreateNestedManyWithoutCompletedByInput
   conversationsAssigned?: Prisma.ConversationUncheckedCreateNestedManyWithoutAssignedToInput
   conversationsClosed?: Prisma.ConversationUncheckedCreateNestedManyWithoutClosedByInput
+  conversationsRouted?: Prisma.ConversationUncheckedCreateNestedManyWithoutRoutedByInput
+  conversationNotes?: Prisma.ConversationNoteUncheckedCreateNestedManyWithoutAuthorInput
   conversationMessagesSent?: Prisma.ConversationMessageUncheckedCreateNestedManyWithoutSentByInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutTeacherInput
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutExamBookedByInput
@@ -12820,6 +13180,8 @@ export type UserUpdateWithoutExpensesRecordedInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskUpdateManyWithoutCompletedByNestedInput
   conversationsAssigned?: Prisma.ConversationUpdateManyWithoutAssignedToNestedInput
   conversationsClosed?: Prisma.ConversationUpdateManyWithoutClosedByNestedInput
+  conversationsRouted?: Prisma.ConversationUpdateManyWithoutRoutedByNestedInput
+  conversationNotes?: Prisma.ConversationNoteUpdateManyWithoutAuthorNestedInput
   conversationMessagesSent?: Prisma.ConversationMessageUpdateManyWithoutSentByNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUpdateManyWithoutTeacherNestedInput
   teachingExamBookings?: Prisma.TeachingEnrollmentUpdateManyWithoutExamBookedByNestedInput
@@ -12886,6 +13248,8 @@ export type UserUncheckedUpdateWithoutExpensesRecordedInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskUncheckedUpdateManyWithoutCompletedByNestedInput
   conversationsAssigned?: Prisma.ConversationUncheckedUpdateManyWithoutAssignedToNestedInput
   conversationsClosed?: Prisma.ConversationUncheckedUpdateManyWithoutClosedByNestedInput
+  conversationsRouted?: Prisma.ConversationUncheckedUpdateManyWithoutRoutedByNestedInput
+  conversationNotes?: Prisma.ConversationNoteUncheckedUpdateManyWithoutAuthorNestedInput
   conversationMessagesSent?: Prisma.ConversationMessageUncheckedUpdateManyWithoutSentByNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutTeacherNestedInput
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutExamBookedByNestedInput
@@ -12963,6 +13327,8 @@ export type UserUpdateWithoutExpensesVoidedInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskUpdateManyWithoutCompletedByNestedInput
   conversationsAssigned?: Prisma.ConversationUpdateManyWithoutAssignedToNestedInput
   conversationsClosed?: Prisma.ConversationUpdateManyWithoutClosedByNestedInput
+  conversationsRouted?: Prisma.ConversationUpdateManyWithoutRoutedByNestedInput
+  conversationNotes?: Prisma.ConversationNoteUpdateManyWithoutAuthorNestedInput
   conversationMessagesSent?: Prisma.ConversationMessageUpdateManyWithoutSentByNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUpdateManyWithoutTeacherNestedInput
   teachingExamBookings?: Prisma.TeachingEnrollmentUpdateManyWithoutExamBookedByNestedInput
@@ -13029,6 +13395,8 @@ export type UserUncheckedUpdateWithoutExpensesVoidedInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskUncheckedUpdateManyWithoutCompletedByNestedInput
   conversationsAssigned?: Prisma.ConversationUncheckedUpdateManyWithoutAssignedToNestedInput
   conversationsClosed?: Prisma.ConversationUncheckedUpdateManyWithoutClosedByNestedInput
+  conversationsRouted?: Prisma.ConversationUncheckedUpdateManyWithoutRoutedByNestedInput
+  conversationNotes?: Prisma.ConversationNoteUncheckedUpdateManyWithoutAuthorNestedInput
   conversationMessagesSent?: Prisma.ConversationMessageUncheckedUpdateManyWithoutSentByNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutTeacherNestedInput
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutExamBookedByNestedInput
@@ -13095,6 +13463,8 @@ export type UserCreateWithoutFinancialEntriesRecordedInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskCreateNestedManyWithoutCompletedByInput
   conversationsAssigned?: Prisma.ConversationCreateNestedManyWithoutAssignedToInput
   conversationsClosed?: Prisma.ConversationCreateNestedManyWithoutClosedByInput
+  conversationsRouted?: Prisma.ConversationCreateNestedManyWithoutRoutedByInput
+  conversationNotes?: Prisma.ConversationNoteCreateNestedManyWithoutAuthorInput
   conversationMessagesSent?: Prisma.ConversationMessageCreateNestedManyWithoutSentByInput
   teachingEnrollments?: Prisma.TeachingEnrollmentCreateNestedManyWithoutTeacherInput
   teachingExamBookings?: Prisma.TeachingEnrollmentCreateNestedManyWithoutExamBookedByInput
@@ -13161,6 +13531,8 @@ export type UserUncheckedCreateWithoutFinancialEntriesRecordedInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskUncheckedCreateNestedManyWithoutCompletedByInput
   conversationsAssigned?: Prisma.ConversationUncheckedCreateNestedManyWithoutAssignedToInput
   conversationsClosed?: Prisma.ConversationUncheckedCreateNestedManyWithoutClosedByInput
+  conversationsRouted?: Prisma.ConversationUncheckedCreateNestedManyWithoutRoutedByInput
+  conversationNotes?: Prisma.ConversationNoteUncheckedCreateNestedManyWithoutAuthorInput
   conversationMessagesSent?: Prisma.ConversationMessageUncheckedCreateNestedManyWithoutSentByInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutTeacherInput
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutExamBookedByInput
@@ -13232,6 +13604,8 @@ export type UserCreateWithoutFinancialEntriesVoidedInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskCreateNestedManyWithoutCompletedByInput
   conversationsAssigned?: Prisma.ConversationCreateNestedManyWithoutAssignedToInput
   conversationsClosed?: Prisma.ConversationCreateNestedManyWithoutClosedByInput
+  conversationsRouted?: Prisma.ConversationCreateNestedManyWithoutRoutedByInput
+  conversationNotes?: Prisma.ConversationNoteCreateNestedManyWithoutAuthorInput
   conversationMessagesSent?: Prisma.ConversationMessageCreateNestedManyWithoutSentByInput
   teachingEnrollments?: Prisma.TeachingEnrollmentCreateNestedManyWithoutTeacherInput
   teachingExamBookings?: Prisma.TeachingEnrollmentCreateNestedManyWithoutExamBookedByInput
@@ -13298,6 +13672,8 @@ export type UserUncheckedCreateWithoutFinancialEntriesVoidedInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskUncheckedCreateNestedManyWithoutCompletedByInput
   conversationsAssigned?: Prisma.ConversationUncheckedCreateNestedManyWithoutAssignedToInput
   conversationsClosed?: Prisma.ConversationUncheckedCreateNestedManyWithoutClosedByInput
+  conversationsRouted?: Prisma.ConversationUncheckedCreateNestedManyWithoutRoutedByInput
+  conversationNotes?: Prisma.ConversationNoteUncheckedCreateNestedManyWithoutAuthorInput
   conversationMessagesSent?: Prisma.ConversationMessageUncheckedCreateNestedManyWithoutSentByInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutTeacherInput
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutExamBookedByInput
@@ -13380,6 +13756,8 @@ export type UserUpdateWithoutFinancialEntriesRecordedInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskUpdateManyWithoutCompletedByNestedInput
   conversationsAssigned?: Prisma.ConversationUpdateManyWithoutAssignedToNestedInput
   conversationsClosed?: Prisma.ConversationUpdateManyWithoutClosedByNestedInput
+  conversationsRouted?: Prisma.ConversationUpdateManyWithoutRoutedByNestedInput
+  conversationNotes?: Prisma.ConversationNoteUpdateManyWithoutAuthorNestedInput
   conversationMessagesSent?: Prisma.ConversationMessageUpdateManyWithoutSentByNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUpdateManyWithoutTeacherNestedInput
   teachingExamBookings?: Prisma.TeachingEnrollmentUpdateManyWithoutExamBookedByNestedInput
@@ -13446,6 +13824,8 @@ export type UserUncheckedUpdateWithoutFinancialEntriesRecordedInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskUncheckedUpdateManyWithoutCompletedByNestedInput
   conversationsAssigned?: Prisma.ConversationUncheckedUpdateManyWithoutAssignedToNestedInput
   conversationsClosed?: Prisma.ConversationUncheckedUpdateManyWithoutClosedByNestedInput
+  conversationsRouted?: Prisma.ConversationUncheckedUpdateManyWithoutRoutedByNestedInput
+  conversationNotes?: Prisma.ConversationNoteUncheckedUpdateManyWithoutAuthorNestedInput
   conversationMessagesSent?: Prisma.ConversationMessageUncheckedUpdateManyWithoutSentByNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutTeacherNestedInput
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutExamBookedByNestedInput
@@ -13523,6 +13903,8 @@ export type UserUpdateWithoutFinancialEntriesVoidedInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskUpdateManyWithoutCompletedByNestedInput
   conversationsAssigned?: Prisma.ConversationUpdateManyWithoutAssignedToNestedInput
   conversationsClosed?: Prisma.ConversationUpdateManyWithoutClosedByNestedInput
+  conversationsRouted?: Prisma.ConversationUpdateManyWithoutRoutedByNestedInput
+  conversationNotes?: Prisma.ConversationNoteUpdateManyWithoutAuthorNestedInput
   conversationMessagesSent?: Prisma.ConversationMessageUpdateManyWithoutSentByNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUpdateManyWithoutTeacherNestedInput
   teachingExamBookings?: Prisma.TeachingEnrollmentUpdateManyWithoutExamBookedByNestedInput
@@ -13589,6 +13971,8 @@ export type UserUncheckedUpdateWithoutFinancialEntriesVoidedInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskUncheckedUpdateManyWithoutCompletedByNestedInput
   conversationsAssigned?: Prisma.ConversationUncheckedUpdateManyWithoutAssignedToNestedInput
   conversationsClosed?: Prisma.ConversationUncheckedUpdateManyWithoutClosedByNestedInput
+  conversationsRouted?: Prisma.ConversationUncheckedUpdateManyWithoutRoutedByNestedInput
+  conversationNotes?: Prisma.ConversationNoteUncheckedUpdateManyWithoutAuthorNestedInput
   conversationMessagesSent?: Prisma.ConversationMessageUncheckedUpdateManyWithoutSentByNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutTeacherNestedInput
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutExamBookedByNestedInput
@@ -13655,6 +14039,8 @@ export type UserCreateWithoutPostVisaTasksCompletedInput = {
   financialEntriesVoided?: Prisma.FinancialEntryCreateNestedManyWithoutVoidedByInput
   conversationsAssigned?: Prisma.ConversationCreateNestedManyWithoutAssignedToInput
   conversationsClosed?: Prisma.ConversationCreateNestedManyWithoutClosedByInput
+  conversationsRouted?: Prisma.ConversationCreateNestedManyWithoutRoutedByInput
+  conversationNotes?: Prisma.ConversationNoteCreateNestedManyWithoutAuthorInput
   conversationMessagesSent?: Prisma.ConversationMessageCreateNestedManyWithoutSentByInput
   teachingEnrollments?: Prisma.TeachingEnrollmentCreateNestedManyWithoutTeacherInput
   teachingExamBookings?: Prisma.TeachingEnrollmentCreateNestedManyWithoutExamBookedByInput
@@ -13721,6 +14107,8 @@ export type UserUncheckedCreateWithoutPostVisaTasksCompletedInput = {
   financialEntriesVoided?: Prisma.FinancialEntryUncheckedCreateNestedManyWithoutVoidedByInput
   conversationsAssigned?: Prisma.ConversationUncheckedCreateNestedManyWithoutAssignedToInput
   conversationsClosed?: Prisma.ConversationUncheckedCreateNestedManyWithoutClosedByInput
+  conversationsRouted?: Prisma.ConversationUncheckedCreateNestedManyWithoutRoutedByInput
+  conversationNotes?: Prisma.ConversationNoteUncheckedCreateNestedManyWithoutAuthorInput
   conversationMessagesSent?: Prisma.ConversationMessageUncheckedCreateNestedManyWithoutSentByInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutTeacherInput
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutExamBookedByInput
@@ -13803,6 +14191,8 @@ export type UserUpdateWithoutPostVisaTasksCompletedInput = {
   financialEntriesVoided?: Prisma.FinancialEntryUpdateManyWithoutVoidedByNestedInput
   conversationsAssigned?: Prisma.ConversationUpdateManyWithoutAssignedToNestedInput
   conversationsClosed?: Prisma.ConversationUpdateManyWithoutClosedByNestedInput
+  conversationsRouted?: Prisma.ConversationUpdateManyWithoutRoutedByNestedInput
+  conversationNotes?: Prisma.ConversationNoteUpdateManyWithoutAuthorNestedInput
   conversationMessagesSent?: Prisma.ConversationMessageUpdateManyWithoutSentByNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUpdateManyWithoutTeacherNestedInput
   teachingExamBookings?: Prisma.TeachingEnrollmentUpdateManyWithoutExamBookedByNestedInput
@@ -13869,6 +14259,8 @@ export type UserUncheckedUpdateWithoutPostVisaTasksCompletedInput = {
   financialEntriesVoided?: Prisma.FinancialEntryUncheckedUpdateManyWithoutVoidedByNestedInput
   conversationsAssigned?: Prisma.ConversationUncheckedUpdateManyWithoutAssignedToNestedInput
   conversationsClosed?: Prisma.ConversationUncheckedUpdateManyWithoutClosedByNestedInput
+  conversationsRouted?: Prisma.ConversationUncheckedUpdateManyWithoutRoutedByNestedInput
+  conversationNotes?: Prisma.ConversationNoteUncheckedUpdateManyWithoutAuthorNestedInput
   conversationMessagesSent?: Prisma.ConversationMessageUncheckedUpdateManyWithoutSentByNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutTeacherNestedInput
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutExamBookedByNestedInput
@@ -13935,6 +14327,8 @@ export type UserCreateWithoutConversationsAssignedInput = {
   financialEntriesVoided?: Prisma.FinancialEntryCreateNestedManyWithoutVoidedByInput
   postVisaTasksCompleted?: Prisma.PostVisaTaskCreateNestedManyWithoutCompletedByInput
   conversationsClosed?: Prisma.ConversationCreateNestedManyWithoutClosedByInput
+  conversationsRouted?: Prisma.ConversationCreateNestedManyWithoutRoutedByInput
+  conversationNotes?: Prisma.ConversationNoteCreateNestedManyWithoutAuthorInput
   conversationMessagesSent?: Prisma.ConversationMessageCreateNestedManyWithoutSentByInput
   teachingEnrollments?: Prisma.TeachingEnrollmentCreateNestedManyWithoutTeacherInput
   teachingExamBookings?: Prisma.TeachingEnrollmentCreateNestedManyWithoutExamBookedByInput
@@ -14001,6 +14395,8 @@ export type UserUncheckedCreateWithoutConversationsAssignedInput = {
   financialEntriesVoided?: Prisma.FinancialEntryUncheckedCreateNestedManyWithoutVoidedByInput
   postVisaTasksCompleted?: Prisma.PostVisaTaskUncheckedCreateNestedManyWithoutCompletedByInput
   conversationsClosed?: Prisma.ConversationUncheckedCreateNestedManyWithoutClosedByInput
+  conversationsRouted?: Prisma.ConversationUncheckedCreateNestedManyWithoutRoutedByInput
+  conversationNotes?: Prisma.ConversationNoteUncheckedCreateNestedManyWithoutAuthorInput
   conversationMessagesSent?: Prisma.ConversationMessageUncheckedCreateNestedManyWithoutSentByInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutTeacherInput
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutExamBookedByInput
@@ -14072,6 +14468,8 @@ export type UserCreateWithoutConversationsClosedInput = {
   financialEntriesVoided?: Prisma.FinancialEntryCreateNestedManyWithoutVoidedByInput
   postVisaTasksCompleted?: Prisma.PostVisaTaskCreateNestedManyWithoutCompletedByInput
   conversationsAssigned?: Prisma.ConversationCreateNestedManyWithoutAssignedToInput
+  conversationsRouted?: Prisma.ConversationCreateNestedManyWithoutRoutedByInput
+  conversationNotes?: Prisma.ConversationNoteCreateNestedManyWithoutAuthorInput
   conversationMessagesSent?: Prisma.ConversationMessageCreateNestedManyWithoutSentByInput
   teachingEnrollments?: Prisma.TeachingEnrollmentCreateNestedManyWithoutTeacherInput
   teachingExamBookings?: Prisma.TeachingEnrollmentCreateNestedManyWithoutExamBookedByInput
@@ -14138,6 +14536,8 @@ export type UserUncheckedCreateWithoutConversationsClosedInput = {
   financialEntriesVoided?: Prisma.FinancialEntryUncheckedCreateNestedManyWithoutVoidedByInput
   postVisaTasksCompleted?: Prisma.PostVisaTaskUncheckedCreateNestedManyWithoutCompletedByInput
   conversationsAssigned?: Prisma.ConversationUncheckedCreateNestedManyWithoutAssignedToInput
+  conversationsRouted?: Prisma.ConversationUncheckedCreateNestedManyWithoutRoutedByInput
+  conversationNotes?: Prisma.ConversationNoteUncheckedCreateNestedManyWithoutAuthorInput
   conversationMessagesSent?: Prisma.ConversationMessageUncheckedCreateNestedManyWithoutSentByInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutTeacherInput
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutExamBookedByInput
@@ -14164,6 +14564,147 @@ export type UserUncheckedCreateWithoutConversationsClosedInput = {
 export type UserCreateOrConnectWithoutConversationsClosedInput = {
   where: Prisma.UserWhereUniqueInput
   create: Prisma.XOR<Prisma.UserCreateWithoutConversationsClosedInput, Prisma.UserUncheckedCreateWithoutConversationsClosedInput>
+}
+
+export type UserCreateWithoutConversationsRoutedInput = {
+  id?: string
+  email: string
+  isActive?: boolean
+  roles?: Prisma.UserCreaterolesInput | $Enums.ROLES[]
+  name: string
+  emailVerified?: boolean
+  image?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  username?: string | null
+  employee?: Prisma.EmployeeCreateNestedOneWithoutUserInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
+  branch?: Prisma.BranchCreateNestedOneWithoutPrimaryUsersInput
+  branchAccesses?: Prisma.UserBranchAccessCreateNestedManyWithoutUserInput
+  branchesDeactivated?: Prisma.BranchCreateNestedManyWithoutDeactivatedByInput
+  filesUploaded?: Prisma.StoredFileCreateNestedManyWithoutUploadedByInput
+  officeReportsCreated?: Prisma.OfficeDailyReportCreateNestedManyWithoutCreatedByInput
+  officeReportsEdited?: Prisma.OfficeDailyReportCreateNestedManyWithoutEditedByInput
+  officeIssuesResolved?: Prisma.OfficeIssueCreateNestedManyWithoutResolvedByInput
+  leadAssignedTo?: Prisma.LeadAssignmentCreateNestedManyWithoutAssignedToInput
+  leadAssignedBy?: Prisma.LeadAssignmentCreateNestedManyWithoutAssignedByInput
+  registrations?: Prisma.RegistrationCreateNestedManyWithoutRegisteredByInput
+  registrationsCancelled?: Prisma.RegistrationCreateNestedManyWithoutCancelledByInput
+  paymentsReceived?: Prisma.PaymentCreateNestedManyWithoutReceivedByInput
+  refundsProcessed?: Prisma.RefundCreateNestedManyWithoutRefundedByInput
+  tasksAssigned?: Prisma.TaskCreateNestedManyWithoutAssigneeInput
+  tasksCreated?: Prisma.TaskCreateNestedManyWithoutCreatedByInput
+  leadCallAttemptBy?: Prisma.LeadCallAttemptCreateNestedManyWithoutAttemptedByInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  notificationsResolved?: Prisma.NotificationCreateNestedManyWithoutResolvedByInput
+  notificationRulesUpdated?: Prisma.NotificationRuleCreateNestedManyWithoutUpdatedByInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentCreateNestedManyWithoutVerifiedByInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionCreateNestedManyWithoutUploadedByInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionCreateNestedManyWithoutRejectedByInput
+  expensesRecorded?: Prisma.ExpenseCreateNestedManyWithoutRecordedByInput
+  expensesVoided?: Prisma.ExpenseCreateNestedManyWithoutVoidedByInput
+  financialEntriesRecorded?: Prisma.FinancialEntryCreateNestedManyWithoutRecordedByInput
+  financialEntriesVoided?: Prisma.FinancialEntryCreateNestedManyWithoutVoidedByInput
+  postVisaTasksCompleted?: Prisma.PostVisaTaskCreateNestedManyWithoutCompletedByInput
+  conversationsAssigned?: Prisma.ConversationCreateNestedManyWithoutAssignedToInput
+  conversationsClosed?: Prisma.ConversationCreateNestedManyWithoutClosedByInput
+  conversationNotes?: Prisma.ConversationNoteCreateNestedManyWithoutAuthorInput
+  conversationMessagesSent?: Prisma.ConversationMessageCreateNestedManyWithoutSentByInput
+  teachingEnrollments?: Prisma.TeachingEnrollmentCreateNestedManyWithoutTeacherInput
+  teachingExamBookings?: Prisma.TeachingEnrollmentCreateNestedManyWithoutExamBookedByInput
+  teachingDailyRecords?: Prisma.TeachingDailyRecordCreateNestedManyWithoutRecordedByInput
+  teacherDailyProgress?: Prisma.TeacherDailyProgressCreateNestedManyWithoutTeacherInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestCreateNestedManyWithoutRecordedByInput
+  touristPrepsCompleted?: Prisma.TouristPrepCreateNestedManyWithoutCompletedByInput
+  touristPrepsCreated?: Prisma.TouristPrepCreateNestedManyWithoutTeacherInput
+  employeeAttendancesRecorded?: Prisma.EmployeeAttendanceCreateNestedManyWithoutRecordedByInput
+  salaryAdvancesRecorded?: Prisma.EmployeeSalaryAdvanceCreateNestedManyWithoutRecordedByInput
+  leadStatusHistoryChanged?: Prisma.LeadStatusHistoryCreateNestedManyWithoutChangedByInput
+  leadVisitsCreated?: Prisma.LeadVisitCreateNestedManyWithoutCreatedByInput
+  leadVisitEvents?: Prisma.LeadVisitEventCreateNestedManyWithoutChangedByInput
+  clientNotesWritten?: Prisma.ClientNoteCreateNestedManyWithoutAuthorInput
+  clientNoteMentions?: Prisma.ClientNoteMentionCreateNestedManyWithoutUserInput
+  credentialsCreated?: Prisma.ApplicationCredentialCreateNestedManyWithoutCreatedByInput
+  credentialsUpdated?: Prisma.ApplicationCredentialCreateNestedManyWithoutUpdatedByInput
+  appSettingsUpdated?: Prisma.AppSettingCreateNestedManyWithoutUpdatedByInput
+  chatConversationsAsA?: Prisma.ChatConversationCreateNestedManyWithoutUserAInput
+  chatConversationsAsB?: Prisma.ChatConversationCreateNestedManyWithoutUserBInput
+  chatMessagesSent?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
+}
+
+export type UserUncheckedCreateWithoutConversationsRoutedInput = {
+  id?: string
+  email: string
+  isActive?: boolean
+  roles?: Prisma.UserCreaterolesInput | $Enums.ROLES[]
+  name: string
+  emailVerified?: boolean
+  image?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  username?: string | null
+  branchId?: string | null
+  employee?: Prisma.EmployeeUncheckedCreateNestedOneWithoutUserInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
+  branchAccesses?: Prisma.UserBranchAccessUncheckedCreateNestedManyWithoutUserInput
+  branchesDeactivated?: Prisma.BranchUncheckedCreateNestedManyWithoutDeactivatedByInput
+  filesUploaded?: Prisma.StoredFileUncheckedCreateNestedManyWithoutUploadedByInput
+  officeReportsCreated?: Prisma.OfficeDailyReportUncheckedCreateNestedManyWithoutCreatedByInput
+  officeReportsEdited?: Prisma.OfficeDailyReportUncheckedCreateNestedManyWithoutEditedByInput
+  officeIssuesResolved?: Prisma.OfficeIssueUncheckedCreateNestedManyWithoutResolvedByInput
+  leadAssignedTo?: Prisma.LeadAssignmentUncheckedCreateNestedManyWithoutAssignedToInput
+  leadAssignedBy?: Prisma.LeadAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  registrations?: Prisma.RegistrationUncheckedCreateNestedManyWithoutRegisteredByInput
+  registrationsCancelled?: Prisma.RegistrationUncheckedCreateNestedManyWithoutCancelledByInput
+  paymentsReceived?: Prisma.PaymentUncheckedCreateNestedManyWithoutReceivedByInput
+  refundsProcessed?: Prisma.RefundUncheckedCreateNestedManyWithoutRefundedByInput
+  tasksAssigned?: Prisma.TaskUncheckedCreateNestedManyWithoutAssigneeInput
+  tasksCreated?: Prisma.TaskUncheckedCreateNestedManyWithoutCreatedByInput
+  leadCallAttemptBy?: Prisma.LeadCallAttemptUncheckedCreateNestedManyWithoutAttemptedByInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  notificationsResolved?: Prisma.NotificationUncheckedCreateNestedManyWithoutResolvedByInput
+  notificationRulesUpdated?: Prisma.NotificationRuleUncheckedCreateNestedManyWithoutUpdatedByInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentUncheckedCreateNestedManyWithoutVerifiedByInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionUncheckedCreateNestedManyWithoutUploadedByInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionUncheckedCreateNestedManyWithoutRejectedByInput
+  expensesRecorded?: Prisma.ExpenseUncheckedCreateNestedManyWithoutRecordedByInput
+  expensesVoided?: Prisma.ExpenseUncheckedCreateNestedManyWithoutVoidedByInput
+  financialEntriesRecorded?: Prisma.FinancialEntryUncheckedCreateNestedManyWithoutRecordedByInput
+  financialEntriesVoided?: Prisma.FinancialEntryUncheckedCreateNestedManyWithoutVoidedByInput
+  postVisaTasksCompleted?: Prisma.PostVisaTaskUncheckedCreateNestedManyWithoutCompletedByInput
+  conversationsAssigned?: Prisma.ConversationUncheckedCreateNestedManyWithoutAssignedToInput
+  conversationsClosed?: Prisma.ConversationUncheckedCreateNestedManyWithoutClosedByInput
+  conversationNotes?: Prisma.ConversationNoteUncheckedCreateNestedManyWithoutAuthorInput
+  conversationMessagesSent?: Prisma.ConversationMessageUncheckedCreateNestedManyWithoutSentByInput
+  teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutTeacherInput
+  teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutExamBookedByInput
+  teachingDailyRecords?: Prisma.TeachingDailyRecordUncheckedCreateNestedManyWithoutRecordedByInput
+  teacherDailyProgress?: Prisma.TeacherDailyProgressUncheckedCreateNestedManyWithoutTeacherInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestUncheckedCreateNestedManyWithoutRecordedByInput
+  touristPrepsCompleted?: Prisma.TouristPrepUncheckedCreateNestedManyWithoutCompletedByInput
+  touristPrepsCreated?: Prisma.TouristPrepUncheckedCreateNestedManyWithoutTeacherInput
+  employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUncheckedCreateNestedManyWithoutRecordedByInput
+  salaryAdvancesRecorded?: Prisma.EmployeeSalaryAdvanceUncheckedCreateNestedManyWithoutRecordedByInput
+  leadStatusHistoryChanged?: Prisma.LeadStatusHistoryUncheckedCreateNestedManyWithoutChangedByInput
+  leadVisitsCreated?: Prisma.LeadVisitUncheckedCreateNestedManyWithoutCreatedByInput
+  leadVisitEvents?: Prisma.LeadVisitEventUncheckedCreateNestedManyWithoutChangedByInput
+  clientNotesWritten?: Prisma.ClientNoteUncheckedCreateNestedManyWithoutAuthorInput
+  clientNoteMentions?: Prisma.ClientNoteMentionUncheckedCreateNestedManyWithoutUserInput
+  credentialsCreated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutCreatedByInput
+  credentialsUpdated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutUpdatedByInput
+  appSettingsUpdated?: Prisma.AppSettingUncheckedCreateNestedManyWithoutUpdatedByInput
+  chatConversationsAsA?: Prisma.ChatConversationUncheckedCreateNestedManyWithoutUserAInput
+  chatConversationsAsB?: Prisma.ChatConversationUncheckedCreateNestedManyWithoutUserBInput
+  chatMessagesSent?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
+}
+
+export type UserCreateOrConnectWithoutConversationsRoutedInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutConversationsRoutedInput, Prisma.UserUncheckedCreateWithoutConversationsRoutedInput>
 }
 
 export type UserUpsertWithoutConversationsAssignedInput = {
@@ -14220,6 +14761,8 @@ export type UserUpdateWithoutConversationsAssignedInput = {
   financialEntriesVoided?: Prisma.FinancialEntryUpdateManyWithoutVoidedByNestedInput
   postVisaTasksCompleted?: Prisma.PostVisaTaskUpdateManyWithoutCompletedByNestedInput
   conversationsClosed?: Prisma.ConversationUpdateManyWithoutClosedByNestedInput
+  conversationsRouted?: Prisma.ConversationUpdateManyWithoutRoutedByNestedInput
+  conversationNotes?: Prisma.ConversationNoteUpdateManyWithoutAuthorNestedInput
   conversationMessagesSent?: Prisma.ConversationMessageUpdateManyWithoutSentByNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUpdateManyWithoutTeacherNestedInput
   teachingExamBookings?: Prisma.TeachingEnrollmentUpdateManyWithoutExamBookedByNestedInput
@@ -14286,6 +14829,8 @@ export type UserUncheckedUpdateWithoutConversationsAssignedInput = {
   financialEntriesVoided?: Prisma.FinancialEntryUncheckedUpdateManyWithoutVoidedByNestedInput
   postVisaTasksCompleted?: Prisma.PostVisaTaskUncheckedUpdateManyWithoutCompletedByNestedInput
   conversationsClosed?: Prisma.ConversationUncheckedUpdateManyWithoutClosedByNestedInput
+  conversationsRouted?: Prisma.ConversationUncheckedUpdateManyWithoutRoutedByNestedInput
+  conversationNotes?: Prisma.ConversationNoteUncheckedUpdateManyWithoutAuthorNestedInput
   conversationMessagesSent?: Prisma.ConversationMessageUncheckedUpdateManyWithoutSentByNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutTeacherNestedInput
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutExamBookedByNestedInput
@@ -14363,6 +14908,8 @@ export type UserUpdateWithoutConversationsClosedInput = {
   financialEntriesVoided?: Prisma.FinancialEntryUpdateManyWithoutVoidedByNestedInput
   postVisaTasksCompleted?: Prisma.PostVisaTaskUpdateManyWithoutCompletedByNestedInput
   conversationsAssigned?: Prisma.ConversationUpdateManyWithoutAssignedToNestedInput
+  conversationsRouted?: Prisma.ConversationUpdateManyWithoutRoutedByNestedInput
+  conversationNotes?: Prisma.ConversationNoteUpdateManyWithoutAuthorNestedInput
   conversationMessagesSent?: Prisma.ConversationMessageUpdateManyWithoutSentByNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUpdateManyWithoutTeacherNestedInput
   teachingExamBookings?: Prisma.TeachingEnrollmentUpdateManyWithoutExamBookedByNestedInput
@@ -14429,6 +14976,443 @@ export type UserUncheckedUpdateWithoutConversationsClosedInput = {
   financialEntriesVoided?: Prisma.FinancialEntryUncheckedUpdateManyWithoutVoidedByNestedInput
   postVisaTasksCompleted?: Prisma.PostVisaTaskUncheckedUpdateManyWithoutCompletedByNestedInput
   conversationsAssigned?: Prisma.ConversationUncheckedUpdateManyWithoutAssignedToNestedInput
+  conversationsRouted?: Prisma.ConversationUncheckedUpdateManyWithoutRoutedByNestedInput
+  conversationNotes?: Prisma.ConversationNoteUncheckedUpdateManyWithoutAuthorNestedInput
+  conversationMessagesSent?: Prisma.ConversationMessageUncheckedUpdateManyWithoutSentByNestedInput
+  teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutTeacherNestedInput
+  teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutExamBookedByNestedInput
+  teachingDailyRecords?: Prisma.TeachingDailyRecordUncheckedUpdateManyWithoutRecordedByNestedInput
+  teacherDailyProgress?: Prisma.TeacherDailyProgressUncheckedUpdateManyWithoutTeacherNestedInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestUncheckedUpdateManyWithoutRecordedByNestedInput
+  touristPrepsCompleted?: Prisma.TouristPrepUncheckedUpdateManyWithoutCompletedByNestedInput
+  touristPrepsCreated?: Prisma.TouristPrepUncheckedUpdateManyWithoutTeacherNestedInput
+  employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUncheckedUpdateManyWithoutRecordedByNestedInput
+  salaryAdvancesRecorded?: Prisma.EmployeeSalaryAdvanceUncheckedUpdateManyWithoutRecordedByNestedInput
+  leadStatusHistoryChanged?: Prisma.LeadStatusHistoryUncheckedUpdateManyWithoutChangedByNestedInput
+  leadVisitsCreated?: Prisma.LeadVisitUncheckedUpdateManyWithoutCreatedByNestedInput
+  leadVisitEvents?: Prisma.LeadVisitEventUncheckedUpdateManyWithoutChangedByNestedInput
+  clientNotesWritten?: Prisma.ClientNoteUncheckedUpdateManyWithoutAuthorNestedInput
+  clientNoteMentions?: Prisma.ClientNoteMentionUncheckedUpdateManyWithoutUserNestedInput
+  credentialsCreated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutCreatedByNestedInput
+  credentialsUpdated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutUpdatedByNestedInput
+  appSettingsUpdated?: Prisma.AppSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
+  chatConversationsAsA?: Prisma.ChatConversationUncheckedUpdateManyWithoutUserANestedInput
+  chatConversationsAsB?: Prisma.ChatConversationUncheckedUpdateManyWithoutUserBNestedInput
+  chatMessagesSent?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
+}
+
+export type UserUpsertWithoutConversationsRoutedInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutConversationsRoutedInput, Prisma.UserUncheckedUpdateWithoutConversationsRoutedInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutConversationsRoutedInput, Prisma.UserUncheckedCreateWithoutConversationsRoutedInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutConversationsRoutedInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutConversationsRoutedInput, Prisma.UserUncheckedUpdateWithoutConversationsRoutedInput>
+}
+
+export type UserUpdateWithoutConversationsRoutedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  roles?: Prisma.UserUpdaterolesInput | $Enums.ROLES[]
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  employee?: Prisma.EmployeeUpdateOneWithoutUserNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
+  branch?: Prisma.BranchUpdateOneWithoutPrimaryUsersNestedInput
+  branchAccesses?: Prisma.UserBranchAccessUpdateManyWithoutUserNestedInput
+  branchesDeactivated?: Prisma.BranchUpdateManyWithoutDeactivatedByNestedInput
+  filesUploaded?: Prisma.StoredFileUpdateManyWithoutUploadedByNestedInput
+  officeReportsCreated?: Prisma.OfficeDailyReportUpdateManyWithoutCreatedByNestedInput
+  officeReportsEdited?: Prisma.OfficeDailyReportUpdateManyWithoutEditedByNestedInput
+  officeIssuesResolved?: Prisma.OfficeIssueUpdateManyWithoutResolvedByNestedInput
+  leadAssignedTo?: Prisma.LeadAssignmentUpdateManyWithoutAssignedToNestedInput
+  leadAssignedBy?: Prisma.LeadAssignmentUpdateManyWithoutAssignedByNestedInput
+  registrations?: Prisma.RegistrationUpdateManyWithoutRegisteredByNestedInput
+  registrationsCancelled?: Prisma.RegistrationUpdateManyWithoutCancelledByNestedInput
+  paymentsReceived?: Prisma.PaymentUpdateManyWithoutReceivedByNestedInput
+  refundsProcessed?: Prisma.RefundUpdateManyWithoutRefundedByNestedInput
+  tasksAssigned?: Prisma.TaskUpdateManyWithoutAssigneeNestedInput
+  tasksCreated?: Prisma.TaskUpdateManyWithoutCreatedByNestedInput
+  leadCallAttemptBy?: Prisma.LeadCallAttemptUpdateManyWithoutAttemptedByNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  notificationsResolved?: Prisma.NotificationUpdateManyWithoutResolvedByNestedInput
+  notificationRulesUpdated?: Prisma.NotificationRuleUpdateManyWithoutUpdatedByNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentUpdateManyWithoutVerifiedByNestedInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionUpdateManyWithoutUploadedByNestedInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionUpdateManyWithoutRejectedByNestedInput
+  expensesRecorded?: Prisma.ExpenseUpdateManyWithoutRecordedByNestedInput
+  expensesVoided?: Prisma.ExpenseUpdateManyWithoutVoidedByNestedInput
+  financialEntriesRecorded?: Prisma.FinancialEntryUpdateManyWithoutRecordedByNestedInput
+  financialEntriesVoided?: Prisma.FinancialEntryUpdateManyWithoutVoidedByNestedInput
+  postVisaTasksCompleted?: Prisma.PostVisaTaskUpdateManyWithoutCompletedByNestedInput
+  conversationsAssigned?: Prisma.ConversationUpdateManyWithoutAssignedToNestedInput
+  conversationsClosed?: Prisma.ConversationUpdateManyWithoutClosedByNestedInput
+  conversationNotes?: Prisma.ConversationNoteUpdateManyWithoutAuthorNestedInput
+  conversationMessagesSent?: Prisma.ConversationMessageUpdateManyWithoutSentByNestedInput
+  teachingEnrollments?: Prisma.TeachingEnrollmentUpdateManyWithoutTeacherNestedInput
+  teachingExamBookings?: Prisma.TeachingEnrollmentUpdateManyWithoutExamBookedByNestedInput
+  teachingDailyRecords?: Prisma.TeachingDailyRecordUpdateManyWithoutRecordedByNestedInput
+  teacherDailyProgress?: Prisma.TeacherDailyProgressUpdateManyWithoutTeacherNestedInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestUpdateManyWithoutRecordedByNestedInput
+  touristPrepsCompleted?: Prisma.TouristPrepUpdateManyWithoutCompletedByNestedInput
+  touristPrepsCreated?: Prisma.TouristPrepUpdateManyWithoutTeacherNestedInput
+  employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUpdateManyWithoutRecordedByNestedInput
+  salaryAdvancesRecorded?: Prisma.EmployeeSalaryAdvanceUpdateManyWithoutRecordedByNestedInput
+  leadStatusHistoryChanged?: Prisma.LeadStatusHistoryUpdateManyWithoutChangedByNestedInput
+  leadVisitsCreated?: Prisma.LeadVisitUpdateManyWithoutCreatedByNestedInput
+  leadVisitEvents?: Prisma.LeadVisitEventUpdateManyWithoutChangedByNestedInput
+  clientNotesWritten?: Prisma.ClientNoteUpdateManyWithoutAuthorNestedInput
+  clientNoteMentions?: Prisma.ClientNoteMentionUpdateManyWithoutUserNestedInput
+  credentialsCreated?: Prisma.ApplicationCredentialUpdateManyWithoutCreatedByNestedInput
+  credentialsUpdated?: Prisma.ApplicationCredentialUpdateManyWithoutUpdatedByNestedInput
+  appSettingsUpdated?: Prisma.AppSettingUpdateManyWithoutUpdatedByNestedInput
+  chatConversationsAsA?: Prisma.ChatConversationUpdateManyWithoutUserANestedInput
+  chatConversationsAsB?: Prisma.ChatConversationUpdateManyWithoutUserBNestedInput
+  chatMessagesSent?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
+}
+
+export type UserUncheckedUpdateWithoutConversationsRoutedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  roles?: Prisma.UserUpdaterolesInput | $Enums.ROLES[]
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  branchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  employee?: Prisma.EmployeeUncheckedUpdateOneWithoutUserNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
+  branchAccesses?: Prisma.UserBranchAccessUncheckedUpdateManyWithoutUserNestedInput
+  branchesDeactivated?: Prisma.BranchUncheckedUpdateManyWithoutDeactivatedByNestedInput
+  filesUploaded?: Prisma.StoredFileUncheckedUpdateManyWithoutUploadedByNestedInput
+  officeReportsCreated?: Prisma.OfficeDailyReportUncheckedUpdateManyWithoutCreatedByNestedInput
+  officeReportsEdited?: Prisma.OfficeDailyReportUncheckedUpdateManyWithoutEditedByNestedInput
+  officeIssuesResolved?: Prisma.OfficeIssueUncheckedUpdateManyWithoutResolvedByNestedInput
+  leadAssignedTo?: Prisma.LeadAssignmentUncheckedUpdateManyWithoutAssignedToNestedInput
+  leadAssignedBy?: Prisma.LeadAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  registrations?: Prisma.RegistrationUncheckedUpdateManyWithoutRegisteredByNestedInput
+  registrationsCancelled?: Prisma.RegistrationUncheckedUpdateManyWithoutCancelledByNestedInput
+  paymentsReceived?: Prisma.PaymentUncheckedUpdateManyWithoutReceivedByNestedInput
+  refundsProcessed?: Prisma.RefundUncheckedUpdateManyWithoutRefundedByNestedInput
+  tasksAssigned?: Prisma.TaskUncheckedUpdateManyWithoutAssigneeNestedInput
+  tasksCreated?: Prisma.TaskUncheckedUpdateManyWithoutCreatedByNestedInput
+  leadCallAttemptBy?: Prisma.LeadCallAttemptUncheckedUpdateManyWithoutAttemptedByNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  notificationsResolved?: Prisma.NotificationUncheckedUpdateManyWithoutResolvedByNestedInput
+  notificationRulesUpdated?: Prisma.NotificationRuleUncheckedUpdateManyWithoutUpdatedByNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentUncheckedUpdateManyWithoutVerifiedByNestedInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionUncheckedUpdateManyWithoutUploadedByNestedInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionUncheckedUpdateManyWithoutRejectedByNestedInput
+  expensesRecorded?: Prisma.ExpenseUncheckedUpdateManyWithoutRecordedByNestedInput
+  expensesVoided?: Prisma.ExpenseUncheckedUpdateManyWithoutVoidedByNestedInput
+  financialEntriesRecorded?: Prisma.FinancialEntryUncheckedUpdateManyWithoutRecordedByNestedInput
+  financialEntriesVoided?: Prisma.FinancialEntryUncheckedUpdateManyWithoutVoidedByNestedInput
+  postVisaTasksCompleted?: Prisma.PostVisaTaskUncheckedUpdateManyWithoutCompletedByNestedInput
+  conversationsAssigned?: Prisma.ConversationUncheckedUpdateManyWithoutAssignedToNestedInput
+  conversationsClosed?: Prisma.ConversationUncheckedUpdateManyWithoutClosedByNestedInput
+  conversationNotes?: Prisma.ConversationNoteUncheckedUpdateManyWithoutAuthorNestedInput
+  conversationMessagesSent?: Prisma.ConversationMessageUncheckedUpdateManyWithoutSentByNestedInput
+  teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutTeacherNestedInput
+  teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutExamBookedByNestedInput
+  teachingDailyRecords?: Prisma.TeachingDailyRecordUncheckedUpdateManyWithoutRecordedByNestedInput
+  teacherDailyProgress?: Prisma.TeacherDailyProgressUncheckedUpdateManyWithoutTeacherNestedInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestUncheckedUpdateManyWithoutRecordedByNestedInput
+  touristPrepsCompleted?: Prisma.TouristPrepUncheckedUpdateManyWithoutCompletedByNestedInput
+  touristPrepsCreated?: Prisma.TouristPrepUncheckedUpdateManyWithoutTeacherNestedInput
+  employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUncheckedUpdateManyWithoutRecordedByNestedInput
+  salaryAdvancesRecorded?: Prisma.EmployeeSalaryAdvanceUncheckedUpdateManyWithoutRecordedByNestedInput
+  leadStatusHistoryChanged?: Prisma.LeadStatusHistoryUncheckedUpdateManyWithoutChangedByNestedInput
+  leadVisitsCreated?: Prisma.LeadVisitUncheckedUpdateManyWithoutCreatedByNestedInput
+  leadVisitEvents?: Prisma.LeadVisitEventUncheckedUpdateManyWithoutChangedByNestedInput
+  clientNotesWritten?: Prisma.ClientNoteUncheckedUpdateManyWithoutAuthorNestedInput
+  clientNoteMentions?: Prisma.ClientNoteMentionUncheckedUpdateManyWithoutUserNestedInput
+  credentialsCreated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutCreatedByNestedInput
+  credentialsUpdated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutUpdatedByNestedInput
+  appSettingsUpdated?: Prisma.AppSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
+  chatConversationsAsA?: Prisma.ChatConversationUncheckedUpdateManyWithoutUserANestedInput
+  chatConversationsAsB?: Prisma.ChatConversationUncheckedUpdateManyWithoutUserBNestedInput
+  chatMessagesSent?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
+}
+
+export type UserCreateWithoutConversationNotesInput = {
+  id?: string
+  email: string
+  isActive?: boolean
+  roles?: Prisma.UserCreaterolesInput | $Enums.ROLES[]
+  name: string
+  emailVerified?: boolean
+  image?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  username?: string | null
+  employee?: Prisma.EmployeeCreateNestedOneWithoutUserInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
+  branch?: Prisma.BranchCreateNestedOneWithoutPrimaryUsersInput
+  branchAccesses?: Prisma.UserBranchAccessCreateNestedManyWithoutUserInput
+  branchesDeactivated?: Prisma.BranchCreateNestedManyWithoutDeactivatedByInput
+  filesUploaded?: Prisma.StoredFileCreateNestedManyWithoutUploadedByInput
+  officeReportsCreated?: Prisma.OfficeDailyReportCreateNestedManyWithoutCreatedByInput
+  officeReportsEdited?: Prisma.OfficeDailyReportCreateNestedManyWithoutEditedByInput
+  officeIssuesResolved?: Prisma.OfficeIssueCreateNestedManyWithoutResolvedByInput
+  leadAssignedTo?: Prisma.LeadAssignmentCreateNestedManyWithoutAssignedToInput
+  leadAssignedBy?: Prisma.LeadAssignmentCreateNestedManyWithoutAssignedByInput
+  registrations?: Prisma.RegistrationCreateNestedManyWithoutRegisteredByInput
+  registrationsCancelled?: Prisma.RegistrationCreateNestedManyWithoutCancelledByInput
+  paymentsReceived?: Prisma.PaymentCreateNestedManyWithoutReceivedByInput
+  refundsProcessed?: Prisma.RefundCreateNestedManyWithoutRefundedByInput
+  tasksAssigned?: Prisma.TaskCreateNestedManyWithoutAssigneeInput
+  tasksCreated?: Prisma.TaskCreateNestedManyWithoutCreatedByInput
+  leadCallAttemptBy?: Prisma.LeadCallAttemptCreateNestedManyWithoutAttemptedByInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  notificationsResolved?: Prisma.NotificationCreateNestedManyWithoutResolvedByInput
+  notificationRulesUpdated?: Prisma.NotificationRuleCreateNestedManyWithoutUpdatedByInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentCreateNestedManyWithoutVerifiedByInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionCreateNestedManyWithoutUploadedByInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionCreateNestedManyWithoutRejectedByInput
+  expensesRecorded?: Prisma.ExpenseCreateNestedManyWithoutRecordedByInput
+  expensesVoided?: Prisma.ExpenseCreateNestedManyWithoutVoidedByInput
+  financialEntriesRecorded?: Prisma.FinancialEntryCreateNestedManyWithoutRecordedByInput
+  financialEntriesVoided?: Prisma.FinancialEntryCreateNestedManyWithoutVoidedByInput
+  postVisaTasksCompleted?: Prisma.PostVisaTaskCreateNestedManyWithoutCompletedByInput
+  conversationsAssigned?: Prisma.ConversationCreateNestedManyWithoutAssignedToInput
+  conversationsClosed?: Prisma.ConversationCreateNestedManyWithoutClosedByInput
+  conversationsRouted?: Prisma.ConversationCreateNestedManyWithoutRoutedByInput
+  conversationMessagesSent?: Prisma.ConversationMessageCreateNestedManyWithoutSentByInput
+  teachingEnrollments?: Prisma.TeachingEnrollmentCreateNestedManyWithoutTeacherInput
+  teachingExamBookings?: Prisma.TeachingEnrollmentCreateNestedManyWithoutExamBookedByInput
+  teachingDailyRecords?: Prisma.TeachingDailyRecordCreateNestedManyWithoutRecordedByInput
+  teacherDailyProgress?: Prisma.TeacherDailyProgressCreateNestedManyWithoutTeacherInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestCreateNestedManyWithoutRecordedByInput
+  touristPrepsCompleted?: Prisma.TouristPrepCreateNestedManyWithoutCompletedByInput
+  touristPrepsCreated?: Prisma.TouristPrepCreateNestedManyWithoutTeacherInput
+  employeeAttendancesRecorded?: Prisma.EmployeeAttendanceCreateNestedManyWithoutRecordedByInput
+  salaryAdvancesRecorded?: Prisma.EmployeeSalaryAdvanceCreateNestedManyWithoutRecordedByInput
+  leadStatusHistoryChanged?: Prisma.LeadStatusHistoryCreateNestedManyWithoutChangedByInput
+  leadVisitsCreated?: Prisma.LeadVisitCreateNestedManyWithoutCreatedByInput
+  leadVisitEvents?: Prisma.LeadVisitEventCreateNestedManyWithoutChangedByInput
+  clientNotesWritten?: Prisma.ClientNoteCreateNestedManyWithoutAuthorInput
+  clientNoteMentions?: Prisma.ClientNoteMentionCreateNestedManyWithoutUserInput
+  credentialsCreated?: Prisma.ApplicationCredentialCreateNestedManyWithoutCreatedByInput
+  credentialsUpdated?: Prisma.ApplicationCredentialCreateNestedManyWithoutUpdatedByInput
+  appSettingsUpdated?: Prisma.AppSettingCreateNestedManyWithoutUpdatedByInput
+  chatConversationsAsA?: Prisma.ChatConversationCreateNestedManyWithoutUserAInput
+  chatConversationsAsB?: Prisma.ChatConversationCreateNestedManyWithoutUserBInput
+  chatMessagesSent?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
+}
+
+export type UserUncheckedCreateWithoutConversationNotesInput = {
+  id?: string
+  email: string
+  isActive?: boolean
+  roles?: Prisma.UserCreaterolesInput | $Enums.ROLES[]
+  name: string
+  emailVerified?: boolean
+  image?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  username?: string | null
+  branchId?: string | null
+  employee?: Prisma.EmployeeUncheckedCreateNestedOneWithoutUserInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
+  branchAccesses?: Prisma.UserBranchAccessUncheckedCreateNestedManyWithoutUserInput
+  branchesDeactivated?: Prisma.BranchUncheckedCreateNestedManyWithoutDeactivatedByInput
+  filesUploaded?: Prisma.StoredFileUncheckedCreateNestedManyWithoutUploadedByInput
+  officeReportsCreated?: Prisma.OfficeDailyReportUncheckedCreateNestedManyWithoutCreatedByInput
+  officeReportsEdited?: Prisma.OfficeDailyReportUncheckedCreateNestedManyWithoutEditedByInput
+  officeIssuesResolved?: Prisma.OfficeIssueUncheckedCreateNestedManyWithoutResolvedByInput
+  leadAssignedTo?: Prisma.LeadAssignmentUncheckedCreateNestedManyWithoutAssignedToInput
+  leadAssignedBy?: Prisma.LeadAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  registrations?: Prisma.RegistrationUncheckedCreateNestedManyWithoutRegisteredByInput
+  registrationsCancelled?: Prisma.RegistrationUncheckedCreateNestedManyWithoutCancelledByInput
+  paymentsReceived?: Prisma.PaymentUncheckedCreateNestedManyWithoutReceivedByInput
+  refundsProcessed?: Prisma.RefundUncheckedCreateNestedManyWithoutRefundedByInput
+  tasksAssigned?: Prisma.TaskUncheckedCreateNestedManyWithoutAssigneeInput
+  tasksCreated?: Prisma.TaskUncheckedCreateNestedManyWithoutCreatedByInput
+  leadCallAttemptBy?: Prisma.LeadCallAttemptUncheckedCreateNestedManyWithoutAttemptedByInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  notificationsResolved?: Prisma.NotificationUncheckedCreateNestedManyWithoutResolvedByInput
+  notificationRulesUpdated?: Prisma.NotificationRuleUncheckedCreateNestedManyWithoutUpdatedByInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentUncheckedCreateNestedManyWithoutVerifiedByInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionUncheckedCreateNestedManyWithoutUploadedByInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionUncheckedCreateNestedManyWithoutRejectedByInput
+  expensesRecorded?: Prisma.ExpenseUncheckedCreateNestedManyWithoutRecordedByInput
+  expensesVoided?: Prisma.ExpenseUncheckedCreateNestedManyWithoutVoidedByInput
+  financialEntriesRecorded?: Prisma.FinancialEntryUncheckedCreateNestedManyWithoutRecordedByInput
+  financialEntriesVoided?: Prisma.FinancialEntryUncheckedCreateNestedManyWithoutVoidedByInput
+  postVisaTasksCompleted?: Prisma.PostVisaTaskUncheckedCreateNestedManyWithoutCompletedByInput
+  conversationsAssigned?: Prisma.ConversationUncheckedCreateNestedManyWithoutAssignedToInput
+  conversationsClosed?: Prisma.ConversationUncheckedCreateNestedManyWithoutClosedByInput
+  conversationsRouted?: Prisma.ConversationUncheckedCreateNestedManyWithoutRoutedByInput
+  conversationMessagesSent?: Prisma.ConversationMessageUncheckedCreateNestedManyWithoutSentByInput
+  teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutTeacherInput
+  teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutExamBookedByInput
+  teachingDailyRecords?: Prisma.TeachingDailyRecordUncheckedCreateNestedManyWithoutRecordedByInput
+  teacherDailyProgress?: Prisma.TeacherDailyProgressUncheckedCreateNestedManyWithoutTeacherInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestUncheckedCreateNestedManyWithoutRecordedByInput
+  touristPrepsCompleted?: Prisma.TouristPrepUncheckedCreateNestedManyWithoutCompletedByInput
+  touristPrepsCreated?: Prisma.TouristPrepUncheckedCreateNestedManyWithoutTeacherInput
+  employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUncheckedCreateNestedManyWithoutRecordedByInput
+  salaryAdvancesRecorded?: Prisma.EmployeeSalaryAdvanceUncheckedCreateNestedManyWithoutRecordedByInput
+  leadStatusHistoryChanged?: Prisma.LeadStatusHistoryUncheckedCreateNestedManyWithoutChangedByInput
+  leadVisitsCreated?: Prisma.LeadVisitUncheckedCreateNestedManyWithoutCreatedByInput
+  leadVisitEvents?: Prisma.LeadVisitEventUncheckedCreateNestedManyWithoutChangedByInput
+  clientNotesWritten?: Prisma.ClientNoteUncheckedCreateNestedManyWithoutAuthorInput
+  clientNoteMentions?: Prisma.ClientNoteMentionUncheckedCreateNestedManyWithoutUserInput
+  credentialsCreated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutCreatedByInput
+  credentialsUpdated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutUpdatedByInput
+  appSettingsUpdated?: Prisma.AppSettingUncheckedCreateNestedManyWithoutUpdatedByInput
+  chatConversationsAsA?: Prisma.ChatConversationUncheckedCreateNestedManyWithoutUserAInput
+  chatConversationsAsB?: Prisma.ChatConversationUncheckedCreateNestedManyWithoutUserBInput
+  chatMessagesSent?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
+}
+
+export type UserCreateOrConnectWithoutConversationNotesInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutConversationNotesInput, Prisma.UserUncheckedCreateWithoutConversationNotesInput>
+}
+
+export type UserUpsertWithoutConversationNotesInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutConversationNotesInput, Prisma.UserUncheckedUpdateWithoutConversationNotesInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutConversationNotesInput, Prisma.UserUncheckedCreateWithoutConversationNotesInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutConversationNotesInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutConversationNotesInput, Prisma.UserUncheckedUpdateWithoutConversationNotesInput>
+}
+
+export type UserUpdateWithoutConversationNotesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  roles?: Prisma.UserUpdaterolesInput | $Enums.ROLES[]
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  employee?: Prisma.EmployeeUpdateOneWithoutUserNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
+  branch?: Prisma.BranchUpdateOneWithoutPrimaryUsersNestedInput
+  branchAccesses?: Prisma.UserBranchAccessUpdateManyWithoutUserNestedInput
+  branchesDeactivated?: Prisma.BranchUpdateManyWithoutDeactivatedByNestedInput
+  filesUploaded?: Prisma.StoredFileUpdateManyWithoutUploadedByNestedInput
+  officeReportsCreated?: Prisma.OfficeDailyReportUpdateManyWithoutCreatedByNestedInput
+  officeReportsEdited?: Prisma.OfficeDailyReportUpdateManyWithoutEditedByNestedInput
+  officeIssuesResolved?: Prisma.OfficeIssueUpdateManyWithoutResolvedByNestedInput
+  leadAssignedTo?: Prisma.LeadAssignmentUpdateManyWithoutAssignedToNestedInput
+  leadAssignedBy?: Prisma.LeadAssignmentUpdateManyWithoutAssignedByNestedInput
+  registrations?: Prisma.RegistrationUpdateManyWithoutRegisteredByNestedInput
+  registrationsCancelled?: Prisma.RegistrationUpdateManyWithoutCancelledByNestedInput
+  paymentsReceived?: Prisma.PaymentUpdateManyWithoutReceivedByNestedInput
+  refundsProcessed?: Prisma.RefundUpdateManyWithoutRefundedByNestedInput
+  tasksAssigned?: Prisma.TaskUpdateManyWithoutAssigneeNestedInput
+  tasksCreated?: Prisma.TaskUpdateManyWithoutCreatedByNestedInput
+  leadCallAttemptBy?: Prisma.LeadCallAttemptUpdateManyWithoutAttemptedByNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  notificationsResolved?: Prisma.NotificationUpdateManyWithoutResolvedByNestedInput
+  notificationRulesUpdated?: Prisma.NotificationRuleUpdateManyWithoutUpdatedByNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentUpdateManyWithoutVerifiedByNestedInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionUpdateManyWithoutUploadedByNestedInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionUpdateManyWithoutRejectedByNestedInput
+  expensesRecorded?: Prisma.ExpenseUpdateManyWithoutRecordedByNestedInput
+  expensesVoided?: Prisma.ExpenseUpdateManyWithoutVoidedByNestedInput
+  financialEntriesRecorded?: Prisma.FinancialEntryUpdateManyWithoutRecordedByNestedInput
+  financialEntriesVoided?: Prisma.FinancialEntryUpdateManyWithoutVoidedByNestedInput
+  postVisaTasksCompleted?: Prisma.PostVisaTaskUpdateManyWithoutCompletedByNestedInput
+  conversationsAssigned?: Prisma.ConversationUpdateManyWithoutAssignedToNestedInput
+  conversationsClosed?: Prisma.ConversationUpdateManyWithoutClosedByNestedInput
+  conversationsRouted?: Prisma.ConversationUpdateManyWithoutRoutedByNestedInput
+  conversationMessagesSent?: Prisma.ConversationMessageUpdateManyWithoutSentByNestedInput
+  teachingEnrollments?: Prisma.TeachingEnrollmentUpdateManyWithoutTeacherNestedInput
+  teachingExamBookings?: Prisma.TeachingEnrollmentUpdateManyWithoutExamBookedByNestedInput
+  teachingDailyRecords?: Prisma.TeachingDailyRecordUpdateManyWithoutRecordedByNestedInput
+  teacherDailyProgress?: Prisma.TeacherDailyProgressUpdateManyWithoutTeacherNestedInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestUpdateManyWithoutRecordedByNestedInput
+  touristPrepsCompleted?: Prisma.TouristPrepUpdateManyWithoutCompletedByNestedInput
+  touristPrepsCreated?: Prisma.TouristPrepUpdateManyWithoutTeacherNestedInput
+  employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUpdateManyWithoutRecordedByNestedInput
+  salaryAdvancesRecorded?: Prisma.EmployeeSalaryAdvanceUpdateManyWithoutRecordedByNestedInput
+  leadStatusHistoryChanged?: Prisma.LeadStatusHistoryUpdateManyWithoutChangedByNestedInput
+  leadVisitsCreated?: Prisma.LeadVisitUpdateManyWithoutCreatedByNestedInput
+  leadVisitEvents?: Prisma.LeadVisitEventUpdateManyWithoutChangedByNestedInput
+  clientNotesWritten?: Prisma.ClientNoteUpdateManyWithoutAuthorNestedInput
+  clientNoteMentions?: Prisma.ClientNoteMentionUpdateManyWithoutUserNestedInput
+  credentialsCreated?: Prisma.ApplicationCredentialUpdateManyWithoutCreatedByNestedInput
+  credentialsUpdated?: Prisma.ApplicationCredentialUpdateManyWithoutUpdatedByNestedInput
+  appSettingsUpdated?: Prisma.AppSettingUpdateManyWithoutUpdatedByNestedInput
+  chatConversationsAsA?: Prisma.ChatConversationUpdateManyWithoutUserANestedInput
+  chatConversationsAsB?: Prisma.ChatConversationUpdateManyWithoutUserBNestedInput
+  chatMessagesSent?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
+}
+
+export type UserUncheckedUpdateWithoutConversationNotesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  roles?: Prisma.UserUpdaterolesInput | $Enums.ROLES[]
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  branchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  employee?: Prisma.EmployeeUncheckedUpdateOneWithoutUserNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
+  branchAccesses?: Prisma.UserBranchAccessUncheckedUpdateManyWithoutUserNestedInput
+  branchesDeactivated?: Prisma.BranchUncheckedUpdateManyWithoutDeactivatedByNestedInput
+  filesUploaded?: Prisma.StoredFileUncheckedUpdateManyWithoutUploadedByNestedInput
+  officeReportsCreated?: Prisma.OfficeDailyReportUncheckedUpdateManyWithoutCreatedByNestedInput
+  officeReportsEdited?: Prisma.OfficeDailyReportUncheckedUpdateManyWithoutEditedByNestedInput
+  officeIssuesResolved?: Prisma.OfficeIssueUncheckedUpdateManyWithoutResolvedByNestedInput
+  leadAssignedTo?: Prisma.LeadAssignmentUncheckedUpdateManyWithoutAssignedToNestedInput
+  leadAssignedBy?: Prisma.LeadAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  registrations?: Prisma.RegistrationUncheckedUpdateManyWithoutRegisteredByNestedInput
+  registrationsCancelled?: Prisma.RegistrationUncheckedUpdateManyWithoutCancelledByNestedInput
+  paymentsReceived?: Prisma.PaymentUncheckedUpdateManyWithoutReceivedByNestedInput
+  refundsProcessed?: Prisma.RefundUncheckedUpdateManyWithoutRefundedByNestedInput
+  tasksAssigned?: Prisma.TaskUncheckedUpdateManyWithoutAssigneeNestedInput
+  tasksCreated?: Prisma.TaskUncheckedUpdateManyWithoutCreatedByNestedInput
+  leadCallAttemptBy?: Prisma.LeadCallAttemptUncheckedUpdateManyWithoutAttemptedByNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  notificationsResolved?: Prisma.NotificationUncheckedUpdateManyWithoutResolvedByNestedInput
+  notificationRulesUpdated?: Prisma.NotificationRuleUncheckedUpdateManyWithoutUpdatedByNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentUncheckedUpdateManyWithoutVerifiedByNestedInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionUncheckedUpdateManyWithoutUploadedByNestedInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionUncheckedUpdateManyWithoutRejectedByNestedInput
+  expensesRecorded?: Prisma.ExpenseUncheckedUpdateManyWithoutRecordedByNestedInput
+  expensesVoided?: Prisma.ExpenseUncheckedUpdateManyWithoutVoidedByNestedInput
+  financialEntriesRecorded?: Prisma.FinancialEntryUncheckedUpdateManyWithoutRecordedByNestedInput
+  financialEntriesVoided?: Prisma.FinancialEntryUncheckedUpdateManyWithoutVoidedByNestedInput
+  postVisaTasksCompleted?: Prisma.PostVisaTaskUncheckedUpdateManyWithoutCompletedByNestedInput
+  conversationsAssigned?: Prisma.ConversationUncheckedUpdateManyWithoutAssignedToNestedInput
+  conversationsClosed?: Prisma.ConversationUncheckedUpdateManyWithoutClosedByNestedInput
+  conversationsRouted?: Prisma.ConversationUncheckedUpdateManyWithoutRoutedByNestedInput
   conversationMessagesSent?: Prisma.ConversationMessageUncheckedUpdateManyWithoutSentByNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutTeacherNestedInput
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutExamBookedByNestedInput
@@ -14496,6 +15480,8 @@ export type UserCreateWithoutConversationMessagesSentInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskCreateNestedManyWithoutCompletedByInput
   conversationsAssigned?: Prisma.ConversationCreateNestedManyWithoutAssignedToInput
   conversationsClosed?: Prisma.ConversationCreateNestedManyWithoutClosedByInput
+  conversationsRouted?: Prisma.ConversationCreateNestedManyWithoutRoutedByInput
+  conversationNotes?: Prisma.ConversationNoteCreateNestedManyWithoutAuthorInput
   teachingEnrollments?: Prisma.TeachingEnrollmentCreateNestedManyWithoutTeacherInput
   teachingExamBookings?: Prisma.TeachingEnrollmentCreateNestedManyWithoutExamBookedByInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordCreateNestedManyWithoutRecordedByInput
@@ -14562,6 +15548,8 @@ export type UserUncheckedCreateWithoutConversationMessagesSentInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskUncheckedCreateNestedManyWithoutCompletedByInput
   conversationsAssigned?: Prisma.ConversationUncheckedCreateNestedManyWithoutAssignedToInput
   conversationsClosed?: Prisma.ConversationUncheckedCreateNestedManyWithoutClosedByInput
+  conversationsRouted?: Prisma.ConversationUncheckedCreateNestedManyWithoutRoutedByInput
+  conversationNotes?: Prisma.ConversationNoteUncheckedCreateNestedManyWithoutAuthorInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutTeacherInput
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutExamBookedByInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordUncheckedCreateNestedManyWithoutRecordedByInput
@@ -14644,6 +15632,8 @@ export type UserUpdateWithoutConversationMessagesSentInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskUpdateManyWithoutCompletedByNestedInput
   conversationsAssigned?: Prisma.ConversationUpdateManyWithoutAssignedToNestedInput
   conversationsClosed?: Prisma.ConversationUpdateManyWithoutClosedByNestedInput
+  conversationsRouted?: Prisma.ConversationUpdateManyWithoutRoutedByNestedInput
+  conversationNotes?: Prisma.ConversationNoteUpdateManyWithoutAuthorNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUpdateManyWithoutTeacherNestedInput
   teachingExamBookings?: Prisma.TeachingEnrollmentUpdateManyWithoutExamBookedByNestedInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordUpdateManyWithoutRecordedByNestedInput
@@ -14710,6 +15700,8 @@ export type UserUncheckedUpdateWithoutConversationMessagesSentInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskUncheckedUpdateManyWithoutCompletedByNestedInput
   conversationsAssigned?: Prisma.ConversationUncheckedUpdateManyWithoutAssignedToNestedInput
   conversationsClosed?: Prisma.ConversationUncheckedUpdateManyWithoutClosedByNestedInput
+  conversationsRouted?: Prisma.ConversationUncheckedUpdateManyWithoutRoutedByNestedInput
+  conversationNotes?: Prisma.ConversationNoteUncheckedUpdateManyWithoutAuthorNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutTeacherNestedInput
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutExamBookedByNestedInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -14776,6 +15768,8 @@ export type UserCreateWithoutTeachingEnrollmentsInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskCreateNestedManyWithoutCompletedByInput
   conversationsAssigned?: Prisma.ConversationCreateNestedManyWithoutAssignedToInput
   conversationsClosed?: Prisma.ConversationCreateNestedManyWithoutClosedByInput
+  conversationsRouted?: Prisma.ConversationCreateNestedManyWithoutRoutedByInput
+  conversationNotes?: Prisma.ConversationNoteCreateNestedManyWithoutAuthorInput
   conversationMessagesSent?: Prisma.ConversationMessageCreateNestedManyWithoutSentByInput
   teachingExamBookings?: Prisma.TeachingEnrollmentCreateNestedManyWithoutExamBookedByInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordCreateNestedManyWithoutRecordedByInput
@@ -14842,6 +15836,8 @@ export type UserUncheckedCreateWithoutTeachingEnrollmentsInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskUncheckedCreateNestedManyWithoutCompletedByInput
   conversationsAssigned?: Prisma.ConversationUncheckedCreateNestedManyWithoutAssignedToInput
   conversationsClosed?: Prisma.ConversationUncheckedCreateNestedManyWithoutClosedByInput
+  conversationsRouted?: Prisma.ConversationUncheckedCreateNestedManyWithoutRoutedByInput
+  conversationNotes?: Prisma.ConversationNoteUncheckedCreateNestedManyWithoutAuthorInput
   conversationMessagesSent?: Prisma.ConversationMessageUncheckedCreateNestedManyWithoutSentByInput
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutExamBookedByInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordUncheckedCreateNestedManyWithoutRecordedByInput
@@ -14913,6 +15909,8 @@ export type UserCreateWithoutTeachingExamBookingsInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskCreateNestedManyWithoutCompletedByInput
   conversationsAssigned?: Prisma.ConversationCreateNestedManyWithoutAssignedToInput
   conversationsClosed?: Prisma.ConversationCreateNestedManyWithoutClosedByInput
+  conversationsRouted?: Prisma.ConversationCreateNestedManyWithoutRoutedByInput
+  conversationNotes?: Prisma.ConversationNoteCreateNestedManyWithoutAuthorInput
   conversationMessagesSent?: Prisma.ConversationMessageCreateNestedManyWithoutSentByInput
   teachingEnrollments?: Prisma.TeachingEnrollmentCreateNestedManyWithoutTeacherInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordCreateNestedManyWithoutRecordedByInput
@@ -14979,6 +15977,8 @@ export type UserUncheckedCreateWithoutTeachingExamBookingsInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskUncheckedCreateNestedManyWithoutCompletedByInput
   conversationsAssigned?: Prisma.ConversationUncheckedCreateNestedManyWithoutAssignedToInput
   conversationsClosed?: Prisma.ConversationUncheckedCreateNestedManyWithoutClosedByInput
+  conversationsRouted?: Prisma.ConversationUncheckedCreateNestedManyWithoutRoutedByInput
+  conversationNotes?: Prisma.ConversationNoteUncheckedCreateNestedManyWithoutAuthorInput
   conversationMessagesSent?: Prisma.ConversationMessageUncheckedCreateNestedManyWithoutSentByInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutTeacherInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordUncheckedCreateNestedManyWithoutRecordedByInput
@@ -15061,6 +16061,8 @@ export type UserUpdateWithoutTeachingEnrollmentsInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskUpdateManyWithoutCompletedByNestedInput
   conversationsAssigned?: Prisma.ConversationUpdateManyWithoutAssignedToNestedInput
   conversationsClosed?: Prisma.ConversationUpdateManyWithoutClosedByNestedInput
+  conversationsRouted?: Prisma.ConversationUpdateManyWithoutRoutedByNestedInput
+  conversationNotes?: Prisma.ConversationNoteUpdateManyWithoutAuthorNestedInput
   conversationMessagesSent?: Prisma.ConversationMessageUpdateManyWithoutSentByNestedInput
   teachingExamBookings?: Prisma.TeachingEnrollmentUpdateManyWithoutExamBookedByNestedInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordUpdateManyWithoutRecordedByNestedInput
@@ -15127,6 +16129,8 @@ export type UserUncheckedUpdateWithoutTeachingEnrollmentsInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskUncheckedUpdateManyWithoutCompletedByNestedInput
   conversationsAssigned?: Prisma.ConversationUncheckedUpdateManyWithoutAssignedToNestedInput
   conversationsClosed?: Prisma.ConversationUncheckedUpdateManyWithoutClosedByNestedInput
+  conversationsRouted?: Prisma.ConversationUncheckedUpdateManyWithoutRoutedByNestedInput
+  conversationNotes?: Prisma.ConversationNoteUncheckedUpdateManyWithoutAuthorNestedInput
   conversationMessagesSent?: Prisma.ConversationMessageUncheckedUpdateManyWithoutSentByNestedInput
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutExamBookedByNestedInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -15204,6 +16208,8 @@ export type UserUpdateWithoutTeachingExamBookingsInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskUpdateManyWithoutCompletedByNestedInput
   conversationsAssigned?: Prisma.ConversationUpdateManyWithoutAssignedToNestedInput
   conversationsClosed?: Prisma.ConversationUpdateManyWithoutClosedByNestedInput
+  conversationsRouted?: Prisma.ConversationUpdateManyWithoutRoutedByNestedInput
+  conversationNotes?: Prisma.ConversationNoteUpdateManyWithoutAuthorNestedInput
   conversationMessagesSent?: Prisma.ConversationMessageUpdateManyWithoutSentByNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUpdateManyWithoutTeacherNestedInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordUpdateManyWithoutRecordedByNestedInput
@@ -15270,6 +16276,8 @@ export type UserUncheckedUpdateWithoutTeachingExamBookingsInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskUncheckedUpdateManyWithoutCompletedByNestedInput
   conversationsAssigned?: Prisma.ConversationUncheckedUpdateManyWithoutAssignedToNestedInput
   conversationsClosed?: Prisma.ConversationUncheckedUpdateManyWithoutClosedByNestedInput
+  conversationsRouted?: Prisma.ConversationUncheckedUpdateManyWithoutRoutedByNestedInput
+  conversationNotes?: Prisma.ConversationNoteUncheckedUpdateManyWithoutAuthorNestedInput
   conversationMessagesSent?: Prisma.ConversationMessageUncheckedUpdateManyWithoutSentByNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutTeacherNestedInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -15336,6 +16344,8 @@ export type UserCreateWithoutTeachingDailyRecordsInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskCreateNestedManyWithoutCompletedByInput
   conversationsAssigned?: Prisma.ConversationCreateNestedManyWithoutAssignedToInput
   conversationsClosed?: Prisma.ConversationCreateNestedManyWithoutClosedByInput
+  conversationsRouted?: Prisma.ConversationCreateNestedManyWithoutRoutedByInput
+  conversationNotes?: Prisma.ConversationNoteCreateNestedManyWithoutAuthorInput
   conversationMessagesSent?: Prisma.ConversationMessageCreateNestedManyWithoutSentByInput
   teachingEnrollments?: Prisma.TeachingEnrollmentCreateNestedManyWithoutTeacherInput
   teachingExamBookings?: Prisma.TeachingEnrollmentCreateNestedManyWithoutExamBookedByInput
@@ -15402,6 +16412,8 @@ export type UserUncheckedCreateWithoutTeachingDailyRecordsInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskUncheckedCreateNestedManyWithoutCompletedByInput
   conversationsAssigned?: Prisma.ConversationUncheckedCreateNestedManyWithoutAssignedToInput
   conversationsClosed?: Prisma.ConversationUncheckedCreateNestedManyWithoutClosedByInput
+  conversationsRouted?: Prisma.ConversationUncheckedCreateNestedManyWithoutRoutedByInput
+  conversationNotes?: Prisma.ConversationNoteUncheckedCreateNestedManyWithoutAuthorInput
   conversationMessagesSent?: Prisma.ConversationMessageUncheckedCreateNestedManyWithoutSentByInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutTeacherInput
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutExamBookedByInput
@@ -15484,6 +16496,8 @@ export type UserUpdateWithoutTeachingDailyRecordsInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskUpdateManyWithoutCompletedByNestedInput
   conversationsAssigned?: Prisma.ConversationUpdateManyWithoutAssignedToNestedInput
   conversationsClosed?: Prisma.ConversationUpdateManyWithoutClosedByNestedInput
+  conversationsRouted?: Prisma.ConversationUpdateManyWithoutRoutedByNestedInput
+  conversationNotes?: Prisma.ConversationNoteUpdateManyWithoutAuthorNestedInput
   conversationMessagesSent?: Prisma.ConversationMessageUpdateManyWithoutSentByNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUpdateManyWithoutTeacherNestedInput
   teachingExamBookings?: Prisma.TeachingEnrollmentUpdateManyWithoutExamBookedByNestedInput
@@ -15550,6 +16564,8 @@ export type UserUncheckedUpdateWithoutTeachingDailyRecordsInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskUncheckedUpdateManyWithoutCompletedByNestedInput
   conversationsAssigned?: Prisma.ConversationUncheckedUpdateManyWithoutAssignedToNestedInput
   conversationsClosed?: Prisma.ConversationUncheckedUpdateManyWithoutClosedByNestedInput
+  conversationsRouted?: Prisma.ConversationUncheckedUpdateManyWithoutRoutedByNestedInput
+  conversationNotes?: Prisma.ConversationNoteUncheckedUpdateManyWithoutAuthorNestedInput
   conversationMessagesSent?: Prisma.ConversationMessageUncheckedUpdateManyWithoutSentByNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutTeacherNestedInput
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutExamBookedByNestedInput
@@ -15616,6 +16632,8 @@ export type UserCreateWithoutTeachingMockTestsRecordedInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskCreateNestedManyWithoutCompletedByInput
   conversationsAssigned?: Prisma.ConversationCreateNestedManyWithoutAssignedToInput
   conversationsClosed?: Prisma.ConversationCreateNestedManyWithoutClosedByInput
+  conversationsRouted?: Prisma.ConversationCreateNestedManyWithoutRoutedByInput
+  conversationNotes?: Prisma.ConversationNoteCreateNestedManyWithoutAuthorInput
   conversationMessagesSent?: Prisma.ConversationMessageCreateNestedManyWithoutSentByInput
   teachingEnrollments?: Prisma.TeachingEnrollmentCreateNestedManyWithoutTeacherInput
   teachingExamBookings?: Prisma.TeachingEnrollmentCreateNestedManyWithoutExamBookedByInput
@@ -15682,6 +16700,8 @@ export type UserUncheckedCreateWithoutTeachingMockTestsRecordedInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskUncheckedCreateNestedManyWithoutCompletedByInput
   conversationsAssigned?: Prisma.ConversationUncheckedCreateNestedManyWithoutAssignedToInput
   conversationsClosed?: Prisma.ConversationUncheckedCreateNestedManyWithoutClosedByInput
+  conversationsRouted?: Prisma.ConversationUncheckedCreateNestedManyWithoutRoutedByInput
+  conversationNotes?: Prisma.ConversationNoteUncheckedCreateNestedManyWithoutAuthorInput
   conversationMessagesSent?: Prisma.ConversationMessageUncheckedCreateNestedManyWithoutSentByInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutTeacherInput
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutExamBookedByInput
@@ -15764,6 +16784,8 @@ export type UserUpdateWithoutTeachingMockTestsRecordedInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskUpdateManyWithoutCompletedByNestedInput
   conversationsAssigned?: Prisma.ConversationUpdateManyWithoutAssignedToNestedInput
   conversationsClosed?: Prisma.ConversationUpdateManyWithoutClosedByNestedInput
+  conversationsRouted?: Prisma.ConversationUpdateManyWithoutRoutedByNestedInput
+  conversationNotes?: Prisma.ConversationNoteUpdateManyWithoutAuthorNestedInput
   conversationMessagesSent?: Prisma.ConversationMessageUpdateManyWithoutSentByNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUpdateManyWithoutTeacherNestedInput
   teachingExamBookings?: Prisma.TeachingEnrollmentUpdateManyWithoutExamBookedByNestedInput
@@ -15830,6 +16852,8 @@ export type UserUncheckedUpdateWithoutTeachingMockTestsRecordedInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskUncheckedUpdateManyWithoutCompletedByNestedInput
   conversationsAssigned?: Prisma.ConversationUncheckedUpdateManyWithoutAssignedToNestedInput
   conversationsClosed?: Prisma.ConversationUncheckedUpdateManyWithoutClosedByNestedInput
+  conversationsRouted?: Prisma.ConversationUncheckedUpdateManyWithoutRoutedByNestedInput
+  conversationNotes?: Prisma.ConversationNoteUncheckedUpdateManyWithoutAuthorNestedInput
   conversationMessagesSent?: Prisma.ConversationMessageUncheckedUpdateManyWithoutSentByNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutTeacherNestedInput
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutExamBookedByNestedInput
@@ -15896,6 +16920,8 @@ export type UserCreateWithoutTeacherDailyProgressInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskCreateNestedManyWithoutCompletedByInput
   conversationsAssigned?: Prisma.ConversationCreateNestedManyWithoutAssignedToInput
   conversationsClosed?: Prisma.ConversationCreateNestedManyWithoutClosedByInput
+  conversationsRouted?: Prisma.ConversationCreateNestedManyWithoutRoutedByInput
+  conversationNotes?: Prisma.ConversationNoteCreateNestedManyWithoutAuthorInput
   conversationMessagesSent?: Prisma.ConversationMessageCreateNestedManyWithoutSentByInput
   teachingEnrollments?: Prisma.TeachingEnrollmentCreateNestedManyWithoutTeacherInput
   teachingExamBookings?: Prisma.TeachingEnrollmentCreateNestedManyWithoutExamBookedByInput
@@ -15962,6 +16988,8 @@ export type UserUncheckedCreateWithoutTeacherDailyProgressInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskUncheckedCreateNestedManyWithoutCompletedByInput
   conversationsAssigned?: Prisma.ConversationUncheckedCreateNestedManyWithoutAssignedToInput
   conversationsClosed?: Prisma.ConversationUncheckedCreateNestedManyWithoutClosedByInput
+  conversationsRouted?: Prisma.ConversationUncheckedCreateNestedManyWithoutRoutedByInput
+  conversationNotes?: Prisma.ConversationNoteUncheckedCreateNestedManyWithoutAuthorInput
   conversationMessagesSent?: Prisma.ConversationMessageUncheckedCreateNestedManyWithoutSentByInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutTeacherInput
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutExamBookedByInput
@@ -16044,6 +17072,8 @@ export type UserUpdateWithoutTeacherDailyProgressInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskUpdateManyWithoutCompletedByNestedInput
   conversationsAssigned?: Prisma.ConversationUpdateManyWithoutAssignedToNestedInput
   conversationsClosed?: Prisma.ConversationUpdateManyWithoutClosedByNestedInput
+  conversationsRouted?: Prisma.ConversationUpdateManyWithoutRoutedByNestedInput
+  conversationNotes?: Prisma.ConversationNoteUpdateManyWithoutAuthorNestedInput
   conversationMessagesSent?: Prisma.ConversationMessageUpdateManyWithoutSentByNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUpdateManyWithoutTeacherNestedInput
   teachingExamBookings?: Prisma.TeachingEnrollmentUpdateManyWithoutExamBookedByNestedInput
@@ -16110,6 +17140,8 @@ export type UserUncheckedUpdateWithoutTeacherDailyProgressInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskUncheckedUpdateManyWithoutCompletedByNestedInput
   conversationsAssigned?: Prisma.ConversationUncheckedUpdateManyWithoutAssignedToNestedInput
   conversationsClosed?: Prisma.ConversationUncheckedUpdateManyWithoutClosedByNestedInput
+  conversationsRouted?: Prisma.ConversationUncheckedUpdateManyWithoutRoutedByNestedInput
+  conversationNotes?: Prisma.ConversationNoteUncheckedUpdateManyWithoutAuthorNestedInput
   conversationMessagesSent?: Prisma.ConversationMessageUncheckedUpdateManyWithoutSentByNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutTeacherNestedInput
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutExamBookedByNestedInput
@@ -16176,6 +17208,8 @@ export type UserCreateWithoutTouristPrepsCreatedInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskCreateNestedManyWithoutCompletedByInput
   conversationsAssigned?: Prisma.ConversationCreateNestedManyWithoutAssignedToInput
   conversationsClosed?: Prisma.ConversationCreateNestedManyWithoutClosedByInput
+  conversationsRouted?: Prisma.ConversationCreateNestedManyWithoutRoutedByInput
+  conversationNotes?: Prisma.ConversationNoteCreateNestedManyWithoutAuthorInput
   conversationMessagesSent?: Prisma.ConversationMessageCreateNestedManyWithoutSentByInput
   teachingEnrollments?: Prisma.TeachingEnrollmentCreateNestedManyWithoutTeacherInput
   teachingExamBookings?: Prisma.TeachingEnrollmentCreateNestedManyWithoutExamBookedByInput
@@ -16242,6 +17276,8 @@ export type UserUncheckedCreateWithoutTouristPrepsCreatedInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskUncheckedCreateNestedManyWithoutCompletedByInput
   conversationsAssigned?: Prisma.ConversationUncheckedCreateNestedManyWithoutAssignedToInput
   conversationsClosed?: Prisma.ConversationUncheckedCreateNestedManyWithoutClosedByInput
+  conversationsRouted?: Prisma.ConversationUncheckedCreateNestedManyWithoutRoutedByInput
+  conversationNotes?: Prisma.ConversationNoteUncheckedCreateNestedManyWithoutAuthorInput
   conversationMessagesSent?: Prisma.ConversationMessageUncheckedCreateNestedManyWithoutSentByInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutTeacherInput
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutExamBookedByInput
@@ -16313,6 +17349,8 @@ export type UserCreateWithoutTouristPrepsCompletedInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskCreateNestedManyWithoutCompletedByInput
   conversationsAssigned?: Prisma.ConversationCreateNestedManyWithoutAssignedToInput
   conversationsClosed?: Prisma.ConversationCreateNestedManyWithoutClosedByInput
+  conversationsRouted?: Prisma.ConversationCreateNestedManyWithoutRoutedByInput
+  conversationNotes?: Prisma.ConversationNoteCreateNestedManyWithoutAuthorInput
   conversationMessagesSent?: Prisma.ConversationMessageCreateNestedManyWithoutSentByInput
   teachingEnrollments?: Prisma.TeachingEnrollmentCreateNestedManyWithoutTeacherInput
   teachingExamBookings?: Prisma.TeachingEnrollmentCreateNestedManyWithoutExamBookedByInput
@@ -16379,6 +17417,8 @@ export type UserUncheckedCreateWithoutTouristPrepsCompletedInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskUncheckedCreateNestedManyWithoutCompletedByInput
   conversationsAssigned?: Prisma.ConversationUncheckedCreateNestedManyWithoutAssignedToInput
   conversationsClosed?: Prisma.ConversationUncheckedCreateNestedManyWithoutClosedByInput
+  conversationsRouted?: Prisma.ConversationUncheckedCreateNestedManyWithoutRoutedByInput
+  conversationNotes?: Prisma.ConversationNoteUncheckedCreateNestedManyWithoutAuthorInput
   conversationMessagesSent?: Prisma.ConversationMessageUncheckedCreateNestedManyWithoutSentByInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutTeacherInput
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutExamBookedByInput
@@ -16461,6 +17501,8 @@ export type UserUpdateWithoutTouristPrepsCreatedInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskUpdateManyWithoutCompletedByNestedInput
   conversationsAssigned?: Prisma.ConversationUpdateManyWithoutAssignedToNestedInput
   conversationsClosed?: Prisma.ConversationUpdateManyWithoutClosedByNestedInput
+  conversationsRouted?: Prisma.ConversationUpdateManyWithoutRoutedByNestedInput
+  conversationNotes?: Prisma.ConversationNoteUpdateManyWithoutAuthorNestedInput
   conversationMessagesSent?: Prisma.ConversationMessageUpdateManyWithoutSentByNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUpdateManyWithoutTeacherNestedInput
   teachingExamBookings?: Prisma.TeachingEnrollmentUpdateManyWithoutExamBookedByNestedInput
@@ -16527,6 +17569,8 @@ export type UserUncheckedUpdateWithoutTouristPrepsCreatedInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskUncheckedUpdateManyWithoutCompletedByNestedInput
   conversationsAssigned?: Prisma.ConversationUncheckedUpdateManyWithoutAssignedToNestedInput
   conversationsClosed?: Prisma.ConversationUncheckedUpdateManyWithoutClosedByNestedInput
+  conversationsRouted?: Prisma.ConversationUncheckedUpdateManyWithoutRoutedByNestedInput
+  conversationNotes?: Prisma.ConversationNoteUncheckedUpdateManyWithoutAuthorNestedInput
   conversationMessagesSent?: Prisma.ConversationMessageUncheckedUpdateManyWithoutSentByNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutTeacherNestedInput
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutExamBookedByNestedInput
@@ -16604,6 +17648,8 @@ export type UserUpdateWithoutTouristPrepsCompletedInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskUpdateManyWithoutCompletedByNestedInput
   conversationsAssigned?: Prisma.ConversationUpdateManyWithoutAssignedToNestedInput
   conversationsClosed?: Prisma.ConversationUpdateManyWithoutClosedByNestedInput
+  conversationsRouted?: Prisma.ConversationUpdateManyWithoutRoutedByNestedInput
+  conversationNotes?: Prisma.ConversationNoteUpdateManyWithoutAuthorNestedInput
   conversationMessagesSent?: Prisma.ConversationMessageUpdateManyWithoutSentByNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUpdateManyWithoutTeacherNestedInput
   teachingExamBookings?: Prisma.TeachingEnrollmentUpdateManyWithoutExamBookedByNestedInput
@@ -16670,6 +17716,8 @@ export type UserUncheckedUpdateWithoutTouristPrepsCompletedInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskUncheckedUpdateManyWithoutCompletedByNestedInput
   conversationsAssigned?: Prisma.ConversationUncheckedUpdateManyWithoutAssignedToNestedInput
   conversationsClosed?: Prisma.ConversationUncheckedUpdateManyWithoutClosedByNestedInput
+  conversationsRouted?: Prisma.ConversationUncheckedUpdateManyWithoutRoutedByNestedInput
+  conversationNotes?: Prisma.ConversationNoteUncheckedUpdateManyWithoutAuthorNestedInput
   conversationMessagesSent?: Prisma.ConversationMessageUncheckedUpdateManyWithoutSentByNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutTeacherNestedInput
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutExamBookedByNestedInput
@@ -16748,6 +17796,8 @@ export type UserUpdateWithoutBranchInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskUpdateManyWithoutCompletedByNestedInput
   conversationsAssigned?: Prisma.ConversationUpdateManyWithoutAssignedToNestedInput
   conversationsClosed?: Prisma.ConversationUpdateManyWithoutClosedByNestedInput
+  conversationsRouted?: Prisma.ConversationUpdateManyWithoutRoutedByNestedInput
+  conversationNotes?: Prisma.ConversationNoteUpdateManyWithoutAuthorNestedInput
   conversationMessagesSent?: Prisma.ConversationMessageUpdateManyWithoutSentByNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUpdateManyWithoutTeacherNestedInput
   teachingExamBookings?: Prisma.TeachingEnrollmentUpdateManyWithoutExamBookedByNestedInput
@@ -16814,6 +17864,8 @@ export type UserUncheckedUpdateWithoutBranchInput = {
   postVisaTasksCompleted?: Prisma.PostVisaTaskUncheckedUpdateManyWithoutCompletedByNestedInput
   conversationsAssigned?: Prisma.ConversationUncheckedUpdateManyWithoutAssignedToNestedInput
   conversationsClosed?: Prisma.ConversationUncheckedUpdateManyWithoutClosedByNestedInput
+  conversationsRouted?: Prisma.ConversationUncheckedUpdateManyWithoutRoutedByNestedInput
+  conversationNotes?: Prisma.ConversationNoteUncheckedUpdateManyWithoutAuthorNestedInput
   conversationMessagesSent?: Prisma.ConversationMessageUncheckedUpdateManyWithoutSentByNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutTeacherNestedInput
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutExamBookedByNestedInput
@@ -16887,6 +17939,8 @@ export type UserCountOutputType = {
   postVisaTasksCompleted: number
   conversationsAssigned: number
   conversationsClosed: number
+  conversationsRouted: number
+  conversationNotes: number
   conversationMessagesSent: number
   teachingEnrollments: number
   teachingExamBookings: number
@@ -16942,6 +17996,8 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   postVisaTasksCompleted?: boolean | UserCountOutputTypeCountPostVisaTasksCompletedArgs
   conversationsAssigned?: boolean | UserCountOutputTypeCountConversationsAssignedArgs
   conversationsClosed?: boolean | UserCountOutputTypeCountConversationsClosedArgs
+  conversationsRouted?: boolean | UserCountOutputTypeCountConversationsRoutedArgs
+  conversationNotes?: boolean | UserCountOutputTypeCountConversationNotesArgs
   conversationMessagesSent?: boolean | UserCountOutputTypeCountConversationMessagesSentArgs
   teachingEnrollments?: boolean | UserCountOutputTypeCountTeachingEnrollmentsArgs
   teachingExamBookings?: boolean | UserCountOutputTypeCountTeachingExamBookingsArgs
@@ -17195,6 +18251,20 @@ export type UserCountOutputTypeCountConversationsClosedArgs<ExtArgs extends runt
 /**
  * UserCountOutputType without action
  */
+export type UserCountOutputTypeCountConversationsRoutedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ConversationWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountConversationNotesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ConversationNoteWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
 export type UserCountOutputTypeCountConversationMessagesSentArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.ConversationMessageWhereInput
 }
@@ -17385,6 +18455,8 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   postVisaTasksCompleted?: boolean | Prisma.User$postVisaTasksCompletedArgs<ExtArgs>
   conversationsAssigned?: boolean | Prisma.User$conversationsAssignedArgs<ExtArgs>
   conversationsClosed?: boolean | Prisma.User$conversationsClosedArgs<ExtArgs>
+  conversationsRouted?: boolean | Prisma.User$conversationsRoutedArgs<ExtArgs>
+  conversationNotes?: boolean | Prisma.User$conversationNotesArgs<ExtArgs>
   conversationMessagesSent?: boolean | Prisma.User$conversationMessagesSentArgs<ExtArgs>
   teachingEnrollments?: boolean | Prisma.User$teachingEnrollmentsArgs<ExtArgs>
   teachingExamBookings?: boolean | Prisma.User$teachingExamBookingsArgs<ExtArgs>
@@ -17488,6 +18560,8 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   postVisaTasksCompleted?: boolean | Prisma.User$postVisaTasksCompletedArgs<ExtArgs>
   conversationsAssigned?: boolean | Prisma.User$conversationsAssignedArgs<ExtArgs>
   conversationsClosed?: boolean | Prisma.User$conversationsClosedArgs<ExtArgs>
+  conversationsRouted?: boolean | Prisma.User$conversationsRoutedArgs<ExtArgs>
+  conversationNotes?: boolean | Prisma.User$conversationNotesArgs<ExtArgs>
   conversationMessagesSent?: boolean | Prisma.User$conversationMessagesSentArgs<ExtArgs>
   teachingEnrollments?: boolean | Prisma.User$teachingEnrollmentsArgs<ExtArgs>
   teachingExamBookings?: boolean | Prisma.User$teachingExamBookingsArgs<ExtArgs>
@@ -17554,6 +18628,8 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     postVisaTasksCompleted: Prisma.$PostVisaTaskPayload<ExtArgs>[]
     conversationsAssigned: Prisma.$ConversationPayload<ExtArgs>[]
     conversationsClosed: Prisma.$ConversationPayload<ExtArgs>[]
+    conversationsRouted: Prisma.$ConversationPayload<ExtArgs>[]
+    conversationNotes: Prisma.$ConversationNotePayload<ExtArgs>[]
     conversationMessagesSent: Prisma.$ConversationMessagePayload<ExtArgs>[]
     teachingEnrollments: Prisma.$TeachingEnrollmentPayload<ExtArgs>[]
     teachingExamBookings: Prisma.$TeachingEnrollmentPayload<ExtArgs>[]
@@ -18015,6 +19091,8 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   postVisaTasksCompleted<T extends Prisma.User$postVisaTasksCompletedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$postVisaTasksCompletedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PostVisaTaskPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   conversationsAssigned<T extends Prisma.User$conversationsAssignedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$conversationsAssignedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ConversationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   conversationsClosed<T extends Prisma.User$conversationsClosedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$conversationsClosedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ConversationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  conversationsRouted<T extends Prisma.User$conversationsRoutedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$conversationsRoutedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ConversationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  conversationNotes<T extends Prisma.User$conversationNotesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$conversationNotesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ConversationNotePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   conversationMessagesSent<T extends Prisma.User$conversationMessagesSentArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$conversationMessagesSentArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ConversationMessagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   teachingEnrollments<T extends Prisma.User$teachingEnrollmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$teachingEnrollmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TeachingEnrollmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   teachingExamBookings<T extends Prisma.User$teachingExamBookingsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$teachingExamBookingsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TeachingEnrollmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -19256,6 +20334,54 @@ export type User$conversationsClosedArgs<ExtArgs extends runtime.Types.Extension
   take?: number
   skip?: number
   distinct?: Prisma.ConversationScalarFieldEnum | Prisma.ConversationScalarFieldEnum[]
+}
+
+/**
+ * User.conversationsRouted
+ */
+export type User$conversationsRoutedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Conversation
+   */
+  select?: Prisma.ConversationSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Conversation
+   */
+  omit?: Prisma.ConversationOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ConversationInclude<ExtArgs> | null
+  where?: Prisma.ConversationWhereInput
+  orderBy?: Prisma.ConversationOrderByWithRelationInput | Prisma.ConversationOrderByWithRelationInput[]
+  cursor?: Prisma.ConversationWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ConversationScalarFieldEnum | Prisma.ConversationScalarFieldEnum[]
+}
+
+/**
+ * User.conversationNotes
+ */
+export type User$conversationNotesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ConversationNote
+   */
+  select?: Prisma.ConversationNoteSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ConversationNote
+   */
+  omit?: Prisma.ConversationNoteOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ConversationNoteInclude<ExtArgs> | null
+  where?: Prisma.ConversationNoteWhereInput
+  orderBy?: Prisma.ConversationNoteOrderByWithRelationInput | Prisma.ConversationNoteOrderByWithRelationInput[]
+  cursor?: Prisma.ConversationNoteWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ConversationNoteScalarFieldEnum | Prisma.ConversationNoteScalarFieldEnum[]
 }
 
 /**

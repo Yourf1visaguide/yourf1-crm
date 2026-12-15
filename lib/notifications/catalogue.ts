@@ -223,6 +223,26 @@ export const NOTIFICATION_EVENTS = {
     includeAdmins: false,
     available: true,
   },
+  // Inbox (15 Dec). Recipients of the first two are chosen in code: the department's staff of the
+  // chat's branch, and the person who routed it.
+  INBOX_ROUTED: {
+    label: "Chat routed to your department",
+    description: "Reception routed a student's WhatsApp chat to Filing, Teaching or Finance with a question. Answer with an internal note.",
+    category: "TASKS", section: null, priority: "HIGH",
+    recipientRoles: [], includeAssignee: true, includeAdmins: false, available: true,
+  },
+  INBOX_ROUTE_ANSWERED: {
+    label: "Department answered a routed chat",
+    description: "Filing, Teaching or Finance answered your question with an internal note. Reply to the student.",
+    category: "TASKS", section: null, priority: "NORMAL",
+    recipientRoles: [], includeAssignee: true, includeAdmins: false, available: true,
+  },
+  INBOX_SLA_BREACHED: {
+    label: "Student waiting too long for a reply",
+    description: "A student's WhatsApp message has had no staff reply within the time set in Settings → General (24 h by default, Sundays not counted).",
+    category: "TASKS", section: null, priority: "URGENT",
+    recipientRoles: [], includeAssignee: false, includeAdmins: true, available: true,
+  },
   INTEGRATION_FAILING: {
     label: "Integration needs attention",
     description: "WhatsApp, IVR or Lead Ads stopped working (expired token, provider down).",

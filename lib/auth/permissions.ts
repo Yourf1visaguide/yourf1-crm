@@ -87,6 +87,11 @@ export const PERMISSIONS = {
   CONVERSATION_READ_ALL: "CONVERSATION_READ_ALL",
   CONVERSATION_READ_ASSIGNED: "CONVERSATION_READ_ASSIGNED",
   CONVERSATION_REPLY: "CONVERSATION_REPLY",
+  // Filing / Teaching / Finance: only chats routed to their department; they answer Reception with
+  // internal notes (no messages to the student). Owner's list: these three departments only.
+  CONVERSATION_READ_ROUTED: "CONVERSATION_READ_ROUTED",
+  // Route a chat to Filing / Teaching / Finance and clear the routing (Reception + Admin).
+  CONVERSATION_ROUTE: "CONVERSATION_ROUTE",
 
   // Work sections (pages). Named *_READ so isReadPermission() treats them as reads.
   TELECALLING_READ: "TELECALLING_READ", // leads assigned to me for calling

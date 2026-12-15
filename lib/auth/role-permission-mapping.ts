@@ -37,6 +37,7 @@ export const ROLE_PERMISSIONS: Record<ROLES, readonly Permission[]> = {
     // Front desk sees the whole branch inbox.
     PERMISSIONS.CONVERSATION_READ_ALL,
     PERMISSIONS.CONVERSATION_REPLY,
+    PERMISSIONS.CONVERSATION_ROUTE, // route chats to Filing / Teaching / Finance
 
     // Profile: edit personal details, see passport, see/upload documents, notes. No credentials.
     PERMISSIONS.CLIENT_PROFILE_READ,
@@ -94,6 +95,7 @@ export const ROLE_PERMISSIONS: Record<ROLES, readonly Permission[]> = {
 
   [ROLES.TEACHER]: [
     PERMISSIONS.CHAT_USE, // staff chat (every role)
+    PERMISSIONS.CONVERSATION_READ_ROUTED, // inbox: chats routed to this department (internal notes only)
     PERMISSIONS.ACTION_CENTER_READ, // my required actions (every role)
     PERMISSIONS.TEACHING_READ,
     PERMISSIONS.TEACHING_RECORD,
@@ -103,6 +105,7 @@ export const ROLE_PERMISSIONS: Record<ROLES, readonly Permission[]> = {
 
   [ROLES.FILING]: [
     PERMISSIONS.CHAT_USE, // staff chat (every role)
+    PERMISSIONS.CONVERSATION_READ_ROUTED, // inbox: chats routed to this department (internal notes only)
     PERMISSIONS.ACTION_CENTER_READ, // my required actions (every role)
     // "Urgent prep" ping to the student's teacher when the language score blocks the file.
     PERMISSIONS.TEACHING_URGENT_PREP,
@@ -129,6 +132,7 @@ export const ROLE_PERMISSIONS: Record<ROLES, readonly Permission[]> = {
 
   [ROLES.FINANCE]: [
     PERMISSIONS.CHAT_USE, // staff chat (every role)
+    PERMISSIONS.CONVERSATION_READ_ROUTED, // inbox: chats routed to this department (internal notes only)
     PERMISSIONS.ACTION_CENTER_READ, // my required actions (every role)
     PERMISSIONS.INVOICE_READ,
     PERMISSIONS.INVOICE_CREATE,

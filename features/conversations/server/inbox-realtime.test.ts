@@ -50,6 +50,18 @@ it("sends only to active accounts entitled to read the branch and conversation",
     { conversationId: "thread", scope: "conversation" });
 });
 
+it("a chat routed to Filing also reaches the branch's Filing staff, not Teaching or Finance", async () => {
+  db.conversation.findFirst.mockResolvedValue({ ...conversation, assignedDepartment: "FILING" });
+  db.user.findMany.mockResolvedValue([
+    { ...account, id: "filing", roles: [ROLES.FILING] },
+    { ...account, id: "filing-other-branch", roles: [ROLES.FILING], branchId: "elsewhere" },
+    { ...account, id: "teacher", roles: [ROLES.TEACHER] },
+    { ...account, id: "finance", roles: [ROLES.FINANCE] },
+  ]);
+  await publishInboxChange({ conversationId: "thread" });
+  expect(publish).toHaveBeenCalledWith(["filing"], REALTIME_EVENTS.inboxChanged, { conversationId: "thread", scope: "conversation" });
+});
+
 it("leaves the saved change successful when realtime is unavailable", async () => {
   db.user.findMany.mockResolvedValue([{ ...account, id: "reception", roles: [ROLES.RECEPTION] }]);
   publish.mockRejectedValueOnce(new Error("socket offline"));

@@ -9,12 +9,13 @@ import { z } from "zod";
  * it is created, so changing a setting never rewrites history.
  */
 
-export type SettingGroup = "OFFICE" | "TELECALLING" | "COUNSELLING" | "DOCUMENTS" | "FINANCE";
+export type SettingGroup = "OFFICE" | "TELECALLING" | "COUNSELLING" | "INBOX" | "DOCUMENTS" | "FINANCE";
 
 export const SETTING_GROUPS: Record<SettingGroup, { label: string; description: string }> = {
   OFFICE: { label: "Office hours", description: "Used when a person has no work schedule, and for weekly offs." },
   TELECALLING: { label: "Telecalling alerts", description: "Call backs and visit confirmations: reminders, snooze and escalation." },
   COUNSELLING: { label: "Counselling alerts", description: "Check-in for leads the counsellor has not moved: continue, mark cold, reject or convert." },
+  INBOX: { label: "Inbox reply time (SLA)", description: "How long a student's WhatsApp message may wait for a staff reply before Admin is alerted." },
   DOCUMENTS: { label: "Documents", description: "Alerts for documents still missing (only those marked “Alert when missing” in Settings → Documents)." },
   FINANCE: { label: "Fees & commissions", description: "Used when Finance is built. Changes apply to new records only." },
 };
@@ -107,6 +108,14 @@ export const SETTINGS = {
     kind: "hours",
     schema: z.number().int().min(12).max(240),
     default: 48,
+  }),
+  "inbox.replyWithinHours": define({
+    group: "INBOX",
+    label: "Staff reply needed within",
+    description: "Hours from the student's first unanswered WhatsApp message (clock hours; weekly off days are skipped). A staff reply or closing the chat stops the clock. Applies to new messages.",
+    kind: "hours",
+    schema: z.number().int().min(1).max(168),
+    default: 24,
   }),
   "documents.alertEveryDays": define({
     group: "DOCUMENTS",

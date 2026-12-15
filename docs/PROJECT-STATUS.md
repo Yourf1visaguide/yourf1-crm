@@ -19,7 +19,7 @@ Workspace pages have individual browser tab titles. Settings pages identify thei
 | Department | Done | Left |
 |---|---|---|
 | Foundations (sign-in, roles, branches, users, audit, notifications) | ✅ most | attendance/payroll |
-| Customer Relations (leads, intake, inbox, follow-ups, SLA, post-visa) | 🟡 | 48 h task, inbox routing, SLA, post-visa |
+| Customer Relations (leads, intake, inbox, follow-ups, SLA, post-visa) | 🟡 | post-visa |
 | Filing | 🟡 | student WhatsApp document reminders (needs templates) |
 | Teaching | ✅ study visas | Tourist Prep skipped (owner decision, 15 Dec); public-holiday calendar later |
 | Finance (invoices, payments, commissions, expenses, partner dashboard) | ⬜ | everything |
@@ -60,8 +60,8 @@ Workspace pages have individual browser tab titles. Settings pages identify thei
 | WhatsApp / Facebook / Instagram / IVR leads auto-created | ✅ 🔒 | Built; real test needs the Meta setup |
 | **Tablet intake & auto-routing:** walk-in details entered at the office, lead assigned to a counsellor (or telecaller) | ✅ | Done (user, 15 Dec): Reception enters the walk-in as a manual lead (source Walk-in/Call) and sends it to a counsellor or telecaller; the same profile data reaches Filing after conversion. No separate kiosk form or automatic "busy counsellor" routing is needed |
 | **48-hour follow-up:** walk-in not converted on day one → follow-up task for the counsellor 48 h later | ✅ | Built 15 Dec as the **counselling check-in** (Action center → Counselling). The clock starts when Reception/Admin assigns a counsellor, and again on every status change. After **48 clock hours** (weekly off days skipped; Settings → General → Counselling alerts) the counsellor is asked: Start counselling / **Continue** (restarts the clock, optional note, shown as "Check-in" on the timeline) · Mark cold · Reject · Convert (these end it). It repeats every 48 h. Admin sees everyone's. No notification (it is an action). No migration |
-| **Unified WhatsApp inbox (Helpdesk)** | 🟡 | Inbox exists (one inbox per branch, replies, attachments, close/reopen) and is **visible again** (15 Dec). Left: **internal notes, tags and routing** to Filing, Teaching or Finance only (owner's list), invisible to the student. Agreed flow: Reception routes with a note → the department answers with an internal note → Reception replies to the student |
-| **SLA escalation:** enquiry not "Resolved" within e.g. 24 h → escalate to Admin | ⬜ | Decided 15 Dec: **24 hours, Sundays (weekly off) not counted**, a Settings → General value Admin can change. **A staff reply to the student stops the clock.** Breach → Admin (Action center + urgent notification). Build together with the inbox routing |
+| **Unified WhatsApp inbox (Helpdesk)** | ✅ | 15 Dec: **internal notes** (yellow, staff only, never sent, never count as a reply), **tags** (Documents, Fees, Exam, Visa status, Classes, Urgent, Complaint), **routing** to Filing, Teaching or Finance only (Reception + Admin route with a question). The department's staff of that branch are notified and get Action center → Inbox until one of them answers with an internal note; then the router is told to reply. Filing/Teacher/Finance see **only** chats routed to them and can't message the student. "Routed" filter; clearing the routing removes their access. All audited. Migration `inbox_notes_routing` |
+| **SLA escalation:** enquiry not "Resolved" within e.g. 24 h → escalate to Admin | ✅ | 15 Dec: the clock starts at the student's first unanswered WhatsApp message; **24 clock hours, Sundays (weekly off) not counted** (Settings → General → Inbox reply time). A **staff reply** (or closing the chat, e.g. after "thanks") stops it; automatic messages and internal notes don't. Past the time: **urgent notification to Admin** + Action center → Inbox ("waiting for a reply"), once per wait, cleared by the reply. Chat header shows "Reply due in …" / "Reply overdue". Applies to messages arriving after the update |
 | **Post-visa automation:** "Visa stamped" → auto **€1,100 invoice** (study visa) + checklist for **Flights, Forex, Accommodation** | ⬜ | `PostVisaTask` table exists. Needs the Finance invoices (EUR) |
 | Client profile: one shared record, per-role sections, notes & @mentions, follow-ups, timeline, re-enquiry | ✅ | Phase 4a |
 | **Call backs & visit confirmations the telecaller cannot ignore** | ✅ | Call back with date/time; "call due" bar on every page (clears only by logging the call, 2 short snoozes); "Due now" list + Call back tab in Telecalling; confirm-visit call the day before; missed visit → call to reschedule; **escalation to Reception + Admin after 1 working hour** of her shift (absent → at office opening). Biometric-ready |
@@ -162,7 +162,7 @@ Still open:
 
 ## Suggested order from here
 
-3. **Now:** ~~48 h follow-up~~ (counselling check-in, 15 Dec) → ~~travel history + visa refusals~~ (15 Dec) → **inbox internal notes, tags, routing (Filing/Teaching/Finance) + SLA**. ("My follow-ups" page dropped: the Action center covers it.)
+3. **Now:** ~~48 h follow-up~~ (counselling check-in, 15 Dec) → ~~travel history + visa refusals~~ (15 Dec) → ~~inbox internal notes, tags, routing + SLA~~ (15 Dec). ("My follow-ups" page dropped: the Action center covers it.)
 4. **Finance core**: ₹36k invoice with the GST checkbox, partial payments and Due, commission ledger (credit / move on counsellor change / reverse on back-out / HR validates / paid), payment reminders; financial view for Admin
 4b. ~~SLA escalation~~ → moved into step 3 with the inbox
 5. ~~Teaching~~: done 15 Dec (Tourist prep skipped)

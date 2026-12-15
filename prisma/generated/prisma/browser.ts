@@ -288,6 +288,12 @@ export type PostVisaTask = Prisma.PostVisaTaskModel
  */
 export type Conversation = Prisma.ConversationModel
 /**
+ * Model ConversationNote
+ * Internal note on a conversation: staff only, never sent to WhatsApp, never counts as a reply.
+ * routedTo is set on the note that routed the chat to a department (the question asked).
+ */
+export type ConversationNote = Prisma.ConversationNoteModel
+/**
  * Model ConversationMessage
  * 
  */

@@ -40,9 +40,9 @@ describe("sidebar per role (matches the approved visibility table)", () => {
   });
 
   it("Filing, Teacher, Finance see only their parts", () => {
-    expect(sidebarFor(ROLES.FILING)).toEqual(["Dashboard", "Action center", "Notifications", "Chat", "Filing", "Students (soon)"]);
-    expect(sidebarFor(ROLES.TEACHER)).toEqual(["Dashboard", "Action center", "Notifications", "Chat", "Students (soon)", "Teaching"]);
-    expect(sidebarFor(ROLES.FINANCE)).toEqual(["Dashboard", "Action center", "Notifications", "Chat", "Payments (soon)", "Finance (soon)"]);
+    expect(sidebarFor(ROLES.FILING)).toEqual(["Dashboard", "Action center", "Inbox", "Notifications", "Chat", "Filing", "Students (soon)"]);
+    expect(sidebarFor(ROLES.TEACHER)).toEqual(["Dashboard", "Action center", "Inbox", "Notifications", "Chat", "Students (soon)", "Teaching"]);
+    expect(sidebarFor(ROLES.FINANCE)).toEqual(["Dashboard", "Action center", "Inbox", "Notifications", "Chat", "Payments (soon)", "Finance (soon)"]);
   });
 
   it("nobody but Admin sees Settings", () => {

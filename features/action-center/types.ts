@@ -3,11 +3,12 @@
  * (notifications are only news). Client-safe types.
  */
 
-export type ActionTab = "calls" | "counselling" | "documents" | "followUps" | "issues" | "teaching";
+export type ActionTab = "calls" | "counselling" | "inbox" | "documents" | "followUps" | "issues" | "teaching";
 
 export const ACTION_TAB_LABEL: Record<ActionTab, string> = {
   calls: "Calls",
   counselling: "Counselling",
+  inbox: "Inbox",
   documents: "Documents",
   followUps: "Follow-ups",
   issues: "Office issues",
@@ -41,6 +42,23 @@ export type CounsellingAction = {
   dueAt: string;
   assignee: string | null; // Admin view: whose lead it is
   canAct: boolean; // only the assigned counsellor answers the check-in
+  link: string;
+};
+
+/**
+ * Inbox (15 Dec): "routed" = a chat routed to my department waiting for our internal-note answer
+ * (Filing / Teaching / Finance; Admin sees all). "reply_overdue" = a student past the reply time
+ * with no staff reply (Admin).
+ */
+export type InboxAction = {
+  id: string;
+  kind: "routed" | "reply_overdue";
+  student: string;
+  department: string | null;
+  text: string | null; // the question asked
+  by: string | null; // who routed it
+  since: string;
+  branchName: string;
   link: string;
 };
 
@@ -99,6 +117,7 @@ export type ActionCenterData = {
   seesTeam: boolean; // Admin (and Reception / Filing for their team items): show who it is assigned to
   calls: CallAction[];
   counselling: CounsellingAction[];
+  inbox: InboxAction[];
   documents: DocumentAction[];
   followUps: FollowUpAction[];
   issues: IssueAction[];

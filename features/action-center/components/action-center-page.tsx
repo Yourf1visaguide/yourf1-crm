@@ -4,7 +4,7 @@ import * as React from "react";
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { format, formatDistanceStrict } from "date-fns";
-import { AlertTriangle, CalendarCheck2, CalendarClock, CheckCircle2, ClipboardCheck, FileWarning, Loader2, MessagesSquare, PhoneCall, type LucideIcon, GraduationCap, Siren, Wallet } from "lucide-react";
+import { AlertTriangle, CalendarCheck2, CalendarClock, CheckCircle2, ClipboardCheck, FileWarning, Inbox, Loader2, MessageCircleWarning, MessagesSquare, PhoneCall, type LucideIcon, GraduationCap, Siren, Wallet } from "lucide-react";
 
 import { FormDialog } from "@/components/resuable-components/form-dialog";
 import { Badge } from "@/components/ui/badge";
@@ -18,13 +18,14 @@ import { useLeadAction } from "@/features/lead-work/api/use-lead-work";
 import { LeadActionDialogs, type ActionRequest } from "@/features/lead-work/components/lead-action-dialogs";
 
 import { useActionCenter, useCompleteFollowUp, useCompleteTeachingAction } from "../api/use-action-center";
-import { ACTION_TAB_LABEL, type ActionTab, type CounsellingAction, type TeachingAction, type CallAction, type DocumentAction, type FollowUpAction, type IssueAction } from "../types";
+import { ACTION_TAB_LABEL, type ActionTab, type CounsellingAction, type InboxAction, type TeachingAction, type CallAction, type DocumentAction, type FollowUpAction, type IssueAction } from "../types";
 
-const TAB_ICON: Record<ActionTab, LucideIcon> = { calls: PhoneCall, counselling: MessagesSquare, documents: FileWarning, followUps: CalendarClock, issues: AlertTriangle, teaching: GraduationCap };
+const TAB_ICON: Record<ActionTab, LucideIcon> = { calls: PhoneCall, counselling: MessagesSquare, inbox: Inbox, documents: FileWarning, followUps: CalendarClock, issues: AlertTriangle, teaching: GraduationCap };
 
 const EMPTY_TEXT: Record<ActionTab, string> = {
   calls: "No calls due right now.",
   counselling: "No counselling check-ins due.",
+  inbox: "No routed chats to answer and no students waiting too long.",
   documents: "No documents to collect or check.",
   followUps: "No open follow-ups.",
   issues: "No open office issues.",
@@ -110,6 +111,7 @@ export function ActionCenterPage() {
       <section role="tabpanel" className="overflow-hidden rounded-2xl border border-border/80 bg-card shadow-sm">
         {active === "calls" && <List items={data.calls} empty={EMPTY_TEXT.calls} render={(item) => <CallRow key={item.id} item={item} now={now} />} />}
         {active === "counselling" && (data.counselling.length === 0 ? <List items={[]} empty={EMPTY_TEXT.counselling} render={() => null} /> : <CounsellingCheckInList items={data.counselling} now={now} />)}
+        {active === "inbox" && <List items={data.inbox} empty={EMPTY_TEXT.inbox} render={(item) => <InboxRow key={item.id} item={item} now={now} />} />}
         {active === "documents" && <List items={data.documents} empty={EMPTY_TEXT.documents} render={(item) => <DocumentRow key={item.applicationId} item={item} />} />}
         {active === "followUps" && <List items={data.followUps} empty={EMPTY_TEXT.followUps} render={(item) => <FollowUpRow key={item.taskId} item={item} now={now} />} />}
         {active === "teaching" && <List items={data.teaching} empty={EMPTY_TEXT.teaching} render={(item) => <TeachingActionRow key={item.id} item={item} />} />}
@@ -376,5 +378,24 @@ function CheckInDialog({ item, status, onClose }: { item: CounsellingAction; sta
         <Textarea id="check-in-note" value={note} onChange={(event) => setNote(event.target.value)} maxLength={1000} rows={3} />
       </div>
     </FormDialog>
+  );
+}
+
+// ------------------------------------------------------------------------------------- inbox
+
+function InboxRow({ item, now }: { item: InboxAction; now: number }) {
+  const routed = item.kind === "routed";
+  const waited = formatDistanceStrict(new Date(item.since).getTime(), now);
+  return (
+    <Row icon={routed ? Inbox : MessageCircleWarning} tone={routed ? "warning" : "danger"} actions={<OpenButton href={item.link} label={routed ? "Open chat & answer" : "Open chat"} />}>
+      <p className="flex flex-wrap items-center gap-2 text-sm font-medium">
+        {routed ? `${item.department}: question about ${item.student}` : `${item.student} is waiting for a reply`}
+        {!routed && <Badge variant="danger">Overdue</Badge>}
+      </p>
+      {routed && item.text && <p className="text-sm text-muted-foreground">{item.text}</p>}
+      <p className="text-xs text-muted-foreground">
+        {routed ? `Routed ${waited} ago${item.by ? ` by ${item.by}` : ""}. Answer with an internal note.` : `Student's message ${waited} ago, no staff reply yet.`} · {item.branchName}
+      </p>
+    </Row>
   );
 }

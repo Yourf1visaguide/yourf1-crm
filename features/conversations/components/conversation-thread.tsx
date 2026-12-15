@@ -2,14 +2,16 @@
 
 import * as React from "react";
 import { format, formatDistanceToNowStrict, isSameDay } from "date-fns";
-import { AlertCircle, ArrowLeft, CheckCircle2, Clock, Loader2, RotateCcw } from "lucide-react";
+import { AlertCircle, ArrowLeft, CheckCircle2, Clock, Loader2, Lock, MessageSquare, RotateCcw, StickyNote } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 
-import { useConversationDetail, useConversationMessages, useUpdateConversationStatus } from "../api/use-conversations";
-import type { MessageItem } from "../types";
+import { useConversationDetail, useConversationMessages, useConversationNotes, useUpdateConversationStatus } from "../api/use-conversations";
+import type { ConversationDetail, ConversationNoteItem, MessageItem } from "../types";
 import { Initials } from "./conversation-list";
+import { InternalBar, NoteBubble, NoteForm } from "./internal-panel";
 import { MessageBubble } from "./message-bubble";
 import { MessageComposer } from "./message-composer";
 
@@ -21,6 +23,7 @@ type Props = {
 export function ConversationThread({ conversationId, onBack }: Props) {
   const detail = useConversationDetail(conversationId);
   const messagesQuery = useConversationMessages(conversationId);
+  const notesQuery = useConversationNotes(conversationId);
   const updateStatus = useUpdateConversationStatus(conversationId);
   const [replyTo, setReplyTo] = React.useState<MessageItem | null>(null);
 
@@ -30,16 +33,28 @@ export function ConversationThread({ conversationId, onBack }: Props) {
     [messagesQuery.data],
   );
 
+  // Messages and internal notes in time order. While older messages are not loaded yet, notes
+  // older than the first loaded message wait too (they appear with "Load older messages").
+  const timeline = React.useMemo(() => {
+    const notes = notesQuery.data ?? [];
+    const from = messagesQuery.hasNextPage ? messages[0]?.messageAt : undefined;
+    const items: TimelineItem[] = [
+      ...messages.map((message) => ({ kind: "message" as const, id: message.id, at: message.messageAt, message })),
+      ...notes.filter((note) => !from || note.createdAt >= from).map((note) => ({ kind: "note" as const, id: `note-${note.id}`, at: note.createdAt, note })),
+    ];
+    return items.sort((a, b) => a.at.localeCompare(b.at));
+  }, [messages, notesQuery.data, messagesQuery.hasNextPage]);
+
   const scrollRef = React.useRef<HTMLDivElement>(null);
   const stickToBottom = React.useRef(true);
   const heightBeforeOlder = React.useRef<number | null>(null);
-  const lastMessageId = messages.at(-1)?.id;
+  const lastItemId = timeline.at(-1)?.id;
 
-  // New message at the bottom: follow it only if the user was already at the bottom.
+  // New message or note at the bottom: follow it only if the user was already at the bottom.
   React.useEffect(() => {
     const element = scrollRef.current;
     if (element && stickToBottom.current) element.scrollTop = element.scrollHeight;
-  }, [lastMessageId]);
+  }, [lastItemId]);
 
   // Older messages loaded at the top: keep the same message in view.
   React.useLayoutEffect(() => {
@@ -115,6 +130,8 @@ export function ConversationThread({ conversationId, onBack }: Props) {
         </p>
       )}
 
+      <InternalBar conversation={conversation} />
+
       {/* Messages */}
       <div
         ref={scrollRef}
@@ -137,25 +154,86 @@ export function ConversationThread({ conversationId, onBack }: Props) {
           <div className="flex justify-center p-6 text-muted-foreground">
             <Loader2 className="size-5 animate-spin" />
           </div>
-        ) : messages.length === 0 ? (
+        ) : timeline.length === 0 ? (
           <p className="p-6 text-center text-sm text-muted-foreground">No messages yet.</p>
         ) : (
-          messages.map((message, index) => (
-            <React.Fragment key={message.id}>
-              {(index === 0 || !isSameDay(new Date(messages[index - 1].messageAt), new Date(message.messageAt))) && (
+          timeline.map((item, index) => (
+            <React.Fragment key={item.id}>
+              {(index === 0 || !isSameDay(new Date(timeline[index - 1].at), new Date(item.at))) && (
                 <div className="flex justify-center py-1">
                   <span className="rounded-full bg-background px-2.5 py-0.5 text-[11px] text-muted-foreground shadow-xs">
-                    {format(new Date(message.messageAt), "d MMM yyyy")}
+                    {format(new Date(item.at), "d MMM yyyy")}
                   </span>
                 </div>
               )}
-              <MessageBubble conversationId={conversationId} message={message} onReply={conversation.canSend ? setReplyTo : undefined} />
+              {item.kind === "note" ? (
+                <NoteBubble note={item.note} />
+              ) : (
+                <MessageBubble conversationId={conversationId} message={item.message} onReply={conversation.canSend ? setReplyTo : undefined} />
+              )}
             </React.Fragment>
           ))
         )}
       </div>
 
-      <MessageComposer conversation={conversation} replyTo={replyTo} onClearReply={() => setReplyTo(null)} />
+      <Composer conversation={conversation} replyTo={replyTo} onClearReply={() => setReplyTo(null)} />
+    </div>
+  );
+}
+
+type TimelineItem =
+  | { kind: "message"; id: string; at: string; message: MessageItem }
+  | { kind: "note"; id: string; at: string; note: ConversationNoteItem };
+
+/**
+ * Reply to the student, or write an internal note (staff only). People who cannot message the
+ * student (Filing / Teaching / Finance on a routed chat) only get the note box.
+ */
+function Composer({ conversation, replyTo, onClearReply }: { conversation: ConversationDetail; replyTo: MessageItem | null; onClearReply: () => void }) {
+  const [mode, setMode] = React.useState<"reply" | "note">("reply");
+  if (!conversation.canNote) return <MessageComposer conversation={conversation} replyTo={replyTo} onClearReply={onClearReply} />;
+
+  if (!conversation.canSend) {
+    return (
+      <div className="border-t">
+        <p className="flex items-center gap-2 bg-muted/40 px-4 py-2 text-xs text-muted-foreground">
+          <Lock className="size-3.5 shrink-0" />
+          {conversation.route ? "Answer Reception with an internal note; they reply to the student." : conversation.sendBlockedReason}
+        </p>
+        <NoteForm conversationId={conversation.id} />
+      </div>
+    );
+  }
+
+  return (
+    <div className="border-t">
+      <div className="flex gap-1 px-3 pt-2" role="tablist" aria-label="Reply or internal note">
+        {([
+          { value: "reply", label: "Reply to student", icon: MessageSquare },
+          { value: "note", label: "Internal note", icon: StickyNote },
+        ] as const).map((tab) => (
+          <button
+            key={tab.value}
+            type="button"
+            role="tab"
+            aria-selected={mode === tab.value}
+            onClick={() => setMode(tab.value)}
+            className={cn(
+              "flex items-center gap-1.5 rounded-md px-2.5 py-1 text-xs font-medium transition-colors",
+              mode === tab.value ? (tab.value === "note" ? "bg-amber-500/15 text-amber-900 dark:text-amber-200" : "bg-primary text-primary-foreground") : "text-muted-foreground hover:bg-muted",
+            )}
+          >
+            <tab.icon className="size-3.5" /> {tab.label}
+          </button>
+        ))}
+      </div>
+      {mode === "note" ? (
+        <NoteForm conversationId={conversation.id} />
+      ) : (
+        <div className="[&>div]:border-t-0">
+          <MessageComposer conversation={conversation} replyTo={replyTo} onClearReply={onClearReply} />
+        </div>
+      )}
     </div>
   );
 }

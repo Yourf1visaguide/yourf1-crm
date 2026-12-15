@@ -2,6 +2,8 @@ import "server-only";
 
 import type { Prisma } from "@/prisma/generated/prisma/client";
 
+import { startReplyClock } from "@/features/conversations/server/inbox-sla";
+
 import type { ConversationEntryInput } from "../core/types";
 
 const PREVIEW_LENGTH = 120;
@@ -91,6 +93,9 @@ export async function addInboundConversationEntry(
     },
     select: { id: true },
   });
+
+  // Inbox reply time: a WhatsApp message from the student starts the clock (if not running).
+  if (isWhatsApp) await startReplyClock(tx, conversation.id, params.branchId, entry.messageAt);
 
   return message.id;
 }

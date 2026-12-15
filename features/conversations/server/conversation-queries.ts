@@ -4,8 +4,9 @@ import { prisma } from "@/lib/prisma";
 import type { Prisma } from "@/prisma/generated/prisma/client";
 import { getFreeFormWindowEnd, resolveSendEndpoint } from "@/features/messaging/send-whatsapp-message";
 
+import { INBOX_TAG_LABEL, isRouteDepartment, type InboxTag } from "../routing";
 import type { ConversationListQuery } from "../schemas/conversation-schemas";
-import type { ConversationDetail, ConversationListResponse, MessageItem, MessagePage } from "../types";
+import type { ConversationDetail, ConversationListResponse, ConversationRoute, MessageItem, MessagePage } from "../types";
 
 // ---------------------------------------------------------------------------
 // Shared selects / helpers
@@ -30,6 +31,13 @@ const conversationSummarySelect = {
   lastMessageAt: true,
   lastInboundAt: true,
   lastOutboundAt: true,
+  tags: true,
+  assignedDepartment: true,
+  assignedAt: true,
+  routeAnsweredAt: true,
+  slaDueAt: true,
+  slaBreachedAt: true,
+  routedBy: { select: { name: true } },
   assignedTo: { select: { id: true, name: true } },
   lead: { select: leadSelect },
   client: {
@@ -60,6 +68,19 @@ function summarize(row: ConversationSummaryRow) {
     lead: lead ? { id: lead.id, leadCode: lead.leadCode, status: lead.status } : null,
     assignedTo: row.assignedTo ?? lead?.assignments[0]?.assignedTo ?? null,
     needsReply: Boolean(row.lastInboundAt && (!row.lastOutboundAt || row.lastInboundAt > row.lastOutboundAt)),
+    tags: row.tags.filter((tag): tag is InboxTag => tag in INBOX_TAG_LABEL),
+    route: routeOf(row),
+    replyOverdue: row.slaBreachedAt !== null,
+  };
+}
+
+function routeOf(row: Pick<ConversationSummaryRow, "assignedDepartment" | "assignedAt" | "routeAnsweredAt" | "routedBy">): ConversationRoute | null {
+  if (!isRouteDepartment(row.assignedDepartment)) return null;
+  return {
+    department: row.assignedDepartment,
+    routedBy: row.routedBy?.name ?? null,
+    routedAt: row.assignedAt?.toISOString() ?? null,
+    answeredAt: row.routeAnsweredAt?.toISOString() ?? null,
   };
 }
 
@@ -77,6 +98,11 @@ export async function countConversationsNeedingReply(scope: Prisma.ConversationW
   return prisma.conversation.count({ where: { AND: [scope, needsReplyWhere] } });
 }
 
+/** Department inbox badge: chats routed to them and not answered yet. */
+export async function countRoutedWaiting(scope: Prisma.ConversationWhereInput, departments: string[]): Promise<number> {
+  return prisma.conversation.count({ where: { AND: [scope, { assignedDepartment: { in: departments as never[] }, routeAnsweredAt: null }] } });
+}
+
 // ---------------------------------------------------------------------------
 // List
 // ---------------------------------------------------------------------------
@@ -87,6 +113,7 @@ export async function listConversations(query: ConversationListQuery, scope: Pri
   if (query.filter === "open") and.push({ status: { not: "CLOSED" } });
   if (query.filter === "closed") and.push({ status: "CLOSED" });
   if (query.filter === "needs_reply") and.push(needsReplyWhere);
+  if (query.filter === "routed") and.push({ assignedDepartment: { not: null } });
 
   if (query.search) {
     const contains = { contains: query.search, mode: "insensitive" as const };
@@ -126,7 +153,11 @@ export async function listConversations(query: ConversationListQuery, scope: Pri
 // Detail
 // ---------------------------------------------------------------------------
 
-export async function getConversationDetail(conversationId: string, canReply: boolean): Promise<ConversationDetail> {
+export async function getConversationDetail(
+  conversationId: string,
+  access: { canReply: boolean; canRoute: boolean },
+): Promise<ConversationDetail> {
+  const { canReply } = access;
   const row = await prisma.conversation.findUniqueOrThrow({
     where: { id: conversationId },
     select: {
@@ -166,6 +197,14 @@ export async function getConversationDetail(conversationId: string, canReply: bo
     handle: summary.handle,
     lead: summary.lead,
     assignedTo: summary.assignedTo,
+    tags: summary.tags,
+    route: summary.route,
+    replyDueAt: row.slaDueAt?.toISOString() ?? null,
+    replyOverdue: summary.replyOverdue,
+    // Every reader can write internal notes (on an active branch).
+    canNote: row.branch.isActive,
+    canTag: canReply && row.branch.isActive,
+    canRoute: access.canRoute && row.branch.isActive,
   };
 }
 

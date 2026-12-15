@@ -105,6 +105,7 @@ export const ModelName = {
   FinancialEntry: 'FinancialEntry',
   PostVisaTask: 'PostVisaTask',
   Conversation: 'Conversation',
+  ConversationNote: 'ConversationNote',
   ConversationMessage: 'ConversationMessage',
   TeachingEnrollment: 'TeachingEnrollment',
   TeachingDailyRecord: 'TeachingDailyRecord',
@@ -1063,6 +1064,9 @@ export const ConversationScalarFieldEnum = {
   assignedDepartment: 'assignedDepartment',
   assignedToId: 'assignedToId',
   assignedAt: 'assignedAt',
+  routedById: 'routedById',
+  routeAnsweredAt: 'routeAnsweredAt',
+  tags: 'tags',
   slaDueAt: 'slaDueAt',
   firstResponseAt: 'firstResponseAt',
   slaBreachedAt: 'slaBreachedAt',
@@ -1078,6 +1082,18 @@ export const ConversationScalarFieldEnum = {
 } as const
 
 export type ConversationScalarFieldEnum = (typeof ConversationScalarFieldEnum)[keyof typeof ConversationScalarFieldEnum]
+
+
+export const ConversationNoteScalarFieldEnum = {
+  id: 'id',
+  conversationId: 'conversationId',
+  authorId: 'authorId',
+  body: 'body',
+  routedTo: 'routedTo',
+  createdAt: 'createdAt'
+} as const
+
+export type ConversationNoteScalarFieldEnum = (typeof ConversationNoteScalarFieldEnum)[keyof typeof ConversationNoteScalarFieldEnum]
 
 
 export const ConversationMessageScalarFieldEnum = {

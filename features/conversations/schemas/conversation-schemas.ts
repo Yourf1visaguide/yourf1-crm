@@ -2,9 +2,11 @@ import { z } from "zod";
 
 import { whatsappContentSchema } from "@/features/messaging/whatsapp-message-content";
 
+import { INBOX_TAGS, NOTE_MAX, ROUTE_DEPARTMENTS } from "../routing";
+
 export const conversationListQuerySchema = z.object({
   search: z.string().trim().max(100).optional(),
-  filter: z.enum(["all", "needs_reply", "open", "closed"]).default("all"),
+  filter: z.enum(["all", "needs_reply", "routed", "open", "closed"]).default("all"),
   page: z.coerce.number().int().min(1).max(1000).default(1),
   limit: z.coerce.number().int().min(10).max(50).default(30),
 });
@@ -28,3 +30,11 @@ export const sendMessageBodySchema = z
 export type SendMessageBody = z.infer<typeof sendMessageBodySchema>;
 
 export const updateConversationSchema = z.object({ status: z.enum(["OPEN", "CLOSED"]) }).strict();
+
+const noteBody = z.string().trim().min(1, "Write something first").max(NOTE_MAX);
+
+export const addNoteSchema = z.object({ body: noteBody }).strict();
+
+export const routeConversationSchema = z.object({ department: z.enum(ROUTE_DEPARTMENTS), question: noteBody }).strict();
+
+export const setTagsSchema = z.object({ tags: z.array(z.enum(INBOX_TAGS.map((tag) => tag.value) as [string, ...string[]])).max(INBOX_TAGS.length) }).strict();

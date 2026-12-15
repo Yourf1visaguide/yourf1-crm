@@ -7,6 +7,7 @@ import { prisma } from "@/lib/prisma";
 import { writeAudit } from "@/lib/audit/audit";
 import { requireConversationAccess } from "@/features/conversations/server/conversation-access";
 import { publishInboxChange } from "@/features/conversations/server/inbox-realtime";
+import { stopReplyClock } from "@/features/conversations/server/inbox-sla";
 import { getConversationDetail } from "@/features/conversations/server/conversation-queries";
 import { updateConversationSchema } from "@/features/conversations/schemas/conversation-schemas";
 
@@ -16,9 +17,9 @@ type RouteContext = { params: Promise<{ id: string }> };
 export async function GET(_request: NextRequest, { params }: RouteContext) {
   try {
     const { id } = await params;
-    const { canReply } = await requireConversationAccess(id, "read");
+    const { canReply, canRoute } = await requireConversationAccess(id, "read");
 
-    return successResponse(await getConversationDetail(id, canReply));
+    return successResponse(await getConversationDetail(id, { canReply, canRoute }));
   } catch (error) {
     return handleApiError(error);
   }
@@ -42,6 +43,8 @@ export async function PATCH(request: NextRequest, { params }: RouteContext) {
         where: { id },
         data: status === "CLOSED" ? { status, closedAt: new Date(), closedById: actor.id } : { status, closedAt: null, closedById: null },
       });
+      // Closing = handled (e.g. the student only wrote "thanks"): no reply-time alert.
+      if (status === "CLOSED") await stopReplyClock(tx, id);
       await writeAudit(tx, {
         actorId: actor.id,
         action: status === "CLOSED" ? "CONVERSATION_CLOSED" : "CONVERSATION_REOPENED",

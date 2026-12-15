@@ -13,21 +13,24 @@ import { toast } from "@/components/ui/toast";
 import { useBranchContext } from "@/providers/branch-provider";
 import type { WhatsAppContent } from "@/features/messaging/whatsapp-message-content";
 
-import type { ConversationDetail, ConversationListResponse, MessagePage } from "../types";
+import type { InboxTag, RouteDepartment } from "../routing";
+import type { ConversationDetail, ConversationListResponse, ConversationNoteItem, MessagePage } from "../types";
 
-export type ConversationFilter = "all" | "needs_reply" | "open" | "closed";
+export type ConversationFilter = "all" | "needs_reply" | "routed" | "open" | "closed";
 
 export const conversationKeys = {
   all: ["conversations"] as const,
   list: (branchId: string, search: string, filter: ConversationFilter) => ["conversations", "list", branchId, search, filter] as const,
   detail: (id: string) => ["conversations", "detail", id] as const,
   messages: (id: string) => ["conversations", "messages", id] as const,
+  notes: (id: string) => ["conversations", "notes", id] as const,
 };
 
 export function useInboxRealtimeSync() {
   const queryClient = useQueryClient();
   useRealtimeEvent<InboxChangedEvent>(REALTIME_EVENTS.inboxChanged, ({ conversationId, scope }) => {
     void queryClient.invalidateQueries({ queryKey: conversationKeys.messages(conversationId) });
+    void queryClient.invalidateQueries({ queryKey: conversationKeys.notes(conversationId) });
     if (scope === "conversation") {
       void queryClient.invalidateQueries({ queryKey: conversationKeys.detail(conversationId) });
       void queryClient.invalidateQueries({ queryKey: ["conversations", "list"] });
@@ -125,5 +128,74 @@ export function useUpdateConversationStatus(conversationId: string) {
     onError: (error) => {
       toast.add({ title: "Could not update conversation", description: error.message });
     },
+  });
+}
+
+// ---------------------------------------------------------------------------
+// Internal side (staff only): notes, routing, tags
+// ---------------------------------------------------------------------------
+
+export function useConversationNotes(conversationId: string | null) {
+  return useQuery({
+    queryKey: conversationKeys.notes(conversationId ?? ""),
+    queryFn: async () => (await apiFetch<ConversationNoteItem[]>(`/api/conversations/${conversationId}/notes`)).data,
+    enabled: Boolean(conversationId),
+    refetchInterval: BACKGROUND_REFRESH_MS,
+    retry: false,
+  });
+}
+
+/** After an internal change: the thread, the header, the list, the Action center and badges. */
+function useRefreshInternal(conversationId: string) {
+  const queryClient = useQueryClient();
+  return () =>
+    Promise.all([
+      queryClient.invalidateQueries({ queryKey: conversationKeys.notes(conversationId) }),
+      queryClient.invalidateQueries({ queryKey: conversationKeys.detail(conversationId) }),
+      queryClient.invalidateQueries({ queryKey: ["conversations", "list"] }),
+      queryClient.invalidateQueries({ queryKey: ["action-center"] }),
+      queryClient.invalidateQueries({ queryKey: ["notifications"] }),
+    ]);
+}
+
+export function useAddNote(conversationId: string) {
+  const refresh = useRefreshInternal(conversationId);
+  return useMutation({
+    mutationFn: async (body: string) =>
+      (await apiFetch<{ id: string; answeredRoute: boolean }>(`/api/conversations/${conversationId}/notes`, { method: "POST", body: JSON.stringify({ body }) })).data,
+    onSuccess: refresh,
+    onError: (error) => toast.add({ type: "error", title: "Note not saved", description: error.message }),
+  });
+}
+
+export function useRouteConversation(conversationId: string) {
+  const refresh = useRefreshInternal(conversationId);
+  return useMutation({
+    mutationFn: async (input: { department: RouteDepartment; question: string }) =>
+      (await apiFetch<{ id: string }>(`/api/conversations/${conversationId}/routing`, { method: "POST", body: JSON.stringify(input) })).data,
+    onSuccess: async () => {
+      await refresh();
+      toast.add({ type: "success", title: "Chat routed", description: "The department has been notified." });
+    },
+    onError: (error) => toast.add({ type: "error", title: "Could not route the chat", description: error.message }),
+  });
+}
+
+export function useClearRouting(conversationId: string) {
+  const refresh = useRefreshInternal(conversationId);
+  return useMutation({
+    mutationFn: async () => (await apiFetch<{ id: string }>(`/api/conversations/${conversationId}/routing`, { method: "DELETE" })).data,
+    onSuccess: refresh,
+    onError: (error) => toast.add({ type: "error", title: "Could not clear the routing", description: error.message }),
+  });
+}
+
+export function useSetTags(conversationId: string) {
+  const refresh = useRefreshInternal(conversationId);
+  return useMutation({
+    mutationFn: async (tags: InboxTag[]) =>
+      (await apiFetch<{ tags: InboxTag[] }>(`/api/conversations/${conversationId}/tags`, { method: "PUT", body: JSON.stringify({ tags }) })).data,
+    onSuccess: refresh,
+    onError: (error) => toast.add({ type: "error", title: "Tags not saved", description: error.message }),
   });
 }

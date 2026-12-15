@@ -35,3 +35,12 @@ describe("counselling check-in clock (48 clock hours, weekly off skipped)", () =
     expect(checkInDueAt(ist("2026-12-14T10:00"), 48, [0, 1, 2, 3, 4, 5, 6])).toEqual(ist("2026-12-16T10:00"));
   });
 });
+
+describe("inbox reply time (24 clock hours, Sunday skipped)", () => {
+  it("Saturday 18:00 message → due Monday 18:00", () => {
+    expect(checkInDueAt(ist("2026-12-12T18:00"), 24, SUNDAY_OFF)).toEqual(ist("2026-12-14T18:00"));
+  });
+  it("Tuesday 09:00 message → due Wednesday 09:00", () => {
+    expect(checkInDueAt(ist("2026-12-15T09:00"), 24, SUNDAY_OFF)).toEqual(ist("2026-12-16T09:00"));
+  });
+});

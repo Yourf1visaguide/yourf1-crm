@@ -7,7 +7,8 @@ import { getRequestedBranchId, resolveRequestBranchContext } from "@/lib/auth/re
 import { countOpenIssues } from "@/features/office-reports/services/office-report-service";
 import { getNotificationSummary, requireNotificationUser } from "@/features/notifications/server/notification-service";
 import { requireConversationListAccess } from "@/features/conversations/server/conversation-access";
-import { countConversationsNeedingReply } from "@/features/conversations/server/conversation-queries";
+import { countConversationsNeedingReply, countRoutedWaiting } from "@/features/conversations/server/conversation-queries";
+import { departmentsOf } from "@/features/conversations/routing";
 import { countActions } from "@/features/action-center/server/action-center";
 
 /**
@@ -19,11 +20,15 @@ export async function GET(request: NextRequest) {
     const user = await requireNotificationUser();
     const summary = await getNotificationSummary(user.id, getRequestedBranchId(request));
 
-    // Inbox badge = conversations waiting for a reply in the user's own inbox scope.
-    if (hasPermission(user.roles, "CONVERSATION_READ_ALL") || hasPermission(user.roles, "CONVERSATION_READ_ASSIGNED")) {
+    // Inbox badge = conversations waiting for a reply in the user's own inbox scope. Filing /
+    // Teaching / Finance (routed chats only): chats routed to them and not answered yet.
+    const repliesToStudents = hasPermission(user.roles, "CONVERSATION_READ_ALL") || hasPermission(user.roles, "CONVERSATION_READ_ASSIGNED");
+    if (repliesToStudents || hasPermission(user.roles, "CONVERSATION_READ_ROUTED")) {
       try {
         const { where } = await requireConversationListAccess(request);
-        summary.sections.INBOX = await countConversationsNeedingReply(where);
+        summary.sections.INBOX = repliesToStudents
+          ? await countConversationsNeedingReply(where)
+          : await countRoutedWaiting(where, departmentsOf(user.roles));
       } catch (error) {
         // A branch the user cannot see in the selector: no inbox badge rather than an error.
         if (!(error instanceof ApiError)) throw error;

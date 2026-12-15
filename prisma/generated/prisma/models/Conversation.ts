@@ -38,6 +38,8 @@ export type ConversationMinAggregateOutputType = {
   assignedDepartment: $Enums.DEPARTMENT | null
   assignedToId: string | null
   assignedAt: Date | null
+  routedById: string | null
+  routeAnsweredAt: Date | null
   slaDueAt: Date | null
   firstResponseAt: Date | null
   slaBreachedAt: Date | null
@@ -66,6 +68,8 @@ export type ConversationMaxAggregateOutputType = {
   assignedDepartment: $Enums.DEPARTMENT | null
   assignedToId: string | null
   assignedAt: Date | null
+  routedById: string | null
+  routeAnsweredAt: Date | null
   slaDueAt: Date | null
   firstResponseAt: Date | null
   slaBreachedAt: Date | null
@@ -94,6 +98,9 @@ export type ConversationCountAggregateOutputType = {
   assignedDepartment: number
   assignedToId: number
   assignedAt: number
+  routedById: number
+  routeAnsweredAt: number
+  tags: number
   slaDueAt: number
   firstResponseAt: number
   slaBreachedAt: number
@@ -124,6 +131,8 @@ export type ConversationMinAggregateInputType = {
   assignedDepartment?: true
   assignedToId?: true
   assignedAt?: true
+  routedById?: true
+  routeAnsweredAt?: true
   slaDueAt?: true
   firstResponseAt?: true
   slaBreachedAt?: true
@@ -152,6 +161,8 @@ export type ConversationMaxAggregateInputType = {
   assignedDepartment?: true
   assignedToId?: true
   assignedAt?: true
+  routedById?: true
+  routeAnsweredAt?: true
   slaDueAt?: true
   firstResponseAt?: true
   slaBreachedAt?: true
@@ -180,6 +191,9 @@ export type ConversationCountAggregateInputType = {
   assignedDepartment?: true
   assignedToId?: true
   assignedAt?: true
+  routedById?: true
+  routeAnsweredAt?: true
+  tags?: true
   slaDueAt?: true
   firstResponseAt?: true
   slaBreachedAt?: true
@@ -281,6 +295,9 @@ export type ConversationGroupByOutputType = {
   assignedDepartment: $Enums.DEPARTMENT | null
   assignedToId: string | null
   assignedAt: Date | null
+  routedById: string | null
+  routeAnsweredAt: Date | null
+  tags: string[]
   slaDueAt: Date | null
   firstResponseAt: Date | null
   slaBreachedAt: Date | null
@@ -330,6 +347,9 @@ export type ConversationWhereInput = {
   assignedDepartment?: Prisma.EnumDEPARTMENTNullableFilter<"Conversation"> | $Enums.DEPARTMENT | null
   assignedToId?: Prisma.StringNullableFilter<"Conversation"> | string | null
   assignedAt?: Prisma.DateTimeNullableFilter<"Conversation"> | Date | string | null
+  routedById?: Prisma.StringNullableFilter<"Conversation"> | string | null
+  routeAnsweredAt?: Prisma.DateTimeNullableFilter<"Conversation"> | Date | string | null
+  tags?: Prisma.StringNullableListFilter<"Conversation">
   slaDueAt?: Prisma.DateTimeNullableFilter<"Conversation"> | Date | string | null
   firstResponseAt?: Prisma.DateTimeNullableFilter<"Conversation"> | Date | string | null
   slaBreachedAt?: Prisma.DateTimeNullableFilter<"Conversation"> | Date | string | null
@@ -347,6 +367,8 @@ export type ConversationWhereInput = {
   lead?: Prisma.XOR<Prisma.LeadNullableScalarRelationFilter, Prisma.LeadWhereInput> | null
   assignedTo?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   closedBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
+  routedBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
+  notes?: Prisma.ConversationNoteListRelationFilter
   branch?: Prisma.XOR<Prisma.BranchScalarRelationFilter, Prisma.BranchWhereInput>
   messages?: Prisma.ConversationMessageListRelationFilter
 }
@@ -365,6 +387,9 @@ export type ConversationOrderByWithRelationInput = {
   assignedDepartment?: Prisma.SortOrderInput | Prisma.SortOrder
   assignedToId?: Prisma.SortOrderInput | Prisma.SortOrder
   assignedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  routedById?: Prisma.SortOrderInput | Prisma.SortOrder
+  routeAnsweredAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  tags?: Prisma.SortOrder
   slaDueAt?: Prisma.SortOrderInput | Prisma.SortOrder
   firstResponseAt?: Prisma.SortOrderInput | Prisma.SortOrder
   slaBreachedAt?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -382,6 +407,8 @@ export type ConversationOrderByWithRelationInput = {
   lead?: Prisma.LeadOrderByWithRelationInput
   assignedTo?: Prisma.UserOrderByWithRelationInput
   closedBy?: Prisma.UserOrderByWithRelationInput
+  routedBy?: Prisma.UserOrderByWithRelationInput
+  notes?: Prisma.ConversationNoteOrderByRelationAggregateInput
   branch?: Prisma.BranchOrderByWithRelationInput
   messages?: Prisma.ConversationMessageOrderByRelationAggregateInput
 }
@@ -403,6 +430,9 @@ export type ConversationWhereUniqueInput = Prisma.AtLeast<{
   assignedDepartment?: Prisma.EnumDEPARTMENTNullableFilter<"Conversation"> | $Enums.DEPARTMENT | null
   assignedToId?: Prisma.StringNullableFilter<"Conversation"> | string | null
   assignedAt?: Prisma.DateTimeNullableFilter<"Conversation"> | Date | string | null
+  routedById?: Prisma.StringNullableFilter<"Conversation"> | string | null
+  routeAnsweredAt?: Prisma.DateTimeNullableFilter<"Conversation"> | Date | string | null
+  tags?: Prisma.StringNullableListFilter<"Conversation">
   slaDueAt?: Prisma.DateTimeNullableFilter<"Conversation"> | Date | string | null
   firstResponseAt?: Prisma.DateTimeNullableFilter<"Conversation"> | Date | string | null
   slaBreachedAt?: Prisma.DateTimeNullableFilter<"Conversation"> | Date | string | null
@@ -420,6 +450,8 @@ export type ConversationWhereUniqueInput = Prisma.AtLeast<{
   lead?: Prisma.XOR<Prisma.LeadNullableScalarRelationFilter, Prisma.LeadWhereInput> | null
   assignedTo?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   closedBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
+  routedBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
+  notes?: Prisma.ConversationNoteListRelationFilter
   branch?: Prisma.XOR<Prisma.BranchScalarRelationFilter, Prisma.BranchWhereInput>
   messages?: Prisma.ConversationMessageListRelationFilter
 }, "id" | "clientId">
@@ -438,6 +470,9 @@ export type ConversationOrderByWithAggregationInput = {
   assignedDepartment?: Prisma.SortOrderInput | Prisma.SortOrder
   assignedToId?: Prisma.SortOrderInput | Prisma.SortOrder
   assignedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  routedById?: Prisma.SortOrderInput | Prisma.SortOrder
+  routeAnsweredAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  tags?: Prisma.SortOrder
   slaDueAt?: Prisma.SortOrderInput | Prisma.SortOrder
   firstResponseAt?: Prisma.SortOrderInput | Prisma.SortOrder
   slaBreachedAt?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -472,6 +507,9 @@ export type ConversationScalarWhereWithAggregatesInput = {
   assignedDepartment?: Prisma.EnumDEPARTMENTNullableWithAggregatesFilter<"Conversation"> | $Enums.DEPARTMENT | null
   assignedToId?: Prisma.StringNullableWithAggregatesFilter<"Conversation"> | string | null
   assignedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Conversation"> | Date | string | null
+  routedById?: Prisma.StringNullableWithAggregatesFilter<"Conversation"> | string | null
+  routeAnsweredAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Conversation"> | Date | string | null
+  tags?: Prisma.StringNullableListFilter<"Conversation">
   slaDueAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Conversation"> | Date | string | null
   firstResponseAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Conversation"> | Date | string | null
   slaBreachedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Conversation"> | Date | string | null
@@ -496,6 +534,8 @@ export type ConversationCreateInput = {
   status?: $Enums.ConversationStatus
   assignedDepartment?: $Enums.DEPARTMENT | null
   assignedAt?: Date | string | null
+  routeAnsweredAt?: Date | string | null
+  tags?: Prisma.ConversationCreatetagsInput | string[]
   slaDueAt?: Date | string | null
   firstResponseAt?: Date | string | null
   slaBreachedAt?: Date | string | null
@@ -511,6 +551,8 @@ export type ConversationCreateInput = {
   lead?: Prisma.LeadCreateNestedOneWithoutConversationsInput
   assignedTo?: Prisma.UserCreateNestedOneWithoutConversationsAssignedInput
   closedBy?: Prisma.UserCreateNestedOneWithoutConversationsClosedInput
+  routedBy?: Prisma.UserCreateNestedOneWithoutConversationsRoutedInput
+  notes?: Prisma.ConversationNoteCreateNestedManyWithoutConversationInput
   branch: Prisma.BranchCreateNestedOneWithoutConversationsInput
   messages?: Prisma.ConversationMessageCreateNestedManyWithoutConversationInput
 }
@@ -529,6 +571,9 @@ export type ConversationUncheckedCreateInput = {
   assignedDepartment?: $Enums.DEPARTMENT | null
   assignedToId?: string | null
   assignedAt?: Date | string | null
+  routedById?: string | null
+  routeAnsweredAt?: Date | string | null
+  tags?: Prisma.ConversationCreatetagsInput | string[]
   slaDueAt?: Date | string | null
   firstResponseAt?: Date | string | null
   slaBreachedAt?: Date | string | null
@@ -541,6 +586,7 @@ export type ConversationUncheckedCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   branchId: string
+  notes?: Prisma.ConversationNoteUncheckedCreateNestedManyWithoutConversationInput
   messages?: Prisma.ConversationMessageUncheckedCreateNestedManyWithoutConversationInput
 }
 
@@ -554,6 +600,8 @@ export type ConversationUpdateInput = {
   status?: Prisma.EnumConversationStatusFieldUpdateOperationsInput | $Enums.ConversationStatus
   assignedDepartment?: Prisma.NullableEnumDEPARTMENTFieldUpdateOperationsInput | $Enums.DEPARTMENT | null
   assignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  routeAnsweredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  tags?: Prisma.ConversationUpdatetagsInput | string[]
   slaDueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   firstResponseAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   slaBreachedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -569,6 +617,8 @@ export type ConversationUpdateInput = {
   lead?: Prisma.LeadUpdateOneWithoutConversationsNestedInput
   assignedTo?: Prisma.UserUpdateOneWithoutConversationsAssignedNestedInput
   closedBy?: Prisma.UserUpdateOneWithoutConversationsClosedNestedInput
+  routedBy?: Prisma.UserUpdateOneWithoutConversationsRoutedNestedInput
+  notes?: Prisma.ConversationNoteUpdateManyWithoutConversationNestedInput
   branch?: Prisma.BranchUpdateOneRequiredWithoutConversationsNestedInput
   messages?: Prisma.ConversationMessageUpdateManyWithoutConversationNestedInput
 }
@@ -587,6 +637,9 @@ export type ConversationUncheckedUpdateInput = {
   assignedDepartment?: Prisma.NullableEnumDEPARTMENTFieldUpdateOperationsInput | $Enums.DEPARTMENT | null
   assignedToId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   assignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  routedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  routeAnsweredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  tags?: Prisma.ConversationUpdatetagsInput | string[]
   slaDueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   firstResponseAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   slaBreachedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -599,6 +652,7 @@ export type ConversationUncheckedUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   branchId?: Prisma.StringFieldUpdateOperationsInput | string
+  notes?: Prisma.ConversationNoteUncheckedUpdateManyWithoutConversationNestedInput
   messages?: Prisma.ConversationMessageUncheckedUpdateManyWithoutConversationNestedInput
 }
 
@@ -616,6 +670,9 @@ export type ConversationCreateManyInput = {
   assignedDepartment?: $Enums.DEPARTMENT | null
   assignedToId?: string | null
   assignedAt?: Date | string | null
+  routedById?: string | null
+  routeAnsweredAt?: Date | string | null
+  tags?: Prisma.ConversationCreatetagsInput | string[]
   slaDueAt?: Date | string | null
   firstResponseAt?: Date | string | null
   slaBreachedAt?: Date | string | null
@@ -640,6 +697,8 @@ export type ConversationUpdateManyMutationInput = {
   status?: Prisma.EnumConversationStatusFieldUpdateOperationsInput | $Enums.ConversationStatus
   assignedDepartment?: Prisma.NullableEnumDEPARTMENTFieldUpdateOperationsInput | $Enums.DEPARTMENT | null
   assignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  routeAnsweredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  tags?: Prisma.ConversationUpdatetagsInput | string[]
   slaDueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   firstResponseAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   slaBreachedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -666,6 +725,9 @@ export type ConversationUncheckedUpdateManyInput = {
   assignedDepartment?: Prisma.NullableEnumDEPARTMENTFieldUpdateOperationsInput | $Enums.DEPARTMENT | null
   assignedToId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   assignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  routedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  routeAnsweredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  tags?: Prisma.ConversationUpdatetagsInput | string[]
   slaDueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   firstResponseAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   slaBreachedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -695,6 +757,14 @@ export type ConversationNullableScalarRelationFilter = {
   isNot?: Prisma.ConversationWhereInput | null
 }
 
+export type StringNullableListFilter<$PrismaModel = never> = {
+  equals?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel> | null
+  has?: string | Prisma.StringFieldRefInput<$PrismaModel> | null
+  hasEvery?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel>
+  hasSome?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel>
+  isEmpty?: boolean
+}
+
 export type ConversationCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   contactPhone?: Prisma.SortOrder
@@ -709,6 +779,9 @@ export type ConversationCountOrderByAggregateInput = {
   assignedDepartment?: Prisma.SortOrder
   assignedToId?: Prisma.SortOrder
   assignedAt?: Prisma.SortOrder
+  routedById?: Prisma.SortOrder
+  routeAnsweredAt?: Prisma.SortOrder
+  tags?: Prisma.SortOrder
   slaDueAt?: Prisma.SortOrder
   firstResponseAt?: Prisma.SortOrder
   slaBreachedAt?: Prisma.SortOrder
@@ -737,6 +810,8 @@ export type ConversationMaxOrderByAggregateInput = {
   assignedDepartment?: Prisma.SortOrder
   assignedToId?: Prisma.SortOrder
   assignedAt?: Prisma.SortOrder
+  routedById?: Prisma.SortOrder
+  routeAnsweredAt?: Prisma.SortOrder
   slaDueAt?: Prisma.SortOrder
   firstResponseAt?: Prisma.SortOrder
   slaBreachedAt?: Prisma.SortOrder
@@ -765,6 +840,8 @@ export type ConversationMinOrderByAggregateInput = {
   assignedDepartment?: Prisma.SortOrder
   assignedToId?: Prisma.SortOrder
   assignedAt?: Prisma.SortOrder
+  routedById?: Prisma.SortOrder
+  routeAnsweredAt?: Prisma.SortOrder
   slaDueAt?: Prisma.SortOrder
   firstResponseAt?: Prisma.SortOrder
   slaBreachedAt?: Prisma.SortOrder
@@ -840,6 +917,13 @@ export type ConversationCreateNestedManyWithoutClosedByInput = {
   connect?: Prisma.ConversationWhereUniqueInput | Prisma.ConversationWhereUniqueInput[]
 }
 
+export type ConversationCreateNestedManyWithoutRoutedByInput = {
+  create?: Prisma.XOR<Prisma.ConversationCreateWithoutRoutedByInput, Prisma.ConversationUncheckedCreateWithoutRoutedByInput> | Prisma.ConversationCreateWithoutRoutedByInput[] | Prisma.ConversationUncheckedCreateWithoutRoutedByInput[]
+  connectOrCreate?: Prisma.ConversationCreateOrConnectWithoutRoutedByInput | Prisma.ConversationCreateOrConnectWithoutRoutedByInput[]
+  createMany?: Prisma.ConversationCreateManyRoutedByInputEnvelope
+  connect?: Prisma.ConversationWhereUniqueInput | Prisma.ConversationWhereUniqueInput[]
+}
+
 export type ConversationUncheckedCreateNestedManyWithoutAssignedToInput = {
   create?: Prisma.XOR<Prisma.ConversationCreateWithoutAssignedToInput, Prisma.ConversationUncheckedCreateWithoutAssignedToInput> | Prisma.ConversationCreateWithoutAssignedToInput[] | Prisma.ConversationUncheckedCreateWithoutAssignedToInput[]
   connectOrCreate?: Prisma.ConversationCreateOrConnectWithoutAssignedToInput | Prisma.ConversationCreateOrConnectWithoutAssignedToInput[]
@@ -851,6 +935,13 @@ export type ConversationUncheckedCreateNestedManyWithoutClosedByInput = {
   create?: Prisma.XOR<Prisma.ConversationCreateWithoutClosedByInput, Prisma.ConversationUncheckedCreateWithoutClosedByInput> | Prisma.ConversationCreateWithoutClosedByInput[] | Prisma.ConversationUncheckedCreateWithoutClosedByInput[]
   connectOrCreate?: Prisma.ConversationCreateOrConnectWithoutClosedByInput | Prisma.ConversationCreateOrConnectWithoutClosedByInput[]
   createMany?: Prisma.ConversationCreateManyClosedByInputEnvelope
+  connect?: Prisma.ConversationWhereUniqueInput | Prisma.ConversationWhereUniqueInput[]
+}
+
+export type ConversationUncheckedCreateNestedManyWithoutRoutedByInput = {
+  create?: Prisma.XOR<Prisma.ConversationCreateWithoutRoutedByInput, Prisma.ConversationUncheckedCreateWithoutRoutedByInput> | Prisma.ConversationCreateWithoutRoutedByInput[] | Prisma.ConversationUncheckedCreateWithoutRoutedByInput[]
+  connectOrCreate?: Prisma.ConversationCreateOrConnectWithoutRoutedByInput | Prisma.ConversationCreateOrConnectWithoutRoutedByInput[]
+  createMany?: Prisma.ConversationCreateManyRoutedByInputEnvelope
   connect?: Prisma.ConversationWhereUniqueInput | Prisma.ConversationWhereUniqueInput[]
 }
 
@@ -882,6 +973,20 @@ export type ConversationUpdateManyWithoutClosedByNestedInput = {
   deleteMany?: Prisma.ConversationScalarWhereInput | Prisma.ConversationScalarWhereInput[]
 }
 
+export type ConversationUpdateManyWithoutRoutedByNestedInput = {
+  create?: Prisma.XOR<Prisma.ConversationCreateWithoutRoutedByInput, Prisma.ConversationUncheckedCreateWithoutRoutedByInput> | Prisma.ConversationCreateWithoutRoutedByInput[] | Prisma.ConversationUncheckedCreateWithoutRoutedByInput[]
+  connectOrCreate?: Prisma.ConversationCreateOrConnectWithoutRoutedByInput | Prisma.ConversationCreateOrConnectWithoutRoutedByInput[]
+  upsert?: Prisma.ConversationUpsertWithWhereUniqueWithoutRoutedByInput | Prisma.ConversationUpsertWithWhereUniqueWithoutRoutedByInput[]
+  createMany?: Prisma.ConversationCreateManyRoutedByInputEnvelope
+  set?: Prisma.ConversationWhereUniqueInput | Prisma.ConversationWhereUniqueInput[]
+  disconnect?: Prisma.ConversationWhereUniqueInput | Prisma.ConversationWhereUniqueInput[]
+  delete?: Prisma.ConversationWhereUniqueInput | Prisma.ConversationWhereUniqueInput[]
+  connect?: Prisma.ConversationWhereUniqueInput | Prisma.ConversationWhereUniqueInput[]
+  update?: Prisma.ConversationUpdateWithWhereUniqueWithoutRoutedByInput | Prisma.ConversationUpdateWithWhereUniqueWithoutRoutedByInput[]
+  updateMany?: Prisma.ConversationUpdateManyWithWhereWithoutRoutedByInput | Prisma.ConversationUpdateManyWithWhereWithoutRoutedByInput[]
+  deleteMany?: Prisma.ConversationScalarWhereInput | Prisma.ConversationScalarWhereInput[]
+}
+
 export type ConversationUncheckedUpdateManyWithoutAssignedToNestedInput = {
   create?: Prisma.XOR<Prisma.ConversationCreateWithoutAssignedToInput, Prisma.ConversationUncheckedCreateWithoutAssignedToInput> | Prisma.ConversationCreateWithoutAssignedToInput[] | Prisma.ConversationUncheckedCreateWithoutAssignedToInput[]
   connectOrCreate?: Prisma.ConversationCreateOrConnectWithoutAssignedToInput | Prisma.ConversationCreateOrConnectWithoutAssignedToInput[]
@@ -907,6 +1012,20 @@ export type ConversationUncheckedUpdateManyWithoutClosedByNestedInput = {
   connect?: Prisma.ConversationWhereUniqueInput | Prisma.ConversationWhereUniqueInput[]
   update?: Prisma.ConversationUpdateWithWhereUniqueWithoutClosedByInput | Prisma.ConversationUpdateWithWhereUniqueWithoutClosedByInput[]
   updateMany?: Prisma.ConversationUpdateManyWithWhereWithoutClosedByInput | Prisma.ConversationUpdateManyWithWhereWithoutClosedByInput[]
+  deleteMany?: Prisma.ConversationScalarWhereInput | Prisma.ConversationScalarWhereInput[]
+}
+
+export type ConversationUncheckedUpdateManyWithoutRoutedByNestedInput = {
+  create?: Prisma.XOR<Prisma.ConversationCreateWithoutRoutedByInput, Prisma.ConversationUncheckedCreateWithoutRoutedByInput> | Prisma.ConversationCreateWithoutRoutedByInput[] | Prisma.ConversationUncheckedCreateWithoutRoutedByInput[]
+  connectOrCreate?: Prisma.ConversationCreateOrConnectWithoutRoutedByInput | Prisma.ConversationCreateOrConnectWithoutRoutedByInput[]
+  upsert?: Prisma.ConversationUpsertWithWhereUniqueWithoutRoutedByInput | Prisma.ConversationUpsertWithWhereUniqueWithoutRoutedByInput[]
+  createMany?: Prisma.ConversationCreateManyRoutedByInputEnvelope
+  set?: Prisma.ConversationWhereUniqueInput | Prisma.ConversationWhereUniqueInput[]
+  disconnect?: Prisma.ConversationWhereUniqueInput | Prisma.ConversationWhereUniqueInput[]
+  delete?: Prisma.ConversationWhereUniqueInput | Prisma.ConversationWhereUniqueInput[]
+  connect?: Prisma.ConversationWhereUniqueInput | Prisma.ConversationWhereUniqueInput[]
+  update?: Prisma.ConversationUpdateWithWhereUniqueWithoutRoutedByInput | Prisma.ConversationUpdateWithWhereUniqueWithoutRoutedByInput[]
+  updateMany?: Prisma.ConversationUpdateManyWithWhereWithoutRoutedByInput | Prisma.ConversationUpdateManyWithWhereWithoutRoutedByInput[]
   deleteMany?: Prisma.ConversationScalarWhereInput | Prisma.ConversationScalarWhereInput[]
 }
 
@@ -984,12 +1103,35 @@ export type ConversationUncheckedUpdateManyWithoutLeadNestedInput = {
   deleteMany?: Prisma.ConversationScalarWhereInput | Prisma.ConversationScalarWhereInput[]
 }
 
+export type ConversationCreatetagsInput = {
+  set: string[]
+}
+
 export type EnumConversationStatusFieldUpdateOperationsInput = {
   set?: $Enums.ConversationStatus
 }
 
 export type NullableEnumDEPARTMENTFieldUpdateOperationsInput = {
   set?: $Enums.DEPARTMENT | null
+}
+
+export type ConversationUpdatetagsInput = {
+  set?: string[]
+  push?: string | string[]
+}
+
+export type ConversationCreateNestedOneWithoutNotesInput = {
+  create?: Prisma.XOR<Prisma.ConversationCreateWithoutNotesInput, Prisma.ConversationUncheckedCreateWithoutNotesInput>
+  connectOrCreate?: Prisma.ConversationCreateOrConnectWithoutNotesInput
+  connect?: Prisma.ConversationWhereUniqueInput
+}
+
+export type ConversationUpdateOneRequiredWithoutNotesNestedInput = {
+  create?: Prisma.XOR<Prisma.ConversationCreateWithoutNotesInput, Prisma.ConversationUncheckedCreateWithoutNotesInput>
+  connectOrCreate?: Prisma.ConversationCreateOrConnectWithoutNotesInput
+  upsert?: Prisma.ConversationUpsertWithoutNotesInput
+  connect?: Prisma.ConversationWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ConversationUpdateToOneWithWhereWithoutNotesInput, Prisma.ConversationUpdateWithoutNotesInput>, Prisma.ConversationUncheckedUpdateWithoutNotesInput>
 }
 
 export type ConversationCreateNestedOneWithoutMessagesInput = {
@@ -1058,6 +1200,8 @@ export type ConversationCreateWithoutBranchInput = {
   status?: $Enums.ConversationStatus
   assignedDepartment?: $Enums.DEPARTMENT | null
   assignedAt?: Date | string | null
+  routeAnsweredAt?: Date | string | null
+  tags?: Prisma.ConversationCreatetagsInput | string[]
   slaDueAt?: Date | string | null
   firstResponseAt?: Date | string | null
   slaBreachedAt?: Date | string | null
@@ -1073,6 +1217,8 @@ export type ConversationCreateWithoutBranchInput = {
   lead?: Prisma.LeadCreateNestedOneWithoutConversationsInput
   assignedTo?: Prisma.UserCreateNestedOneWithoutConversationsAssignedInput
   closedBy?: Prisma.UserCreateNestedOneWithoutConversationsClosedInput
+  routedBy?: Prisma.UserCreateNestedOneWithoutConversationsRoutedInput
+  notes?: Prisma.ConversationNoteCreateNestedManyWithoutConversationInput
   messages?: Prisma.ConversationMessageCreateNestedManyWithoutConversationInput
 }
 
@@ -1090,6 +1236,9 @@ export type ConversationUncheckedCreateWithoutBranchInput = {
   assignedDepartment?: $Enums.DEPARTMENT | null
   assignedToId?: string | null
   assignedAt?: Date | string | null
+  routedById?: string | null
+  routeAnsweredAt?: Date | string | null
+  tags?: Prisma.ConversationCreatetagsInput | string[]
   slaDueAt?: Date | string | null
   firstResponseAt?: Date | string | null
   slaBreachedAt?: Date | string | null
@@ -1101,6 +1250,7 @@ export type ConversationUncheckedCreateWithoutBranchInput = {
   closedById?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  notes?: Prisma.ConversationNoteUncheckedCreateNestedManyWithoutConversationInput
   messages?: Prisma.ConversationMessageUncheckedCreateNestedManyWithoutConversationInput
 }
 
@@ -1147,6 +1297,9 @@ export type ConversationScalarWhereInput = {
   assignedDepartment?: Prisma.EnumDEPARTMENTNullableFilter<"Conversation"> | $Enums.DEPARTMENT | null
   assignedToId?: Prisma.StringNullableFilter<"Conversation"> | string | null
   assignedAt?: Prisma.DateTimeNullableFilter<"Conversation"> | Date | string | null
+  routedById?: Prisma.StringNullableFilter<"Conversation"> | string | null
+  routeAnsweredAt?: Prisma.DateTimeNullableFilter<"Conversation"> | Date | string | null
+  tags?: Prisma.StringNullableListFilter<"Conversation">
   slaDueAt?: Prisma.DateTimeNullableFilter<"Conversation"> | Date | string | null
   firstResponseAt?: Prisma.DateTimeNullableFilter<"Conversation"> | Date | string | null
   slaBreachedAt?: Prisma.DateTimeNullableFilter<"Conversation"> | Date | string | null
@@ -1171,6 +1324,8 @@ export type ConversationCreateWithoutAssignedToInput = {
   status?: $Enums.ConversationStatus
   assignedDepartment?: $Enums.DEPARTMENT | null
   assignedAt?: Date | string | null
+  routeAnsweredAt?: Date | string | null
+  tags?: Prisma.ConversationCreatetagsInput | string[]
   slaDueAt?: Date | string | null
   firstResponseAt?: Date | string | null
   slaBreachedAt?: Date | string | null
@@ -1185,6 +1340,8 @@ export type ConversationCreateWithoutAssignedToInput = {
   client: Prisma.ClientCreateNestedOneWithoutConversationInput
   lead?: Prisma.LeadCreateNestedOneWithoutConversationsInput
   closedBy?: Prisma.UserCreateNestedOneWithoutConversationsClosedInput
+  routedBy?: Prisma.UserCreateNestedOneWithoutConversationsRoutedInput
+  notes?: Prisma.ConversationNoteCreateNestedManyWithoutConversationInput
   branch: Prisma.BranchCreateNestedOneWithoutConversationsInput
   messages?: Prisma.ConversationMessageCreateNestedManyWithoutConversationInput
 }
@@ -1202,6 +1359,9 @@ export type ConversationUncheckedCreateWithoutAssignedToInput = {
   leadId?: string | null
   assignedDepartment?: $Enums.DEPARTMENT | null
   assignedAt?: Date | string | null
+  routedById?: string | null
+  routeAnsweredAt?: Date | string | null
+  tags?: Prisma.ConversationCreatetagsInput | string[]
   slaDueAt?: Date | string | null
   firstResponseAt?: Date | string | null
   slaBreachedAt?: Date | string | null
@@ -1214,6 +1374,7 @@ export type ConversationUncheckedCreateWithoutAssignedToInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   branchId: string
+  notes?: Prisma.ConversationNoteUncheckedCreateNestedManyWithoutConversationInput
   messages?: Prisma.ConversationMessageUncheckedCreateNestedManyWithoutConversationInput
 }
 
@@ -1237,6 +1398,8 @@ export type ConversationCreateWithoutClosedByInput = {
   status?: $Enums.ConversationStatus
   assignedDepartment?: $Enums.DEPARTMENT | null
   assignedAt?: Date | string | null
+  routeAnsweredAt?: Date | string | null
+  tags?: Prisma.ConversationCreatetagsInput | string[]
   slaDueAt?: Date | string | null
   firstResponseAt?: Date | string | null
   slaBreachedAt?: Date | string | null
@@ -1251,6 +1414,8 @@ export type ConversationCreateWithoutClosedByInput = {
   client: Prisma.ClientCreateNestedOneWithoutConversationInput
   lead?: Prisma.LeadCreateNestedOneWithoutConversationsInput
   assignedTo?: Prisma.UserCreateNestedOneWithoutConversationsAssignedInput
+  routedBy?: Prisma.UserCreateNestedOneWithoutConversationsRoutedInput
+  notes?: Prisma.ConversationNoteCreateNestedManyWithoutConversationInput
   branch: Prisma.BranchCreateNestedOneWithoutConversationsInput
   messages?: Prisma.ConversationMessageCreateNestedManyWithoutConversationInput
 }
@@ -1269,6 +1434,9 @@ export type ConversationUncheckedCreateWithoutClosedByInput = {
   assignedDepartment?: $Enums.DEPARTMENT | null
   assignedToId?: string | null
   assignedAt?: Date | string | null
+  routedById?: string | null
+  routeAnsweredAt?: Date | string | null
+  tags?: Prisma.ConversationCreatetagsInput | string[]
   slaDueAt?: Date | string | null
   firstResponseAt?: Date | string | null
   slaBreachedAt?: Date | string | null
@@ -1280,6 +1448,7 @@ export type ConversationUncheckedCreateWithoutClosedByInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   branchId: string
+  notes?: Prisma.ConversationNoteUncheckedCreateNestedManyWithoutConversationInput
   messages?: Prisma.ConversationMessageUncheckedCreateNestedManyWithoutConversationInput
 }
 
@@ -1290,6 +1459,80 @@ export type ConversationCreateOrConnectWithoutClosedByInput = {
 
 export type ConversationCreateManyClosedByInputEnvelope = {
   data: Prisma.ConversationCreateManyClosedByInput | Prisma.ConversationCreateManyClosedByInput[]
+  skipDuplicates?: boolean
+}
+
+export type ConversationCreateWithoutRoutedByInput = {
+  id?: string
+  contactPhone?: string | null
+  contactWaId?: string | null
+  contactWaUserId?: string | null
+  contactUsername?: string | null
+  contactName?: string | null
+  status?: $Enums.ConversationStatus
+  assignedDepartment?: $Enums.DEPARTMENT | null
+  assignedAt?: Date | string | null
+  routeAnsweredAt?: Date | string | null
+  tags?: Prisma.ConversationCreatetagsInput | string[]
+  slaDueAt?: Date | string | null
+  firstResponseAt?: Date | string | null
+  slaBreachedAt?: Date | string | null
+  lastMessageAt?: Date | string | null
+  lastInboundAt?: Date | string | null
+  lastOutboundAt?: Date | string | null
+  lastMessagePreview?: string | null
+  closedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  lastInboundEndpoint?: Prisma.BranchIntegrationEndpointCreateNestedOneWithoutConversationsLastInboundInput
+  client: Prisma.ClientCreateNestedOneWithoutConversationInput
+  lead?: Prisma.LeadCreateNestedOneWithoutConversationsInput
+  assignedTo?: Prisma.UserCreateNestedOneWithoutConversationsAssignedInput
+  closedBy?: Prisma.UserCreateNestedOneWithoutConversationsClosedInput
+  notes?: Prisma.ConversationNoteCreateNestedManyWithoutConversationInput
+  branch: Prisma.BranchCreateNestedOneWithoutConversationsInput
+  messages?: Prisma.ConversationMessageCreateNestedManyWithoutConversationInput
+}
+
+export type ConversationUncheckedCreateWithoutRoutedByInput = {
+  id?: string
+  contactPhone?: string | null
+  contactWaId?: string | null
+  contactWaUserId?: string | null
+  contactUsername?: string | null
+  contactName?: string | null
+  status?: $Enums.ConversationStatus
+  lastInboundEndpointId?: string | null
+  clientId: string
+  leadId?: string | null
+  assignedDepartment?: $Enums.DEPARTMENT | null
+  assignedToId?: string | null
+  assignedAt?: Date | string | null
+  routeAnsweredAt?: Date | string | null
+  tags?: Prisma.ConversationCreatetagsInput | string[]
+  slaDueAt?: Date | string | null
+  firstResponseAt?: Date | string | null
+  slaBreachedAt?: Date | string | null
+  lastMessageAt?: Date | string | null
+  lastInboundAt?: Date | string | null
+  lastOutboundAt?: Date | string | null
+  lastMessagePreview?: string | null
+  closedAt?: Date | string | null
+  closedById?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  branchId: string
+  notes?: Prisma.ConversationNoteUncheckedCreateNestedManyWithoutConversationInput
+  messages?: Prisma.ConversationMessageUncheckedCreateNestedManyWithoutConversationInput
+}
+
+export type ConversationCreateOrConnectWithoutRoutedByInput = {
+  where: Prisma.ConversationWhereUniqueInput
+  create: Prisma.XOR<Prisma.ConversationCreateWithoutRoutedByInput, Prisma.ConversationUncheckedCreateWithoutRoutedByInput>
+}
+
+export type ConversationCreateManyRoutedByInputEnvelope = {
+  data: Prisma.ConversationCreateManyRoutedByInput | Prisma.ConversationCreateManyRoutedByInput[]
   skipDuplicates?: boolean
 }
 
@@ -1325,6 +1568,22 @@ export type ConversationUpdateManyWithWhereWithoutClosedByInput = {
   data: Prisma.XOR<Prisma.ConversationUpdateManyMutationInput, Prisma.ConversationUncheckedUpdateManyWithoutClosedByInput>
 }
 
+export type ConversationUpsertWithWhereUniqueWithoutRoutedByInput = {
+  where: Prisma.ConversationWhereUniqueInput
+  update: Prisma.XOR<Prisma.ConversationUpdateWithoutRoutedByInput, Prisma.ConversationUncheckedUpdateWithoutRoutedByInput>
+  create: Prisma.XOR<Prisma.ConversationCreateWithoutRoutedByInput, Prisma.ConversationUncheckedCreateWithoutRoutedByInput>
+}
+
+export type ConversationUpdateWithWhereUniqueWithoutRoutedByInput = {
+  where: Prisma.ConversationWhereUniqueInput
+  data: Prisma.XOR<Prisma.ConversationUpdateWithoutRoutedByInput, Prisma.ConversationUncheckedUpdateWithoutRoutedByInput>
+}
+
+export type ConversationUpdateManyWithWhereWithoutRoutedByInput = {
+  where: Prisma.ConversationScalarWhereInput
+  data: Prisma.XOR<Prisma.ConversationUpdateManyMutationInput, Prisma.ConversationUncheckedUpdateManyWithoutRoutedByInput>
+}
+
 export type ConversationCreateWithoutClientInput = {
   id?: string
   contactPhone?: string | null
@@ -1335,6 +1594,8 @@ export type ConversationCreateWithoutClientInput = {
   status?: $Enums.ConversationStatus
   assignedDepartment?: $Enums.DEPARTMENT | null
   assignedAt?: Date | string | null
+  routeAnsweredAt?: Date | string | null
+  tags?: Prisma.ConversationCreatetagsInput | string[]
   slaDueAt?: Date | string | null
   firstResponseAt?: Date | string | null
   slaBreachedAt?: Date | string | null
@@ -1349,6 +1610,8 @@ export type ConversationCreateWithoutClientInput = {
   lead?: Prisma.LeadCreateNestedOneWithoutConversationsInput
   assignedTo?: Prisma.UserCreateNestedOneWithoutConversationsAssignedInput
   closedBy?: Prisma.UserCreateNestedOneWithoutConversationsClosedInput
+  routedBy?: Prisma.UserCreateNestedOneWithoutConversationsRoutedInput
+  notes?: Prisma.ConversationNoteCreateNestedManyWithoutConversationInput
   branch: Prisma.BranchCreateNestedOneWithoutConversationsInput
   messages?: Prisma.ConversationMessageCreateNestedManyWithoutConversationInput
 }
@@ -1366,6 +1629,9 @@ export type ConversationUncheckedCreateWithoutClientInput = {
   assignedDepartment?: $Enums.DEPARTMENT | null
   assignedToId?: string | null
   assignedAt?: Date | string | null
+  routedById?: string | null
+  routeAnsweredAt?: Date | string | null
+  tags?: Prisma.ConversationCreatetagsInput | string[]
   slaDueAt?: Date | string | null
   firstResponseAt?: Date | string | null
   slaBreachedAt?: Date | string | null
@@ -1378,6 +1644,7 @@ export type ConversationUncheckedCreateWithoutClientInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   branchId: string
+  notes?: Prisma.ConversationNoteUncheckedCreateNestedManyWithoutConversationInput
   messages?: Prisma.ConversationMessageUncheckedCreateNestedManyWithoutConversationInput
 }
 
@@ -1407,6 +1674,8 @@ export type ConversationUpdateWithoutClientInput = {
   status?: Prisma.EnumConversationStatusFieldUpdateOperationsInput | $Enums.ConversationStatus
   assignedDepartment?: Prisma.NullableEnumDEPARTMENTFieldUpdateOperationsInput | $Enums.DEPARTMENT | null
   assignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  routeAnsweredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  tags?: Prisma.ConversationUpdatetagsInput | string[]
   slaDueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   firstResponseAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   slaBreachedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1421,6 +1690,8 @@ export type ConversationUpdateWithoutClientInput = {
   lead?: Prisma.LeadUpdateOneWithoutConversationsNestedInput
   assignedTo?: Prisma.UserUpdateOneWithoutConversationsAssignedNestedInput
   closedBy?: Prisma.UserUpdateOneWithoutConversationsClosedNestedInput
+  routedBy?: Prisma.UserUpdateOneWithoutConversationsRoutedNestedInput
+  notes?: Prisma.ConversationNoteUpdateManyWithoutConversationNestedInput
   branch?: Prisma.BranchUpdateOneRequiredWithoutConversationsNestedInput
   messages?: Prisma.ConversationMessageUpdateManyWithoutConversationNestedInput
 }
@@ -1438,6 +1709,9 @@ export type ConversationUncheckedUpdateWithoutClientInput = {
   assignedDepartment?: Prisma.NullableEnumDEPARTMENTFieldUpdateOperationsInput | $Enums.DEPARTMENT | null
   assignedToId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   assignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  routedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  routeAnsweredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  tags?: Prisma.ConversationUpdatetagsInput | string[]
   slaDueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   firstResponseAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   slaBreachedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1450,6 +1724,7 @@ export type ConversationUncheckedUpdateWithoutClientInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   branchId?: Prisma.StringFieldUpdateOperationsInput | string
+  notes?: Prisma.ConversationNoteUncheckedUpdateManyWithoutConversationNestedInput
   messages?: Prisma.ConversationMessageUncheckedUpdateManyWithoutConversationNestedInput
 }
 
@@ -1463,6 +1738,8 @@ export type ConversationCreateWithoutLeadInput = {
   status?: $Enums.ConversationStatus
   assignedDepartment?: $Enums.DEPARTMENT | null
   assignedAt?: Date | string | null
+  routeAnsweredAt?: Date | string | null
+  tags?: Prisma.ConversationCreatetagsInput | string[]
   slaDueAt?: Date | string | null
   firstResponseAt?: Date | string | null
   slaBreachedAt?: Date | string | null
@@ -1477,6 +1754,8 @@ export type ConversationCreateWithoutLeadInput = {
   client: Prisma.ClientCreateNestedOneWithoutConversationInput
   assignedTo?: Prisma.UserCreateNestedOneWithoutConversationsAssignedInput
   closedBy?: Prisma.UserCreateNestedOneWithoutConversationsClosedInput
+  routedBy?: Prisma.UserCreateNestedOneWithoutConversationsRoutedInput
+  notes?: Prisma.ConversationNoteCreateNestedManyWithoutConversationInput
   branch: Prisma.BranchCreateNestedOneWithoutConversationsInput
   messages?: Prisma.ConversationMessageCreateNestedManyWithoutConversationInput
 }
@@ -1494,6 +1773,9 @@ export type ConversationUncheckedCreateWithoutLeadInput = {
   assignedDepartment?: $Enums.DEPARTMENT | null
   assignedToId?: string | null
   assignedAt?: Date | string | null
+  routedById?: string | null
+  routeAnsweredAt?: Date | string | null
+  tags?: Prisma.ConversationCreatetagsInput | string[]
   slaDueAt?: Date | string | null
   firstResponseAt?: Date | string | null
   slaBreachedAt?: Date | string | null
@@ -1506,6 +1788,7 @@ export type ConversationUncheckedCreateWithoutLeadInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   branchId: string
+  notes?: Prisma.ConversationNoteUncheckedCreateNestedManyWithoutConversationInput
   messages?: Prisma.ConversationMessageUncheckedCreateNestedManyWithoutConversationInput
 }
 
@@ -1535,7 +1818,7 @@ export type ConversationUpdateManyWithWhereWithoutLeadInput = {
   data: Prisma.XOR<Prisma.ConversationUpdateManyMutationInput, Prisma.ConversationUncheckedUpdateManyWithoutLeadInput>
 }
 
-export type ConversationCreateWithoutMessagesInput = {
+export type ConversationCreateWithoutNotesInput = {
   id?: string
   contactPhone?: string | null
   contactWaId?: string | null
@@ -1545,6 +1828,8 @@ export type ConversationCreateWithoutMessagesInput = {
   status?: $Enums.ConversationStatus
   assignedDepartment?: $Enums.DEPARTMENT | null
   assignedAt?: Date | string | null
+  routeAnsweredAt?: Date | string | null
+  tags?: Prisma.ConversationCreatetagsInput | string[]
   slaDueAt?: Date | string | null
   firstResponseAt?: Date | string | null
   slaBreachedAt?: Date | string | null
@@ -1560,6 +1845,152 @@ export type ConversationCreateWithoutMessagesInput = {
   lead?: Prisma.LeadCreateNestedOneWithoutConversationsInput
   assignedTo?: Prisma.UserCreateNestedOneWithoutConversationsAssignedInput
   closedBy?: Prisma.UserCreateNestedOneWithoutConversationsClosedInput
+  routedBy?: Prisma.UserCreateNestedOneWithoutConversationsRoutedInput
+  branch: Prisma.BranchCreateNestedOneWithoutConversationsInput
+  messages?: Prisma.ConversationMessageCreateNestedManyWithoutConversationInput
+}
+
+export type ConversationUncheckedCreateWithoutNotesInput = {
+  id?: string
+  contactPhone?: string | null
+  contactWaId?: string | null
+  contactWaUserId?: string | null
+  contactUsername?: string | null
+  contactName?: string | null
+  status?: $Enums.ConversationStatus
+  lastInboundEndpointId?: string | null
+  clientId: string
+  leadId?: string | null
+  assignedDepartment?: $Enums.DEPARTMENT | null
+  assignedToId?: string | null
+  assignedAt?: Date | string | null
+  routedById?: string | null
+  routeAnsweredAt?: Date | string | null
+  tags?: Prisma.ConversationCreatetagsInput | string[]
+  slaDueAt?: Date | string | null
+  firstResponseAt?: Date | string | null
+  slaBreachedAt?: Date | string | null
+  lastMessageAt?: Date | string | null
+  lastInboundAt?: Date | string | null
+  lastOutboundAt?: Date | string | null
+  lastMessagePreview?: string | null
+  closedAt?: Date | string | null
+  closedById?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  branchId: string
+  messages?: Prisma.ConversationMessageUncheckedCreateNestedManyWithoutConversationInput
+}
+
+export type ConversationCreateOrConnectWithoutNotesInput = {
+  where: Prisma.ConversationWhereUniqueInput
+  create: Prisma.XOR<Prisma.ConversationCreateWithoutNotesInput, Prisma.ConversationUncheckedCreateWithoutNotesInput>
+}
+
+export type ConversationUpsertWithoutNotesInput = {
+  update: Prisma.XOR<Prisma.ConversationUpdateWithoutNotesInput, Prisma.ConversationUncheckedUpdateWithoutNotesInput>
+  create: Prisma.XOR<Prisma.ConversationCreateWithoutNotesInput, Prisma.ConversationUncheckedCreateWithoutNotesInput>
+  where?: Prisma.ConversationWhereInput
+}
+
+export type ConversationUpdateToOneWithWhereWithoutNotesInput = {
+  where?: Prisma.ConversationWhereInput
+  data: Prisma.XOR<Prisma.ConversationUpdateWithoutNotesInput, Prisma.ConversationUncheckedUpdateWithoutNotesInput>
+}
+
+export type ConversationUpdateWithoutNotesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  contactPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contactWaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contactWaUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contactUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contactName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumConversationStatusFieldUpdateOperationsInput | $Enums.ConversationStatus
+  assignedDepartment?: Prisma.NullableEnumDEPARTMENTFieldUpdateOperationsInput | $Enums.DEPARTMENT | null
+  assignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  routeAnsweredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  tags?: Prisma.ConversationUpdatetagsInput | string[]
+  slaDueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  firstResponseAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  slaBreachedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastMessageAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastInboundAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastOutboundAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastMessagePreview?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  closedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  lastInboundEndpoint?: Prisma.BranchIntegrationEndpointUpdateOneWithoutConversationsLastInboundNestedInput
+  client?: Prisma.ClientUpdateOneRequiredWithoutConversationNestedInput
+  lead?: Prisma.LeadUpdateOneWithoutConversationsNestedInput
+  assignedTo?: Prisma.UserUpdateOneWithoutConversationsAssignedNestedInput
+  closedBy?: Prisma.UserUpdateOneWithoutConversationsClosedNestedInput
+  routedBy?: Prisma.UserUpdateOneWithoutConversationsRoutedNestedInput
+  branch?: Prisma.BranchUpdateOneRequiredWithoutConversationsNestedInput
+  messages?: Prisma.ConversationMessageUpdateManyWithoutConversationNestedInput
+}
+
+export type ConversationUncheckedUpdateWithoutNotesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  contactPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contactWaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contactWaUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contactUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contactName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumConversationStatusFieldUpdateOperationsInput | $Enums.ConversationStatus
+  lastInboundEndpointId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clientId?: Prisma.StringFieldUpdateOperationsInput | string
+  leadId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assignedDepartment?: Prisma.NullableEnumDEPARTMENTFieldUpdateOperationsInput | $Enums.DEPARTMENT | null
+  assignedToId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  routedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  routeAnsweredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  tags?: Prisma.ConversationUpdatetagsInput | string[]
+  slaDueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  firstResponseAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  slaBreachedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastMessageAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastInboundAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastOutboundAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastMessagePreview?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  closedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  closedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  branchId?: Prisma.StringFieldUpdateOperationsInput | string
+  messages?: Prisma.ConversationMessageUncheckedUpdateManyWithoutConversationNestedInput
+}
+
+export type ConversationCreateWithoutMessagesInput = {
+  id?: string
+  contactPhone?: string | null
+  contactWaId?: string | null
+  contactWaUserId?: string | null
+  contactUsername?: string | null
+  contactName?: string | null
+  status?: $Enums.ConversationStatus
+  assignedDepartment?: $Enums.DEPARTMENT | null
+  assignedAt?: Date | string | null
+  routeAnsweredAt?: Date | string | null
+  tags?: Prisma.ConversationCreatetagsInput | string[]
+  slaDueAt?: Date | string | null
+  firstResponseAt?: Date | string | null
+  slaBreachedAt?: Date | string | null
+  lastMessageAt?: Date | string | null
+  lastInboundAt?: Date | string | null
+  lastOutboundAt?: Date | string | null
+  lastMessagePreview?: string | null
+  closedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  lastInboundEndpoint?: Prisma.BranchIntegrationEndpointCreateNestedOneWithoutConversationsLastInboundInput
+  client: Prisma.ClientCreateNestedOneWithoutConversationInput
+  lead?: Prisma.LeadCreateNestedOneWithoutConversationsInput
+  assignedTo?: Prisma.UserCreateNestedOneWithoutConversationsAssignedInput
+  closedBy?: Prisma.UserCreateNestedOneWithoutConversationsClosedInput
+  routedBy?: Prisma.UserCreateNestedOneWithoutConversationsRoutedInput
+  notes?: Prisma.ConversationNoteCreateNestedManyWithoutConversationInput
   branch: Prisma.BranchCreateNestedOneWithoutConversationsInput
 }
 
@@ -1577,6 +2008,9 @@ export type ConversationUncheckedCreateWithoutMessagesInput = {
   assignedDepartment?: $Enums.DEPARTMENT | null
   assignedToId?: string | null
   assignedAt?: Date | string | null
+  routedById?: string | null
+  routeAnsweredAt?: Date | string | null
+  tags?: Prisma.ConversationCreatetagsInput | string[]
   slaDueAt?: Date | string | null
   firstResponseAt?: Date | string | null
   slaBreachedAt?: Date | string | null
@@ -1589,6 +2023,7 @@ export type ConversationUncheckedCreateWithoutMessagesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   branchId: string
+  notes?: Prisma.ConversationNoteUncheckedCreateNestedManyWithoutConversationInput
 }
 
 export type ConversationCreateOrConnectWithoutMessagesInput = {
@@ -1617,6 +2052,8 @@ export type ConversationUpdateWithoutMessagesInput = {
   status?: Prisma.EnumConversationStatusFieldUpdateOperationsInput | $Enums.ConversationStatus
   assignedDepartment?: Prisma.NullableEnumDEPARTMENTFieldUpdateOperationsInput | $Enums.DEPARTMENT | null
   assignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  routeAnsweredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  tags?: Prisma.ConversationUpdatetagsInput | string[]
   slaDueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   firstResponseAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   slaBreachedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1632,6 +2069,8 @@ export type ConversationUpdateWithoutMessagesInput = {
   lead?: Prisma.LeadUpdateOneWithoutConversationsNestedInput
   assignedTo?: Prisma.UserUpdateOneWithoutConversationsAssignedNestedInput
   closedBy?: Prisma.UserUpdateOneWithoutConversationsClosedNestedInput
+  routedBy?: Prisma.UserUpdateOneWithoutConversationsRoutedNestedInput
+  notes?: Prisma.ConversationNoteUpdateManyWithoutConversationNestedInput
   branch?: Prisma.BranchUpdateOneRequiredWithoutConversationsNestedInput
 }
 
@@ -1649,6 +2088,9 @@ export type ConversationUncheckedUpdateWithoutMessagesInput = {
   assignedDepartment?: Prisma.NullableEnumDEPARTMENTFieldUpdateOperationsInput | $Enums.DEPARTMENT | null
   assignedToId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   assignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  routedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  routeAnsweredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  tags?: Prisma.ConversationUpdatetagsInput | string[]
   slaDueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   firstResponseAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   slaBreachedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1661,6 +2103,7 @@ export type ConversationUncheckedUpdateWithoutMessagesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   branchId?: Prisma.StringFieldUpdateOperationsInput | string
+  notes?: Prisma.ConversationNoteUncheckedUpdateManyWithoutConversationNestedInput
 }
 
 export type ConversationCreateWithoutLastInboundEndpointInput = {
@@ -1673,6 +2116,8 @@ export type ConversationCreateWithoutLastInboundEndpointInput = {
   status?: $Enums.ConversationStatus
   assignedDepartment?: $Enums.DEPARTMENT | null
   assignedAt?: Date | string | null
+  routeAnsweredAt?: Date | string | null
+  tags?: Prisma.ConversationCreatetagsInput | string[]
   slaDueAt?: Date | string | null
   firstResponseAt?: Date | string | null
   slaBreachedAt?: Date | string | null
@@ -1687,6 +2132,8 @@ export type ConversationCreateWithoutLastInboundEndpointInput = {
   lead?: Prisma.LeadCreateNestedOneWithoutConversationsInput
   assignedTo?: Prisma.UserCreateNestedOneWithoutConversationsAssignedInput
   closedBy?: Prisma.UserCreateNestedOneWithoutConversationsClosedInput
+  routedBy?: Prisma.UserCreateNestedOneWithoutConversationsRoutedInput
+  notes?: Prisma.ConversationNoteCreateNestedManyWithoutConversationInput
   branch: Prisma.BranchCreateNestedOneWithoutConversationsInput
   messages?: Prisma.ConversationMessageCreateNestedManyWithoutConversationInput
 }
@@ -1704,6 +2151,9 @@ export type ConversationUncheckedCreateWithoutLastInboundEndpointInput = {
   assignedDepartment?: $Enums.DEPARTMENT | null
   assignedToId?: string | null
   assignedAt?: Date | string | null
+  routedById?: string | null
+  routeAnsweredAt?: Date | string | null
+  tags?: Prisma.ConversationCreatetagsInput | string[]
   slaDueAt?: Date | string | null
   firstResponseAt?: Date | string | null
   slaBreachedAt?: Date | string | null
@@ -1716,6 +2166,7 @@ export type ConversationUncheckedCreateWithoutLastInboundEndpointInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   branchId: string
+  notes?: Prisma.ConversationNoteUncheckedCreateNestedManyWithoutConversationInput
   messages?: Prisma.ConversationMessageUncheckedCreateNestedManyWithoutConversationInput
 }
 
@@ -1759,6 +2210,9 @@ export type ConversationCreateManyBranchInput = {
   assignedDepartment?: $Enums.DEPARTMENT | null
   assignedToId?: string | null
   assignedAt?: Date | string | null
+  routedById?: string | null
+  routeAnsweredAt?: Date | string | null
+  tags?: Prisma.ConversationCreatetagsInput | string[]
   slaDueAt?: Date | string | null
   firstResponseAt?: Date | string | null
   slaBreachedAt?: Date | string | null
@@ -1782,6 +2236,8 @@ export type ConversationUpdateWithoutBranchInput = {
   status?: Prisma.EnumConversationStatusFieldUpdateOperationsInput | $Enums.ConversationStatus
   assignedDepartment?: Prisma.NullableEnumDEPARTMENTFieldUpdateOperationsInput | $Enums.DEPARTMENT | null
   assignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  routeAnsweredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  tags?: Prisma.ConversationUpdatetagsInput | string[]
   slaDueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   firstResponseAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   slaBreachedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1797,6 +2253,8 @@ export type ConversationUpdateWithoutBranchInput = {
   lead?: Prisma.LeadUpdateOneWithoutConversationsNestedInput
   assignedTo?: Prisma.UserUpdateOneWithoutConversationsAssignedNestedInput
   closedBy?: Prisma.UserUpdateOneWithoutConversationsClosedNestedInput
+  routedBy?: Prisma.UserUpdateOneWithoutConversationsRoutedNestedInput
+  notes?: Prisma.ConversationNoteUpdateManyWithoutConversationNestedInput
   messages?: Prisma.ConversationMessageUpdateManyWithoutConversationNestedInput
 }
 
@@ -1814,6 +2272,9 @@ export type ConversationUncheckedUpdateWithoutBranchInput = {
   assignedDepartment?: Prisma.NullableEnumDEPARTMENTFieldUpdateOperationsInput | $Enums.DEPARTMENT | null
   assignedToId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   assignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  routedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  routeAnsweredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  tags?: Prisma.ConversationUpdatetagsInput | string[]
   slaDueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   firstResponseAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   slaBreachedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1825,6 +2286,7 @@ export type ConversationUncheckedUpdateWithoutBranchInput = {
   closedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  notes?: Prisma.ConversationNoteUncheckedUpdateManyWithoutConversationNestedInput
   messages?: Prisma.ConversationMessageUncheckedUpdateManyWithoutConversationNestedInput
 }
 
@@ -1842,6 +2304,9 @@ export type ConversationUncheckedUpdateManyWithoutBranchInput = {
   assignedDepartment?: Prisma.NullableEnumDEPARTMENTFieldUpdateOperationsInput | $Enums.DEPARTMENT | null
   assignedToId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   assignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  routedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  routeAnsweredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  tags?: Prisma.ConversationUpdatetagsInput | string[]
   slaDueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   firstResponseAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   slaBreachedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1868,6 +2333,9 @@ export type ConversationCreateManyAssignedToInput = {
   leadId?: string | null
   assignedDepartment?: $Enums.DEPARTMENT | null
   assignedAt?: Date | string | null
+  routedById?: string | null
+  routeAnsweredAt?: Date | string | null
+  tags?: Prisma.ConversationCreatetagsInput | string[]
   slaDueAt?: Date | string | null
   firstResponseAt?: Date | string | null
   slaBreachedAt?: Date | string | null
@@ -1896,6 +2364,9 @@ export type ConversationCreateManyClosedByInput = {
   assignedDepartment?: $Enums.DEPARTMENT | null
   assignedToId?: string | null
   assignedAt?: Date | string | null
+  routedById?: string | null
+  routeAnsweredAt?: Date | string | null
+  tags?: Prisma.ConversationCreatetagsInput | string[]
   slaDueAt?: Date | string | null
   firstResponseAt?: Date | string | null
   slaBreachedAt?: Date | string | null
@@ -1904,6 +2375,36 @@ export type ConversationCreateManyClosedByInput = {
   lastOutboundAt?: Date | string | null
   lastMessagePreview?: string | null
   closedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  branchId: string
+}
+
+export type ConversationCreateManyRoutedByInput = {
+  id?: string
+  contactPhone?: string | null
+  contactWaId?: string | null
+  contactWaUserId?: string | null
+  contactUsername?: string | null
+  contactName?: string | null
+  status?: $Enums.ConversationStatus
+  lastInboundEndpointId?: string | null
+  clientId: string
+  leadId?: string | null
+  assignedDepartment?: $Enums.DEPARTMENT | null
+  assignedToId?: string | null
+  assignedAt?: Date | string | null
+  routeAnsweredAt?: Date | string | null
+  tags?: Prisma.ConversationCreatetagsInput | string[]
+  slaDueAt?: Date | string | null
+  firstResponseAt?: Date | string | null
+  slaBreachedAt?: Date | string | null
+  lastMessageAt?: Date | string | null
+  lastInboundAt?: Date | string | null
+  lastOutboundAt?: Date | string | null
+  lastMessagePreview?: string | null
+  closedAt?: Date | string | null
+  closedById?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   branchId: string
@@ -1919,6 +2420,8 @@ export type ConversationUpdateWithoutAssignedToInput = {
   status?: Prisma.EnumConversationStatusFieldUpdateOperationsInput | $Enums.ConversationStatus
   assignedDepartment?: Prisma.NullableEnumDEPARTMENTFieldUpdateOperationsInput | $Enums.DEPARTMENT | null
   assignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  routeAnsweredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  tags?: Prisma.ConversationUpdatetagsInput | string[]
   slaDueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   firstResponseAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   slaBreachedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1933,6 +2436,8 @@ export type ConversationUpdateWithoutAssignedToInput = {
   client?: Prisma.ClientUpdateOneRequiredWithoutConversationNestedInput
   lead?: Prisma.LeadUpdateOneWithoutConversationsNestedInput
   closedBy?: Prisma.UserUpdateOneWithoutConversationsClosedNestedInput
+  routedBy?: Prisma.UserUpdateOneWithoutConversationsRoutedNestedInput
+  notes?: Prisma.ConversationNoteUpdateManyWithoutConversationNestedInput
   branch?: Prisma.BranchUpdateOneRequiredWithoutConversationsNestedInput
   messages?: Prisma.ConversationMessageUpdateManyWithoutConversationNestedInput
 }
@@ -1950,6 +2455,9 @@ export type ConversationUncheckedUpdateWithoutAssignedToInput = {
   leadId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   assignedDepartment?: Prisma.NullableEnumDEPARTMENTFieldUpdateOperationsInput | $Enums.DEPARTMENT | null
   assignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  routedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  routeAnsweredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  tags?: Prisma.ConversationUpdatetagsInput | string[]
   slaDueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   firstResponseAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   slaBreachedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1962,6 +2470,7 @@ export type ConversationUncheckedUpdateWithoutAssignedToInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   branchId?: Prisma.StringFieldUpdateOperationsInput | string
+  notes?: Prisma.ConversationNoteUncheckedUpdateManyWithoutConversationNestedInput
   messages?: Prisma.ConversationMessageUncheckedUpdateManyWithoutConversationNestedInput
 }
 
@@ -1978,6 +2487,9 @@ export type ConversationUncheckedUpdateManyWithoutAssignedToInput = {
   leadId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   assignedDepartment?: Prisma.NullableEnumDEPARTMENTFieldUpdateOperationsInput | $Enums.DEPARTMENT | null
   assignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  routedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  routeAnsweredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  tags?: Prisma.ConversationUpdatetagsInput | string[]
   slaDueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   firstResponseAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   slaBreachedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2002,6 +2514,8 @@ export type ConversationUpdateWithoutClosedByInput = {
   status?: Prisma.EnumConversationStatusFieldUpdateOperationsInput | $Enums.ConversationStatus
   assignedDepartment?: Prisma.NullableEnumDEPARTMENTFieldUpdateOperationsInput | $Enums.DEPARTMENT | null
   assignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  routeAnsweredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  tags?: Prisma.ConversationUpdatetagsInput | string[]
   slaDueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   firstResponseAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   slaBreachedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2016,6 +2530,8 @@ export type ConversationUpdateWithoutClosedByInput = {
   client?: Prisma.ClientUpdateOneRequiredWithoutConversationNestedInput
   lead?: Prisma.LeadUpdateOneWithoutConversationsNestedInput
   assignedTo?: Prisma.UserUpdateOneWithoutConversationsAssignedNestedInput
+  routedBy?: Prisma.UserUpdateOneWithoutConversationsRoutedNestedInput
+  notes?: Prisma.ConversationNoteUpdateManyWithoutConversationNestedInput
   branch?: Prisma.BranchUpdateOneRequiredWithoutConversationsNestedInput
   messages?: Prisma.ConversationMessageUpdateManyWithoutConversationNestedInput
 }
@@ -2034,6 +2550,9 @@ export type ConversationUncheckedUpdateWithoutClosedByInput = {
   assignedDepartment?: Prisma.NullableEnumDEPARTMENTFieldUpdateOperationsInput | $Enums.DEPARTMENT | null
   assignedToId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   assignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  routedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  routeAnsweredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  tags?: Prisma.ConversationUpdatetagsInput | string[]
   slaDueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   firstResponseAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   slaBreachedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2045,6 +2564,7 @@ export type ConversationUncheckedUpdateWithoutClosedByInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   branchId?: Prisma.StringFieldUpdateOperationsInput | string
+  notes?: Prisma.ConversationNoteUncheckedUpdateManyWithoutConversationNestedInput
   messages?: Prisma.ConversationMessageUncheckedUpdateManyWithoutConversationNestedInput
 }
 
@@ -2062,6 +2582,9 @@ export type ConversationUncheckedUpdateManyWithoutClosedByInput = {
   assignedDepartment?: Prisma.NullableEnumDEPARTMENTFieldUpdateOperationsInput | $Enums.DEPARTMENT | null
   assignedToId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   assignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  routedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  routeAnsweredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  tags?: Prisma.ConversationUpdatetagsInput | string[]
   slaDueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   firstResponseAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   slaBreachedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2070,6 +2593,100 @@ export type ConversationUncheckedUpdateManyWithoutClosedByInput = {
   lastOutboundAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   lastMessagePreview?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   closedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  branchId?: Prisma.StringFieldUpdateOperationsInput | string
+}
+
+export type ConversationUpdateWithoutRoutedByInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  contactPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contactWaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contactWaUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contactUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contactName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumConversationStatusFieldUpdateOperationsInput | $Enums.ConversationStatus
+  assignedDepartment?: Prisma.NullableEnumDEPARTMENTFieldUpdateOperationsInput | $Enums.DEPARTMENT | null
+  assignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  routeAnsweredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  tags?: Prisma.ConversationUpdatetagsInput | string[]
+  slaDueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  firstResponseAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  slaBreachedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastMessageAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastInboundAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastOutboundAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastMessagePreview?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  closedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  lastInboundEndpoint?: Prisma.BranchIntegrationEndpointUpdateOneWithoutConversationsLastInboundNestedInput
+  client?: Prisma.ClientUpdateOneRequiredWithoutConversationNestedInput
+  lead?: Prisma.LeadUpdateOneWithoutConversationsNestedInput
+  assignedTo?: Prisma.UserUpdateOneWithoutConversationsAssignedNestedInput
+  closedBy?: Prisma.UserUpdateOneWithoutConversationsClosedNestedInput
+  notes?: Prisma.ConversationNoteUpdateManyWithoutConversationNestedInput
+  branch?: Prisma.BranchUpdateOneRequiredWithoutConversationsNestedInput
+  messages?: Prisma.ConversationMessageUpdateManyWithoutConversationNestedInput
+}
+
+export type ConversationUncheckedUpdateWithoutRoutedByInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  contactPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contactWaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contactWaUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contactUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contactName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumConversationStatusFieldUpdateOperationsInput | $Enums.ConversationStatus
+  lastInboundEndpointId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clientId?: Prisma.StringFieldUpdateOperationsInput | string
+  leadId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assignedDepartment?: Prisma.NullableEnumDEPARTMENTFieldUpdateOperationsInput | $Enums.DEPARTMENT | null
+  assignedToId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  routeAnsweredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  tags?: Prisma.ConversationUpdatetagsInput | string[]
+  slaDueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  firstResponseAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  slaBreachedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastMessageAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastInboundAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastOutboundAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastMessagePreview?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  closedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  closedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  branchId?: Prisma.StringFieldUpdateOperationsInput | string
+  notes?: Prisma.ConversationNoteUncheckedUpdateManyWithoutConversationNestedInput
+  messages?: Prisma.ConversationMessageUncheckedUpdateManyWithoutConversationNestedInput
+}
+
+export type ConversationUncheckedUpdateManyWithoutRoutedByInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  contactPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contactWaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contactWaUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contactUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contactName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumConversationStatusFieldUpdateOperationsInput | $Enums.ConversationStatus
+  lastInboundEndpointId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clientId?: Prisma.StringFieldUpdateOperationsInput | string
+  leadId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assignedDepartment?: Prisma.NullableEnumDEPARTMENTFieldUpdateOperationsInput | $Enums.DEPARTMENT | null
+  assignedToId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  routeAnsweredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  tags?: Prisma.ConversationUpdatetagsInput | string[]
+  slaDueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  firstResponseAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  slaBreachedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastMessageAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastInboundAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastOutboundAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastMessagePreview?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  closedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  closedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   branchId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -2088,6 +2705,9 @@ export type ConversationCreateManyLeadInput = {
   assignedDepartment?: $Enums.DEPARTMENT | null
   assignedToId?: string | null
   assignedAt?: Date | string | null
+  routedById?: string | null
+  routeAnsweredAt?: Date | string | null
+  tags?: Prisma.ConversationCreatetagsInput | string[]
   slaDueAt?: Date | string | null
   firstResponseAt?: Date | string | null
   slaBreachedAt?: Date | string | null
@@ -2112,6 +2732,8 @@ export type ConversationUpdateWithoutLeadInput = {
   status?: Prisma.EnumConversationStatusFieldUpdateOperationsInput | $Enums.ConversationStatus
   assignedDepartment?: Prisma.NullableEnumDEPARTMENTFieldUpdateOperationsInput | $Enums.DEPARTMENT | null
   assignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  routeAnsweredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  tags?: Prisma.ConversationUpdatetagsInput | string[]
   slaDueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   firstResponseAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   slaBreachedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2126,6 +2748,8 @@ export type ConversationUpdateWithoutLeadInput = {
   client?: Prisma.ClientUpdateOneRequiredWithoutConversationNestedInput
   assignedTo?: Prisma.UserUpdateOneWithoutConversationsAssignedNestedInput
   closedBy?: Prisma.UserUpdateOneWithoutConversationsClosedNestedInput
+  routedBy?: Prisma.UserUpdateOneWithoutConversationsRoutedNestedInput
+  notes?: Prisma.ConversationNoteUpdateManyWithoutConversationNestedInput
   branch?: Prisma.BranchUpdateOneRequiredWithoutConversationsNestedInput
   messages?: Prisma.ConversationMessageUpdateManyWithoutConversationNestedInput
 }
@@ -2143,6 +2767,9 @@ export type ConversationUncheckedUpdateWithoutLeadInput = {
   assignedDepartment?: Prisma.NullableEnumDEPARTMENTFieldUpdateOperationsInput | $Enums.DEPARTMENT | null
   assignedToId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   assignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  routedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  routeAnsweredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  tags?: Prisma.ConversationUpdatetagsInput | string[]
   slaDueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   firstResponseAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   slaBreachedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2155,6 +2782,7 @@ export type ConversationUncheckedUpdateWithoutLeadInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   branchId?: Prisma.StringFieldUpdateOperationsInput | string
+  notes?: Prisma.ConversationNoteUncheckedUpdateManyWithoutConversationNestedInput
   messages?: Prisma.ConversationMessageUncheckedUpdateManyWithoutConversationNestedInput
 }
 
@@ -2171,6 +2799,9 @@ export type ConversationUncheckedUpdateManyWithoutLeadInput = {
   assignedDepartment?: Prisma.NullableEnumDEPARTMENTFieldUpdateOperationsInput | $Enums.DEPARTMENT | null
   assignedToId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   assignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  routedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  routeAnsweredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  tags?: Prisma.ConversationUpdatetagsInput | string[]
   slaDueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   firstResponseAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   slaBreachedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2198,6 +2829,9 @@ export type ConversationCreateManyLastInboundEndpointInput = {
   assignedDepartment?: $Enums.DEPARTMENT | null
   assignedToId?: string | null
   assignedAt?: Date | string | null
+  routedById?: string | null
+  routeAnsweredAt?: Date | string | null
+  tags?: Prisma.ConversationCreatetagsInput | string[]
   slaDueAt?: Date | string | null
   firstResponseAt?: Date | string | null
   slaBreachedAt?: Date | string | null
@@ -2222,6 +2856,8 @@ export type ConversationUpdateWithoutLastInboundEndpointInput = {
   status?: Prisma.EnumConversationStatusFieldUpdateOperationsInput | $Enums.ConversationStatus
   assignedDepartment?: Prisma.NullableEnumDEPARTMENTFieldUpdateOperationsInput | $Enums.DEPARTMENT | null
   assignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  routeAnsweredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  tags?: Prisma.ConversationUpdatetagsInput | string[]
   slaDueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   firstResponseAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   slaBreachedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2236,6 +2872,8 @@ export type ConversationUpdateWithoutLastInboundEndpointInput = {
   lead?: Prisma.LeadUpdateOneWithoutConversationsNestedInput
   assignedTo?: Prisma.UserUpdateOneWithoutConversationsAssignedNestedInput
   closedBy?: Prisma.UserUpdateOneWithoutConversationsClosedNestedInput
+  routedBy?: Prisma.UserUpdateOneWithoutConversationsRoutedNestedInput
+  notes?: Prisma.ConversationNoteUpdateManyWithoutConversationNestedInput
   branch?: Prisma.BranchUpdateOneRequiredWithoutConversationsNestedInput
   messages?: Prisma.ConversationMessageUpdateManyWithoutConversationNestedInput
 }
@@ -2253,6 +2891,9 @@ export type ConversationUncheckedUpdateWithoutLastInboundEndpointInput = {
   assignedDepartment?: Prisma.NullableEnumDEPARTMENTFieldUpdateOperationsInput | $Enums.DEPARTMENT | null
   assignedToId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   assignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  routedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  routeAnsweredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  tags?: Prisma.ConversationUpdatetagsInput | string[]
   slaDueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   firstResponseAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   slaBreachedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2265,6 +2906,7 @@ export type ConversationUncheckedUpdateWithoutLastInboundEndpointInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   branchId?: Prisma.StringFieldUpdateOperationsInput | string
+  notes?: Prisma.ConversationNoteUncheckedUpdateManyWithoutConversationNestedInput
   messages?: Prisma.ConversationMessageUncheckedUpdateManyWithoutConversationNestedInput
 }
 
@@ -2281,6 +2923,9 @@ export type ConversationUncheckedUpdateManyWithoutLastInboundEndpointInput = {
   assignedDepartment?: Prisma.NullableEnumDEPARTMENTFieldUpdateOperationsInput | $Enums.DEPARTMENT | null
   assignedToId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   assignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  routedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  routeAnsweredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  tags?: Prisma.ConversationUpdatetagsInput | string[]
   slaDueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   firstResponseAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   slaBreachedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2301,10 +2946,12 @@ export type ConversationUncheckedUpdateManyWithoutLastInboundEndpointInput = {
  */
 
 export type ConversationCountOutputType = {
+  notes: number
   messages: number
 }
 
 export type ConversationCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  notes?: boolean | ConversationCountOutputTypeCountNotesArgs
   messages?: boolean | ConversationCountOutputTypeCountMessagesArgs
 }
 
@@ -2316,6 +2963,13 @@ export type ConversationCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types
    * Select specific fields to fetch from the ConversationCountOutputType
    */
   select?: Prisma.ConversationCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * ConversationCountOutputType without action
+ */
+export type ConversationCountOutputTypeCountNotesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ConversationNoteWhereInput
 }
 
 /**
@@ -2340,6 +2994,9 @@ export type ConversationSelect<ExtArgs extends runtime.Types.Extensions.Internal
   assignedDepartment?: boolean
   assignedToId?: boolean
   assignedAt?: boolean
+  routedById?: boolean
+  routeAnsweredAt?: boolean
+  tags?: boolean
   slaDueAt?: boolean
   firstResponseAt?: boolean
   slaBreachedAt?: boolean
@@ -2357,6 +3014,8 @@ export type ConversationSelect<ExtArgs extends runtime.Types.Extensions.Internal
   lead?: boolean | Prisma.Conversation$leadArgs<ExtArgs>
   assignedTo?: boolean | Prisma.Conversation$assignedToArgs<ExtArgs>
   closedBy?: boolean | Prisma.Conversation$closedByArgs<ExtArgs>
+  routedBy?: boolean | Prisma.Conversation$routedByArgs<ExtArgs>
+  notes?: boolean | Prisma.Conversation$notesArgs<ExtArgs>
   branch?: boolean | Prisma.BranchDefaultArgs<ExtArgs>
   messages?: boolean | Prisma.Conversation$messagesArgs<ExtArgs>
   _count?: boolean | Prisma.ConversationCountOutputTypeDefaultArgs<ExtArgs>
@@ -2376,6 +3035,9 @@ export type ConversationSelectCreateManyAndReturn<ExtArgs extends runtime.Types.
   assignedDepartment?: boolean
   assignedToId?: boolean
   assignedAt?: boolean
+  routedById?: boolean
+  routeAnsweredAt?: boolean
+  tags?: boolean
   slaDueAt?: boolean
   firstResponseAt?: boolean
   slaBreachedAt?: boolean
@@ -2393,6 +3055,7 @@ export type ConversationSelectCreateManyAndReturn<ExtArgs extends runtime.Types.
   lead?: boolean | Prisma.Conversation$leadArgs<ExtArgs>
   assignedTo?: boolean | Prisma.Conversation$assignedToArgs<ExtArgs>
   closedBy?: boolean | Prisma.Conversation$closedByArgs<ExtArgs>
+  routedBy?: boolean | Prisma.Conversation$routedByArgs<ExtArgs>
   branch?: boolean | Prisma.BranchDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["conversation"]>
 
@@ -2410,6 +3073,9 @@ export type ConversationSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.
   assignedDepartment?: boolean
   assignedToId?: boolean
   assignedAt?: boolean
+  routedById?: boolean
+  routeAnsweredAt?: boolean
+  tags?: boolean
   slaDueAt?: boolean
   firstResponseAt?: boolean
   slaBreachedAt?: boolean
@@ -2427,6 +3093,7 @@ export type ConversationSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.
   lead?: boolean | Prisma.Conversation$leadArgs<ExtArgs>
   assignedTo?: boolean | Prisma.Conversation$assignedToArgs<ExtArgs>
   closedBy?: boolean | Prisma.Conversation$closedByArgs<ExtArgs>
+  routedBy?: boolean | Prisma.Conversation$routedByArgs<ExtArgs>
   branch?: boolean | Prisma.BranchDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["conversation"]>
 
@@ -2444,6 +3111,9 @@ export type ConversationSelectScalar = {
   assignedDepartment?: boolean
   assignedToId?: boolean
   assignedAt?: boolean
+  routedById?: boolean
+  routeAnsweredAt?: boolean
+  tags?: boolean
   slaDueAt?: boolean
   firstResponseAt?: boolean
   slaBreachedAt?: boolean
@@ -2458,13 +3128,15 @@ export type ConversationSelectScalar = {
   branchId?: boolean
 }
 
-export type ConversationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "contactPhone" | "contactWaId" | "contactWaUserId" | "contactUsername" | "contactName" | "status" | "lastInboundEndpointId" | "clientId" | "leadId" | "assignedDepartment" | "assignedToId" | "assignedAt" | "slaDueAt" | "firstResponseAt" | "slaBreachedAt" | "lastMessageAt" | "lastInboundAt" | "lastOutboundAt" | "lastMessagePreview" | "closedAt" | "closedById" | "createdAt" | "updatedAt" | "branchId", ExtArgs["result"]["conversation"]>
+export type ConversationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "contactPhone" | "contactWaId" | "contactWaUserId" | "contactUsername" | "contactName" | "status" | "lastInboundEndpointId" | "clientId" | "leadId" | "assignedDepartment" | "assignedToId" | "assignedAt" | "routedById" | "routeAnsweredAt" | "tags" | "slaDueAt" | "firstResponseAt" | "slaBreachedAt" | "lastMessageAt" | "lastInboundAt" | "lastOutboundAt" | "lastMessagePreview" | "closedAt" | "closedById" | "createdAt" | "updatedAt" | "branchId", ExtArgs["result"]["conversation"]>
 export type ConversationInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   lastInboundEndpoint?: boolean | Prisma.Conversation$lastInboundEndpointArgs<ExtArgs>
   client?: boolean | Prisma.ClientDefaultArgs<ExtArgs>
   lead?: boolean | Prisma.Conversation$leadArgs<ExtArgs>
   assignedTo?: boolean | Prisma.Conversation$assignedToArgs<ExtArgs>
   closedBy?: boolean | Prisma.Conversation$closedByArgs<ExtArgs>
+  routedBy?: boolean | Prisma.Conversation$routedByArgs<ExtArgs>
+  notes?: boolean | Prisma.Conversation$notesArgs<ExtArgs>
   branch?: boolean | Prisma.BranchDefaultArgs<ExtArgs>
   messages?: boolean | Prisma.Conversation$messagesArgs<ExtArgs>
   _count?: boolean | Prisma.ConversationCountOutputTypeDefaultArgs<ExtArgs>
@@ -2475,6 +3147,7 @@ export type ConversationIncludeCreateManyAndReturn<ExtArgs extends runtime.Types
   lead?: boolean | Prisma.Conversation$leadArgs<ExtArgs>
   assignedTo?: boolean | Prisma.Conversation$assignedToArgs<ExtArgs>
   closedBy?: boolean | Prisma.Conversation$closedByArgs<ExtArgs>
+  routedBy?: boolean | Prisma.Conversation$routedByArgs<ExtArgs>
   branch?: boolean | Prisma.BranchDefaultArgs<ExtArgs>
 }
 export type ConversationIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2483,6 +3156,7 @@ export type ConversationIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types
   lead?: boolean | Prisma.Conversation$leadArgs<ExtArgs>
   assignedTo?: boolean | Prisma.Conversation$assignedToArgs<ExtArgs>
   closedBy?: boolean | Prisma.Conversation$closedByArgs<ExtArgs>
+  routedBy?: boolean | Prisma.Conversation$routedByArgs<ExtArgs>
   branch?: boolean | Prisma.BranchDefaultArgs<ExtArgs>
 }
 
@@ -2494,6 +3168,8 @@ export type $ConversationPayload<ExtArgs extends runtime.Types.Extensions.Intern
     lead: Prisma.$LeadPayload<ExtArgs> | null
     assignedTo: Prisma.$UserPayload<ExtArgs> | null
     closedBy: Prisma.$UserPayload<ExtArgs> | null
+    routedBy: Prisma.$UserPayload<ExtArgs> | null
+    notes: Prisma.$ConversationNotePayload<ExtArgs>[]
     branch: Prisma.$BranchPayload<ExtArgs>
     messages: Prisma.$ConversationMessagePayload<ExtArgs>[]
   }
@@ -2511,6 +3187,9 @@ export type $ConversationPayload<ExtArgs extends runtime.Types.Extensions.Intern
     assignedDepartment: $Enums.DEPARTMENT | null
     assignedToId: string | null
     assignedAt: Date | null
+    routedById: string | null
+    routeAnsweredAt: Date | null
+    tags: string[]
     slaDueAt: Date | null
     firstResponseAt: Date | null
     slaBreachedAt: Date | null
@@ -2922,6 +3601,8 @@ export interface Prisma__ConversationClient<T, Null = never, ExtArgs extends run
   lead<T extends Prisma.Conversation$leadArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Conversation$leadArgs<ExtArgs>>): Prisma.Prisma__LeadClient<runtime.Types.Result.GetResult<Prisma.$LeadPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   assignedTo<T extends Prisma.Conversation$assignedToArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Conversation$assignedToArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   closedBy<T extends Prisma.Conversation$closedByArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Conversation$closedByArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  routedBy<T extends Prisma.Conversation$routedByArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Conversation$routedByArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  notes<T extends Prisma.Conversation$notesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Conversation$notesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ConversationNotePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   branch<T extends Prisma.BranchDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.BranchDefaultArgs<ExtArgs>>): Prisma.Prisma__BranchClient<runtime.Types.Result.GetResult<Prisma.$BranchPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   messages<T extends Prisma.Conversation$messagesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Conversation$messagesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ConversationMessagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
@@ -2966,6 +3647,9 @@ export interface ConversationFieldRefs {
   readonly assignedDepartment: Prisma.FieldRef<"Conversation", 'DEPARTMENT'>
   readonly assignedToId: Prisma.FieldRef<"Conversation", 'String'>
   readonly assignedAt: Prisma.FieldRef<"Conversation", 'DateTime'>
+  readonly routedById: Prisma.FieldRef<"Conversation", 'String'>
+  readonly routeAnsweredAt: Prisma.FieldRef<"Conversation", 'DateTime'>
+  readonly tags: Prisma.FieldRef<"Conversation", 'String[]'>
   readonly slaDueAt: Prisma.FieldRef<"Conversation", 'DateTime'>
   readonly firstResponseAt: Prisma.FieldRef<"Conversation", 'DateTime'>
   readonly slaBreachedAt: Prisma.FieldRef<"Conversation", 'DateTime'>
@@ -3452,6 +4136,49 @@ export type Conversation$closedByArgs<ExtArgs extends runtime.Types.Extensions.I
    */
   include?: Prisma.UserInclude<ExtArgs> | null
   where?: Prisma.UserWhereInput
+}
+
+/**
+ * Conversation.routedBy
+ */
+export type Conversation$routedByArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the User
+   */
+  select?: Prisma.UserSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the User
+   */
+  omit?: Prisma.UserOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserInclude<ExtArgs> | null
+  where?: Prisma.UserWhereInput
+}
+
+/**
+ * Conversation.notes
+ */
+export type Conversation$notesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ConversationNote
+   */
+  select?: Prisma.ConversationNoteSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ConversationNote
+   */
+  omit?: Prisma.ConversationNoteOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ConversationNoteInclude<ExtArgs> | null
+  where?: Prisma.ConversationNoteWhereInput
+  orderBy?: Prisma.ConversationNoteOrderByWithRelationInput | Prisma.ConversationNoteOrderByWithRelationInput[]
+  cursor?: Prisma.ConversationNoteWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ConversationNoteScalarFieldEnum | Prisma.ConversationNoteScalarFieldEnum[]
 }
 
 /**
