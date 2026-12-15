@@ -79,7 +79,7 @@ export default function LeadInsights({
           </h3>
 
           <p className="mt-1.5 text-sm leading-6 text-muted-foreground">
-            We couldn't retrieve the insights for the selected period.
+            We couldn&apos;t retrieve the insights for the selected period.
           </p>
 
           <Button

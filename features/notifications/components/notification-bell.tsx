@@ -16,7 +16,7 @@ import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover
 import { useDebouncedValue } from "@/hooks/use-debounced-value";
 import type { NotificationCategoryKey } from "@/lib/notifications/catalogue";
 
-import { useNotificationAction, useNotificationList, useNotificationSummary } from "../api/use-notifications";
+import { useNotificationAction, useNotificationList, useNotificationSummary, useNotificationSync } from "../api/use-notifications";
 import { groupByDay } from "../format";
 import type { NotificationState } from "../types";
 import { NotificationCategoryChips, NotificationSearch, NotificationStateTabs } from "./notification-filters";
@@ -25,6 +25,7 @@ import { NotificationRow } from "./notification-row";
 /** Header bell: unread count, a dot for anything new since last opened, and the dropdown inbox. */
 export function NotificationBell() {
   const [open, setOpen] = React.useState(false);
+  useNotificationSync();
   const summary = useNotificationSummary();
   const unread = summary.data?.unread ?? 0;
   const latestUnreadId = summary.data?.latestUnreadId ?? null;

@@ -4,6 +4,8 @@ import { GeneralSettings } from "@/features/settings/components/general-settings
 
 // Settings → General: company settings (office hours, call alerts, fees, commissions). Admin only;
 // every change is audited.
+export const metadata = { title: "General · Settings" };
+
 export default function GeneralSettingsPage() {
   return (
     <PermissionGate anyOf={["SETTINGS_MANAGE"]}>

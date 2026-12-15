@@ -1,7 +1,7 @@
 import "server-only";
 
 import { writeAudit } from "@/lib/audit/audit";
-import { notify } from "@/lib/notifications/notify";
+import { notify, notificationTransaction } from "@/lib/notifications/notify";
 import { prisma } from "@/lib/prisma";
 import { settingsResolver } from "@/lib/settings/settings";
 import { addWorkingMinutes, dayInfo, istDay, istTime, shiftStart } from "@/lib/work-time/calendar";
@@ -202,7 +202,7 @@ async function escalateCallTasks(now: Date, limit = 200) {
         ? `${name} is visiting ${dayTime.format(task.visit.promisedAt)} and ${telecaller} has not confirmed the visit.`
         : `${telecaller} has not done the ${what} with ${name} (due ${dayTime.format(task.dueAt)}).`;
 
-    await prisma.$transaction(async (tx) => {
+    await notificationTransaction(async (tx) => {
       // Claim it first, so two job runs at once cannot both escalate.
       const claimed = await tx.task.updateMany({ where: { id: task.id, escalatedAt: null }, data: { escalatedAt: now } });
       if (claimed.count === 0) return;

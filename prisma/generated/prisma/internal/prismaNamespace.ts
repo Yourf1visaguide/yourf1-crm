@@ -452,6 +452,7 @@ export const ModelName = {
   ConversationMessage: 'ConversationMessage',
   TeachingEnrollment: 'TeachingEnrollment',
   TeachingDailyRecord: 'TeachingDailyRecord',
+  TeachingMockTest: 'TeachingMockTest',
   TeacherDailyProgress: 'TeacherDailyProgress',
   TouristPrep: 'TouristPrep',
   BranchIntegrationEndpoint: 'BranchIntegrationEndpoint',
@@ -472,7 +473,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "branch" | "storedFile" | "userBranchAccess" | "user" | "session" | "account" | "verification" | "employee" | "employeeCompensation" | "employeeWorkSchedule" | "payrollEntry" | "employeeAttendance" | "employeeSalaryAdvance" | "officeDailyReport" | "officeIssue" | "officeDailyReportCheck" | "client" | "lead" | "leadStatusHistory" | "leadAssignment" | "leadCallAttempt" | "leadVisit" | "leadVisitEvent" | "clientAddress" | "clientFamilyMember" | "clientEducation" | "clientTest" | "clientWorkExperience" | "clientPassport" | "application" | "applicationCredential" | "clientNote" | "clientNoteMention" | "registration" | "commissionEntry" | "task" | "appSetting" | "notification" | "notificationRule" | "auditLog" | "documentRequirement" | "applicationDocument" | "applicationDocumentVersion" | "chatConversation" | "chatMessage" | "invoice" | "payment" | "refund" | "expense" | "financialEntry" | "postVisaTask" | "conversation" | "conversationMessage" | "teachingEnrollment" | "teachingDailyRecord" | "teacherDailyProgress" | "touristPrep" | "branchIntegrationEndpoint" | "inboundEvent" | "leadSourceRef"
+    modelProps: "branch" | "storedFile" | "userBranchAccess" | "user" | "session" | "account" | "verification" | "employee" | "employeeCompensation" | "employeeWorkSchedule" | "payrollEntry" | "employeeAttendance" | "employeeSalaryAdvance" | "officeDailyReport" | "officeIssue" | "officeDailyReportCheck" | "client" | "lead" | "leadStatusHistory" | "leadAssignment" | "leadCallAttempt" | "leadVisit" | "leadVisitEvent" | "clientAddress" | "clientFamilyMember" | "clientEducation" | "clientTest" | "clientWorkExperience" | "clientPassport" | "application" | "applicationCredential" | "clientNote" | "clientNoteMention" | "registration" | "commissionEntry" | "task" | "appSetting" | "notification" | "notificationRule" | "auditLog" | "documentRequirement" | "applicationDocument" | "applicationDocumentVersion" | "chatConversation" | "chatMessage" | "invoice" | "payment" | "refund" | "expense" | "financialEntry" | "postVisaTask" | "conversation" | "conversationMessage" | "teachingEnrollment" | "teachingDailyRecord" | "teachingMockTest" | "teacherDailyProgress" | "touristPrep" | "branchIntegrationEndpoint" | "inboundEvent" | "leadSourceRef"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -4546,6 +4547,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    TeachingMockTest: {
+      payload: Prisma.$TeachingMockTestPayload<ExtArgs>
+      fields: Prisma.TeachingMockTestFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.TeachingMockTestFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TeachingMockTestPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.TeachingMockTestFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TeachingMockTestPayload>
+        }
+        findFirst: {
+          args: Prisma.TeachingMockTestFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TeachingMockTestPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.TeachingMockTestFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TeachingMockTestPayload>
+        }
+        findMany: {
+          args: Prisma.TeachingMockTestFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TeachingMockTestPayload>[]
+        }
+        create: {
+          args: Prisma.TeachingMockTestCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TeachingMockTestPayload>
+        }
+        createMany: {
+          args: Prisma.TeachingMockTestCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.TeachingMockTestCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TeachingMockTestPayload>[]
+        }
+        delete: {
+          args: Prisma.TeachingMockTestDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TeachingMockTestPayload>
+        }
+        update: {
+          args: Prisma.TeachingMockTestUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TeachingMockTestPayload>
+        }
+        deleteMany: {
+          args: Prisma.TeachingMockTestDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.TeachingMockTestUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.TeachingMockTestUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TeachingMockTestPayload>[]
+        }
+        upsert: {
+          args: Prisma.TeachingMockTestUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TeachingMockTestPayload>
+        }
+        aggregate: {
+          args: Prisma.TeachingMockTestAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateTeachingMockTest>
+        }
+        groupBy: {
+          args: Prisma.TeachingMockTestGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.TeachingMockTestGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.TeachingMockTestCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.TeachingMockTestCountAggregateOutputType> | number
+        }
+      }
+    }
     TeacherDailyProgress: {
       payload: Prisma.$TeacherDailyProgressPayload<ExtArgs>
       fields: Prisma.TeacherDailyProgressFieldRefs
@@ -5911,8 +5986,11 @@ export const TeachingEnrollmentScalarFieldEnum = {
   teacherId: 'teacherId',
   courseType: 'courseType',
   status: 'status',
+  stoppedAt: 'stoppedAt',
+  stopReason: 'stopReason',
   startDate: 'startDate',
   endDate: 'endDate',
+  targetScore: 'targetScore',
   finalExamType: 'finalExamType',
   finalExamDate: 'finalExamDate',
   examBookedAt: 'examBookedAt',
@@ -5940,6 +6018,25 @@ export const TeachingDailyRecordScalarFieldEnum = {
 } as const
 
 export type TeachingDailyRecordScalarFieldEnum = (typeof TeachingDailyRecordScalarFieldEnum)[keyof typeof TeachingDailyRecordScalarFieldEnum]
+
+
+export const TeachingMockTestScalarFieldEnum = {
+  id: 'id',
+  enrollmentId: 'enrollmentId',
+  testDate: 'testDate',
+  courseType: 'courseType',
+  listening: 'listening',
+  reading: 'reading',
+  writing: 'writing',
+  speaking: 'speaking',
+  overall: 'overall',
+  note: 'note',
+  recordedById: 'recordedById',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type TeachingMockTestScalarFieldEnum = (typeof TeachingMockTestScalarFieldEnum)[keyof typeof TeachingMockTestScalarFieldEnum]
 
 
 export const TeacherDailyProgressScalarFieldEnum = {
@@ -7295,6 +7392,7 @@ export type GlobalOmitConfig = {
   conversationMessage?: Prisma.ConversationMessageOmit
   teachingEnrollment?: Prisma.TeachingEnrollmentOmit
   teachingDailyRecord?: Prisma.TeachingDailyRecordOmit
+  teachingMockTest?: Prisma.TeachingMockTestOmit
   teacherDailyProgress?: Prisma.TeacherDailyProgressOmit
   touristPrep?: Prisma.TouristPrepOmit
   branchIntegrationEndpoint?: Prisma.BranchIntegrationEndpointOmit

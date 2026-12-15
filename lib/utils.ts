@@ -58,8 +58,3 @@ export function todayOfficeDate(): string {
     day: "2-digit",
   }).format(new Date());
 }
-
-
-function dateOnly(value: string) {
-  return new Date(`${value}T00:00:00.000Z`);
-}

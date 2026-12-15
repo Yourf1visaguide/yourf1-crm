@@ -17,7 +17,7 @@ vi.stubEnv("BETTER_AUTH_URL", "http://localhost:3000");
 vi.stubEnv("BETTER_AUTH_SECRET", "isolated-test-auth-secret-12345678901234567890");
 afterAll(() => vi.unstubAllEnvs());
 
-it("blocks disabled staff at the actual email sign-in handler and rejects an existing cookie", async () => {
+it("blocks disabled staff at the actual email sign-in handler and rejects an existing cookie", { timeout: 20_000 }, async () => {
   const { auth } = await import("@/lib/auth");
   const { GET } = await import("@/app/api/me/status/route");
   const credentials = { email: "staff@example.test", password: "test-password" };

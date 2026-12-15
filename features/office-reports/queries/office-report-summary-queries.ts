@@ -23,11 +23,7 @@ type CategoryCount = {
   count: number;
 };
 
-type ItemCount = {
-  itemKey: string;
-  label: string;
-  count: number;
-};
+
 
 // branchId null = all branches (only reachable with BRANCH_ACCESS_ALL).
 export async function getOfficeReportSummary(

@@ -20,15 +20,15 @@ describe("sidebar per role (matches the approved visibility table)", () => {
   });
 
   it("Reception: Clients, Inbox, Reports; no Users, no Settings (documents are in the client profile)", () => {
-    expect(sidebarFor(ROLES.RECEPTION)).toEqual(["Dashboard", "Action center", "Clients", "Inbox", "Notifications", "Chat", "Follow-ups (soon)", "Helpdesk (soon)", "Reports"]);
+    expect(sidebarFor(ROLES.RECEPTION)).toEqual(["Dashboard", "Action center", "Clients", "Inbox", "Notifications", "Chat", "Helpdesk (soon)", "Reports"]);
   });
 
   it("Telecaller: own section + inbox; no Clients", () => {
-    expect(sidebarFor(ROLES.TELECALLER)).toEqual(["Dashboard", "Action center", "Inbox", "Notifications", "Chat", "Telecalling", "Call performance", "Follow-ups (soon)"]);
+    expect(sidebarFor(ROLES.TELECALLER)).toEqual(["Dashboard", "Action center", "Inbox", "Notifications", "Chat", "Telecalling", "Call performance"]);
   });
 
   it("Counselor: own section + inbox; no Clients", () => {
-    expect(sidebarFor(ROLES.COUNSELOR)).toEqual(["Dashboard", "Action center", "Inbox", "Notifications", "Chat", "Counselling", "Follow-ups (soon)", "Students (soon)"]);
+    expect(sidebarFor(ROLES.COUNSELOR)).toEqual(["Dashboard", "Action center", "Inbox", "Notifications", "Chat", "Counselling", "Students (soon)"]);
   });
 
   it("HR: Users and HR pages only", () => {
@@ -41,7 +41,7 @@ describe("sidebar per role (matches the approved visibility table)", () => {
 
   it("Filing, Teacher, Finance see only their parts", () => {
     expect(sidebarFor(ROLES.FILING)).toEqual(["Dashboard", "Action center", "Notifications", "Chat", "Filing", "Students (soon)"]);
-    expect(sidebarFor(ROLES.TEACHER)).toEqual(["Dashboard", "Action center", "Notifications", "Chat", "Students (soon)", "Teaching (soon)"]);
+    expect(sidebarFor(ROLES.TEACHER)).toEqual(["Dashboard", "Action center", "Notifications", "Chat", "Students (soon)", "Teaching"]);
     expect(sidebarFor(ROLES.FINANCE)).toEqual(["Dashboard", "Action center", "Notifications", "Chat", "Payments (soon)", "Finance (soon)"]);
   });
 

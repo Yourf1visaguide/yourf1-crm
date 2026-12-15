@@ -3,24 +3,22 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
 import { toast } from "@/components/ui/toast";
+import { BACKGROUND_REFRESH_MS } from "@/lib/query-refresh";
 import { apiFetch } from "@/lib/api-fetch";
 import { branchHeaders } from "@/lib/branch/branch-headers";
 import { useBranchContext } from "@/providers/branch-provider";
 
 import type { ActionCenterData } from "../types";
 
-const REFRESH_MS = 60_000;
-
 export const actionCenterKeys = { all: ["action-center"] as const };
 
-/** My required actions, for the selected branch. Refreshes every minute and on focus. */
+/** My required actions, for the selected branch. */
 export function useActionCenter() {
   const { selectedBranchId } = useBranchContext();
   return useQuery({
     queryKey: [...actionCenterKeys.all, selectedBranchId ?? "all"],
     queryFn: async () => (await apiFetch<ActionCenterData>("/api/action-center", { headers: branchHeaders(selectedBranchId) })).data,
-    refetchInterval: REFRESH_MS,
-    refetchOnWindowFocus: true,
+    refetchInterval: BACKGROUND_REFRESH_MS,
   });
 }
 
@@ -36,5 +34,17 @@ export function useCompleteFollowUp() {
       toast.add({ type: "success", title: "Follow-up done" });
     },
     onError: (error) => toast.add({ type: "error", title: "Could not update the follow-up", description: error.message }),
+  });
+}
+
+export function useCompleteTeachingAction(id: string) {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: () => apiFetch("/api/teaching/actions/" + id, { method: "PATCH" }),
+    onSuccess: async () => {
+      await Promise.all([actionCenterKeys.all, ["notifications"]].map((queryKey) => queryClient.invalidateQueries({ queryKey })));
+      toast.add({ type: "success", title: "Teaching action completed" });
+    },
+    onError: (error) => toast.add({ type: "error", title: "Could not complete the action", description: error.message }),
   });
 }

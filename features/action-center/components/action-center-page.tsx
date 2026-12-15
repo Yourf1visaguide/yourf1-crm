@@ -4,23 +4,24 @@ import * as React from "react";
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { format, formatDistanceStrict } from "date-fns";
-import { AlertTriangle, CalendarClock, CheckCircle2, FileWarning, Loader2, PhoneCall, type LucideIcon } from "lucide-react";
+import { AlertTriangle, CalendarCheck2, CalendarClock, CheckCircle2, ClipboardCheck, FileWarning, Loader2, PhoneCall, type LucideIcon, GraduationCap, Siren, Wallet } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { useNow } from "@/features/lead-work/components/due-call-bar";
 
-import { useActionCenter, useCompleteFollowUp } from "../api/use-action-center";
-import { ACTION_TAB_LABEL, type ActionTab, type CallAction, type DocumentAction, type FollowUpAction, type IssueAction } from "../types";
+import { useActionCenter, useCompleteFollowUp, useCompleteTeachingAction } from "../api/use-action-center";
+import { ACTION_TAB_LABEL, type ActionTab, type TeachingAction, type CallAction, type DocumentAction, type FollowUpAction, type IssueAction } from "../types";
 
-const TAB_ICON: Record<ActionTab, LucideIcon> = { calls: PhoneCall, documents: FileWarning, followUps: CalendarClock, issues: AlertTriangle };
+const TAB_ICON: Record<ActionTab, LucideIcon> = { calls: PhoneCall, documents: FileWarning, followUps: CalendarClock, issues: AlertTriangle, teaching: GraduationCap };
 
 const EMPTY_TEXT: Record<ActionTab, string> = {
   calls: "No calls due right now.",
   documents: "No documents to collect or check.",
   followUps: "No open follow-ups.",
   issues: "No open office issues.",
+  teaching: "No open Teaching actions.",
 };
 
 const CALL_KIND: Record<CallAction["kind"], string> = { callback: "Call back", visit_confirmation: "Confirm visit", missed_visit: "Missed visit: reschedule" };
@@ -103,6 +104,7 @@ export function ActionCenterPage() {
         {active === "calls" && <List items={data.calls} empty={EMPTY_TEXT.calls} render={(item) => <CallRow key={item.id} item={item} now={now} />} />}
         {active === "documents" && <List items={data.documents} empty={EMPTY_TEXT.documents} render={(item) => <DocumentRow key={item.applicationId} item={item} />} />}
         {active === "followUps" && <List items={data.followUps} empty={EMPTY_TEXT.followUps} render={(item) => <FollowUpRow key={item.taskId} item={item} now={now} />} />}
+        {active === "teaching" && <List items={data.teaching} empty={EMPTY_TEXT.teaching} render={(item) => <TeachingActionRow key={item.id} item={item} />} />}
         {active === "issues" && <List items={data.issues} empty={EMPTY_TEXT.issues} render={(item) => <IssueRow key={item.id} item={item} />} />}
       </section>
     </div>
@@ -224,6 +226,40 @@ function IssueRow({ item }: { item: IssueAction }) {
       <p className="text-xs text-muted-foreground">
         {item.category} · {item.branchName} · open since {format(new Date(item.openedAt), "d MMM")}
       </p>
+    </Row>
+  );
+}
+
+const TEACHING_KIND: Record<TeachingAction["kind"], { icon: LucideIcon; tone: "danger" | "warning" | "neutral" }> = {
+  urgent_prep: { icon: Siren, tone: "danger" },
+  parent_contact: { icon: PhoneCall, tone: "warning" },
+  exam_fee: { icon: Wallet, tone: "neutral" },
+  attendance_due: { icon: ClipboardCheck, tone: "warning" },
+  exam_due: { icon: CalendarCheck2, tone: "neutral" },
+};
+
+const TEACHING_OPEN_LABEL: Partial<Record<TeachingAction["kind"], string>> = {
+  urgent_prep: "Open student", attendance_due: "Mark attendance", exam_due: "Book exam",
+};
+
+function TeachingActionRow({ item }: { item: TeachingAction }) {
+  const complete = useCompleteTeachingAction(item.id);
+  const kind = TEACHING_KIND[item.kind];
+  return (
+    <Row icon={kind.icon} tone={kind.tone} actions={<>
+      {item.contacts.map((contact) => <Button key={contact.id} size="sm" variant="outline" nativeButton={false}
+        render={<a href={contact.href} target="_blank" rel="noopener noreferrer" />}>WhatsApp {contact.label}</Button>)}
+      {item.link && <OpenButton href={item.link} label={TEACHING_OPEN_LABEL[item.kind] ?? "Open profile"} />}
+      {item.canComplete && <Button size="sm" disabled={complete.isPending} onClick={() => complete.mutate()}>Mark done</Button>}
+    </>}>
+      <p className="flex flex-wrap items-center gap-2 text-sm font-medium">
+        {item.title}
+        {item.kind === "urgent_prep" && <Badge variant="danger">Urgent</Badge>}
+      </p>
+      <p className="text-sm text-muted-foreground">{item.student}{item.assignee ? ` · For ${item.assignee}` : ""}</p>
+      {item.note && <p className={cn("text-sm", item.kind !== "urgent_prep" && "text-muted-foreground")}>{item.kind === "urgent_prep" ? `Filing: ${item.note}` : item.note}</p>}
+      {item.parentContact && item.canComplete && item.contacts.length === 0 &&
+        <p className="text-sm text-muted-foreground">No parent phone number on the profile. Add it in the Family section.</p>}
     </Row>
   );
 }

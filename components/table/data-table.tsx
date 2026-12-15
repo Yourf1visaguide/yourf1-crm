@@ -33,7 +33,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { DataTablePagination } from "./pagination";
 
-interface DataTableProps<TData extends RowData, TValue = unknown> {
+interface DataTableProps<TData extends RowData> {
   columns: ColumnDef<DataTableFeatures, TData>[];
   data: TData[];
 
@@ -86,7 +86,7 @@ interface DataTableProps<TData extends RowData, TValue = unknown> {
   showColumns?: boolean;
   showDeleteAction?: boolean;
 }
-export function DataTable<TData extends RowData, TValue = unknown>({
+export function DataTable<TData extends RowData>({
   columns,
   data,
   emptyMessage = "No results found.",
@@ -118,7 +118,7 @@ export function DataTable<TData extends RowData, TValue = unknown>({
   showSearch = true,
   showColumns = true,
   showDeleteAction = true,
-}: DataTableProps<TData, TValue>) {
+}: DataTableProps<TData>) {
   // const [sorting, setSorting] = React.useState<SortingState>([]);
   const [localSorting, setLocalSorting] = React.useState<SortingState>([]);
 

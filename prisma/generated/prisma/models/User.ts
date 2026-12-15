@@ -264,6 +264,7 @@ export type UserWhereInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentListRelationFilter
   teachingDailyRecords?: Prisma.TeachingDailyRecordListRelationFilter
   teacherDailyProgress?: Prisma.TeacherDailyProgressListRelationFilter
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestListRelationFilter
   touristPrepsCompleted?: Prisma.TouristPrepListRelationFilter
   touristPrepsCreated?: Prisma.TouristPrepListRelationFilter
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceListRelationFilter
@@ -331,6 +332,7 @@ export type UserOrderByWithRelationInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentOrderByRelationAggregateInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordOrderByRelationAggregateInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressOrderByRelationAggregateInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestOrderByRelationAggregateInput
   touristPrepsCompleted?: Prisma.TouristPrepOrderByRelationAggregateInput
   touristPrepsCreated?: Prisma.TouristPrepOrderByRelationAggregateInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceOrderByRelationAggregateInput
@@ -401,6 +403,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   teachingExamBookings?: Prisma.TeachingEnrollmentListRelationFilter
   teachingDailyRecords?: Prisma.TeachingDailyRecordListRelationFilter
   teacherDailyProgress?: Prisma.TeacherDailyProgressListRelationFilter
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestListRelationFilter
   touristPrepsCompleted?: Prisma.TouristPrepListRelationFilter
   touristPrepsCreated?: Prisma.TouristPrepListRelationFilter
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceListRelationFilter
@@ -501,6 +504,7 @@ export type UserCreateInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentCreateNestedManyWithoutExamBookedByInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordCreateNestedManyWithoutRecordedByInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressCreateNestedManyWithoutTeacherInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestCreateNestedManyWithoutRecordedByInput
   touristPrepsCompleted?: Prisma.TouristPrepCreateNestedManyWithoutCompletedByInput
   touristPrepsCreated?: Prisma.TouristPrepCreateNestedManyWithoutTeacherInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceCreateNestedManyWithoutRecordedByInput
@@ -567,6 +571,7 @@ export type UserUncheckedCreateInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutExamBookedByInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordUncheckedCreateNestedManyWithoutRecordedByInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressUncheckedCreateNestedManyWithoutTeacherInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestUncheckedCreateNestedManyWithoutRecordedByInput
   touristPrepsCompleted?: Prisma.TouristPrepUncheckedCreateNestedManyWithoutCompletedByInput
   touristPrepsCreated?: Prisma.TouristPrepUncheckedCreateNestedManyWithoutTeacherInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUncheckedCreateNestedManyWithoutRecordedByInput
@@ -633,6 +638,7 @@ export type UserUpdateInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentUpdateManyWithoutExamBookedByNestedInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordUpdateManyWithoutRecordedByNestedInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressUpdateManyWithoutTeacherNestedInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestUpdateManyWithoutRecordedByNestedInput
   touristPrepsCompleted?: Prisma.TouristPrepUpdateManyWithoutCompletedByNestedInput
   touristPrepsCreated?: Prisma.TouristPrepUpdateManyWithoutTeacherNestedInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUpdateManyWithoutRecordedByNestedInput
@@ -699,6 +705,7 @@ export type UserUncheckedUpdateInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutExamBookedByNestedInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordUncheckedUpdateManyWithoutRecordedByNestedInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressUncheckedUpdateManyWithoutTeacherNestedInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestUncheckedUpdateManyWithoutRecordedByNestedInput
   touristPrepsCompleted?: Prisma.TouristPrepUncheckedUpdateManyWithoutCompletedByNestedInput
   touristPrepsCreated?: Prisma.TouristPrepUncheckedUpdateManyWithoutTeacherNestedInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -1612,6 +1619,20 @@ export type UserUpdateOneRequiredWithoutTeachingDailyRecordsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutTeachingDailyRecordsInput, Prisma.UserUpdateWithoutTeachingDailyRecordsInput>, Prisma.UserUncheckedUpdateWithoutTeachingDailyRecordsInput>
 }
 
+export type UserCreateNestedOneWithoutTeachingMockTestsRecordedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutTeachingMockTestsRecordedInput, Prisma.UserUncheckedCreateWithoutTeachingMockTestsRecordedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutTeachingMockTestsRecordedInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutTeachingMockTestsRecordedNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutTeachingMockTestsRecordedInput, Prisma.UserUncheckedCreateWithoutTeachingMockTestsRecordedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutTeachingMockTestsRecordedInput
+  upsert?: Prisma.UserUpsertWithoutTeachingMockTestsRecordedInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutTeachingMockTestsRecordedInput, Prisma.UserUpdateWithoutTeachingMockTestsRecordedInput>, Prisma.UserUncheckedUpdateWithoutTeachingMockTestsRecordedInput>
+}
+
 export type UserCreateNestedOneWithoutTeacherDailyProgressInput = {
   create?: Prisma.XOR<Prisma.UserCreateWithoutTeacherDailyProgressInput, Prisma.UserUncheckedCreateWithoutTeacherDailyProgressInput>
   connectOrCreate?: Prisma.UserCreateOrConnectWithoutTeacherDailyProgressInput
@@ -1704,6 +1725,7 @@ export type UserCreateWithoutBranchesDeactivatedInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentCreateNestedManyWithoutExamBookedByInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordCreateNestedManyWithoutRecordedByInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressCreateNestedManyWithoutTeacherInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestCreateNestedManyWithoutRecordedByInput
   touristPrepsCompleted?: Prisma.TouristPrepCreateNestedManyWithoutCompletedByInput
   touristPrepsCreated?: Prisma.TouristPrepCreateNestedManyWithoutTeacherInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceCreateNestedManyWithoutRecordedByInput
@@ -1769,6 +1791,7 @@ export type UserUncheckedCreateWithoutBranchesDeactivatedInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutExamBookedByInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordUncheckedCreateNestedManyWithoutRecordedByInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressUncheckedCreateNestedManyWithoutTeacherInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestUncheckedCreateNestedManyWithoutRecordedByInput
   touristPrepsCompleted?: Prisma.TouristPrepUncheckedCreateNestedManyWithoutCompletedByInput
   touristPrepsCreated?: Prisma.TouristPrepUncheckedCreateNestedManyWithoutTeacherInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUncheckedCreateNestedManyWithoutRecordedByInput
@@ -1839,6 +1862,7 @@ export type UserCreateWithoutBranchInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentCreateNestedManyWithoutExamBookedByInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordCreateNestedManyWithoutRecordedByInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressCreateNestedManyWithoutTeacherInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestCreateNestedManyWithoutRecordedByInput
   touristPrepsCompleted?: Prisma.TouristPrepCreateNestedManyWithoutCompletedByInput
   touristPrepsCreated?: Prisma.TouristPrepCreateNestedManyWithoutTeacherInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceCreateNestedManyWithoutRecordedByInput
@@ -1904,6 +1928,7 @@ export type UserUncheckedCreateWithoutBranchInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutExamBookedByInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordUncheckedCreateNestedManyWithoutRecordedByInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressUncheckedCreateNestedManyWithoutTeacherInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestUncheckedCreateNestedManyWithoutRecordedByInput
   touristPrepsCompleted?: Prisma.TouristPrepUncheckedCreateNestedManyWithoutCompletedByInput
   touristPrepsCreated?: Prisma.TouristPrepUncheckedCreateNestedManyWithoutTeacherInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUncheckedCreateNestedManyWithoutRecordedByInput
@@ -1990,6 +2015,7 @@ export type UserUpdateWithoutBranchesDeactivatedInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentUpdateManyWithoutExamBookedByNestedInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordUpdateManyWithoutRecordedByNestedInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressUpdateManyWithoutTeacherNestedInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestUpdateManyWithoutRecordedByNestedInput
   touristPrepsCompleted?: Prisma.TouristPrepUpdateManyWithoutCompletedByNestedInput
   touristPrepsCreated?: Prisma.TouristPrepUpdateManyWithoutTeacherNestedInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUpdateManyWithoutRecordedByNestedInput
@@ -2055,6 +2081,7 @@ export type UserUncheckedUpdateWithoutBranchesDeactivatedInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutExamBookedByNestedInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordUncheckedUpdateManyWithoutRecordedByNestedInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressUncheckedUpdateManyWithoutTeacherNestedInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestUncheckedUpdateManyWithoutRecordedByNestedInput
   touristPrepsCompleted?: Prisma.TouristPrepUncheckedUpdateManyWithoutCompletedByNestedInput
   touristPrepsCreated?: Prisma.TouristPrepUncheckedUpdateManyWithoutTeacherNestedInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -2153,6 +2180,7 @@ export type UserCreateWithoutFilesUploadedInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentCreateNestedManyWithoutExamBookedByInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordCreateNestedManyWithoutRecordedByInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressCreateNestedManyWithoutTeacherInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestCreateNestedManyWithoutRecordedByInput
   touristPrepsCompleted?: Prisma.TouristPrepCreateNestedManyWithoutCompletedByInput
   touristPrepsCreated?: Prisma.TouristPrepCreateNestedManyWithoutTeacherInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceCreateNestedManyWithoutRecordedByInput
@@ -2218,6 +2246,7 @@ export type UserUncheckedCreateWithoutFilesUploadedInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutExamBookedByInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordUncheckedCreateNestedManyWithoutRecordedByInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressUncheckedCreateNestedManyWithoutTeacherInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestUncheckedCreateNestedManyWithoutRecordedByInput
   touristPrepsCompleted?: Prisma.TouristPrepUncheckedCreateNestedManyWithoutCompletedByInput
   touristPrepsCreated?: Prisma.TouristPrepUncheckedCreateNestedManyWithoutTeacherInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUncheckedCreateNestedManyWithoutRecordedByInput
@@ -2299,6 +2328,7 @@ export type UserUpdateWithoutFilesUploadedInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentUpdateManyWithoutExamBookedByNestedInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordUpdateManyWithoutRecordedByNestedInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressUpdateManyWithoutTeacherNestedInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestUpdateManyWithoutRecordedByNestedInput
   touristPrepsCompleted?: Prisma.TouristPrepUpdateManyWithoutCompletedByNestedInput
   touristPrepsCreated?: Prisma.TouristPrepUpdateManyWithoutTeacherNestedInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUpdateManyWithoutRecordedByNestedInput
@@ -2364,6 +2394,7 @@ export type UserUncheckedUpdateWithoutFilesUploadedInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutExamBookedByNestedInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordUncheckedUpdateManyWithoutRecordedByNestedInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressUncheckedUpdateManyWithoutTeacherNestedInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestUncheckedUpdateManyWithoutRecordedByNestedInput
   touristPrepsCompleted?: Prisma.TouristPrepUncheckedUpdateManyWithoutCompletedByNestedInput
   touristPrepsCreated?: Prisma.TouristPrepUncheckedUpdateManyWithoutTeacherNestedInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -2429,6 +2460,7 @@ export type UserCreateWithoutBranchAccessesInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentCreateNestedManyWithoutExamBookedByInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordCreateNestedManyWithoutRecordedByInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressCreateNestedManyWithoutTeacherInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestCreateNestedManyWithoutRecordedByInput
   touristPrepsCompleted?: Prisma.TouristPrepCreateNestedManyWithoutCompletedByInput
   touristPrepsCreated?: Prisma.TouristPrepCreateNestedManyWithoutTeacherInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceCreateNestedManyWithoutRecordedByInput
@@ -2494,6 +2526,7 @@ export type UserUncheckedCreateWithoutBranchAccessesInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutExamBookedByInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordUncheckedCreateNestedManyWithoutRecordedByInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressUncheckedCreateNestedManyWithoutTeacherInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestUncheckedCreateNestedManyWithoutRecordedByInput
   touristPrepsCompleted?: Prisma.TouristPrepUncheckedCreateNestedManyWithoutCompletedByInput
   touristPrepsCreated?: Prisma.TouristPrepUncheckedCreateNestedManyWithoutTeacherInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUncheckedCreateNestedManyWithoutRecordedByInput
@@ -2575,6 +2608,7 @@ export type UserUpdateWithoutBranchAccessesInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentUpdateManyWithoutExamBookedByNestedInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordUpdateManyWithoutRecordedByNestedInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressUpdateManyWithoutTeacherNestedInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestUpdateManyWithoutRecordedByNestedInput
   touristPrepsCompleted?: Prisma.TouristPrepUpdateManyWithoutCompletedByNestedInput
   touristPrepsCreated?: Prisma.TouristPrepUpdateManyWithoutTeacherNestedInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUpdateManyWithoutRecordedByNestedInput
@@ -2640,6 +2674,7 @@ export type UserUncheckedUpdateWithoutBranchAccessesInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutExamBookedByNestedInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordUncheckedUpdateManyWithoutRecordedByNestedInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressUncheckedUpdateManyWithoutTeacherNestedInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestUncheckedUpdateManyWithoutRecordedByNestedInput
   touristPrepsCompleted?: Prisma.TouristPrepUncheckedUpdateManyWithoutCompletedByNestedInput
   touristPrepsCreated?: Prisma.TouristPrepUncheckedUpdateManyWithoutTeacherNestedInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -2705,6 +2740,7 @@ export type UserCreateWithoutSessionsInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentCreateNestedManyWithoutExamBookedByInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordCreateNestedManyWithoutRecordedByInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressCreateNestedManyWithoutTeacherInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestCreateNestedManyWithoutRecordedByInput
   touristPrepsCompleted?: Prisma.TouristPrepCreateNestedManyWithoutCompletedByInput
   touristPrepsCreated?: Prisma.TouristPrepCreateNestedManyWithoutTeacherInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceCreateNestedManyWithoutRecordedByInput
@@ -2770,6 +2806,7 @@ export type UserUncheckedCreateWithoutSessionsInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutExamBookedByInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordUncheckedCreateNestedManyWithoutRecordedByInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressUncheckedCreateNestedManyWithoutTeacherInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestUncheckedCreateNestedManyWithoutRecordedByInput
   touristPrepsCompleted?: Prisma.TouristPrepUncheckedCreateNestedManyWithoutCompletedByInput
   touristPrepsCreated?: Prisma.TouristPrepUncheckedCreateNestedManyWithoutTeacherInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUncheckedCreateNestedManyWithoutRecordedByInput
@@ -2851,6 +2888,7 @@ export type UserUpdateWithoutSessionsInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentUpdateManyWithoutExamBookedByNestedInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordUpdateManyWithoutRecordedByNestedInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressUpdateManyWithoutTeacherNestedInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestUpdateManyWithoutRecordedByNestedInput
   touristPrepsCompleted?: Prisma.TouristPrepUpdateManyWithoutCompletedByNestedInput
   touristPrepsCreated?: Prisma.TouristPrepUpdateManyWithoutTeacherNestedInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUpdateManyWithoutRecordedByNestedInput
@@ -2916,6 +2954,7 @@ export type UserUncheckedUpdateWithoutSessionsInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutExamBookedByNestedInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordUncheckedUpdateManyWithoutRecordedByNestedInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressUncheckedUpdateManyWithoutTeacherNestedInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestUncheckedUpdateManyWithoutRecordedByNestedInput
   touristPrepsCompleted?: Prisma.TouristPrepUncheckedUpdateManyWithoutCompletedByNestedInput
   touristPrepsCreated?: Prisma.TouristPrepUncheckedUpdateManyWithoutTeacherNestedInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -2981,6 +3020,7 @@ export type UserCreateWithoutAccountsInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentCreateNestedManyWithoutExamBookedByInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordCreateNestedManyWithoutRecordedByInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressCreateNestedManyWithoutTeacherInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestCreateNestedManyWithoutRecordedByInput
   touristPrepsCompleted?: Prisma.TouristPrepCreateNestedManyWithoutCompletedByInput
   touristPrepsCreated?: Prisma.TouristPrepCreateNestedManyWithoutTeacherInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceCreateNestedManyWithoutRecordedByInput
@@ -3046,6 +3086,7 @@ export type UserUncheckedCreateWithoutAccountsInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutExamBookedByInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordUncheckedCreateNestedManyWithoutRecordedByInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressUncheckedCreateNestedManyWithoutTeacherInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestUncheckedCreateNestedManyWithoutRecordedByInput
   touristPrepsCompleted?: Prisma.TouristPrepUncheckedCreateNestedManyWithoutCompletedByInput
   touristPrepsCreated?: Prisma.TouristPrepUncheckedCreateNestedManyWithoutTeacherInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUncheckedCreateNestedManyWithoutRecordedByInput
@@ -3127,6 +3168,7 @@ export type UserUpdateWithoutAccountsInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentUpdateManyWithoutExamBookedByNestedInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordUpdateManyWithoutRecordedByNestedInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressUpdateManyWithoutTeacherNestedInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestUpdateManyWithoutRecordedByNestedInput
   touristPrepsCompleted?: Prisma.TouristPrepUpdateManyWithoutCompletedByNestedInput
   touristPrepsCreated?: Prisma.TouristPrepUpdateManyWithoutTeacherNestedInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUpdateManyWithoutRecordedByNestedInput
@@ -3192,6 +3234,7 @@ export type UserUncheckedUpdateWithoutAccountsInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutExamBookedByNestedInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordUncheckedUpdateManyWithoutRecordedByNestedInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressUncheckedUpdateManyWithoutTeacherNestedInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestUncheckedUpdateManyWithoutRecordedByNestedInput
   touristPrepsCompleted?: Prisma.TouristPrepUncheckedUpdateManyWithoutCompletedByNestedInput
   touristPrepsCreated?: Prisma.TouristPrepUncheckedUpdateManyWithoutTeacherNestedInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -3257,6 +3300,7 @@ export type UserCreateWithoutEmployeeInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentCreateNestedManyWithoutExamBookedByInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordCreateNestedManyWithoutRecordedByInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressCreateNestedManyWithoutTeacherInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestCreateNestedManyWithoutRecordedByInput
   touristPrepsCompleted?: Prisma.TouristPrepCreateNestedManyWithoutCompletedByInput
   touristPrepsCreated?: Prisma.TouristPrepCreateNestedManyWithoutTeacherInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceCreateNestedManyWithoutRecordedByInput
@@ -3322,6 +3366,7 @@ export type UserUncheckedCreateWithoutEmployeeInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutExamBookedByInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordUncheckedCreateNestedManyWithoutRecordedByInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressUncheckedCreateNestedManyWithoutTeacherInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestUncheckedCreateNestedManyWithoutRecordedByInput
   touristPrepsCompleted?: Prisma.TouristPrepUncheckedCreateNestedManyWithoutCompletedByInput
   touristPrepsCreated?: Prisma.TouristPrepUncheckedCreateNestedManyWithoutTeacherInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUncheckedCreateNestedManyWithoutRecordedByInput
@@ -3403,6 +3448,7 @@ export type UserUpdateWithoutEmployeeInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentUpdateManyWithoutExamBookedByNestedInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordUpdateManyWithoutRecordedByNestedInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressUpdateManyWithoutTeacherNestedInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestUpdateManyWithoutRecordedByNestedInput
   touristPrepsCompleted?: Prisma.TouristPrepUpdateManyWithoutCompletedByNestedInput
   touristPrepsCreated?: Prisma.TouristPrepUpdateManyWithoutTeacherNestedInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUpdateManyWithoutRecordedByNestedInput
@@ -3468,6 +3514,7 @@ export type UserUncheckedUpdateWithoutEmployeeInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutExamBookedByNestedInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordUncheckedUpdateManyWithoutRecordedByNestedInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressUncheckedUpdateManyWithoutTeacherNestedInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestUncheckedUpdateManyWithoutRecordedByNestedInput
   touristPrepsCompleted?: Prisma.TouristPrepUncheckedUpdateManyWithoutCompletedByNestedInput
   touristPrepsCreated?: Prisma.TouristPrepUncheckedUpdateManyWithoutTeacherNestedInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -3534,6 +3581,7 @@ export type UserCreateWithoutEmployeeAttendancesRecordedInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentCreateNestedManyWithoutExamBookedByInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordCreateNestedManyWithoutRecordedByInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressCreateNestedManyWithoutTeacherInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestCreateNestedManyWithoutRecordedByInput
   touristPrepsCompleted?: Prisma.TouristPrepCreateNestedManyWithoutCompletedByInput
   touristPrepsCreated?: Prisma.TouristPrepCreateNestedManyWithoutTeacherInput
   salaryAdvancesRecorded?: Prisma.EmployeeSalaryAdvanceCreateNestedManyWithoutRecordedByInput
@@ -3599,6 +3647,7 @@ export type UserUncheckedCreateWithoutEmployeeAttendancesRecordedInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutExamBookedByInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordUncheckedCreateNestedManyWithoutRecordedByInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressUncheckedCreateNestedManyWithoutTeacherInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestUncheckedCreateNestedManyWithoutRecordedByInput
   touristPrepsCompleted?: Prisma.TouristPrepUncheckedCreateNestedManyWithoutCompletedByInput
   touristPrepsCreated?: Prisma.TouristPrepUncheckedCreateNestedManyWithoutTeacherInput
   salaryAdvancesRecorded?: Prisma.EmployeeSalaryAdvanceUncheckedCreateNestedManyWithoutRecordedByInput
@@ -3680,6 +3729,7 @@ export type UserUpdateWithoutEmployeeAttendancesRecordedInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentUpdateManyWithoutExamBookedByNestedInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordUpdateManyWithoutRecordedByNestedInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressUpdateManyWithoutTeacherNestedInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestUpdateManyWithoutRecordedByNestedInput
   touristPrepsCompleted?: Prisma.TouristPrepUpdateManyWithoutCompletedByNestedInput
   touristPrepsCreated?: Prisma.TouristPrepUpdateManyWithoutTeacherNestedInput
   salaryAdvancesRecorded?: Prisma.EmployeeSalaryAdvanceUpdateManyWithoutRecordedByNestedInput
@@ -3745,6 +3795,7 @@ export type UserUncheckedUpdateWithoutEmployeeAttendancesRecordedInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutExamBookedByNestedInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordUncheckedUpdateManyWithoutRecordedByNestedInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressUncheckedUpdateManyWithoutTeacherNestedInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestUncheckedUpdateManyWithoutRecordedByNestedInput
   touristPrepsCompleted?: Prisma.TouristPrepUncheckedUpdateManyWithoutCompletedByNestedInput
   touristPrepsCreated?: Prisma.TouristPrepUncheckedUpdateManyWithoutTeacherNestedInput
   salaryAdvancesRecorded?: Prisma.EmployeeSalaryAdvanceUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -3810,6 +3861,7 @@ export type UserCreateWithoutSalaryAdvancesRecordedInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentCreateNestedManyWithoutExamBookedByInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordCreateNestedManyWithoutRecordedByInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressCreateNestedManyWithoutTeacherInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestCreateNestedManyWithoutRecordedByInput
   touristPrepsCompleted?: Prisma.TouristPrepCreateNestedManyWithoutCompletedByInput
   touristPrepsCreated?: Prisma.TouristPrepCreateNestedManyWithoutTeacherInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceCreateNestedManyWithoutRecordedByInput
@@ -3875,6 +3927,7 @@ export type UserUncheckedCreateWithoutSalaryAdvancesRecordedInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutExamBookedByInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordUncheckedCreateNestedManyWithoutRecordedByInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressUncheckedCreateNestedManyWithoutTeacherInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestUncheckedCreateNestedManyWithoutRecordedByInput
   touristPrepsCompleted?: Prisma.TouristPrepUncheckedCreateNestedManyWithoutCompletedByInput
   touristPrepsCreated?: Prisma.TouristPrepUncheckedCreateNestedManyWithoutTeacherInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUncheckedCreateNestedManyWithoutRecordedByInput
@@ -3956,6 +4009,7 @@ export type UserUpdateWithoutSalaryAdvancesRecordedInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentUpdateManyWithoutExamBookedByNestedInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordUpdateManyWithoutRecordedByNestedInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressUpdateManyWithoutTeacherNestedInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestUpdateManyWithoutRecordedByNestedInput
   touristPrepsCompleted?: Prisma.TouristPrepUpdateManyWithoutCompletedByNestedInput
   touristPrepsCreated?: Prisma.TouristPrepUpdateManyWithoutTeacherNestedInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUpdateManyWithoutRecordedByNestedInput
@@ -4021,6 +4075,7 @@ export type UserUncheckedUpdateWithoutSalaryAdvancesRecordedInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutExamBookedByNestedInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordUncheckedUpdateManyWithoutRecordedByNestedInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressUncheckedUpdateManyWithoutTeacherNestedInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestUncheckedUpdateManyWithoutRecordedByNestedInput
   touristPrepsCompleted?: Prisma.TouristPrepUncheckedUpdateManyWithoutCompletedByNestedInput
   touristPrepsCreated?: Prisma.TouristPrepUncheckedUpdateManyWithoutTeacherNestedInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -4085,6 +4140,7 @@ export type UserCreateWithoutOfficeReportsCreatedInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentCreateNestedManyWithoutExamBookedByInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordCreateNestedManyWithoutRecordedByInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressCreateNestedManyWithoutTeacherInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestCreateNestedManyWithoutRecordedByInput
   touristPrepsCompleted?: Prisma.TouristPrepCreateNestedManyWithoutCompletedByInput
   touristPrepsCreated?: Prisma.TouristPrepCreateNestedManyWithoutTeacherInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceCreateNestedManyWithoutRecordedByInput
@@ -4150,6 +4206,7 @@ export type UserUncheckedCreateWithoutOfficeReportsCreatedInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutExamBookedByInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordUncheckedCreateNestedManyWithoutRecordedByInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressUncheckedCreateNestedManyWithoutTeacherInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestUncheckedCreateNestedManyWithoutRecordedByInput
   touristPrepsCompleted?: Prisma.TouristPrepUncheckedCreateNestedManyWithoutCompletedByInput
   touristPrepsCreated?: Prisma.TouristPrepUncheckedCreateNestedManyWithoutTeacherInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUncheckedCreateNestedManyWithoutRecordedByInput
@@ -4220,6 +4277,7 @@ export type UserCreateWithoutOfficeReportsEditedInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentCreateNestedManyWithoutExamBookedByInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordCreateNestedManyWithoutRecordedByInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressCreateNestedManyWithoutTeacherInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestCreateNestedManyWithoutRecordedByInput
   touristPrepsCompleted?: Prisma.TouristPrepCreateNestedManyWithoutCompletedByInput
   touristPrepsCreated?: Prisma.TouristPrepCreateNestedManyWithoutTeacherInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceCreateNestedManyWithoutRecordedByInput
@@ -4285,6 +4343,7 @@ export type UserUncheckedCreateWithoutOfficeReportsEditedInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutExamBookedByInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordUncheckedCreateNestedManyWithoutRecordedByInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressUncheckedCreateNestedManyWithoutTeacherInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestUncheckedCreateNestedManyWithoutRecordedByInput
   touristPrepsCompleted?: Prisma.TouristPrepUncheckedCreateNestedManyWithoutCompletedByInput
   touristPrepsCreated?: Prisma.TouristPrepUncheckedCreateNestedManyWithoutTeacherInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUncheckedCreateNestedManyWithoutRecordedByInput
@@ -4366,6 +4425,7 @@ export type UserUpdateWithoutOfficeReportsCreatedInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentUpdateManyWithoutExamBookedByNestedInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordUpdateManyWithoutRecordedByNestedInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressUpdateManyWithoutTeacherNestedInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestUpdateManyWithoutRecordedByNestedInput
   touristPrepsCompleted?: Prisma.TouristPrepUpdateManyWithoutCompletedByNestedInput
   touristPrepsCreated?: Prisma.TouristPrepUpdateManyWithoutTeacherNestedInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUpdateManyWithoutRecordedByNestedInput
@@ -4431,6 +4491,7 @@ export type UserUncheckedUpdateWithoutOfficeReportsCreatedInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutExamBookedByNestedInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordUncheckedUpdateManyWithoutRecordedByNestedInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressUncheckedUpdateManyWithoutTeacherNestedInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestUncheckedUpdateManyWithoutRecordedByNestedInput
   touristPrepsCompleted?: Prisma.TouristPrepUncheckedUpdateManyWithoutCompletedByNestedInput
   touristPrepsCreated?: Prisma.TouristPrepUncheckedUpdateManyWithoutTeacherNestedInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -4507,6 +4568,7 @@ export type UserUpdateWithoutOfficeReportsEditedInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentUpdateManyWithoutExamBookedByNestedInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordUpdateManyWithoutRecordedByNestedInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressUpdateManyWithoutTeacherNestedInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestUpdateManyWithoutRecordedByNestedInput
   touristPrepsCompleted?: Prisma.TouristPrepUpdateManyWithoutCompletedByNestedInput
   touristPrepsCreated?: Prisma.TouristPrepUpdateManyWithoutTeacherNestedInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUpdateManyWithoutRecordedByNestedInput
@@ -4572,6 +4634,7 @@ export type UserUncheckedUpdateWithoutOfficeReportsEditedInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutExamBookedByNestedInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordUncheckedUpdateManyWithoutRecordedByNestedInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressUncheckedUpdateManyWithoutTeacherNestedInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestUncheckedUpdateManyWithoutRecordedByNestedInput
   touristPrepsCompleted?: Prisma.TouristPrepUncheckedUpdateManyWithoutCompletedByNestedInput
   touristPrepsCreated?: Prisma.TouristPrepUncheckedUpdateManyWithoutTeacherNestedInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -4637,6 +4700,7 @@ export type UserCreateWithoutOfficeIssuesResolvedInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentCreateNestedManyWithoutExamBookedByInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordCreateNestedManyWithoutRecordedByInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressCreateNestedManyWithoutTeacherInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestCreateNestedManyWithoutRecordedByInput
   touristPrepsCompleted?: Prisma.TouristPrepCreateNestedManyWithoutCompletedByInput
   touristPrepsCreated?: Prisma.TouristPrepCreateNestedManyWithoutTeacherInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceCreateNestedManyWithoutRecordedByInput
@@ -4702,6 +4766,7 @@ export type UserUncheckedCreateWithoutOfficeIssuesResolvedInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutExamBookedByInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordUncheckedCreateNestedManyWithoutRecordedByInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressUncheckedCreateNestedManyWithoutTeacherInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestUncheckedCreateNestedManyWithoutRecordedByInput
   touristPrepsCompleted?: Prisma.TouristPrepUncheckedCreateNestedManyWithoutCompletedByInput
   touristPrepsCreated?: Prisma.TouristPrepUncheckedCreateNestedManyWithoutTeacherInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUncheckedCreateNestedManyWithoutRecordedByInput
@@ -4783,6 +4848,7 @@ export type UserUpdateWithoutOfficeIssuesResolvedInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentUpdateManyWithoutExamBookedByNestedInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordUpdateManyWithoutRecordedByNestedInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressUpdateManyWithoutTeacherNestedInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestUpdateManyWithoutRecordedByNestedInput
   touristPrepsCompleted?: Prisma.TouristPrepUpdateManyWithoutCompletedByNestedInput
   touristPrepsCreated?: Prisma.TouristPrepUpdateManyWithoutTeacherNestedInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUpdateManyWithoutRecordedByNestedInput
@@ -4848,6 +4914,7 @@ export type UserUncheckedUpdateWithoutOfficeIssuesResolvedInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutExamBookedByNestedInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordUncheckedUpdateManyWithoutRecordedByNestedInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressUncheckedUpdateManyWithoutTeacherNestedInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestUncheckedUpdateManyWithoutRecordedByNestedInput
   touristPrepsCompleted?: Prisma.TouristPrepUncheckedUpdateManyWithoutCompletedByNestedInput
   touristPrepsCreated?: Prisma.TouristPrepUncheckedUpdateManyWithoutTeacherNestedInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -4914,6 +4981,7 @@ export type UserCreateWithoutLeadStatusHistoryChangedInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentCreateNestedManyWithoutExamBookedByInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordCreateNestedManyWithoutRecordedByInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressCreateNestedManyWithoutTeacherInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestCreateNestedManyWithoutRecordedByInput
   touristPrepsCompleted?: Prisma.TouristPrepCreateNestedManyWithoutCompletedByInput
   touristPrepsCreated?: Prisma.TouristPrepCreateNestedManyWithoutTeacherInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceCreateNestedManyWithoutRecordedByInput
@@ -4979,6 +5047,7 @@ export type UserUncheckedCreateWithoutLeadStatusHistoryChangedInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutExamBookedByInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordUncheckedCreateNestedManyWithoutRecordedByInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressUncheckedCreateNestedManyWithoutTeacherInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestUncheckedCreateNestedManyWithoutRecordedByInput
   touristPrepsCompleted?: Prisma.TouristPrepUncheckedCreateNestedManyWithoutCompletedByInput
   touristPrepsCreated?: Prisma.TouristPrepUncheckedCreateNestedManyWithoutTeacherInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUncheckedCreateNestedManyWithoutRecordedByInput
@@ -5060,6 +5129,7 @@ export type UserUpdateWithoutLeadStatusHistoryChangedInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentUpdateManyWithoutExamBookedByNestedInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordUpdateManyWithoutRecordedByNestedInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressUpdateManyWithoutTeacherNestedInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestUpdateManyWithoutRecordedByNestedInput
   touristPrepsCompleted?: Prisma.TouristPrepUpdateManyWithoutCompletedByNestedInput
   touristPrepsCreated?: Prisma.TouristPrepUpdateManyWithoutTeacherNestedInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUpdateManyWithoutRecordedByNestedInput
@@ -5125,6 +5195,7 @@ export type UserUncheckedUpdateWithoutLeadStatusHistoryChangedInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutExamBookedByNestedInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordUncheckedUpdateManyWithoutRecordedByNestedInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressUncheckedUpdateManyWithoutTeacherNestedInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestUncheckedUpdateManyWithoutRecordedByNestedInput
   touristPrepsCompleted?: Prisma.TouristPrepUncheckedUpdateManyWithoutCompletedByNestedInput
   touristPrepsCreated?: Prisma.TouristPrepUncheckedUpdateManyWithoutTeacherNestedInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -5189,6 +5260,7 @@ export type UserCreateWithoutLeadAssignedToInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentCreateNestedManyWithoutExamBookedByInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordCreateNestedManyWithoutRecordedByInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressCreateNestedManyWithoutTeacherInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestCreateNestedManyWithoutRecordedByInput
   touristPrepsCompleted?: Prisma.TouristPrepCreateNestedManyWithoutCompletedByInput
   touristPrepsCreated?: Prisma.TouristPrepCreateNestedManyWithoutTeacherInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceCreateNestedManyWithoutRecordedByInput
@@ -5254,6 +5326,7 @@ export type UserUncheckedCreateWithoutLeadAssignedToInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutExamBookedByInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordUncheckedCreateNestedManyWithoutRecordedByInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressUncheckedCreateNestedManyWithoutTeacherInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestUncheckedCreateNestedManyWithoutRecordedByInput
   touristPrepsCompleted?: Prisma.TouristPrepUncheckedCreateNestedManyWithoutCompletedByInput
   touristPrepsCreated?: Prisma.TouristPrepUncheckedCreateNestedManyWithoutTeacherInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUncheckedCreateNestedManyWithoutRecordedByInput
@@ -5324,6 +5397,7 @@ export type UserCreateWithoutLeadAssignedByInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentCreateNestedManyWithoutExamBookedByInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordCreateNestedManyWithoutRecordedByInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressCreateNestedManyWithoutTeacherInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestCreateNestedManyWithoutRecordedByInput
   touristPrepsCompleted?: Prisma.TouristPrepCreateNestedManyWithoutCompletedByInput
   touristPrepsCreated?: Prisma.TouristPrepCreateNestedManyWithoutTeacherInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceCreateNestedManyWithoutRecordedByInput
@@ -5389,6 +5463,7 @@ export type UserUncheckedCreateWithoutLeadAssignedByInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutExamBookedByInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordUncheckedCreateNestedManyWithoutRecordedByInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressUncheckedCreateNestedManyWithoutTeacherInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestUncheckedCreateNestedManyWithoutRecordedByInput
   touristPrepsCompleted?: Prisma.TouristPrepUncheckedCreateNestedManyWithoutCompletedByInput
   touristPrepsCreated?: Prisma.TouristPrepUncheckedCreateNestedManyWithoutTeacherInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUncheckedCreateNestedManyWithoutRecordedByInput
@@ -5470,6 +5545,7 @@ export type UserUpdateWithoutLeadAssignedToInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentUpdateManyWithoutExamBookedByNestedInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordUpdateManyWithoutRecordedByNestedInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressUpdateManyWithoutTeacherNestedInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestUpdateManyWithoutRecordedByNestedInput
   touristPrepsCompleted?: Prisma.TouristPrepUpdateManyWithoutCompletedByNestedInput
   touristPrepsCreated?: Prisma.TouristPrepUpdateManyWithoutTeacherNestedInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUpdateManyWithoutRecordedByNestedInput
@@ -5535,6 +5611,7 @@ export type UserUncheckedUpdateWithoutLeadAssignedToInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutExamBookedByNestedInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordUncheckedUpdateManyWithoutRecordedByNestedInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressUncheckedUpdateManyWithoutTeacherNestedInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestUncheckedUpdateManyWithoutRecordedByNestedInput
   touristPrepsCompleted?: Prisma.TouristPrepUncheckedUpdateManyWithoutCompletedByNestedInput
   touristPrepsCreated?: Prisma.TouristPrepUncheckedUpdateManyWithoutTeacherNestedInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -5611,6 +5688,7 @@ export type UserUpdateWithoutLeadAssignedByInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentUpdateManyWithoutExamBookedByNestedInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordUpdateManyWithoutRecordedByNestedInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressUpdateManyWithoutTeacherNestedInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestUpdateManyWithoutRecordedByNestedInput
   touristPrepsCompleted?: Prisma.TouristPrepUpdateManyWithoutCompletedByNestedInput
   touristPrepsCreated?: Prisma.TouristPrepUpdateManyWithoutTeacherNestedInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUpdateManyWithoutRecordedByNestedInput
@@ -5676,6 +5754,7 @@ export type UserUncheckedUpdateWithoutLeadAssignedByInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutExamBookedByNestedInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordUncheckedUpdateManyWithoutRecordedByNestedInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressUncheckedUpdateManyWithoutTeacherNestedInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestUncheckedUpdateManyWithoutRecordedByNestedInput
   touristPrepsCompleted?: Prisma.TouristPrepUncheckedUpdateManyWithoutCompletedByNestedInput
   touristPrepsCreated?: Prisma.TouristPrepUncheckedUpdateManyWithoutTeacherNestedInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -5741,6 +5820,7 @@ export type UserCreateWithoutLeadCallAttemptByInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentCreateNestedManyWithoutExamBookedByInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordCreateNestedManyWithoutRecordedByInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressCreateNestedManyWithoutTeacherInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestCreateNestedManyWithoutRecordedByInput
   touristPrepsCompleted?: Prisma.TouristPrepCreateNestedManyWithoutCompletedByInput
   touristPrepsCreated?: Prisma.TouristPrepCreateNestedManyWithoutTeacherInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceCreateNestedManyWithoutRecordedByInput
@@ -5806,6 +5886,7 @@ export type UserUncheckedCreateWithoutLeadCallAttemptByInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutExamBookedByInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordUncheckedCreateNestedManyWithoutRecordedByInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressUncheckedCreateNestedManyWithoutTeacherInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestUncheckedCreateNestedManyWithoutRecordedByInput
   touristPrepsCompleted?: Prisma.TouristPrepUncheckedCreateNestedManyWithoutCompletedByInput
   touristPrepsCreated?: Prisma.TouristPrepUncheckedCreateNestedManyWithoutTeacherInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUncheckedCreateNestedManyWithoutRecordedByInput
@@ -5887,6 +5968,7 @@ export type UserUpdateWithoutLeadCallAttemptByInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentUpdateManyWithoutExamBookedByNestedInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordUpdateManyWithoutRecordedByNestedInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressUpdateManyWithoutTeacherNestedInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestUpdateManyWithoutRecordedByNestedInput
   touristPrepsCompleted?: Prisma.TouristPrepUpdateManyWithoutCompletedByNestedInput
   touristPrepsCreated?: Prisma.TouristPrepUpdateManyWithoutTeacherNestedInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUpdateManyWithoutRecordedByNestedInput
@@ -5952,6 +6034,7 @@ export type UserUncheckedUpdateWithoutLeadCallAttemptByInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutExamBookedByNestedInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordUncheckedUpdateManyWithoutRecordedByNestedInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressUncheckedUpdateManyWithoutTeacherNestedInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestUncheckedUpdateManyWithoutRecordedByNestedInput
   touristPrepsCompleted?: Prisma.TouristPrepUncheckedUpdateManyWithoutCompletedByNestedInput
   touristPrepsCreated?: Prisma.TouristPrepUncheckedUpdateManyWithoutTeacherNestedInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -6018,6 +6101,7 @@ export type UserCreateWithoutLeadVisitsCreatedInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentCreateNestedManyWithoutExamBookedByInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordCreateNestedManyWithoutRecordedByInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressCreateNestedManyWithoutTeacherInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestCreateNestedManyWithoutRecordedByInput
   touristPrepsCompleted?: Prisma.TouristPrepCreateNestedManyWithoutCompletedByInput
   touristPrepsCreated?: Prisma.TouristPrepCreateNestedManyWithoutTeacherInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceCreateNestedManyWithoutRecordedByInput
@@ -6083,6 +6167,7 @@ export type UserUncheckedCreateWithoutLeadVisitsCreatedInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutExamBookedByInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordUncheckedCreateNestedManyWithoutRecordedByInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressUncheckedCreateNestedManyWithoutTeacherInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestUncheckedCreateNestedManyWithoutRecordedByInput
   touristPrepsCompleted?: Prisma.TouristPrepUncheckedCreateNestedManyWithoutCompletedByInput
   touristPrepsCreated?: Prisma.TouristPrepUncheckedCreateNestedManyWithoutTeacherInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUncheckedCreateNestedManyWithoutRecordedByInput
@@ -6164,6 +6249,7 @@ export type UserUpdateWithoutLeadVisitsCreatedInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentUpdateManyWithoutExamBookedByNestedInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordUpdateManyWithoutRecordedByNestedInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressUpdateManyWithoutTeacherNestedInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestUpdateManyWithoutRecordedByNestedInput
   touristPrepsCompleted?: Prisma.TouristPrepUpdateManyWithoutCompletedByNestedInput
   touristPrepsCreated?: Prisma.TouristPrepUpdateManyWithoutTeacherNestedInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUpdateManyWithoutRecordedByNestedInput
@@ -6229,6 +6315,7 @@ export type UserUncheckedUpdateWithoutLeadVisitsCreatedInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutExamBookedByNestedInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordUncheckedUpdateManyWithoutRecordedByNestedInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressUncheckedUpdateManyWithoutTeacherNestedInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestUncheckedUpdateManyWithoutRecordedByNestedInput
   touristPrepsCompleted?: Prisma.TouristPrepUncheckedUpdateManyWithoutCompletedByNestedInput
   touristPrepsCreated?: Prisma.TouristPrepUncheckedUpdateManyWithoutTeacherNestedInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -6294,6 +6381,7 @@ export type UserCreateWithoutLeadVisitEventsInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentCreateNestedManyWithoutExamBookedByInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordCreateNestedManyWithoutRecordedByInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressCreateNestedManyWithoutTeacherInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestCreateNestedManyWithoutRecordedByInput
   touristPrepsCompleted?: Prisma.TouristPrepCreateNestedManyWithoutCompletedByInput
   touristPrepsCreated?: Prisma.TouristPrepCreateNestedManyWithoutTeacherInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceCreateNestedManyWithoutRecordedByInput
@@ -6359,6 +6447,7 @@ export type UserUncheckedCreateWithoutLeadVisitEventsInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutExamBookedByInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordUncheckedCreateNestedManyWithoutRecordedByInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressUncheckedCreateNestedManyWithoutTeacherInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestUncheckedCreateNestedManyWithoutRecordedByInput
   touristPrepsCompleted?: Prisma.TouristPrepUncheckedCreateNestedManyWithoutCompletedByInput
   touristPrepsCreated?: Prisma.TouristPrepUncheckedCreateNestedManyWithoutTeacherInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUncheckedCreateNestedManyWithoutRecordedByInput
@@ -6440,6 +6529,7 @@ export type UserUpdateWithoutLeadVisitEventsInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentUpdateManyWithoutExamBookedByNestedInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordUpdateManyWithoutRecordedByNestedInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressUpdateManyWithoutTeacherNestedInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestUpdateManyWithoutRecordedByNestedInput
   touristPrepsCompleted?: Prisma.TouristPrepUpdateManyWithoutCompletedByNestedInput
   touristPrepsCreated?: Prisma.TouristPrepUpdateManyWithoutTeacherNestedInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUpdateManyWithoutRecordedByNestedInput
@@ -6505,6 +6595,7 @@ export type UserUncheckedUpdateWithoutLeadVisitEventsInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutExamBookedByNestedInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordUncheckedUpdateManyWithoutRecordedByNestedInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressUncheckedUpdateManyWithoutTeacherNestedInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestUncheckedUpdateManyWithoutRecordedByNestedInput
   touristPrepsCompleted?: Prisma.TouristPrepUncheckedUpdateManyWithoutCompletedByNestedInput
   touristPrepsCreated?: Prisma.TouristPrepUncheckedUpdateManyWithoutTeacherNestedInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -6570,6 +6661,7 @@ export type UserCreateWithoutCredentialsCreatedInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentCreateNestedManyWithoutExamBookedByInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordCreateNestedManyWithoutRecordedByInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressCreateNestedManyWithoutTeacherInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestCreateNestedManyWithoutRecordedByInput
   touristPrepsCompleted?: Prisma.TouristPrepCreateNestedManyWithoutCompletedByInput
   touristPrepsCreated?: Prisma.TouristPrepCreateNestedManyWithoutTeacherInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceCreateNestedManyWithoutRecordedByInput
@@ -6635,6 +6727,7 @@ export type UserUncheckedCreateWithoutCredentialsCreatedInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutExamBookedByInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordUncheckedCreateNestedManyWithoutRecordedByInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressUncheckedCreateNestedManyWithoutTeacherInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestUncheckedCreateNestedManyWithoutRecordedByInput
   touristPrepsCompleted?: Prisma.TouristPrepUncheckedCreateNestedManyWithoutCompletedByInput
   touristPrepsCreated?: Prisma.TouristPrepUncheckedCreateNestedManyWithoutTeacherInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUncheckedCreateNestedManyWithoutRecordedByInput
@@ -6705,6 +6798,7 @@ export type UserCreateWithoutCredentialsUpdatedInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentCreateNestedManyWithoutExamBookedByInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordCreateNestedManyWithoutRecordedByInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressCreateNestedManyWithoutTeacherInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestCreateNestedManyWithoutRecordedByInput
   touristPrepsCompleted?: Prisma.TouristPrepCreateNestedManyWithoutCompletedByInput
   touristPrepsCreated?: Prisma.TouristPrepCreateNestedManyWithoutTeacherInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceCreateNestedManyWithoutRecordedByInput
@@ -6770,6 +6864,7 @@ export type UserUncheckedCreateWithoutCredentialsUpdatedInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutExamBookedByInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordUncheckedCreateNestedManyWithoutRecordedByInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressUncheckedCreateNestedManyWithoutTeacherInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestUncheckedCreateNestedManyWithoutRecordedByInput
   touristPrepsCompleted?: Prisma.TouristPrepUncheckedCreateNestedManyWithoutCompletedByInput
   touristPrepsCreated?: Prisma.TouristPrepUncheckedCreateNestedManyWithoutTeacherInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUncheckedCreateNestedManyWithoutRecordedByInput
@@ -6851,6 +6946,7 @@ export type UserUpdateWithoutCredentialsCreatedInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentUpdateManyWithoutExamBookedByNestedInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordUpdateManyWithoutRecordedByNestedInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressUpdateManyWithoutTeacherNestedInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestUpdateManyWithoutRecordedByNestedInput
   touristPrepsCompleted?: Prisma.TouristPrepUpdateManyWithoutCompletedByNestedInput
   touristPrepsCreated?: Prisma.TouristPrepUpdateManyWithoutTeacherNestedInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUpdateManyWithoutRecordedByNestedInput
@@ -6916,6 +7012,7 @@ export type UserUncheckedUpdateWithoutCredentialsCreatedInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutExamBookedByNestedInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordUncheckedUpdateManyWithoutRecordedByNestedInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressUncheckedUpdateManyWithoutTeacherNestedInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestUncheckedUpdateManyWithoutRecordedByNestedInput
   touristPrepsCompleted?: Prisma.TouristPrepUncheckedUpdateManyWithoutCompletedByNestedInput
   touristPrepsCreated?: Prisma.TouristPrepUncheckedUpdateManyWithoutTeacherNestedInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -6992,6 +7089,7 @@ export type UserUpdateWithoutCredentialsUpdatedInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentUpdateManyWithoutExamBookedByNestedInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordUpdateManyWithoutRecordedByNestedInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressUpdateManyWithoutTeacherNestedInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestUpdateManyWithoutRecordedByNestedInput
   touristPrepsCompleted?: Prisma.TouristPrepUpdateManyWithoutCompletedByNestedInput
   touristPrepsCreated?: Prisma.TouristPrepUpdateManyWithoutTeacherNestedInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUpdateManyWithoutRecordedByNestedInput
@@ -7057,6 +7155,7 @@ export type UserUncheckedUpdateWithoutCredentialsUpdatedInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutExamBookedByNestedInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordUncheckedUpdateManyWithoutRecordedByNestedInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressUncheckedUpdateManyWithoutTeacherNestedInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestUncheckedUpdateManyWithoutRecordedByNestedInput
   touristPrepsCompleted?: Prisma.TouristPrepUncheckedUpdateManyWithoutCompletedByNestedInput
   touristPrepsCreated?: Prisma.TouristPrepUncheckedUpdateManyWithoutTeacherNestedInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -7122,6 +7221,7 @@ export type UserCreateWithoutClientNotesWrittenInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentCreateNestedManyWithoutExamBookedByInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordCreateNestedManyWithoutRecordedByInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressCreateNestedManyWithoutTeacherInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestCreateNestedManyWithoutRecordedByInput
   touristPrepsCompleted?: Prisma.TouristPrepCreateNestedManyWithoutCompletedByInput
   touristPrepsCreated?: Prisma.TouristPrepCreateNestedManyWithoutTeacherInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceCreateNestedManyWithoutRecordedByInput
@@ -7187,6 +7287,7 @@ export type UserUncheckedCreateWithoutClientNotesWrittenInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutExamBookedByInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordUncheckedCreateNestedManyWithoutRecordedByInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressUncheckedCreateNestedManyWithoutTeacherInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestUncheckedCreateNestedManyWithoutRecordedByInput
   touristPrepsCompleted?: Prisma.TouristPrepUncheckedCreateNestedManyWithoutCompletedByInput
   touristPrepsCreated?: Prisma.TouristPrepUncheckedCreateNestedManyWithoutTeacherInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUncheckedCreateNestedManyWithoutRecordedByInput
@@ -7268,6 +7369,7 @@ export type UserUpdateWithoutClientNotesWrittenInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentUpdateManyWithoutExamBookedByNestedInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordUpdateManyWithoutRecordedByNestedInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressUpdateManyWithoutTeacherNestedInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestUpdateManyWithoutRecordedByNestedInput
   touristPrepsCompleted?: Prisma.TouristPrepUpdateManyWithoutCompletedByNestedInput
   touristPrepsCreated?: Prisma.TouristPrepUpdateManyWithoutTeacherNestedInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUpdateManyWithoutRecordedByNestedInput
@@ -7333,6 +7435,7 @@ export type UserUncheckedUpdateWithoutClientNotesWrittenInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutExamBookedByNestedInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordUncheckedUpdateManyWithoutRecordedByNestedInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressUncheckedUpdateManyWithoutTeacherNestedInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestUncheckedUpdateManyWithoutRecordedByNestedInput
   touristPrepsCompleted?: Prisma.TouristPrepUncheckedUpdateManyWithoutCompletedByNestedInput
   touristPrepsCreated?: Prisma.TouristPrepUncheckedUpdateManyWithoutTeacherNestedInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -7398,6 +7501,7 @@ export type UserCreateWithoutClientNoteMentionsInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentCreateNestedManyWithoutExamBookedByInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordCreateNestedManyWithoutRecordedByInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressCreateNestedManyWithoutTeacherInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestCreateNestedManyWithoutRecordedByInput
   touristPrepsCompleted?: Prisma.TouristPrepCreateNestedManyWithoutCompletedByInput
   touristPrepsCreated?: Prisma.TouristPrepCreateNestedManyWithoutTeacherInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceCreateNestedManyWithoutRecordedByInput
@@ -7463,6 +7567,7 @@ export type UserUncheckedCreateWithoutClientNoteMentionsInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutExamBookedByInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordUncheckedCreateNestedManyWithoutRecordedByInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressUncheckedCreateNestedManyWithoutTeacherInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestUncheckedCreateNestedManyWithoutRecordedByInput
   touristPrepsCompleted?: Prisma.TouristPrepUncheckedCreateNestedManyWithoutCompletedByInput
   touristPrepsCreated?: Prisma.TouristPrepUncheckedCreateNestedManyWithoutTeacherInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUncheckedCreateNestedManyWithoutRecordedByInput
@@ -7544,6 +7649,7 @@ export type UserUpdateWithoutClientNoteMentionsInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentUpdateManyWithoutExamBookedByNestedInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordUpdateManyWithoutRecordedByNestedInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressUpdateManyWithoutTeacherNestedInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestUpdateManyWithoutRecordedByNestedInput
   touristPrepsCompleted?: Prisma.TouristPrepUpdateManyWithoutCompletedByNestedInput
   touristPrepsCreated?: Prisma.TouristPrepUpdateManyWithoutTeacherNestedInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUpdateManyWithoutRecordedByNestedInput
@@ -7609,6 +7715,7 @@ export type UserUncheckedUpdateWithoutClientNoteMentionsInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutExamBookedByNestedInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordUncheckedUpdateManyWithoutRecordedByNestedInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressUncheckedUpdateManyWithoutTeacherNestedInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestUncheckedUpdateManyWithoutRecordedByNestedInput
   touristPrepsCompleted?: Prisma.TouristPrepUncheckedUpdateManyWithoutCompletedByNestedInput
   touristPrepsCreated?: Prisma.TouristPrepUncheckedUpdateManyWithoutTeacherNestedInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -7673,6 +7780,7 @@ export type UserCreateWithoutRegistrationsInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentCreateNestedManyWithoutExamBookedByInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordCreateNestedManyWithoutRecordedByInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressCreateNestedManyWithoutTeacherInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestCreateNestedManyWithoutRecordedByInput
   touristPrepsCompleted?: Prisma.TouristPrepCreateNestedManyWithoutCompletedByInput
   touristPrepsCreated?: Prisma.TouristPrepCreateNestedManyWithoutTeacherInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceCreateNestedManyWithoutRecordedByInput
@@ -7738,6 +7846,7 @@ export type UserUncheckedCreateWithoutRegistrationsInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutExamBookedByInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordUncheckedCreateNestedManyWithoutRecordedByInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressUncheckedCreateNestedManyWithoutTeacherInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestUncheckedCreateNestedManyWithoutRecordedByInput
   touristPrepsCompleted?: Prisma.TouristPrepUncheckedCreateNestedManyWithoutCompletedByInput
   touristPrepsCreated?: Prisma.TouristPrepUncheckedCreateNestedManyWithoutTeacherInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUncheckedCreateNestedManyWithoutRecordedByInput
@@ -7808,6 +7917,7 @@ export type UserCreateWithoutRegistrationsCancelledInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentCreateNestedManyWithoutExamBookedByInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordCreateNestedManyWithoutRecordedByInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressCreateNestedManyWithoutTeacherInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestCreateNestedManyWithoutRecordedByInput
   touristPrepsCompleted?: Prisma.TouristPrepCreateNestedManyWithoutCompletedByInput
   touristPrepsCreated?: Prisma.TouristPrepCreateNestedManyWithoutTeacherInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceCreateNestedManyWithoutRecordedByInput
@@ -7873,6 +7983,7 @@ export type UserUncheckedCreateWithoutRegistrationsCancelledInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutExamBookedByInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordUncheckedCreateNestedManyWithoutRecordedByInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressUncheckedCreateNestedManyWithoutTeacherInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestUncheckedCreateNestedManyWithoutRecordedByInput
   touristPrepsCompleted?: Prisma.TouristPrepUncheckedCreateNestedManyWithoutCompletedByInput
   touristPrepsCreated?: Prisma.TouristPrepUncheckedCreateNestedManyWithoutTeacherInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUncheckedCreateNestedManyWithoutRecordedByInput
@@ -7954,6 +8065,7 @@ export type UserUpdateWithoutRegistrationsInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentUpdateManyWithoutExamBookedByNestedInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordUpdateManyWithoutRecordedByNestedInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressUpdateManyWithoutTeacherNestedInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestUpdateManyWithoutRecordedByNestedInput
   touristPrepsCompleted?: Prisma.TouristPrepUpdateManyWithoutCompletedByNestedInput
   touristPrepsCreated?: Prisma.TouristPrepUpdateManyWithoutTeacherNestedInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUpdateManyWithoutRecordedByNestedInput
@@ -8019,6 +8131,7 @@ export type UserUncheckedUpdateWithoutRegistrationsInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutExamBookedByNestedInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordUncheckedUpdateManyWithoutRecordedByNestedInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressUncheckedUpdateManyWithoutTeacherNestedInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestUncheckedUpdateManyWithoutRecordedByNestedInput
   touristPrepsCompleted?: Prisma.TouristPrepUncheckedUpdateManyWithoutCompletedByNestedInput
   touristPrepsCreated?: Prisma.TouristPrepUncheckedUpdateManyWithoutTeacherNestedInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -8095,6 +8208,7 @@ export type UserUpdateWithoutRegistrationsCancelledInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentUpdateManyWithoutExamBookedByNestedInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordUpdateManyWithoutRecordedByNestedInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressUpdateManyWithoutTeacherNestedInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestUpdateManyWithoutRecordedByNestedInput
   touristPrepsCompleted?: Prisma.TouristPrepUpdateManyWithoutCompletedByNestedInput
   touristPrepsCreated?: Prisma.TouristPrepUpdateManyWithoutTeacherNestedInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUpdateManyWithoutRecordedByNestedInput
@@ -8160,6 +8274,7 @@ export type UserUncheckedUpdateWithoutRegistrationsCancelledInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutExamBookedByNestedInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordUncheckedUpdateManyWithoutRecordedByNestedInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressUncheckedUpdateManyWithoutTeacherNestedInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestUncheckedUpdateManyWithoutRecordedByNestedInput
   touristPrepsCompleted?: Prisma.TouristPrepUncheckedUpdateManyWithoutCompletedByNestedInput
   touristPrepsCreated?: Prisma.TouristPrepUncheckedUpdateManyWithoutTeacherNestedInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -8225,6 +8340,7 @@ export type UserCreateWithoutTasksAssignedInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentCreateNestedManyWithoutExamBookedByInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordCreateNestedManyWithoutRecordedByInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressCreateNestedManyWithoutTeacherInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestCreateNestedManyWithoutRecordedByInput
   touristPrepsCompleted?: Prisma.TouristPrepCreateNestedManyWithoutCompletedByInput
   touristPrepsCreated?: Prisma.TouristPrepCreateNestedManyWithoutTeacherInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceCreateNestedManyWithoutRecordedByInput
@@ -8290,6 +8406,7 @@ export type UserUncheckedCreateWithoutTasksAssignedInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutExamBookedByInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordUncheckedCreateNestedManyWithoutRecordedByInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressUncheckedCreateNestedManyWithoutTeacherInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestUncheckedCreateNestedManyWithoutRecordedByInput
   touristPrepsCompleted?: Prisma.TouristPrepUncheckedCreateNestedManyWithoutCompletedByInput
   touristPrepsCreated?: Prisma.TouristPrepUncheckedCreateNestedManyWithoutTeacherInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUncheckedCreateNestedManyWithoutRecordedByInput
@@ -8360,6 +8477,7 @@ export type UserCreateWithoutTasksCreatedInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentCreateNestedManyWithoutExamBookedByInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordCreateNestedManyWithoutRecordedByInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressCreateNestedManyWithoutTeacherInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestCreateNestedManyWithoutRecordedByInput
   touristPrepsCompleted?: Prisma.TouristPrepCreateNestedManyWithoutCompletedByInput
   touristPrepsCreated?: Prisma.TouristPrepCreateNestedManyWithoutTeacherInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceCreateNestedManyWithoutRecordedByInput
@@ -8425,6 +8543,7 @@ export type UserUncheckedCreateWithoutTasksCreatedInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutExamBookedByInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordUncheckedCreateNestedManyWithoutRecordedByInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressUncheckedCreateNestedManyWithoutTeacherInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestUncheckedCreateNestedManyWithoutRecordedByInput
   touristPrepsCompleted?: Prisma.TouristPrepUncheckedCreateNestedManyWithoutCompletedByInput
   touristPrepsCreated?: Prisma.TouristPrepUncheckedCreateNestedManyWithoutTeacherInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUncheckedCreateNestedManyWithoutRecordedByInput
@@ -8506,6 +8625,7 @@ export type UserUpdateWithoutTasksAssignedInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentUpdateManyWithoutExamBookedByNestedInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordUpdateManyWithoutRecordedByNestedInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressUpdateManyWithoutTeacherNestedInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestUpdateManyWithoutRecordedByNestedInput
   touristPrepsCompleted?: Prisma.TouristPrepUpdateManyWithoutCompletedByNestedInput
   touristPrepsCreated?: Prisma.TouristPrepUpdateManyWithoutTeacherNestedInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUpdateManyWithoutRecordedByNestedInput
@@ -8571,6 +8691,7 @@ export type UserUncheckedUpdateWithoutTasksAssignedInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutExamBookedByNestedInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordUncheckedUpdateManyWithoutRecordedByNestedInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressUncheckedUpdateManyWithoutTeacherNestedInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestUncheckedUpdateManyWithoutRecordedByNestedInput
   touristPrepsCompleted?: Prisma.TouristPrepUncheckedUpdateManyWithoutCompletedByNestedInput
   touristPrepsCreated?: Prisma.TouristPrepUncheckedUpdateManyWithoutTeacherNestedInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -8647,6 +8768,7 @@ export type UserUpdateWithoutTasksCreatedInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentUpdateManyWithoutExamBookedByNestedInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordUpdateManyWithoutRecordedByNestedInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressUpdateManyWithoutTeacherNestedInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestUpdateManyWithoutRecordedByNestedInput
   touristPrepsCompleted?: Prisma.TouristPrepUpdateManyWithoutCompletedByNestedInput
   touristPrepsCreated?: Prisma.TouristPrepUpdateManyWithoutTeacherNestedInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUpdateManyWithoutRecordedByNestedInput
@@ -8712,6 +8834,7 @@ export type UserUncheckedUpdateWithoutTasksCreatedInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutExamBookedByNestedInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordUncheckedUpdateManyWithoutRecordedByNestedInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressUncheckedUpdateManyWithoutTeacherNestedInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestUncheckedUpdateManyWithoutRecordedByNestedInput
   touristPrepsCompleted?: Prisma.TouristPrepUncheckedUpdateManyWithoutCompletedByNestedInput
   touristPrepsCreated?: Prisma.TouristPrepUncheckedUpdateManyWithoutTeacherNestedInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -8778,6 +8901,7 @@ export type UserCreateWithoutAppSettingsUpdatedInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentCreateNestedManyWithoutExamBookedByInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordCreateNestedManyWithoutRecordedByInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressCreateNestedManyWithoutTeacherInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestCreateNestedManyWithoutRecordedByInput
   touristPrepsCompleted?: Prisma.TouristPrepCreateNestedManyWithoutCompletedByInput
   touristPrepsCreated?: Prisma.TouristPrepCreateNestedManyWithoutTeacherInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceCreateNestedManyWithoutRecordedByInput
@@ -8843,6 +8967,7 @@ export type UserUncheckedCreateWithoutAppSettingsUpdatedInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutExamBookedByInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordUncheckedCreateNestedManyWithoutRecordedByInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressUncheckedCreateNestedManyWithoutTeacherInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestUncheckedCreateNestedManyWithoutRecordedByInput
   touristPrepsCompleted?: Prisma.TouristPrepUncheckedCreateNestedManyWithoutCompletedByInput
   touristPrepsCreated?: Prisma.TouristPrepUncheckedCreateNestedManyWithoutTeacherInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUncheckedCreateNestedManyWithoutRecordedByInput
@@ -8924,6 +9049,7 @@ export type UserUpdateWithoutAppSettingsUpdatedInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentUpdateManyWithoutExamBookedByNestedInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordUpdateManyWithoutRecordedByNestedInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressUpdateManyWithoutTeacherNestedInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestUpdateManyWithoutRecordedByNestedInput
   touristPrepsCompleted?: Prisma.TouristPrepUpdateManyWithoutCompletedByNestedInput
   touristPrepsCreated?: Prisma.TouristPrepUpdateManyWithoutTeacherNestedInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUpdateManyWithoutRecordedByNestedInput
@@ -8989,6 +9115,7 @@ export type UserUncheckedUpdateWithoutAppSettingsUpdatedInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutExamBookedByNestedInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordUncheckedUpdateManyWithoutRecordedByNestedInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressUncheckedUpdateManyWithoutTeacherNestedInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestUncheckedUpdateManyWithoutRecordedByNestedInput
   touristPrepsCompleted?: Prisma.TouristPrepUncheckedUpdateManyWithoutCompletedByNestedInput
   touristPrepsCreated?: Prisma.TouristPrepUncheckedUpdateManyWithoutTeacherNestedInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -9053,6 +9180,7 @@ export type UserCreateWithoutNotificationsInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentCreateNestedManyWithoutExamBookedByInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordCreateNestedManyWithoutRecordedByInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressCreateNestedManyWithoutTeacherInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestCreateNestedManyWithoutRecordedByInput
   touristPrepsCompleted?: Prisma.TouristPrepCreateNestedManyWithoutCompletedByInput
   touristPrepsCreated?: Prisma.TouristPrepCreateNestedManyWithoutTeacherInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceCreateNestedManyWithoutRecordedByInput
@@ -9118,6 +9246,7 @@ export type UserUncheckedCreateWithoutNotificationsInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutExamBookedByInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordUncheckedCreateNestedManyWithoutRecordedByInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressUncheckedCreateNestedManyWithoutTeacherInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestUncheckedCreateNestedManyWithoutRecordedByInput
   touristPrepsCompleted?: Prisma.TouristPrepUncheckedCreateNestedManyWithoutCompletedByInput
   touristPrepsCreated?: Prisma.TouristPrepUncheckedCreateNestedManyWithoutTeacherInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUncheckedCreateNestedManyWithoutRecordedByInput
@@ -9188,6 +9317,7 @@ export type UserCreateWithoutNotificationsResolvedInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentCreateNestedManyWithoutExamBookedByInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordCreateNestedManyWithoutRecordedByInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressCreateNestedManyWithoutTeacherInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestCreateNestedManyWithoutRecordedByInput
   touristPrepsCompleted?: Prisma.TouristPrepCreateNestedManyWithoutCompletedByInput
   touristPrepsCreated?: Prisma.TouristPrepCreateNestedManyWithoutTeacherInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceCreateNestedManyWithoutRecordedByInput
@@ -9253,6 +9383,7 @@ export type UserUncheckedCreateWithoutNotificationsResolvedInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutExamBookedByInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordUncheckedCreateNestedManyWithoutRecordedByInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressUncheckedCreateNestedManyWithoutTeacherInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestUncheckedCreateNestedManyWithoutRecordedByInput
   touristPrepsCompleted?: Prisma.TouristPrepUncheckedCreateNestedManyWithoutCompletedByInput
   touristPrepsCreated?: Prisma.TouristPrepUncheckedCreateNestedManyWithoutTeacherInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUncheckedCreateNestedManyWithoutRecordedByInput
@@ -9334,6 +9465,7 @@ export type UserUpdateWithoutNotificationsInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentUpdateManyWithoutExamBookedByNestedInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordUpdateManyWithoutRecordedByNestedInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressUpdateManyWithoutTeacherNestedInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestUpdateManyWithoutRecordedByNestedInput
   touristPrepsCompleted?: Prisma.TouristPrepUpdateManyWithoutCompletedByNestedInput
   touristPrepsCreated?: Prisma.TouristPrepUpdateManyWithoutTeacherNestedInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUpdateManyWithoutRecordedByNestedInput
@@ -9399,6 +9531,7 @@ export type UserUncheckedUpdateWithoutNotificationsInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutExamBookedByNestedInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordUncheckedUpdateManyWithoutRecordedByNestedInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressUncheckedUpdateManyWithoutTeacherNestedInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestUncheckedUpdateManyWithoutRecordedByNestedInput
   touristPrepsCompleted?: Prisma.TouristPrepUncheckedUpdateManyWithoutCompletedByNestedInput
   touristPrepsCreated?: Prisma.TouristPrepUncheckedUpdateManyWithoutTeacherNestedInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -9475,6 +9608,7 @@ export type UserUpdateWithoutNotificationsResolvedInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentUpdateManyWithoutExamBookedByNestedInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordUpdateManyWithoutRecordedByNestedInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressUpdateManyWithoutTeacherNestedInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestUpdateManyWithoutRecordedByNestedInput
   touristPrepsCompleted?: Prisma.TouristPrepUpdateManyWithoutCompletedByNestedInput
   touristPrepsCreated?: Prisma.TouristPrepUpdateManyWithoutTeacherNestedInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUpdateManyWithoutRecordedByNestedInput
@@ -9540,6 +9674,7 @@ export type UserUncheckedUpdateWithoutNotificationsResolvedInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutExamBookedByNestedInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordUncheckedUpdateManyWithoutRecordedByNestedInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressUncheckedUpdateManyWithoutTeacherNestedInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestUncheckedUpdateManyWithoutRecordedByNestedInput
   touristPrepsCompleted?: Prisma.TouristPrepUncheckedUpdateManyWithoutCompletedByNestedInput
   touristPrepsCreated?: Prisma.TouristPrepUncheckedUpdateManyWithoutTeacherNestedInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -9605,6 +9740,7 @@ export type UserCreateWithoutNotificationRulesUpdatedInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentCreateNestedManyWithoutExamBookedByInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordCreateNestedManyWithoutRecordedByInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressCreateNestedManyWithoutTeacherInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestCreateNestedManyWithoutRecordedByInput
   touristPrepsCompleted?: Prisma.TouristPrepCreateNestedManyWithoutCompletedByInput
   touristPrepsCreated?: Prisma.TouristPrepCreateNestedManyWithoutTeacherInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceCreateNestedManyWithoutRecordedByInput
@@ -9670,6 +9806,7 @@ export type UserUncheckedCreateWithoutNotificationRulesUpdatedInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutExamBookedByInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordUncheckedCreateNestedManyWithoutRecordedByInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressUncheckedCreateNestedManyWithoutTeacherInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestUncheckedCreateNestedManyWithoutRecordedByInput
   touristPrepsCompleted?: Prisma.TouristPrepUncheckedCreateNestedManyWithoutCompletedByInput
   touristPrepsCreated?: Prisma.TouristPrepUncheckedCreateNestedManyWithoutTeacherInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUncheckedCreateNestedManyWithoutRecordedByInput
@@ -9751,6 +9888,7 @@ export type UserUpdateWithoutNotificationRulesUpdatedInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentUpdateManyWithoutExamBookedByNestedInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordUpdateManyWithoutRecordedByNestedInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressUpdateManyWithoutTeacherNestedInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestUpdateManyWithoutRecordedByNestedInput
   touristPrepsCompleted?: Prisma.TouristPrepUpdateManyWithoutCompletedByNestedInput
   touristPrepsCreated?: Prisma.TouristPrepUpdateManyWithoutTeacherNestedInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUpdateManyWithoutRecordedByNestedInput
@@ -9816,6 +9954,7 @@ export type UserUncheckedUpdateWithoutNotificationRulesUpdatedInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutExamBookedByNestedInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordUncheckedUpdateManyWithoutRecordedByNestedInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressUncheckedUpdateManyWithoutTeacherNestedInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestUncheckedUpdateManyWithoutRecordedByNestedInput
   touristPrepsCompleted?: Prisma.TouristPrepUncheckedUpdateManyWithoutCompletedByNestedInput
   touristPrepsCreated?: Prisma.TouristPrepUncheckedUpdateManyWithoutTeacherNestedInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -9881,6 +10020,7 @@ export type UserCreateWithoutAuditLogsInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentCreateNestedManyWithoutExamBookedByInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordCreateNestedManyWithoutRecordedByInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressCreateNestedManyWithoutTeacherInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestCreateNestedManyWithoutRecordedByInput
   touristPrepsCompleted?: Prisma.TouristPrepCreateNestedManyWithoutCompletedByInput
   touristPrepsCreated?: Prisma.TouristPrepCreateNestedManyWithoutTeacherInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceCreateNestedManyWithoutRecordedByInput
@@ -9946,6 +10086,7 @@ export type UserUncheckedCreateWithoutAuditLogsInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutExamBookedByInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordUncheckedCreateNestedManyWithoutRecordedByInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressUncheckedCreateNestedManyWithoutTeacherInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestUncheckedCreateNestedManyWithoutRecordedByInput
   touristPrepsCompleted?: Prisma.TouristPrepUncheckedCreateNestedManyWithoutCompletedByInput
   touristPrepsCreated?: Prisma.TouristPrepUncheckedCreateNestedManyWithoutTeacherInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUncheckedCreateNestedManyWithoutRecordedByInput
@@ -10027,6 +10168,7 @@ export type UserUpdateWithoutAuditLogsInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentUpdateManyWithoutExamBookedByNestedInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordUpdateManyWithoutRecordedByNestedInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressUpdateManyWithoutTeacherNestedInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestUpdateManyWithoutRecordedByNestedInput
   touristPrepsCompleted?: Prisma.TouristPrepUpdateManyWithoutCompletedByNestedInput
   touristPrepsCreated?: Prisma.TouristPrepUpdateManyWithoutTeacherNestedInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUpdateManyWithoutRecordedByNestedInput
@@ -10092,6 +10234,7 @@ export type UserUncheckedUpdateWithoutAuditLogsInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutExamBookedByNestedInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordUncheckedUpdateManyWithoutRecordedByNestedInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressUncheckedUpdateManyWithoutTeacherNestedInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestUncheckedUpdateManyWithoutRecordedByNestedInput
   touristPrepsCompleted?: Prisma.TouristPrepUncheckedUpdateManyWithoutCompletedByNestedInput
   touristPrepsCreated?: Prisma.TouristPrepUncheckedUpdateManyWithoutTeacherNestedInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -10157,6 +10300,7 @@ export type UserCreateWithoutApplicationDocumentsVerifiedInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentCreateNestedManyWithoutExamBookedByInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordCreateNestedManyWithoutRecordedByInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressCreateNestedManyWithoutTeacherInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestCreateNestedManyWithoutRecordedByInput
   touristPrepsCompleted?: Prisma.TouristPrepCreateNestedManyWithoutCompletedByInput
   touristPrepsCreated?: Prisma.TouristPrepCreateNestedManyWithoutTeacherInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceCreateNestedManyWithoutRecordedByInput
@@ -10222,6 +10366,7 @@ export type UserUncheckedCreateWithoutApplicationDocumentsVerifiedInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutExamBookedByInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordUncheckedCreateNestedManyWithoutRecordedByInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressUncheckedCreateNestedManyWithoutTeacherInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestUncheckedCreateNestedManyWithoutRecordedByInput
   touristPrepsCompleted?: Prisma.TouristPrepUncheckedCreateNestedManyWithoutCompletedByInput
   touristPrepsCreated?: Prisma.TouristPrepUncheckedCreateNestedManyWithoutTeacherInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUncheckedCreateNestedManyWithoutRecordedByInput
@@ -10303,6 +10448,7 @@ export type UserUpdateWithoutApplicationDocumentsVerifiedInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentUpdateManyWithoutExamBookedByNestedInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordUpdateManyWithoutRecordedByNestedInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressUpdateManyWithoutTeacherNestedInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestUpdateManyWithoutRecordedByNestedInput
   touristPrepsCompleted?: Prisma.TouristPrepUpdateManyWithoutCompletedByNestedInput
   touristPrepsCreated?: Prisma.TouristPrepUpdateManyWithoutTeacherNestedInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUpdateManyWithoutRecordedByNestedInput
@@ -10368,6 +10514,7 @@ export type UserUncheckedUpdateWithoutApplicationDocumentsVerifiedInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutExamBookedByNestedInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordUncheckedUpdateManyWithoutRecordedByNestedInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressUncheckedUpdateManyWithoutTeacherNestedInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestUncheckedUpdateManyWithoutRecordedByNestedInput
   touristPrepsCompleted?: Prisma.TouristPrepUncheckedUpdateManyWithoutCompletedByNestedInput
   touristPrepsCreated?: Prisma.TouristPrepUncheckedUpdateManyWithoutTeacherNestedInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -10433,6 +10580,7 @@ export type UserCreateWithoutDocumentVersionsUploadedInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentCreateNestedManyWithoutExamBookedByInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordCreateNestedManyWithoutRecordedByInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressCreateNestedManyWithoutTeacherInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestCreateNestedManyWithoutRecordedByInput
   touristPrepsCompleted?: Prisma.TouristPrepCreateNestedManyWithoutCompletedByInput
   touristPrepsCreated?: Prisma.TouristPrepCreateNestedManyWithoutTeacherInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceCreateNestedManyWithoutRecordedByInput
@@ -10498,6 +10646,7 @@ export type UserUncheckedCreateWithoutDocumentVersionsUploadedInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutExamBookedByInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordUncheckedCreateNestedManyWithoutRecordedByInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressUncheckedCreateNestedManyWithoutTeacherInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestUncheckedCreateNestedManyWithoutRecordedByInput
   touristPrepsCompleted?: Prisma.TouristPrepUncheckedCreateNestedManyWithoutCompletedByInput
   touristPrepsCreated?: Prisma.TouristPrepUncheckedCreateNestedManyWithoutTeacherInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUncheckedCreateNestedManyWithoutRecordedByInput
@@ -10568,6 +10717,7 @@ export type UserCreateWithoutDocumentVersionsRejectedInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentCreateNestedManyWithoutExamBookedByInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordCreateNestedManyWithoutRecordedByInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressCreateNestedManyWithoutTeacherInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestCreateNestedManyWithoutRecordedByInput
   touristPrepsCompleted?: Prisma.TouristPrepCreateNestedManyWithoutCompletedByInput
   touristPrepsCreated?: Prisma.TouristPrepCreateNestedManyWithoutTeacherInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceCreateNestedManyWithoutRecordedByInput
@@ -10633,6 +10783,7 @@ export type UserUncheckedCreateWithoutDocumentVersionsRejectedInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutExamBookedByInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordUncheckedCreateNestedManyWithoutRecordedByInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressUncheckedCreateNestedManyWithoutTeacherInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestUncheckedCreateNestedManyWithoutRecordedByInput
   touristPrepsCompleted?: Prisma.TouristPrepUncheckedCreateNestedManyWithoutCompletedByInput
   touristPrepsCreated?: Prisma.TouristPrepUncheckedCreateNestedManyWithoutTeacherInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUncheckedCreateNestedManyWithoutRecordedByInput
@@ -10714,6 +10865,7 @@ export type UserUpdateWithoutDocumentVersionsUploadedInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentUpdateManyWithoutExamBookedByNestedInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordUpdateManyWithoutRecordedByNestedInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressUpdateManyWithoutTeacherNestedInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestUpdateManyWithoutRecordedByNestedInput
   touristPrepsCompleted?: Prisma.TouristPrepUpdateManyWithoutCompletedByNestedInput
   touristPrepsCreated?: Prisma.TouristPrepUpdateManyWithoutTeacherNestedInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUpdateManyWithoutRecordedByNestedInput
@@ -10779,6 +10931,7 @@ export type UserUncheckedUpdateWithoutDocumentVersionsUploadedInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutExamBookedByNestedInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordUncheckedUpdateManyWithoutRecordedByNestedInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressUncheckedUpdateManyWithoutTeacherNestedInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestUncheckedUpdateManyWithoutRecordedByNestedInput
   touristPrepsCompleted?: Prisma.TouristPrepUncheckedUpdateManyWithoutCompletedByNestedInput
   touristPrepsCreated?: Prisma.TouristPrepUncheckedUpdateManyWithoutTeacherNestedInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -10855,6 +11008,7 @@ export type UserUpdateWithoutDocumentVersionsRejectedInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentUpdateManyWithoutExamBookedByNestedInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordUpdateManyWithoutRecordedByNestedInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressUpdateManyWithoutTeacherNestedInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestUpdateManyWithoutRecordedByNestedInput
   touristPrepsCompleted?: Prisma.TouristPrepUpdateManyWithoutCompletedByNestedInput
   touristPrepsCreated?: Prisma.TouristPrepUpdateManyWithoutTeacherNestedInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUpdateManyWithoutRecordedByNestedInput
@@ -10920,6 +11074,7 @@ export type UserUncheckedUpdateWithoutDocumentVersionsRejectedInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutExamBookedByNestedInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordUncheckedUpdateManyWithoutRecordedByNestedInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressUncheckedUpdateManyWithoutTeacherNestedInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestUncheckedUpdateManyWithoutRecordedByNestedInput
   touristPrepsCompleted?: Prisma.TouristPrepUncheckedUpdateManyWithoutCompletedByNestedInput
   touristPrepsCreated?: Prisma.TouristPrepUncheckedUpdateManyWithoutTeacherNestedInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -10986,6 +11141,7 @@ export type UserCreateWithoutChatConversationsAsAInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentCreateNestedManyWithoutExamBookedByInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordCreateNestedManyWithoutRecordedByInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressCreateNestedManyWithoutTeacherInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestCreateNestedManyWithoutRecordedByInput
   touristPrepsCompleted?: Prisma.TouristPrepCreateNestedManyWithoutCompletedByInput
   touristPrepsCreated?: Prisma.TouristPrepCreateNestedManyWithoutTeacherInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceCreateNestedManyWithoutRecordedByInput
@@ -11051,6 +11207,7 @@ export type UserUncheckedCreateWithoutChatConversationsAsAInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutExamBookedByInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordUncheckedCreateNestedManyWithoutRecordedByInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressUncheckedCreateNestedManyWithoutTeacherInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestUncheckedCreateNestedManyWithoutRecordedByInput
   touristPrepsCompleted?: Prisma.TouristPrepUncheckedCreateNestedManyWithoutCompletedByInput
   touristPrepsCreated?: Prisma.TouristPrepUncheckedCreateNestedManyWithoutTeacherInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUncheckedCreateNestedManyWithoutRecordedByInput
@@ -11121,6 +11278,7 @@ export type UserCreateWithoutChatConversationsAsBInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentCreateNestedManyWithoutExamBookedByInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordCreateNestedManyWithoutRecordedByInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressCreateNestedManyWithoutTeacherInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestCreateNestedManyWithoutRecordedByInput
   touristPrepsCompleted?: Prisma.TouristPrepCreateNestedManyWithoutCompletedByInput
   touristPrepsCreated?: Prisma.TouristPrepCreateNestedManyWithoutTeacherInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceCreateNestedManyWithoutRecordedByInput
@@ -11186,6 +11344,7 @@ export type UserUncheckedCreateWithoutChatConversationsAsBInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutExamBookedByInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordUncheckedCreateNestedManyWithoutRecordedByInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressUncheckedCreateNestedManyWithoutTeacherInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestUncheckedCreateNestedManyWithoutRecordedByInput
   touristPrepsCompleted?: Prisma.TouristPrepUncheckedCreateNestedManyWithoutCompletedByInput
   touristPrepsCreated?: Prisma.TouristPrepUncheckedCreateNestedManyWithoutTeacherInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUncheckedCreateNestedManyWithoutRecordedByInput
@@ -11267,6 +11426,7 @@ export type UserUpdateWithoutChatConversationsAsAInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentUpdateManyWithoutExamBookedByNestedInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordUpdateManyWithoutRecordedByNestedInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressUpdateManyWithoutTeacherNestedInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestUpdateManyWithoutRecordedByNestedInput
   touristPrepsCompleted?: Prisma.TouristPrepUpdateManyWithoutCompletedByNestedInput
   touristPrepsCreated?: Prisma.TouristPrepUpdateManyWithoutTeacherNestedInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUpdateManyWithoutRecordedByNestedInput
@@ -11332,6 +11492,7 @@ export type UserUncheckedUpdateWithoutChatConversationsAsAInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutExamBookedByNestedInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordUncheckedUpdateManyWithoutRecordedByNestedInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressUncheckedUpdateManyWithoutTeacherNestedInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestUncheckedUpdateManyWithoutRecordedByNestedInput
   touristPrepsCompleted?: Prisma.TouristPrepUncheckedUpdateManyWithoutCompletedByNestedInput
   touristPrepsCreated?: Prisma.TouristPrepUncheckedUpdateManyWithoutTeacherNestedInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -11408,6 +11569,7 @@ export type UserUpdateWithoutChatConversationsAsBInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentUpdateManyWithoutExamBookedByNestedInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordUpdateManyWithoutRecordedByNestedInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressUpdateManyWithoutTeacherNestedInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestUpdateManyWithoutRecordedByNestedInput
   touristPrepsCompleted?: Prisma.TouristPrepUpdateManyWithoutCompletedByNestedInput
   touristPrepsCreated?: Prisma.TouristPrepUpdateManyWithoutTeacherNestedInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUpdateManyWithoutRecordedByNestedInput
@@ -11473,6 +11635,7 @@ export type UserUncheckedUpdateWithoutChatConversationsAsBInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutExamBookedByNestedInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordUncheckedUpdateManyWithoutRecordedByNestedInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressUncheckedUpdateManyWithoutTeacherNestedInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestUncheckedUpdateManyWithoutRecordedByNestedInput
   touristPrepsCompleted?: Prisma.TouristPrepUncheckedUpdateManyWithoutCompletedByNestedInput
   touristPrepsCreated?: Prisma.TouristPrepUncheckedUpdateManyWithoutTeacherNestedInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -11538,6 +11701,7 @@ export type UserCreateWithoutChatMessagesSentInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentCreateNestedManyWithoutExamBookedByInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordCreateNestedManyWithoutRecordedByInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressCreateNestedManyWithoutTeacherInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestCreateNestedManyWithoutRecordedByInput
   touristPrepsCompleted?: Prisma.TouristPrepCreateNestedManyWithoutCompletedByInput
   touristPrepsCreated?: Prisma.TouristPrepCreateNestedManyWithoutTeacherInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceCreateNestedManyWithoutRecordedByInput
@@ -11603,6 +11767,7 @@ export type UserUncheckedCreateWithoutChatMessagesSentInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutExamBookedByInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordUncheckedCreateNestedManyWithoutRecordedByInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressUncheckedCreateNestedManyWithoutTeacherInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestUncheckedCreateNestedManyWithoutRecordedByInput
   touristPrepsCompleted?: Prisma.TouristPrepUncheckedCreateNestedManyWithoutCompletedByInput
   touristPrepsCreated?: Prisma.TouristPrepUncheckedCreateNestedManyWithoutTeacherInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUncheckedCreateNestedManyWithoutRecordedByInput
@@ -11684,6 +11849,7 @@ export type UserUpdateWithoutChatMessagesSentInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentUpdateManyWithoutExamBookedByNestedInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordUpdateManyWithoutRecordedByNestedInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressUpdateManyWithoutTeacherNestedInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestUpdateManyWithoutRecordedByNestedInput
   touristPrepsCompleted?: Prisma.TouristPrepUpdateManyWithoutCompletedByNestedInput
   touristPrepsCreated?: Prisma.TouristPrepUpdateManyWithoutTeacherNestedInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUpdateManyWithoutRecordedByNestedInput
@@ -11749,6 +11915,7 @@ export type UserUncheckedUpdateWithoutChatMessagesSentInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutExamBookedByNestedInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordUncheckedUpdateManyWithoutRecordedByNestedInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressUncheckedUpdateManyWithoutTeacherNestedInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestUncheckedUpdateManyWithoutRecordedByNestedInput
   touristPrepsCompleted?: Prisma.TouristPrepUncheckedUpdateManyWithoutCompletedByNestedInput
   touristPrepsCreated?: Prisma.TouristPrepUncheckedUpdateManyWithoutTeacherNestedInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -11813,6 +11980,7 @@ export type UserCreateWithoutPaymentsReceivedInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentCreateNestedManyWithoutExamBookedByInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordCreateNestedManyWithoutRecordedByInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressCreateNestedManyWithoutTeacherInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestCreateNestedManyWithoutRecordedByInput
   touristPrepsCompleted?: Prisma.TouristPrepCreateNestedManyWithoutCompletedByInput
   touristPrepsCreated?: Prisma.TouristPrepCreateNestedManyWithoutTeacherInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceCreateNestedManyWithoutRecordedByInput
@@ -11878,6 +12046,7 @@ export type UserUncheckedCreateWithoutPaymentsReceivedInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutExamBookedByInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordUncheckedCreateNestedManyWithoutRecordedByInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressUncheckedCreateNestedManyWithoutTeacherInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestUncheckedCreateNestedManyWithoutRecordedByInput
   touristPrepsCompleted?: Prisma.TouristPrepUncheckedCreateNestedManyWithoutCompletedByInput
   touristPrepsCreated?: Prisma.TouristPrepUncheckedCreateNestedManyWithoutTeacherInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUncheckedCreateNestedManyWithoutRecordedByInput
@@ -11959,6 +12128,7 @@ export type UserUpdateWithoutPaymentsReceivedInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentUpdateManyWithoutExamBookedByNestedInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordUpdateManyWithoutRecordedByNestedInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressUpdateManyWithoutTeacherNestedInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestUpdateManyWithoutRecordedByNestedInput
   touristPrepsCompleted?: Prisma.TouristPrepUpdateManyWithoutCompletedByNestedInput
   touristPrepsCreated?: Prisma.TouristPrepUpdateManyWithoutTeacherNestedInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUpdateManyWithoutRecordedByNestedInput
@@ -12024,6 +12194,7 @@ export type UserUncheckedUpdateWithoutPaymentsReceivedInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutExamBookedByNestedInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordUncheckedUpdateManyWithoutRecordedByNestedInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressUncheckedUpdateManyWithoutTeacherNestedInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestUncheckedUpdateManyWithoutRecordedByNestedInput
   touristPrepsCompleted?: Prisma.TouristPrepUncheckedUpdateManyWithoutCompletedByNestedInput
   touristPrepsCreated?: Prisma.TouristPrepUncheckedUpdateManyWithoutTeacherNestedInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -12089,6 +12260,7 @@ export type UserCreateWithoutRefundsProcessedInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentCreateNestedManyWithoutExamBookedByInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordCreateNestedManyWithoutRecordedByInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressCreateNestedManyWithoutTeacherInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestCreateNestedManyWithoutRecordedByInput
   touristPrepsCompleted?: Prisma.TouristPrepCreateNestedManyWithoutCompletedByInput
   touristPrepsCreated?: Prisma.TouristPrepCreateNestedManyWithoutTeacherInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceCreateNestedManyWithoutRecordedByInput
@@ -12154,6 +12326,7 @@ export type UserUncheckedCreateWithoutRefundsProcessedInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutExamBookedByInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordUncheckedCreateNestedManyWithoutRecordedByInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressUncheckedCreateNestedManyWithoutTeacherInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestUncheckedCreateNestedManyWithoutRecordedByInput
   touristPrepsCompleted?: Prisma.TouristPrepUncheckedCreateNestedManyWithoutCompletedByInput
   touristPrepsCreated?: Prisma.TouristPrepUncheckedCreateNestedManyWithoutTeacherInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUncheckedCreateNestedManyWithoutRecordedByInput
@@ -12235,6 +12408,7 @@ export type UserUpdateWithoutRefundsProcessedInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentUpdateManyWithoutExamBookedByNestedInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordUpdateManyWithoutRecordedByNestedInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressUpdateManyWithoutTeacherNestedInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestUpdateManyWithoutRecordedByNestedInput
   touristPrepsCompleted?: Prisma.TouristPrepUpdateManyWithoutCompletedByNestedInput
   touristPrepsCreated?: Prisma.TouristPrepUpdateManyWithoutTeacherNestedInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUpdateManyWithoutRecordedByNestedInput
@@ -12300,6 +12474,7 @@ export type UserUncheckedUpdateWithoutRefundsProcessedInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutExamBookedByNestedInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordUncheckedUpdateManyWithoutRecordedByNestedInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressUncheckedUpdateManyWithoutTeacherNestedInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestUncheckedUpdateManyWithoutRecordedByNestedInput
   touristPrepsCompleted?: Prisma.TouristPrepUncheckedUpdateManyWithoutCompletedByNestedInput
   touristPrepsCreated?: Prisma.TouristPrepUncheckedUpdateManyWithoutTeacherNestedInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -12365,6 +12540,7 @@ export type UserCreateWithoutExpensesRecordedInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentCreateNestedManyWithoutExamBookedByInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordCreateNestedManyWithoutRecordedByInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressCreateNestedManyWithoutTeacherInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestCreateNestedManyWithoutRecordedByInput
   touristPrepsCompleted?: Prisma.TouristPrepCreateNestedManyWithoutCompletedByInput
   touristPrepsCreated?: Prisma.TouristPrepCreateNestedManyWithoutTeacherInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceCreateNestedManyWithoutRecordedByInput
@@ -12430,6 +12606,7 @@ export type UserUncheckedCreateWithoutExpensesRecordedInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutExamBookedByInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordUncheckedCreateNestedManyWithoutRecordedByInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressUncheckedCreateNestedManyWithoutTeacherInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestUncheckedCreateNestedManyWithoutRecordedByInput
   touristPrepsCompleted?: Prisma.TouristPrepUncheckedCreateNestedManyWithoutCompletedByInput
   touristPrepsCreated?: Prisma.TouristPrepUncheckedCreateNestedManyWithoutTeacherInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUncheckedCreateNestedManyWithoutRecordedByInput
@@ -12500,6 +12677,7 @@ export type UserCreateWithoutExpensesVoidedInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentCreateNestedManyWithoutExamBookedByInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordCreateNestedManyWithoutRecordedByInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressCreateNestedManyWithoutTeacherInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestCreateNestedManyWithoutRecordedByInput
   touristPrepsCompleted?: Prisma.TouristPrepCreateNestedManyWithoutCompletedByInput
   touristPrepsCreated?: Prisma.TouristPrepCreateNestedManyWithoutTeacherInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceCreateNestedManyWithoutRecordedByInput
@@ -12565,6 +12743,7 @@ export type UserUncheckedCreateWithoutExpensesVoidedInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutExamBookedByInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordUncheckedCreateNestedManyWithoutRecordedByInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressUncheckedCreateNestedManyWithoutTeacherInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestUncheckedCreateNestedManyWithoutRecordedByInput
   touristPrepsCompleted?: Prisma.TouristPrepUncheckedCreateNestedManyWithoutCompletedByInput
   touristPrepsCreated?: Prisma.TouristPrepUncheckedCreateNestedManyWithoutTeacherInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUncheckedCreateNestedManyWithoutRecordedByInput
@@ -12646,6 +12825,7 @@ export type UserUpdateWithoutExpensesRecordedInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentUpdateManyWithoutExamBookedByNestedInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordUpdateManyWithoutRecordedByNestedInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressUpdateManyWithoutTeacherNestedInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestUpdateManyWithoutRecordedByNestedInput
   touristPrepsCompleted?: Prisma.TouristPrepUpdateManyWithoutCompletedByNestedInput
   touristPrepsCreated?: Prisma.TouristPrepUpdateManyWithoutTeacherNestedInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUpdateManyWithoutRecordedByNestedInput
@@ -12711,6 +12891,7 @@ export type UserUncheckedUpdateWithoutExpensesRecordedInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutExamBookedByNestedInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordUncheckedUpdateManyWithoutRecordedByNestedInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressUncheckedUpdateManyWithoutTeacherNestedInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestUncheckedUpdateManyWithoutRecordedByNestedInput
   touristPrepsCompleted?: Prisma.TouristPrepUncheckedUpdateManyWithoutCompletedByNestedInput
   touristPrepsCreated?: Prisma.TouristPrepUncheckedUpdateManyWithoutTeacherNestedInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -12787,6 +12968,7 @@ export type UserUpdateWithoutExpensesVoidedInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentUpdateManyWithoutExamBookedByNestedInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordUpdateManyWithoutRecordedByNestedInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressUpdateManyWithoutTeacherNestedInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestUpdateManyWithoutRecordedByNestedInput
   touristPrepsCompleted?: Prisma.TouristPrepUpdateManyWithoutCompletedByNestedInput
   touristPrepsCreated?: Prisma.TouristPrepUpdateManyWithoutTeacherNestedInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUpdateManyWithoutRecordedByNestedInput
@@ -12852,6 +13034,7 @@ export type UserUncheckedUpdateWithoutExpensesVoidedInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutExamBookedByNestedInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordUncheckedUpdateManyWithoutRecordedByNestedInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressUncheckedUpdateManyWithoutTeacherNestedInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestUncheckedUpdateManyWithoutRecordedByNestedInput
   touristPrepsCompleted?: Prisma.TouristPrepUncheckedUpdateManyWithoutCompletedByNestedInput
   touristPrepsCreated?: Prisma.TouristPrepUncheckedUpdateManyWithoutTeacherNestedInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -12917,6 +13100,7 @@ export type UserCreateWithoutFinancialEntriesRecordedInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentCreateNestedManyWithoutExamBookedByInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordCreateNestedManyWithoutRecordedByInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressCreateNestedManyWithoutTeacherInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestCreateNestedManyWithoutRecordedByInput
   touristPrepsCompleted?: Prisma.TouristPrepCreateNestedManyWithoutCompletedByInput
   touristPrepsCreated?: Prisma.TouristPrepCreateNestedManyWithoutTeacherInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceCreateNestedManyWithoutRecordedByInput
@@ -12982,6 +13166,7 @@ export type UserUncheckedCreateWithoutFinancialEntriesRecordedInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutExamBookedByInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordUncheckedCreateNestedManyWithoutRecordedByInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressUncheckedCreateNestedManyWithoutTeacherInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestUncheckedCreateNestedManyWithoutRecordedByInput
   touristPrepsCompleted?: Prisma.TouristPrepUncheckedCreateNestedManyWithoutCompletedByInput
   touristPrepsCreated?: Prisma.TouristPrepUncheckedCreateNestedManyWithoutTeacherInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUncheckedCreateNestedManyWithoutRecordedByInput
@@ -13052,6 +13237,7 @@ export type UserCreateWithoutFinancialEntriesVoidedInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentCreateNestedManyWithoutExamBookedByInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordCreateNestedManyWithoutRecordedByInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressCreateNestedManyWithoutTeacherInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestCreateNestedManyWithoutRecordedByInput
   touristPrepsCompleted?: Prisma.TouristPrepCreateNestedManyWithoutCompletedByInput
   touristPrepsCreated?: Prisma.TouristPrepCreateNestedManyWithoutTeacherInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceCreateNestedManyWithoutRecordedByInput
@@ -13117,6 +13303,7 @@ export type UserUncheckedCreateWithoutFinancialEntriesVoidedInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutExamBookedByInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordUncheckedCreateNestedManyWithoutRecordedByInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressUncheckedCreateNestedManyWithoutTeacherInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestUncheckedCreateNestedManyWithoutRecordedByInput
   touristPrepsCompleted?: Prisma.TouristPrepUncheckedCreateNestedManyWithoutCompletedByInput
   touristPrepsCreated?: Prisma.TouristPrepUncheckedCreateNestedManyWithoutTeacherInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUncheckedCreateNestedManyWithoutRecordedByInput
@@ -13198,6 +13385,7 @@ export type UserUpdateWithoutFinancialEntriesRecordedInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentUpdateManyWithoutExamBookedByNestedInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordUpdateManyWithoutRecordedByNestedInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressUpdateManyWithoutTeacherNestedInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestUpdateManyWithoutRecordedByNestedInput
   touristPrepsCompleted?: Prisma.TouristPrepUpdateManyWithoutCompletedByNestedInput
   touristPrepsCreated?: Prisma.TouristPrepUpdateManyWithoutTeacherNestedInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUpdateManyWithoutRecordedByNestedInput
@@ -13263,6 +13451,7 @@ export type UserUncheckedUpdateWithoutFinancialEntriesRecordedInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutExamBookedByNestedInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordUncheckedUpdateManyWithoutRecordedByNestedInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressUncheckedUpdateManyWithoutTeacherNestedInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestUncheckedUpdateManyWithoutRecordedByNestedInput
   touristPrepsCompleted?: Prisma.TouristPrepUncheckedUpdateManyWithoutCompletedByNestedInput
   touristPrepsCreated?: Prisma.TouristPrepUncheckedUpdateManyWithoutTeacherNestedInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -13339,6 +13528,7 @@ export type UserUpdateWithoutFinancialEntriesVoidedInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentUpdateManyWithoutExamBookedByNestedInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordUpdateManyWithoutRecordedByNestedInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressUpdateManyWithoutTeacherNestedInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestUpdateManyWithoutRecordedByNestedInput
   touristPrepsCompleted?: Prisma.TouristPrepUpdateManyWithoutCompletedByNestedInput
   touristPrepsCreated?: Prisma.TouristPrepUpdateManyWithoutTeacherNestedInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUpdateManyWithoutRecordedByNestedInput
@@ -13404,6 +13594,7 @@ export type UserUncheckedUpdateWithoutFinancialEntriesVoidedInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutExamBookedByNestedInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordUncheckedUpdateManyWithoutRecordedByNestedInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressUncheckedUpdateManyWithoutTeacherNestedInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestUncheckedUpdateManyWithoutRecordedByNestedInput
   touristPrepsCompleted?: Prisma.TouristPrepUncheckedUpdateManyWithoutCompletedByNestedInput
   touristPrepsCreated?: Prisma.TouristPrepUncheckedUpdateManyWithoutTeacherNestedInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -13469,6 +13660,7 @@ export type UserCreateWithoutPostVisaTasksCompletedInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentCreateNestedManyWithoutExamBookedByInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordCreateNestedManyWithoutRecordedByInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressCreateNestedManyWithoutTeacherInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestCreateNestedManyWithoutRecordedByInput
   touristPrepsCompleted?: Prisma.TouristPrepCreateNestedManyWithoutCompletedByInput
   touristPrepsCreated?: Prisma.TouristPrepCreateNestedManyWithoutTeacherInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceCreateNestedManyWithoutRecordedByInput
@@ -13534,6 +13726,7 @@ export type UserUncheckedCreateWithoutPostVisaTasksCompletedInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutExamBookedByInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordUncheckedCreateNestedManyWithoutRecordedByInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressUncheckedCreateNestedManyWithoutTeacherInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestUncheckedCreateNestedManyWithoutRecordedByInput
   touristPrepsCompleted?: Prisma.TouristPrepUncheckedCreateNestedManyWithoutCompletedByInput
   touristPrepsCreated?: Prisma.TouristPrepUncheckedCreateNestedManyWithoutTeacherInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUncheckedCreateNestedManyWithoutRecordedByInput
@@ -13615,6 +13808,7 @@ export type UserUpdateWithoutPostVisaTasksCompletedInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentUpdateManyWithoutExamBookedByNestedInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordUpdateManyWithoutRecordedByNestedInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressUpdateManyWithoutTeacherNestedInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestUpdateManyWithoutRecordedByNestedInput
   touristPrepsCompleted?: Prisma.TouristPrepUpdateManyWithoutCompletedByNestedInput
   touristPrepsCreated?: Prisma.TouristPrepUpdateManyWithoutTeacherNestedInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUpdateManyWithoutRecordedByNestedInput
@@ -13680,6 +13874,7 @@ export type UserUncheckedUpdateWithoutPostVisaTasksCompletedInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutExamBookedByNestedInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordUncheckedUpdateManyWithoutRecordedByNestedInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressUncheckedUpdateManyWithoutTeacherNestedInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestUncheckedUpdateManyWithoutRecordedByNestedInput
   touristPrepsCompleted?: Prisma.TouristPrepUncheckedUpdateManyWithoutCompletedByNestedInput
   touristPrepsCreated?: Prisma.TouristPrepUncheckedUpdateManyWithoutTeacherNestedInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -13745,6 +13940,7 @@ export type UserCreateWithoutConversationsAssignedInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentCreateNestedManyWithoutExamBookedByInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordCreateNestedManyWithoutRecordedByInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressCreateNestedManyWithoutTeacherInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestCreateNestedManyWithoutRecordedByInput
   touristPrepsCompleted?: Prisma.TouristPrepCreateNestedManyWithoutCompletedByInput
   touristPrepsCreated?: Prisma.TouristPrepCreateNestedManyWithoutTeacherInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceCreateNestedManyWithoutRecordedByInput
@@ -13810,6 +14006,7 @@ export type UserUncheckedCreateWithoutConversationsAssignedInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutExamBookedByInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordUncheckedCreateNestedManyWithoutRecordedByInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressUncheckedCreateNestedManyWithoutTeacherInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestUncheckedCreateNestedManyWithoutRecordedByInput
   touristPrepsCompleted?: Prisma.TouristPrepUncheckedCreateNestedManyWithoutCompletedByInput
   touristPrepsCreated?: Prisma.TouristPrepUncheckedCreateNestedManyWithoutTeacherInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUncheckedCreateNestedManyWithoutRecordedByInput
@@ -13880,6 +14077,7 @@ export type UserCreateWithoutConversationsClosedInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentCreateNestedManyWithoutExamBookedByInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordCreateNestedManyWithoutRecordedByInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressCreateNestedManyWithoutTeacherInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestCreateNestedManyWithoutRecordedByInput
   touristPrepsCompleted?: Prisma.TouristPrepCreateNestedManyWithoutCompletedByInput
   touristPrepsCreated?: Prisma.TouristPrepCreateNestedManyWithoutTeacherInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceCreateNestedManyWithoutRecordedByInput
@@ -13945,6 +14143,7 @@ export type UserUncheckedCreateWithoutConversationsClosedInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutExamBookedByInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordUncheckedCreateNestedManyWithoutRecordedByInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressUncheckedCreateNestedManyWithoutTeacherInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestUncheckedCreateNestedManyWithoutRecordedByInput
   touristPrepsCompleted?: Prisma.TouristPrepUncheckedCreateNestedManyWithoutCompletedByInput
   touristPrepsCreated?: Prisma.TouristPrepUncheckedCreateNestedManyWithoutTeacherInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUncheckedCreateNestedManyWithoutRecordedByInput
@@ -14026,6 +14225,7 @@ export type UserUpdateWithoutConversationsAssignedInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentUpdateManyWithoutExamBookedByNestedInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordUpdateManyWithoutRecordedByNestedInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressUpdateManyWithoutTeacherNestedInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestUpdateManyWithoutRecordedByNestedInput
   touristPrepsCompleted?: Prisma.TouristPrepUpdateManyWithoutCompletedByNestedInput
   touristPrepsCreated?: Prisma.TouristPrepUpdateManyWithoutTeacherNestedInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUpdateManyWithoutRecordedByNestedInput
@@ -14091,6 +14291,7 @@ export type UserUncheckedUpdateWithoutConversationsAssignedInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutExamBookedByNestedInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordUncheckedUpdateManyWithoutRecordedByNestedInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressUncheckedUpdateManyWithoutTeacherNestedInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestUncheckedUpdateManyWithoutRecordedByNestedInput
   touristPrepsCompleted?: Prisma.TouristPrepUncheckedUpdateManyWithoutCompletedByNestedInput
   touristPrepsCreated?: Prisma.TouristPrepUncheckedUpdateManyWithoutTeacherNestedInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -14167,6 +14368,7 @@ export type UserUpdateWithoutConversationsClosedInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentUpdateManyWithoutExamBookedByNestedInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordUpdateManyWithoutRecordedByNestedInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressUpdateManyWithoutTeacherNestedInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestUpdateManyWithoutRecordedByNestedInput
   touristPrepsCompleted?: Prisma.TouristPrepUpdateManyWithoutCompletedByNestedInput
   touristPrepsCreated?: Prisma.TouristPrepUpdateManyWithoutTeacherNestedInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUpdateManyWithoutRecordedByNestedInput
@@ -14232,6 +14434,7 @@ export type UserUncheckedUpdateWithoutConversationsClosedInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutExamBookedByNestedInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordUncheckedUpdateManyWithoutRecordedByNestedInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressUncheckedUpdateManyWithoutTeacherNestedInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestUncheckedUpdateManyWithoutRecordedByNestedInput
   touristPrepsCompleted?: Prisma.TouristPrepUncheckedUpdateManyWithoutCompletedByNestedInput
   touristPrepsCreated?: Prisma.TouristPrepUncheckedUpdateManyWithoutTeacherNestedInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -14297,6 +14500,7 @@ export type UserCreateWithoutConversationMessagesSentInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentCreateNestedManyWithoutExamBookedByInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordCreateNestedManyWithoutRecordedByInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressCreateNestedManyWithoutTeacherInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestCreateNestedManyWithoutRecordedByInput
   touristPrepsCompleted?: Prisma.TouristPrepCreateNestedManyWithoutCompletedByInput
   touristPrepsCreated?: Prisma.TouristPrepCreateNestedManyWithoutTeacherInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceCreateNestedManyWithoutRecordedByInput
@@ -14362,6 +14566,7 @@ export type UserUncheckedCreateWithoutConversationMessagesSentInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutExamBookedByInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordUncheckedCreateNestedManyWithoutRecordedByInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressUncheckedCreateNestedManyWithoutTeacherInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestUncheckedCreateNestedManyWithoutRecordedByInput
   touristPrepsCompleted?: Prisma.TouristPrepUncheckedCreateNestedManyWithoutCompletedByInput
   touristPrepsCreated?: Prisma.TouristPrepUncheckedCreateNestedManyWithoutTeacherInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUncheckedCreateNestedManyWithoutRecordedByInput
@@ -14443,6 +14648,7 @@ export type UserUpdateWithoutConversationMessagesSentInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentUpdateManyWithoutExamBookedByNestedInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordUpdateManyWithoutRecordedByNestedInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressUpdateManyWithoutTeacherNestedInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestUpdateManyWithoutRecordedByNestedInput
   touristPrepsCompleted?: Prisma.TouristPrepUpdateManyWithoutCompletedByNestedInput
   touristPrepsCreated?: Prisma.TouristPrepUpdateManyWithoutTeacherNestedInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUpdateManyWithoutRecordedByNestedInput
@@ -14508,6 +14714,7 @@ export type UserUncheckedUpdateWithoutConversationMessagesSentInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutExamBookedByNestedInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordUncheckedUpdateManyWithoutRecordedByNestedInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressUncheckedUpdateManyWithoutTeacherNestedInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestUncheckedUpdateManyWithoutRecordedByNestedInput
   touristPrepsCompleted?: Prisma.TouristPrepUncheckedUpdateManyWithoutCompletedByNestedInput
   touristPrepsCreated?: Prisma.TouristPrepUncheckedUpdateManyWithoutTeacherNestedInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -14573,6 +14780,7 @@ export type UserCreateWithoutTeachingEnrollmentsInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentCreateNestedManyWithoutExamBookedByInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordCreateNestedManyWithoutRecordedByInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressCreateNestedManyWithoutTeacherInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestCreateNestedManyWithoutRecordedByInput
   touristPrepsCompleted?: Prisma.TouristPrepCreateNestedManyWithoutCompletedByInput
   touristPrepsCreated?: Prisma.TouristPrepCreateNestedManyWithoutTeacherInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceCreateNestedManyWithoutRecordedByInput
@@ -14638,6 +14846,7 @@ export type UserUncheckedCreateWithoutTeachingEnrollmentsInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutExamBookedByInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordUncheckedCreateNestedManyWithoutRecordedByInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressUncheckedCreateNestedManyWithoutTeacherInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestUncheckedCreateNestedManyWithoutRecordedByInput
   touristPrepsCompleted?: Prisma.TouristPrepUncheckedCreateNestedManyWithoutCompletedByInput
   touristPrepsCreated?: Prisma.TouristPrepUncheckedCreateNestedManyWithoutTeacherInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUncheckedCreateNestedManyWithoutRecordedByInput
@@ -14708,6 +14917,7 @@ export type UserCreateWithoutTeachingExamBookingsInput = {
   teachingEnrollments?: Prisma.TeachingEnrollmentCreateNestedManyWithoutTeacherInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordCreateNestedManyWithoutRecordedByInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressCreateNestedManyWithoutTeacherInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestCreateNestedManyWithoutRecordedByInput
   touristPrepsCompleted?: Prisma.TouristPrepCreateNestedManyWithoutCompletedByInput
   touristPrepsCreated?: Prisma.TouristPrepCreateNestedManyWithoutTeacherInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceCreateNestedManyWithoutRecordedByInput
@@ -14773,6 +14983,7 @@ export type UserUncheckedCreateWithoutTeachingExamBookingsInput = {
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutTeacherInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordUncheckedCreateNestedManyWithoutRecordedByInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressUncheckedCreateNestedManyWithoutTeacherInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestUncheckedCreateNestedManyWithoutRecordedByInput
   touristPrepsCompleted?: Prisma.TouristPrepUncheckedCreateNestedManyWithoutCompletedByInput
   touristPrepsCreated?: Prisma.TouristPrepUncheckedCreateNestedManyWithoutTeacherInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUncheckedCreateNestedManyWithoutRecordedByInput
@@ -14854,6 +15065,7 @@ export type UserUpdateWithoutTeachingEnrollmentsInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentUpdateManyWithoutExamBookedByNestedInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordUpdateManyWithoutRecordedByNestedInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressUpdateManyWithoutTeacherNestedInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestUpdateManyWithoutRecordedByNestedInput
   touristPrepsCompleted?: Prisma.TouristPrepUpdateManyWithoutCompletedByNestedInput
   touristPrepsCreated?: Prisma.TouristPrepUpdateManyWithoutTeacherNestedInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUpdateManyWithoutRecordedByNestedInput
@@ -14919,6 +15131,7 @@ export type UserUncheckedUpdateWithoutTeachingEnrollmentsInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutExamBookedByNestedInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordUncheckedUpdateManyWithoutRecordedByNestedInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressUncheckedUpdateManyWithoutTeacherNestedInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestUncheckedUpdateManyWithoutRecordedByNestedInput
   touristPrepsCompleted?: Prisma.TouristPrepUncheckedUpdateManyWithoutCompletedByNestedInput
   touristPrepsCreated?: Prisma.TouristPrepUncheckedUpdateManyWithoutTeacherNestedInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -14995,6 +15208,7 @@ export type UserUpdateWithoutTeachingExamBookingsInput = {
   teachingEnrollments?: Prisma.TeachingEnrollmentUpdateManyWithoutTeacherNestedInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordUpdateManyWithoutRecordedByNestedInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressUpdateManyWithoutTeacherNestedInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestUpdateManyWithoutRecordedByNestedInput
   touristPrepsCompleted?: Prisma.TouristPrepUpdateManyWithoutCompletedByNestedInput
   touristPrepsCreated?: Prisma.TouristPrepUpdateManyWithoutTeacherNestedInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUpdateManyWithoutRecordedByNestedInput
@@ -15060,6 +15274,7 @@ export type UserUncheckedUpdateWithoutTeachingExamBookingsInput = {
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutTeacherNestedInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordUncheckedUpdateManyWithoutRecordedByNestedInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressUncheckedUpdateManyWithoutTeacherNestedInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestUncheckedUpdateManyWithoutRecordedByNestedInput
   touristPrepsCompleted?: Prisma.TouristPrepUncheckedUpdateManyWithoutCompletedByNestedInput
   touristPrepsCreated?: Prisma.TouristPrepUncheckedUpdateManyWithoutTeacherNestedInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -15125,6 +15340,7 @@ export type UserCreateWithoutTeachingDailyRecordsInput = {
   teachingEnrollments?: Prisma.TeachingEnrollmentCreateNestedManyWithoutTeacherInput
   teachingExamBookings?: Prisma.TeachingEnrollmentCreateNestedManyWithoutExamBookedByInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressCreateNestedManyWithoutTeacherInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestCreateNestedManyWithoutRecordedByInput
   touristPrepsCompleted?: Prisma.TouristPrepCreateNestedManyWithoutCompletedByInput
   touristPrepsCreated?: Prisma.TouristPrepCreateNestedManyWithoutTeacherInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceCreateNestedManyWithoutRecordedByInput
@@ -15190,6 +15406,7 @@ export type UserUncheckedCreateWithoutTeachingDailyRecordsInput = {
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutTeacherInput
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutExamBookedByInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressUncheckedCreateNestedManyWithoutTeacherInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestUncheckedCreateNestedManyWithoutRecordedByInput
   touristPrepsCompleted?: Prisma.TouristPrepUncheckedCreateNestedManyWithoutCompletedByInput
   touristPrepsCreated?: Prisma.TouristPrepUncheckedCreateNestedManyWithoutTeacherInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUncheckedCreateNestedManyWithoutRecordedByInput
@@ -15271,6 +15488,7 @@ export type UserUpdateWithoutTeachingDailyRecordsInput = {
   teachingEnrollments?: Prisma.TeachingEnrollmentUpdateManyWithoutTeacherNestedInput
   teachingExamBookings?: Prisma.TeachingEnrollmentUpdateManyWithoutExamBookedByNestedInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressUpdateManyWithoutTeacherNestedInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestUpdateManyWithoutRecordedByNestedInput
   touristPrepsCompleted?: Prisma.TouristPrepUpdateManyWithoutCompletedByNestedInput
   touristPrepsCreated?: Prisma.TouristPrepUpdateManyWithoutTeacherNestedInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUpdateManyWithoutRecordedByNestedInput
@@ -15335,6 +15553,287 @@ export type UserUncheckedUpdateWithoutTeachingDailyRecordsInput = {
   conversationMessagesSent?: Prisma.ConversationMessageUncheckedUpdateManyWithoutSentByNestedInput
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutTeacherNestedInput
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutExamBookedByNestedInput
+  teacherDailyProgress?: Prisma.TeacherDailyProgressUncheckedUpdateManyWithoutTeacherNestedInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestUncheckedUpdateManyWithoutRecordedByNestedInput
+  touristPrepsCompleted?: Prisma.TouristPrepUncheckedUpdateManyWithoutCompletedByNestedInput
+  touristPrepsCreated?: Prisma.TouristPrepUncheckedUpdateManyWithoutTeacherNestedInput
+  employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUncheckedUpdateManyWithoutRecordedByNestedInput
+  salaryAdvancesRecorded?: Prisma.EmployeeSalaryAdvanceUncheckedUpdateManyWithoutRecordedByNestedInput
+  leadStatusHistoryChanged?: Prisma.LeadStatusHistoryUncheckedUpdateManyWithoutChangedByNestedInput
+  leadVisitsCreated?: Prisma.LeadVisitUncheckedUpdateManyWithoutCreatedByNestedInput
+  leadVisitEvents?: Prisma.LeadVisitEventUncheckedUpdateManyWithoutChangedByNestedInput
+  clientNotesWritten?: Prisma.ClientNoteUncheckedUpdateManyWithoutAuthorNestedInput
+  clientNoteMentions?: Prisma.ClientNoteMentionUncheckedUpdateManyWithoutUserNestedInput
+  credentialsCreated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutCreatedByNestedInput
+  credentialsUpdated?: Prisma.ApplicationCredentialUncheckedUpdateManyWithoutUpdatedByNestedInput
+  appSettingsUpdated?: Prisma.AppSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
+  chatConversationsAsA?: Prisma.ChatConversationUncheckedUpdateManyWithoutUserANestedInput
+  chatConversationsAsB?: Prisma.ChatConversationUncheckedUpdateManyWithoutUserBNestedInput
+  chatMessagesSent?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
+}
+
+export type UserCreateWithoutTeachingMockTestsRecordedInput = {
+  id?: string
+  email: string
+  isActive?: boolean
+  roles?: Prisma.UserCreaterolesInput | $Enums.ROLES[]
+  name: string
+  emailVerified?: boolean
+  image?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  username?: string | null
+  employee?: Prisma.EmployeeCreateNestedOneWithoutUserInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
+  branch?: Prisma.BranchCreateNestedOneWithoutPrimaryUsersInput
+  branchAccesses?: Prisma.UserBranchAccessCreateNestedManyWithoutUserInput
+  branchesDeactivated?: Prisma.BranchCreateNestedManyWithoutDeactivatedByInput
+  filesUploaded?: Prisma.StoredFileCreateNestedManyWithoutUploadedByInput
+  officeReportsCreated?: Prisma.OfficeDailyReportCreateNestedManyWithoutCreatedByInput
+  officeReportsEdited?: Prisma.OfficeDailyReportCreateNestedManyWithoutEditedByInput
+  officeIssuesResolved?: Prisma.OfficeIssueCreateNestedManyWithoutResolvedByInput
+  leadAssignedTo?: Prisma.LeadAssignmentCreateNestedManyWithoutAssignedToInput
+  leadAssignedBy?: Prisma.LeadAssignmentCreateNestedManyWithoutAssignedByInput
+  registrations?: Prisma.RegistrationCreateNestedManyWithoutRegisteredByInput
+  registrationsCancelled?: Prisma.RegistrationCreateNestedManyWithoutCancelledByInput
+  paymentsReceived?: Prisma.PaymentCreateNestedManyWithoutReceivedByInput
+  refundsProcessed?: Prisma.RefundCreateNestedManyWithoutRefundedByInput
+  tasksAssigned?: Prisma.TaskCreateNestedManyWithoutAssigneeInput
+  tasksCreated?: Prisma.TaskCreateNestedManyWithoutCreatedByInput
+  leadCallAttemptBy?: Prisma.LeadCallAttemptCreateNestedManyWithoutAttemptedByInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  notificationsResolved?: Prisma.NotificationCreateNestedManyWithoutResolvedByInput
+  notificationRulesUpdated?: Prisma.NotificationRuleCreateNestedManyWithoutUpdatedByInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentCreateNestedManyWithoutVerifiedByInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionCreateNestedManyWithoutUploadedByInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionCreateNestedManyWithoutRejectedByInput
+  expensesRecorded?: Prisma.ExpenseCreateNestedManyWithoutRecordedByInput
+  expensesVoided?: Prisma.ExpenseCreateNestedManyWithoutVoidedByInput
+  financialEntriesRecorded?: Prisma.FinancialEntryCreateNestedManyWithoutRecordedByInput
+  financialEntriesVoided?: Prisma.FinancialEntryCreateNestedManyWithoutVoidedByInput
+  postVisaTasksCompleted?: Prisma.PostVisaTaskCreateNestedManyWithoutCompletedByInput
+  conversationsAssigned?: Prisma.ConversationCreateNestedManyWithoutAssignedToInput
+  conversationsClosed?: Prisma.ConversationCreateNestedManyWithoutClosedByInput
+  conversationMessagesSent?: Prisma.ConversationMessageCreateNestedManyWithoutSentByInput
+  teachingEnrollments?: Prisma.TeachingEnrollmentCreateNestedManyWithoutTeacherInput
+  teachingExamBookings?: Prisma.TeachingEnrollmentCreateNestedManyWithoutExamBookedByInput
+  teachingDailyRecords?: Prisma.TeachingDailyRecordCreateNestedManyWithoutRecordedByInput
+  teacherDailyProgress?: Prisma.TeacherDailyProgressCreateNestedManyWithoutTeacherInput
+  touristPrepsCompleted?: Prisma.TouristPrepCreateNestedManyWithoutCompletedByInput
+  touristPrepsCreated?: Prisma.TouristPrepCreateNestedManyWithoutTeacherInput
+  employeeAttendancesRecorded?: Prisma.EmployeeAttendanceCreateNestedManyWithoutRecordedByInput
+  salaryAdvancesRecorded?: Prisma.EmployeeSalaryAdvanceCreateNestedManyWithoutRecordedByInput
+  leadStatusHistoryChanged?: Prisma.LeadStatusHistoryCreateNestedManyWithoutChangedByInput
+  leadVisitsCreated?: Prisma.LeadVisitCreateNestedManyWithoutCreatedByInput
+  leadVisitEvents?: Prisma.LeadVisitEventCreateNestedManyWithoutChangedByInput
+  clientNotesWritten?: Prisma.ClientNoteCreateNestedManyWithoutAuthorInput
+  clientNoteMentions?: Prisma.ClientNoteMentionCreateNestedManyWithoutUserInput
+  credentialsCreated?: Prisma.ApplicationCredentialCreateNestedManyWithoutCreatedByInput
+  credentialsUpdated?: Prisma.ApplicationCredentialCreateNestedManyWithoutUpdatedByInput
+  appSettingsUpdated?: Prisma.AppSettingCreateNestedManyWithoutUpdatedByInput
+  chatConversationsAsA?: Prisma.ChatConversationCreateNestedManyWithoutUserAInput
+  chatConversationsAsB?: Prisma.ChatConversationCreateNestedManyWithoutUserBInput
+  chatMessagesSent?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
+}
+
+export type UserUncheckedCreateWithoutTeachingMockTestsRecordedInput = {
+  id?: string
+  email: string
+  isActive?: boolean
+  roles?: Prisma.UserCreaterolesInput | $Enums.ROLES[]
+  name: string
+  emailVerified?: boolean
+  image?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  username?: string | null
+  branchId?: string | null
+  employee?: Prisma.EmployeeUncheckedCreateNestedOneWithoutUserInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
+  branchAccesses?: Prisma.UserBranchAccessUncheckedCreateNestedManyWithoutUserInput
+  branchesDeactivated?: Prisma.BranchUncheckedCreateNestedManyWithoutDeactivatedByInput
+  filesUploaded?: Prisma.StoredFileUncheckedCreateNestedManyWithoutUploadedByInput
+  officeReportsCreated?: Prisma.OfficeDailyReportUncheckedCreateNestedManyWithoutCreatedByInput
+  officeReportsEdited?: Prisma.OfficeDailyReportUncheckedCreateNestedManyWithoutEditedByInput
+  officeIssuesResolved?: Prisma.OfficeIssueUncheckedCreateNestedManyWithoutResolvedByInput
+  leadAssignedTo?: Prisma.LeadAssignmentUncheckedCreateNestedManyWithoutAssignedToInput
+  leadAssignedBy?: Prisma.LeadAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  registrations?: Prisma.RegistrationUncheckedCreateNestedManyWithoutRegisteredByInput
+  registrationsCancelled?: Prisma.RegistrationUncheckedCreateNestedManyWithoutCancelledByInput
+  paymentsReceived?: Prisma.PaymentUncheckedCreateNestedManyWithoutReceivedByInput
+  refundsProcessed?: Prisma.RefundUncheckedCreateNestedManyWithoutRefundedByInput
+  tasksAssigned?: Prisma.TaskUncheckedCreateNestedManyWithoutAssigneeInput
+  tasksCreated?: Prisma.TaskUncheckedCreateNestedManyWithoutCreatedByInput
+  leadCallAttemptBy?: Prisma.LeadCallAttemptUncheckedCreateNestedManyWithoutAttemptedByInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  notificationsResolved?: Prisma.NotificationUncheckedCreateNestedManyWithoutResolvedByInput
+  notificationRulesUpdated?: Prisma.NotificationRuleUncheckedCreateNestedManyWithoutUpdatedByInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentUncheckedCreateNestedManyWithoutVerifiedByInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionUncheckedCreateNestedManyWithoutUploadedByInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionUncheckedCreateNestedManyWithoutRejectedByInput
+  expensesRecorded?: Prisma.ExpenseUncheckedCreateNestedManyWithoutRecordedByInput
+  expensesVoided?: Prisma.ExpenseUncheckedCreateNestedManyWithoutVoidedByInput
+  financialEntriesRecorded?: Prisma.FinancialEntryUncheckedCreateNestedManyWithoutRecordedByInput
+  financialEntriesVoided?: Prisma.FinancialEntryUncheckedCreateNestedManyWithoutVoidedByInput
+  postVisaTasksCompleted?: Prisma.PostVisaTaskUncheckedCreateNestedManyWithoutCompletedByInput
+  conversationsAssigned?: Prisma.ConversationUncheckedCreateNestedManyWithoutAssignedToInput
+  conversationsClosed?: Prisma.ConversationUncheckedCreateNestedManyWithoutClosedByInput
+  conversationMessagesSent?: Prisma.ConversationMessageUncheckedCreateNestedManyWithoutSentByInput
+  teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutTeacherInput
+  teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutExamBookedByInput
+  teachingDailyRecords?: Prisma.TeachingDailyRecordUncheckedCreateNestedManyWithoutRecordedByInput
+  teacherDailyProgress?: Prisma.TeacherDailyProgressUncheckedCreateNestedManyWithoutTeacherInput
+  touristPrepsCompleted?: Prisma.TouristPrepUncheckedCreateNestedManyWithoutCompletedByInput
+  touristPrepsCreated?: Prisma.TouristPrepUncheckedCreateNestedManyWithoutTeacherInput
+  employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUncheckedCreateNestedManyWithoutRecordedByInput
+  salaryAdvancesRecorded?: Prisma.EmployeeSalaryAdvanceUncheckedCreateNestedManyWithoutRecordedByInput
+  leadStatusHistoryChanged?: Prisma.LeadStatusHistoryUncheckedCreateNestedManyWithoutChangedByInput
+  leadVisitsCreated?: Prisma.LeadVisitUncheckedCreateNestedManyWithoutCreatedByInput
+  leadVisitEvents?: Prisma.LeadVisitEventUncheckedCreateNestedManyWithoutChangedByInput
+  clientNotesWritten?: Prisma.ClientNoteUncheckedCreateNestedManyWithoutAuthorInput
+  clientNoteMentions?: Prisma.ClientNoteMentionUncheckedCreateNestedManyWithoutUserInput
+  credentialsCreated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutCreatedByInput
+  credentialsUpdated?: Prisma.ApplicationCredentialUncheckedCreateNestedManyWithoutUpdatedByInput
+  appSettingsUpdated?: Prisma.AppSettingUncheckedCreateNestedManyWithoutUpdatedByInput
+  chatConversationsAsA?: Prisma.ChatConversationUncheckedCreateNestedManyWithoutUserAInput
+  chatConversationsAsB?: Prisma.ChatConversationUncheckedCreateNestedManyWithoutUserBInput
+  chatMessagesSent?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
+}
+
+export type UserCreateOrConnectWithoutTeachingMockTestsRecordedInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutTeachingMockTestsRecordedInput, Prisma.UserUncheckedCreateWithoutTeachingMockTestsRecordedInput>
+}
+
+export type UserUpsertWithoutTeachingMockTestsRecordedInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutTeachingMockTestsRecordedInput, Prisma.UserUncheckedUpdateWithoutTeachingMockTestsRecordedInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutTeachingMockTestsRecordedInput, Prisma.UserUncheckedCreateWithoutTeachingMockTestsRecordedInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutTeachingMockTestsRecordedInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutTeachingMockTestsRecordedInput, Prisma.UserUncheckedUpdateWithoutTeachingMockTestsRecordedInput>
+}
+
+export type UserUpdateWithoutTeachingMockTestsRecordedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  roles?: Prisma.UserUpdaterolesInput | $Enums.ROLES[]
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  employee?: Prisma.EmployeeUpdateOneWithoutUserNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
+  branch?: Prisma.BranchUpdateOneWithoutPrimaryUsersNestedInput
+  branchAccesses?: Prisma.UserBranchAccessUpdateManyWithoutUserNestedInput
+  branchesDeactivated?: Prisma.BranchUpdateManyWithoutDeactivatedByNestedInput
+  filesUploaded?: Prisma.StoredFileUpdateManyWithoutUploadedByNestedInput
+  officeReportsCreated?: Prisma.OfficeDailyReportUpdateManyWithoutCreatedByNestedInput
+  officeReportsEdited?: Prisma.OfficeDailyReportUpdateManyWithoutEditedByNestedInput
+  officeIssuesResolved?: Prisma.OfficeIssueUpdateManyWithoutResolvedByNestedInput
+  leadAssignedTo?: Prisma.LeadAssignmentUpdateManyWithoutAssignedToNestedInput
+  leadAssignedBy?: Prisma.LeadAssignmentUpdateManyWithoutAssignedByNestedInput
+  registrations?: Prisma.RegistrationUpdateManyWithoutRegisteredByNestedInput
+  registrationsCancelled?: Prisma.RegistrationUpdateManyWithoutCancelledByNestedInput
+  paymentsReceived?: Prisma.PaymentUpdateManyWithoutReceivedByNestedInput
+  refundsProcessed?: Prisma.RefundUpdateManyWithoutRefundedByNestedInput
+  tasksAssigned?: Prisma.TaskUpdateManyWithoutAssigneeNestedInput
+  tasksCreated?: Prisma.TaskUpdateManyWithoutCreatedByNestedInput
+  leadCallAttemptBy?: Prisma.LeadCallAttemptUpdateManyWithoutAttemptedByNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  notificationsResolved?: Prisma.NotificationUpdateManyWithoutResolvedByNestedInput
+  notificationRulesUpdated?: Prisma.NotificationRuleUpdateManyWithoutUpdatedByNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentUpdateManyWithoutVerifiedByNestedInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionUpdateManyWithoutUploadedByNestedInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionUpdateManyWithoutRejectedByNestedInput
+  expensesRecorded?: Prisma.ExpenseUpdateManyWithoutRecordedByNestedInput
+  expensesVoided?: Prisma.ExpenseUpdateManyWithoutVoidedByNestedInput
+  financialEntriesRecorded?: Prisma.FinancialEntryUpdateManyWithoutRecordedByNestedInput
+  financialEntriesVoided?: Prisma.FinancialEntryUpdateManyWithoutVoidedByNestedInput
+  postVisaTasksCompleted?: Prisma.PostVisaTaskUpdateManyWithoutCompletedByNestedInput
+  conversationsAssigned?: Prisma.ConversationUpdateManyWithoutAssignedToNestedInput
+  conversationsClosed?: Prisma.ConversationUpdateManyWithoutClosedByNestedInput
+  conversationMessagesSent?: Prisma.ConversationMessageUpdateManyWithoutSentByNestedInput
+  teachingEnrollments?: Prisma.TeachingEnrollmentUpdateManyWithoutTeacherNestedInput
+  teachingExamBookings?: Prisma.TeachingEnrollmentUpdateManyWithoutExamBookedByNestedInput
+  teachingDailyRecords?: Prisma.TeachingDailyRecordUpdateManyWithoutRecordedByNestedInput
+  teacherDailyProgress?: Prisma.TeacherDailyProgressUpdateManyWithoutTeacherNestedInput
+  touristPrepsCompleted?: Prisma.TouristPrepUpdateManyWithoutCompletedByNestedInput
+  touristPrepsCreated?: Prisma.TouristPrepUpdateManyWithoutTeacherNestedInput
+  employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUpdateManyWithoutRecordedByNestedInput
+  salaryAdvancesRecorded?: Prisma.EmployeeSalaryAdvanceUpdateManyWithoutRecordedByNestedInput
+  leadStatusHistoryChanged?: Prisma.LeadStatusHistoryUpdateManyWithoutChangedByNestedInput
+  leadVisitsCreated?: Prisma.LeadVisitUpdateManyWithoutCreatedByNestedInput
+  leadVisitEvents?: Prisma.LeadVisitEventUpdateManyWithoutChangedByNestedInput
+  clientNotesWritten?: Prisma.ClientNoteUpdateManyWithoutAuthorNestedInput
+  clientNoteMentions?: Prisma.ClientNoteMentionUpdateManyWithoutUserNestedInput
+  credentialsCreated?: Prisma.ApplicationCredentialUpdateManyWithoutCreatedByNestedInput
+  credentialsUpdated?: Prisma.ApplicationCredentialUpdateManyWithoutUpdatedByNestedInput
+  appSettingsUpdated?: Prisma.AppSettingUpdateManyWithoutUpdatedByNestedInput
+  chatConversationsAsA?: Prisma.ChatConversationUpdateManyWithoutUserANestedInput
+  chatConversationsAsB?: Prisma.ChatConversationUpdateManyWithoutUserBNestedInput
+  chatMessagesSent?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
+}
+
+export type UserUncheckedUpdateWithoutTeachingMockTestsRecordedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  roles?: Prisma.UserUpdaterolesInput | $Enums.ROLES[]
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  branchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  employee?: Prisma.EmployeeUncheckedUpdateOneWithoutUserNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
+  branchAccesses?: Prisma.UserBranchAccessUncheckedUpdateManyWithoutUserNestedInput
+  branchesDeactivated?: Prisma.BranchUncheckedUpdateManyWithoutDeactivatedByNestedInput
+  filesUploaded?: Prisma.StoredFileUncheckedUpdateManyWithoutUploadedByNestedInput
+  officeReportsCreated?: Prisma.OfficeDailyReportUncheckedUpdateManyWithoutCreatedByNestedInput
+  officeReportsEdited?: Prisma.OfficeDailyReportUncheckedUpdateManyWithoutEditedByNestedInput
+  officeIssuesResolved?: Prisma.OfficeIssueUncheckedUpdateManyWithoutResolvedByNestedInput
+  leadAssignedTo?: Prisma.LeadAssignmentUncheckedUpdateManyWithoutAssignedToNestedInput
+  leadAssignedBy?: Prisma.LeadAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  registrations?: Prisma.RegistrationUncheckedUpdateManyWithoutRegisteredByNestedInput
+  registrationsCancelled?: Prisma.RegistrationUncheckedUpdateManyWithoutCancelledByNestedInput
+  paymentsReceived?: Prisma.PaymentUncheckedUpdateManyWithoutReceivedByNestedInput
+  refundsProcessed?: Prisma.RefundUncheckedUpdateManyWithoutRefundedByNestedInput
+  tasksAssigned?: Prisma.TaskUncheckedUpdateManyWithoutAssigneeNestedInput
+  tasksCreated?: Prisma.TaskUncheckedUpdateManyWithoutCreatedByNestedInput
+  leadCallAttemptBy?: Prisma.LeadCallAttemptUncheckedUpdateManyWithoutAttemptedByNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  notificationsResolved?: Prisma.NotificationUncheckedUpdateManyWithoutResolvedByNestedInput
+  notificationRulesUpdated?: Prisma.NotificationRuleUncheckedUpdateManyWithoutUpdatedByNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  applicationDocumentsVerified?: Prisma.ApplicationDocumentUncheckedUpdateManyWithoutVerifiedByNestedInput
+  documentVersionsUploaded?: Prisma.ApplicationDocumentVersionUncheckedUpdateManyWithoutUploadedByNestedInput
+  documentVersionsRejected?: Prisma.ApplicationDocumentVersionUncheckedUpdateManyWithoutRejectedByNestedInput
+  expensesRecorded?: Prisma.ExpenseUncheckedUpdateManyWithoutRecordedByNestedInput
+  expensesVoided?: Prisma.ExpenseUncheckedUpdateManyWithoutVoidedByNestedInput
+  financialEntriesRecorded?: Prisma.FinancialEntryUncheckedUpdateManyWithoutRecordedByNestedInput
+  financialEntriesVoided?: Prisma.FinancialEntryUncheckedUpdateManyWithoutVoidedByNestedInput
+  postVisaTasksCompleted?: Prisma.PostVisaTaskUncheckedUpdateManyWithoutCompletedByNestedInput
+  conversationsAssigned?: Prisma.ConversationUncheckedUpdateManyWithoutAssignedToNestedInput
+  conversationsClosed?: Prisma.ConversationUncheckedUpdateManyWithoutClosedByNestedInput
+  conversationMessagesSent?: Prisma.ConversationMessageUncheckedUpdateManyWithoutSentByNestedInput
+  teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutTeacherNestedInput
+  teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutExamBookedByNestedInput
+  teachingDailyRecords?: Prisma.TeachingDailyRecordUncheckedUpdateManyWithoutRecordedByNestedInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressUncheckedUpdateManyWithoutTeacherNestedInput
   touristPrepsCompleted?: Prisma.TouristPrepUncheckedUpdateManyWithoutCompletedByNestedInput
   touristPrepsCreated?: Prisma.TouristPrepUncheckedUpdateManyWithoutTeacherNestedInput
@@ -15401,6 +15900,7 @@ export type UserCreateWithoutTeacherDailyProgressInput = {
   teachingEnrollments?: Prisma.TeachingEnrollmentCreateNestedManyWithoutTeacherInput
   teachingExamBookings?: Prisma.TeachingEnrollmentCreateNestedManyWithoutExamBookedByInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordCreateNestedManyWithoutRecordedByInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestCreateNestedManyWithoutRecordedByInput
   touristPrepsCompleted?: Prisma.TouristPrepCreateNestedManyWithoutCompletedByInput
   touristPrepsCreated?: Prisma.TouristPrepCreateNestedManyWithoutTeacherInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceCreateNestedManyWithoutRecordedByInput
@@ -15466,6 +15966,7 @@ export type UserUncheckedCreateWithoutTeacherDailyProgressInput = {
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutTeacherInput
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutExamBookedByInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordUncheckedCreateNestedManyWithoutRecordedByInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestUncheckedCreateNestedManyWithoutRecordedByInput
   touristPrepsCompleted?: Prisma.TouristPrepUncheckedCreateNestedManyWithoutCompletedByInput
   touristPrepsCreated?: Prisma.TouristPrepUncheckedCreateNestedManyWithoutTeacherInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUncheckedCreateNestedManyWithoutRecordedByInput
@@ -15547,6 +16048,7 @@ export type UserUpdateWithoutTeacherDailyProgressInput = {
   teachingEnrollments?: Prisma.TeachingEnrollmentUpdateManyWithoutTeacherNestedInput
   teachingExamBookings?: Prisma.TeachingEnrollmentUpdateManyWithoutExamBookedByNestedInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordUpdateManyWithoutRecordedByNestedInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestUpdateManyWithoutRecordedByNestedInput
   touristPrepsCompleted?: Prisma.TouristPrepUpdateManyWithoutCompletedByNestedInput
   touristPrepsCreated?: Prisma.TouristPrepUpdateManyWithoutTeacherNestedInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUpdateManyWithoutRecordedByNestedInput
@@ -15612,6 +16114,7 @@ export type UserUncheckedUpdateWithoutTeacherDailyProgressInput = {
   teachingEnrollments?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutTeacherNestedInput
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutExamBookedByNestedInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordUncheckedUpdateManyWithoutRecordedByNestedInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestUncheckedUpdateManyWithoutRecordedByNestedInput
   touristPrepsCompleted?: Prisma.TouristPrepUncheckedUpdateManyWithoutCompletedByNestedInput
   touristPrepsCreated?: Prisma.TouristPrepUncheckedUpdateManyWithoutTeacherNestedInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -15678,6 +16181,7 @@ export type UserCreateWithoutTouristPrepsCreatedInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentCreateNestedManyWithoutExamBookedByInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordCreateNestedManyWithoutRecordedByInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressCreateNestedManyWithoutTeacherInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestCreateNestedManyWithoutRecordedByInput
   touristPrepsCompleted?: Prisma.TouristPrepCreateNestedManyWithoutCompletedByInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceCreateNestedManyWithoutRecordedByInput
   salaryAdvancesRecorded?: Prisma.EmployeeSalaryAdvanceCreateNestedManyWithoutRecordedByInput
@@ -15743,6 +16247,7 @@ export type UserUncheckedCreateWithoutTouristPrepsCreatedInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutExamBookedByInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordUncheckedCreateNestedManyWithoutRecordedByInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressUncheckedCreateNestedManyWithoutTeacherInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestUncheckedCreateNestedManyWithoutRecordedByInput
   touristPrepsCompleted?: Prisma.TouristPrepUncheckedCreateNestedManyWithoutCompletedByInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUncheckedCreateNestedManyWithoutRecordedByInput
   salaryAdvancesRecorded?: Prisma.EmployeeSalaryAdvanceUncheckedCreateNestedManyWithoutRecordedByInput
@@ -15813,6 +16318,7 @@ export type UserCreateWithoutTouristPrepsCompletedInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentCreateNestedManyWithoutExamBookedByInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordCreateNestedManyWithoutRecordedByInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressCreateNestedManyWithoutTeacherInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestCreateNestedManyWithoutRecordedByInput
   touristPrepsCreated?: Prisma.TouristPrepCreateNestedManyWithoutTeacherInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceCreateNestedManyWithoutRecordedByInput
   salaryAdvancesRecorded?: Prisma.EmployeeSalaryAdvanceCreateNestedManyWithoutRecordedByInput
@@ -15878,6 +16384,7 @@ export type UserUncheckedCreateWithoutTouristPrepsCompletedInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedCreateNestedManyWithoutExamBookedByInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordUncheckedCreateNestedManyWithoutRecordedByInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressUncheckedCreateNestedManyWithoutTeacherInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestUncheckedCreateNestedManyWithoutRecordedByInput
   touristPrepsCreated?: Prisma.TouristPrepUncheckedCreateNestedManyWithoutTeacherInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUncheckedCreateNestedManyWithoutRecordedByInput
   salaryAdvancesRecorded?: Prisma.EmployeeSalaryAdvanceUncheckedCreateNestedManyWithoutRecordedByInput
@@ -15959,6 +16466,7 @@ export type UserUpdateWithoutTouristPrepsCreatedInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentUpdateManyWithoutExamBookedByNestedInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordUpdateManyWithoutRecordedByNestedInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressUpdateManyWithoutTeacherNestedInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestUpdateManyWithoutRecordedByNestedInput
   touristPrepsCompleted?: Prisma.TouristPrepUpdateManyWithoutCompletedByNestedInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUpdateManyWithoutRecordedByNestedInput
   salaryAdvancesRecorded?: Prisma.EmployeeSalaryAdvanceUpdateManyWithoutRecordedByNestedInput
@@ -16024,6 +16532,7 @@ export type UserUncheckedUpdateWithoutTouristPrepsCreatedInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutExamBookedByNestedInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordUncheckedUpdateManyWithoutRecordedByNestedInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressUncheckedUpdateManyWithoutTeacherNestedInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestUncheckedUpdateManyWithoutRecordedByNestedInput
   touristPrepsCompleted?: Prisma.TouristPrepUncheckedUpdateManyWithoutCompletedByNestedInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUncheckedUpdateManyWithoutRecordedByNestedInput
   salaryAdvancesRecorded?: Prisma.EmployeeSalaryAdvanceUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -16100,6 +16609,7 @@ export type UserUpdateWithoutTouristPrepsCompletedInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentUpdateManyWithoutExamBookedByNestedInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordUpdateManyWithoutRecordedByNestedInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressUpdateManyWithoutTeacherNestedInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestUpdateManyWithoutRecordedByNestedInput
   touristPrepsCreated?: Prisma.TouristPrepUpdateManyWithoutTeacherNestedInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUpdateManyWithoutRecordedByNestedInput
   salaryAdvancesRecorded?: Prisma.EmployeeSalaryAdvanceUpdateManyWithoutRecordedByNestedInput
@@ -16165,6 +16675,7 @@ export type UserUncheckedUpdateWithoutTouristPrepsCompletedInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutExamBookedByNestedInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordUncheckedUpdateManyWithoutRecordedByNestedInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressUncheckedUpdateManyWithoutTeacherNestedInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestUncheckedUpdateManyWithoutRecordedByNestedInput
   touristPrepsCreated?: Prisma.TouristPrepUncheckedUpdateManyWithoutTeacherNestedInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUncheckedUpdateManyWithoutRecordedByNestedInput
   salaryAdvancesRecorded?: Prisma.EmployeeSalaryAdvanceUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -16242,6 +16753,7 @@ export type UserUpdateWithoutBranchInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentUpdateManyWithoutExamBookedByNestedInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordUpdateManyWithoutRecordedByNestedInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressUpdateManyWithoutTeacherNestedInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestUpdateManyWithoutRecordedByNestedInput
   touristPrepsCompleted?: Prisma.TouristPrepUpdateManyWithoutCompletedByNestedInput
   touristPrepsCreated?: Prisma.TouristPrepUpdateManyWithoutTeacherNestedInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUpdateManyWithoutRecordedByNestedInput
@@ -16307,6 +16819,7 @@ export type UserUncheckedUpdateWithoutBranchInput = {
   teachingExamBookings?: Prisma.TeachingEnrollmentUncheckedUpdateManyWithoutExamBookedByNestedInput
   teachingDailyRecords?: Prisma.TeachingDailyRecordUncheckedUpdateManyWithoutRecordedByNestedInput
   teacherDailyProgress?: Prisma.TeacherDailyProgressUncheckedUpdateManyWithoutTeacherNestedInput
+  teachingMockTestsRecorded?: Prisma.TeachingMockTestUncheckedUpdateManyWithoutRecordedByNestedInput
   touristPrepsCompleted?: Prisma.TouristPrepUncheckedUpdateManyWithoutCompletedByNestedInput
   touristPrepsCreated?: Prisma.TouristPrepUncheckedUpdateManyWithoutTeacherNestedInput
   employeeAttendancesRecorded?: Prisma.EmployeeAttendanceUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -16379,6 +16892,7 @@ export type UserCountOutputType = {
   teachingExamBookings: number
   teachingDailyRecords: number
   teacherDailyProgress: number
+  teachingMockTestsRecorded: number
   touristPrepsCompleted: number
   touristPrepsCreated: number
   employeeAttendancesRecorded: number
@@ -16433,6 +16947,7 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   teachingExamBookings?: boolean | UserCountOutputTypeCountTeachingExamBookingsArgs
   teachingDailyRecords?: boolean | UserCountOutputTypeCountTeachingDailyRecordsArgs
   teacherDailyProgress?: boolean | UserCountOutputTypeCountTeacherDailyProgressArgs
+  teachingMockTestsRecorded?: boolean | UserCountOutputTypeCountTeachingMockTestsRecordedArgs
   touristPrepsCompleted?: boolean | UserCountOutputTypeCountTouristPrepsCompletedArgs
   touristPrepsCreated?: boolean | UserCountOutputTypeCountTouristPrepsCreatedArgs
   employeeAttendancesRecorded?: boolean | UserCountOutputTypeCountEmployeeAttendancesRecordedArgs
@@ -16715,6 +17230,13 @@ export type UserCountOutputTypeCountTeacherDailyProgressArgs<ExtArgs extends run
 /**
  * UserCountOutputType without action
  */
+export type UserCountOutputTypeCountTeachingMockTestsRecordedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.TeachingMockTestWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
 export type UserCountOutputTypeCountTouristPrepsCompletedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.TouristPrepWhereInput
 }
@@ -16868,6 +17390,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   teachingExamBookings?: boolean | Prisma.User$teachingExamBookingsArgs<ExtArgs>
   teachingDailyRecords?: boolean | Prisma.User$teachingDailyRecordsArgs<ExtArgs>
   teacherDailyProgress?: boolean | Prisma.User$teacherDailyProgressArgs<ExtArgs>
+  teachingMockTestsRecorded?: boolean | Prisma.User$teachingMockTestsRecordedArgs<ExtArgs>
   touristPrepsCompleted?: boolean | Prisma.User$touristPrepsCompletedArgs<ExtArgs>
   touristPrepsCreated?: boolean | Prisma.User$touristPrepsCreatedArgs<ExtArgs>
   employeeAttendancesRecorded?: boolean | Prisma.User$employeeAttendancesRecordedArgs<ExtArgs>
@@ -16970,6 +17493,7 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   teachingExamBookings?: boolean | Prisma.User$teachingExamBookingsArgs<ExtArgs>
   teachingDailyRecords?: boolean | Prisma.User$teachingDailyRecordsArgs<ExtArgs>
   teacherDailyProgress?: boolean | Prisma.User$teacherDailyProgressArgs<ExtArgs>
+  teachingMockTestsRecorded?: boolean | Prisma.User$teachingMockTestsRecordedArgs<ExtArgs>
   touristPrepsCompleted?: boolean | Prisma.User$touristPrepsCompletedArgs<ExtArgs>
   touristPrepsCreated?: boolean | Prisma.User$touristPrepsCreatedArgs<ExtArgs>
   employeeAttendancesRecorded?: boolean | Prisma.User$employeeAttendancesRecordedArgs<ExtArgs>
@@ -17035,6 +17559,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     teachingExamBookings: Prisma.$TeachingEnrollmentPayload<ExtArgs>[]
     teachingDailyRecords: Prisma.$TeachingDailyRecordPayload<ExtArgs>[]
     teacherDailyProgress: Prisma.$TeacherDailyProgressPayload<ExtArgs>[]
+    teachingMockTestsRecorded: Prisma.$TeachingMockTestPayload<ExtArgs>[]
     touristPrepsCompleted: Prisma.$TouristPrepPayload<ExtArgs>[]
     touristPrepsCreated: Prisma.$TouristPrepPayload<ExtArgs>[]
     employeeAttendancesRecorded: Prisma.$EmployeeAttendancePayload<ExtArgs>[]
@@ -17495,6 +18020,7 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   teachingExamBookings<T extends Prisma.User$teachingExamBookingsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$teachingExamBookingsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TeachingEnrollmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   teachingDailyRecords<T extends Prisma.User$teachingDailyRecordsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$teachingDailyRecordsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TeachingDailyRecordPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   teacherDailyProgress<T extends Prisma.User$teacherDailyProgressArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$teacherDailyProgressArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TeacherDailyProgressPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  teachingMockTestsRecorded<T extends Prisma.User$teachingMockTestsRecordedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$teachingMockTestsRecordedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TeachingMockTestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   touristPrepsCompleted<T extends Prisma.User$touristPrepsCompletedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$touristPrepsCompletedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TouristPrepPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   touristPrepsCreated<T extends Prisma.User$touristPrepsCreatedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$touristPrepsCreatedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TouristPrepPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   employeeAttendancesRecorded<T extends Prisma.User$employeeAttendancesRecordedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$employeeAttendancesRecordedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$EmployeeAttendancePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -18850,6 +19376,30 @@ export type User$teacherDailyProgressArgs<ExtArgs extends runtime.Types.Extensio
   take?: number
   skip?: number
   distinct?: Prisma.TeacherDailyProgressScalarFieldEnum | Prisma.TeacherDailyProgressScalarFieldEnum[]
+}
+
+/**
+ * User.teachingMockTestsRecorded
+ */
+export type User$teachingMockTestsRecordedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the TeachingMockTest
+   */
+  select?: Prisma.TeachingMockTestSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the TeachingMockTest
+   */
+  omit?: Prisma.TeachingMockTestOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TeachingMockTestInclude<ExtArgs> | null
+  where?: Prisma.TeachingMockTestWhereInput
+  orderBy?: Prisma.TeachingMockTestOrderByWithRelationInput | Prisma.TeachingMockTestOrderByWithRelationInput[]
+  cursor?: Prisma.TeachingMockTestWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.TeachingMockTestScalarFieldEnum | Prisma.TeachingMockTestScalarFieldEnum[]
 }
 
 /**

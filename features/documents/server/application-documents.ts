@@ -3,7 +3,7 @@ import "server-only";
 import { ApiError } from "@/lib/api-error";
 import { writeAudit } from "@/lib/audit/audit";
 import { hasPermission } from "@/lib/auth/branch-access";
-import { notify } from "@/lib/notifications/notify";
+import { notify, notificationTransaction } from "@/lib/notifications/notify";
 import { prisma } from "@/lib/prisma";
 import { attachStoredFile } from "@/lib/uploads/upload-service";
 import type { Prisma } from "@/prisma/generated/prisma/client";
@@ -146,7 +146,7 @@ export async function listDocuments(clientId: string, leadId: string): Promise<D
 export async function uploadDocumentVersion(clientId: string, documentId: string, fileId: string) {
   const { actor, client, lead, document } = await documentContext(clientId, documentId, "DOCUMENT_UPLOAD");
 
-  return prisma.$transaction(async (tx) => {
+  return notificationTransaction(async (tx) => {
     // One upload at a time per item (version numbers stay in order).
     await tx.$queryRaw`SELECT id FROM "ApplicationDocument" WHERE id = ${document.id} FOR UPDATE`;
     await attachStoredFile(tx, { fileId, purpose: "APPLICATION_DOCUMENT", actorId: actor.id });
@@ -237,7 +237,7 @@ export async function reviewDocument(clientId: string, documentId: string, input
       break;
   }
 
-  await prisma.$transaction(async (tx) => {
+  await notificationTransaction(async (tx) => {
     // Guard against a stale screen: the status must still be what this person saw.
     const { count } = await tx.applicationDocument.updateMany({ where: { id: document.id, status: document.status }, data: { updatedAt: now } });
     if (count !== 1) throw new ApiError("CONFLICT", "This document was just changed by someone else. Refresh and try again.", 409);

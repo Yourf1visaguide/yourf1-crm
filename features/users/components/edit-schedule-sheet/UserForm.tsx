@@ -1,6 +1,6 @@
 "use client";
 
-import { Controller, useForm } from "react-hook-form";
+import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 
 import { Button } from "@/components/ui/button";
@@ -17,7 +17,6 @@ const DEFAULT_SHIFT = SETTINGS["office.defaultShift"].default;
 import Field from "@/components/resuable-components/form-field";
 import FormSubHeading from "@/components/resuable-components/form-subheading";
 
-const inputClassName = "w-full";
 
 type UserFormProps = {
   onSubmit: (values: WorkScheduleInput) => Promise<void>;

@@ -30,7 +30,6 @@ import {
   editEmployeeFormSchema,
   EditEmployeeFormValues,
 } from "@/features/users/schemas/user-schema";
-import { todayLocalDate } from "@/lib/utils";
 import Field from "@/components/resuable-components/form-field";
 import FormSubHeading from "@/components/resuable-components/form-subheading";
 import { useCurrentUser } from "@/hooks/use-current-user";
@@ -55,7 +54,6 @@ export default function UserForm({
   disabled = false,
   error,
 }: UserFormProps) {
-  const today = todayLocalDate();
 
   // Only administrators may grant the ADMIN role (also enforced on the server).
   const { data: currentUser } = useCurrentUser();

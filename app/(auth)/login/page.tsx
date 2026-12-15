@@ -1,8 +1,5 @@
-import Image from "next/image";
-import { BarChart3, LockKeyhole, ShieldCheck, UsersRound } from "lucide-react";
 
 import { cn } from "cn";
-import LeftLogin from "@/components/login/LeftLogin";
 import LoginHeader from "@/components/login/LoginHeader";
 import LoginBackground from "@/components/login/LoginBackground";
 import LoginForm from "@/components/login/LoginForm";

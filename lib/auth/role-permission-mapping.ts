@@ -14,6 +14,9 @@ export const ROLE_PERMISSIONS: Record<ROLES, readonly Permission[]> = {
   [ROLES.ADMIN]: Object.values(PERMISSIONS),
 
   [ROLES.RECEPTION]: [
+    PERMISSIONS.TEACHING_ASSIGN,
+    PERMISSIONS.TEACHING_REASSIGN,
+    PERMISSIONS.TEACHING_CONTACT_PARENT,
     PERMISSIONS.CHAT_USE, // staff chat (every role)
     PERMISSIONS.ACTION_CENTER_READ, // my required actions (every role)
     // Clients section: every lead (manual, WhatsApp, Facebook, IVR); manual entry.
@@ -45,6 +48,7 @@ export const ROLE_PERMISSIONS: Record<ROLES, readonly Permission[]> = {
   ],
 
   [ROLES.TELECALLER]: [
+    PERMISSIONS.TEACHING_ASSIGN,
     PERMISSIONS.CHAT_USE, // staff chat (every role)
     PERMISSIONS.ACTION_CENTER_READ, // my required actions (every role)
     // Telecalling section: leads assigned to them (any status).
@@ -67,6 +71,7 @@ export const ROLE_PERMISSIONS: Record<ROLES, readonly Permission[]> = {
   ],
 
   [ROLES.COUNSELOR]: [
+    PERMISSIONS.TEACHING_ASSIGN,
     PERMISSIONS.CHAT_USE, // staff chat (every role)
     PERMISSIONS.ACTION_CENTER_READ, // my required actions (every role)
     // Counselling section: leads assigned to them.
@@ -91,6 +96,7 @@ export const ROLE_PERMISSIONS: Record<ROLES, readonly Permission[]> = {
     PERMISSIONS.CHAT_USE, // staff chat (every role)
     PERMISSIONS.ACTION_CENTER_READ, // my required actions (every role)
     PERMISSIONS.TEACHING_READ,
+    PERMISSIONS.TEACHING_RECORD,
     PERMISSIONS.APPLICATION_READ_ASSIGNED,
     PERMISSIONS.APPLICATION_UPDATE,
   ],
@@ -98,6 +104,8 @@ export const ROLE_PERMISSIONS: Record<ROLES, readonly Permission[]> = {
   [ROLES.FILING]: [
     PERMISSIONS.CHAT_USE, // staff chat (every role)
     PERMISSIONS.ACTION_CENTER_READ, // my required actions (every role)
+    // "Urgent prep" ping to the student's teacher when the language score blocks the file.
+    PERMISSIONS.TEACHING_URGENT_PREP,
     // Filing section: converted leads.
     PERMISSIONS.FILING_READ,
     PERMISSIONS.APPLICATION_READ_ASSIGNED,

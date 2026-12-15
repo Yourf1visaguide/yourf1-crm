@@ -93,6 +93,13 @@ export const PERMISSIONS = {
   COUNSELLING_READ: "COUNSELLING_READ", // leads assigned to me for counselling
   FILING_READ: "FILING_READ", // converted leads in the filing process
   TEACHING_READ: "TEACHING_READ",
+  TEACHING_ASSIGN: "TEACHING_ASSIGN",
+  // Change the teacher / start date / course of a sprint (owner's rule, 15 Dec: Reception + Admin).
+  TEACHING_REASSIGN: "TEACHING_REASSIGN",
+  TEACHING_RECORD: "TEACHING_RECORD",
+  TEACHING_CONTACT_PARENT: "TEACHING_CONTACT_PARENT",
+  // Filing → Teaching "Urgent prep" ping (the language score is the only thing blocking the file).
+  TEACHING_URGENT_PREP: "TEACHING_URGENT_PREP",
   MARKETING_REPORT_READ: "MARKETING_REPORT_READ", // lead success/conversion rates by source
   AUDIT_LOG_READ: "AUDIT_LOG_READ",
 

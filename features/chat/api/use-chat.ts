@@ -3,11 +3,12 @@
 import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
 import { toast } from "@/components/ui/toast";
+import { BACKGROUND_REFRESH_MS } from "@/lib/query-refresh";
 import { apiFetch } from "@/lib/api-fetch";
 import { useRealtimeEvent, useRealtimeStatus } from "@/lib/realtime/realtime-provider";
 import { REALTIME_EVENTS } from "@/lib/realtime/events";
 
-import { CHAT_FALLBACK_REFRESH_MS, type ChatList, type ChatMessage, type ChatThread } from "../schemas";
+import type { ChatList, ChatMessage, ChatThread } from "../schemas";
 
 export const chatKeys = {
   all: ["chat"] as const,
@@ -16,9 +17,9 @@ export const chatKeys = {
   thread: (partnerId: string) => ["chat", "thread", partnerId] as const,
 };
 
-/** Connected: real-time events trigger refreshes. Not connected: refresh every 3 minutes. */
+/** Connected: real-time events trigger refreshes. Use the safety refresh while disconnected. */
 function useFallbackInterval() {
-  return useRealtimeStatus() === "connected" ? false : CHAT_FALLBACK_REFRESH_MS;
+  return useRealtimeStatus() === "connected" ? false : BACKGROUND_REFRESH_MS;
 }
 
 export function useChatList() {
@@ -26,7 +27,6 @@ export function useChatList() {
     queryKey: chatKeys.list,
     queryFn: async () => (await apiFetch<ChatList>("/api/chat")).data,
     refetchInterval: useFallbackInterval(),
-    refetchOnWindowFocus: true,
   });
 }
 
@@ -36,7 +36,6 @@ export function useChatUnread(enabled = true) {
     queryKey: chatKeys.unread,
     queryFn: async () => (await apiFetch<{ unread: number; me: string }>("/api/chat/unread")).data,
     refetchInterval: useFallbackInterval(),
-    refetchOnWindowFocus: true,
     enabled,
     retry: false,
   });
@@ -51,7 +50,6 @@ export function useChatThread(partnerId: string) {
     initialPageParam: null as string | null,
     getNextPageParam: (page) => page.olderCursor,
     refetchInterval: useFallbackInterval(),
-    refetchOnWindowFocus: true,
     retry: false,
   });
 }

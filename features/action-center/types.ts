@@ -3,13 +3,14 @@
  * (notifications are only news). Client-safe types.
  */
 
-export type ActionTab = "calls" | "documents" | "followUps" | "issues";
+export type ActionTab = "calls" | "documents" | "followUps" | "issues" | "teaching";
 
 export const ACTION_TAB_LABEL: Record<ActionTab, string> = {
   calls: "Calls",
   documents: "Documents",
   followUps: "Follow-ups",
   issues: "Office issues",
+  teaching: "Teaching",
 };
 
 export type CallAction = {
@@ -58,6 +59,21 @@ export type IssueAction = {
   link: string;
 };
 
+export type TeachingAction = {
+  id: string;
+  title: string;
+  // Tasks: parent_contact / exam_fee (Reception), urgent_prep (teacher). Worked out live for the
+  // teacher (no "Mark done"; they clear when the work is done): attendance_due, exam_due.
+  kind: "parent_contact" | "exam_fee" | "urgent_prep" | "attendance_due" | "exam_due";
+  note: string | null; // Filing's reason on an urgent prep
+  parentContact: boolean;
+  student: string;
+  link: string | null;
+  assignee: string | null; // shown to Admin when it is someone else's
+  canComplete: boolean;
+  contacts: { id: string; label: string; href: string }[];
+};
+
 export type ActionCenterData = {
   // Only the tabs this person has work types for, with their counts.
   tabs: { key: ActionTab; count: number }[];
@@ -66,4 +82,5 @@ export type ActionCenterData = {
   documents: DocumentAction[];
   followUps: FollowUpAction[];
   issues: IssueAction[];
+  teaching: TeachingAction[];
 };

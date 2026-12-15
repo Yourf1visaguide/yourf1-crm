@@ -51,9 +51,6 @@ import {
   type OfficeReportCheck,
 } from "../schemas/office-reports-schema";
 
-import {
-  OFFICE_REPORT_CHECKLIST,
-} from "../constants/office-report-checklist";
 
 const CATEGORY_ORDER = [
   "FACILITIES",
@@ -119,27 +116,6 @@ function StatusBadge({
   }
 }
 
-function DetailRow({
-  label,
-  value,
-}: {
-  label: string;
-  value: string;
-}) {
-  return (
-    <div className="flex items-start justify-between gap-6 py-2">
-      <span className="text-sm text-muted-foreground">
-        {label}
-      </span>
-
-      <span className="text-right text-sm font-medium text-foreground">
-        {value}
-      </span>
-    </div>
-  );
-}
-
-/** Fixed (how, by whom, when) or still open, for a problem in this report. */
 function IssueOutcome({ outcome }: { outcome: NonNullable<OfficeReport["issues"]>[string] | undefined }) {
   if (!outcome) return null;
   if (outcome.status === "OPEN") {

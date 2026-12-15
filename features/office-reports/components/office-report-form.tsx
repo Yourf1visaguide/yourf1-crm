@@ -1,15 +1,9 @@
 "use client";
 
 import * as React from "react";
-import { Controller, useForm } from "react-hook-form";
+import { Controller, useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import {
-  Check,
-  Minus,
-  AlertTriangle,
-  SquareOff,
-  ClipboardCheck,
-} from "lucide-react";
+import { Check, Minus, AlertTriangle } from "lucide-react";
 
 import {
   OFFICEREPORTCHECKSTATUS,
@@ -116,13 +110,12 @@ export default function OfficeReportForm({
     control,
     register,
     handleSubmit,
-    watch,
     formState: { errors, isSubmitting, isSubmitted },
   } = form;
   const checksError = errors.checks?.message ?? errors.checks?.root?.message;
 
   const isDisabled = disabled || isSubmitting;
-  const checks = watch("checks");
+  const checks = useWatch({ control, name: "checks" });
 
   const completedCount = checks.filter(
     (check) =>
@@ -146,7 +139,7 @@ export default function OfficeReportForm({
       : 0;
   return (
     <form
-      onSubmit={handleSubmit(onSubmit, () => scrollRef.current?.scrollTo({ top: 0, behavior: "smooth" }))}
+      onSubmit={(event) => handleSubmit(onSubmit, () => scrollRef.current?.scrollTo({ top: 0, behavior: "smooth" }))(event)}
       className="flex min-h-0 flex-1 flex-col overflow-hidden"
     >
       <div ref={scrollRef} className="flex-1 space-y-7 overflow-y-auto px-6 py-6">

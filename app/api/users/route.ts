@@ -11,7 +11,6 @@ import { employeeFormSchema } from "@/features/users/schemas/user-schema";
 import { createEmployee } from "@/features/users/services/employee-service";
 import { getEmployees } from "@/features/users/queries/employee-queries";
 import { employeeListQuerySchema } from "@/features/users/schemas/employee-list-schema";
-import { ROLE_PERMISSIONS } from "@/lib/auth/role-permission-mapping";
 
 export async function POST(request: NextRequest) {
   try {

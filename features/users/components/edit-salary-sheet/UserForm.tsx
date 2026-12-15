@@ -14,7 +14,6 @@ import { todayLocalDate } from "@/lib/utils";
 import Field from "@/components/resuable-components/form-field";
 import FormSubHeading from "@/components/resuable-components/form-subheading";
 
-const inputClassName = "w-full";
 
 type UserFormProps = {
   onSubmit: (values:  CompensationInput) => Promise<void>;

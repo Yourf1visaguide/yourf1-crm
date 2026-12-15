@@ -688,7 +688,8 @@ export type TeachingEnrollmentStatus = (typeof TeachingEnrollmentStatus)[keyof t
 
 export const TeachingAttendanceStatus = {
   PRESENT: 'PRESENT',
-  ABSENT: 'ABSENT'
+  ABSENT: 'ABSENT',
+  OFF: 'OFF'
 } as const
 
 export type TeachingAttendanceStatus = (typeof TeachingAttendanceStatus)[keyof typeof TeachingAttendanceStatus]

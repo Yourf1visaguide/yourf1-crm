@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { Controller, useForm } from "react-hook-form";
+import { Controller, useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useQuery } from "@tanstack/react-query";
 
@@ -104,11 +104,10 @@ export default function UserForm({
     register,
     handleSubmit,
     formState: { errors, isSubmitting },
-    watch,
   } = form;
 
   const isDisabled = disabled || isSubmitting;
-  const primaryBranchId = watch("branchId");
+  const primaryBranchId = useWatch({ control: form.control, name: "branchId" });
   const additionalBranches = branches.filter(
     (branch) => branch.id !== primaryBranchId,
   );

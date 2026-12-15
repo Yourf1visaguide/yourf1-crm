@@ -14,8 +14,7 @@ Browser B ◀──"chat:message" {conversationId, messageId}── realtime ser
 Browser B ──GET /api/chat/with/A──▶ Next.js (access checked) ──▶ the message
 ```
 
-If the real-time server is down, nothing is lost: browsers refresh chat every 3 minutes, on tab
-focus, and at once when the connection comes back.
+While the real-time server is unavailable, chat refreshes every ten minutes and catches up when the connection returns.
 
 ## Signing in to the socket (ticket)
 
@@ -78,3 +77,13 @@ location /socket.io/ {
 ```
 
 Health check (on the VPS only): `curl http://127.0.0.1:3002/health`.
+
+### Live inbox updates
+
+The inbox uses the existing staff Socket.IO connection. The server signals conversation readers after it saves an incoming message, accepts a reply, records a delivery update, or closes or reopens a conversation. The signal contains the conversation ID and which inbox queries to refresh. Inbox APIs still check permissions when serving data. Delivery receipts refresh the thread. New messages and conversation changes refresh the list, thread, and header. The inbox refreshes again on reconnect.
+
+The list, thread and header have a ten-minute backup refresh. The header also refreshes when the WhatsApp reply window expires. Deployment needs the Next.js and realtime processes restarted together so both use the same event catalogue.
+
+### Notification refresh
+
+Restart Next.js and the realtime server together. New notification writes inside a transaction use `notificationTransaction` from `lib/notifications/notify.ts`. Recipients are collected once and receive `notifications:changed` with an empty payload after commit. Direct writes and read/archive actions also refresh the recipient's tabs. The browser reloads via the authenticated APIs, batches bursts within 250 ms and refreshes on reconnect. The ten-minute safety refresh covers timed badges and missed events.

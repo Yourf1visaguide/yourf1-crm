@@ -1,6 +1,6 @@
 # YourF1 CRM — what is done, what is left
 
-Last updated: **7 Dec 2026**. Updated at the end of every phase.
+Last updated: **15 Dec 2026**. Updated at the end of every phase.
 
 **Sources:**
 1. **The owner's requirements** (Finance CRM, Customer Relations, Teaching, Filing), given 2 Dec 2026, quoted in short below.
@@ -14,12 +14,14 @@ Last updated: **7 Dec 2026**. Updated at the end of every phase.
 
 ## At a glance
 
+Workspace pages have individual browser tab titles. Settings pages identify their section, and profile titles use generic labels to keep personal names out of tabs.
+
 | Department | Done | Left |
 |---|---|---|
-| Foundations (sign-in, roles, branches, users, audit, notifications) | ✅ most | attendance/payroll, partner role |
-| Customer Relations (leads, intake, inbox, follow-ups, SLA, post-visa) | 🟡 | tablet intake, 48 h task, inbox routing, SLA, post-visa |
-| Filing | 🟡 | student WhatsApp document reminders, Action center, urgent prep |
-| Teaching | ⬜ | everything (10-day sprint, attendance, flags, progress, exam, tourist prep) |
+| Foundations (sign-in, roles, branches, users, audit, notifications) | ✅ most | attendance/payroll |
+| Customer Relations (leads, intake, inbox, follow-ups, SLA, post-visa) | 🟡 | 48 h task, inbox routing, SLA, post-visa |
+| Filing | 🟡 | student WhatsApp document reminders (needs templates), travel history |
+| Teaching | ✅ study visas | Tourist Prep skipped (owner decision, 15 Dec); public-holiday calendar later |
 | Finance (invoices, payments, commissions, expenses, partner dashboard) | ⬜ | everything |
 | HR payroll (biometric, salary) | ⬜ | everything |
 | Going live | 🔒 | hosting, scheduler, Meta, secrets |
@@ -43,10 +45,10 @@ Last updated: **7 Dec 2026**. Updated at the end of every phase.
 | QA fixes (3 Dec): deactivated users cannot sign in, admin creates leads in any branch, duplicate phone names the client, closed leads locked, visit → Interested, no notification delete, instant read/archive, Users "All time" + cards = table, page/sidebar loaders | ✅ | |
 | **Settings per branch** (Settings → General): office hours, weekly off, call-alert timings, registration fee, GST %, commissions | ✅ | Company default + any value different per branch (branch → company → default). New branch: company defaults or copy another branch. New settings need no database change; every change audited; amounts are copied onto records so history never changes |
 | Working time per person: weekly off → biometric attendance → own schedule → default shift | ✅ | Uses biometric punches automatically once attendance is connected |
-| **Partner role** (owner + partners only) | ⬜ | Needed for the Partner Dashboard; permission `PARTNER_PROFIT_READ` already exists |
+| **Partner view** | ✅ decided | **Admin is the partner** (user, 15 Dec): financial details (revenue, profit, expenses) go to Admin only; no separate Partner role for now |
 | Staff see only their own leads | ✅ | Telecaller/counsellor: assigned leads; Filing: converted leads of the branch |
-| **Action center** (7 Dec): one sidebar page + number for everything a person must do. Calls due (telecaller: own; Reception: escalated; Admin: all), Documents of converted clients (Reception: missing alert documents; Filing: + files to check; Admin: all), Follow-ups (own, "Done" button; Admin: everyone's), Office issues (Reception + Admin) | ✅ | Follows the branch selector; items leave the list when the work is done where it belongs. Later tabs: payments, teaching, post-visa, 48 h follow-up, SLA |
-| **Staff chat** (7 Dec): one-to-one with colleagues of the same branch (Admin with everyone); text, emoji, photo/PDF (10 MB), edit (24 h) / delete for both, seen ticks, online dot, unread number in the sidebar, sound + desktop pop-up (per device), @mentions highlighted, pasted client links show a card (only if the reader may open that client) | ✅ | Own **Socket.IO** server (`realtime/`, runs next to Next.js; see `realtime/README.md`). Database first; the socket only carries ids; without it chat refreshes every 3 minutes. Needs migration `staff_chat` + `REALTIME_SECRET` |
+| **Action center** (7 Dec): one sidebar page + number for everything a person must do. Calls due (telecaller: own; Reception: escalated; Admin: all), Documents of converted clients (Reception: missing alert documents; Filing: + files to check; Admin: all), Follow-ups (own, "Done" button; Admin: everyone's), Office issues (Reception + Admin) | ✅ | Follows the branch selector; items leave the list when the work is done where it belongs. Teaching tasks are also available. Later tabs: payments, post-visa, 48 h follow-up, SLA |
+| **Staff chat** (7 Dec): one-to-one with colleagues of the same branch (Admin with everyone); text, emoji, photo/PDF (10 MB), edit (24 h) / delete for both, seen ticks, online dot, unread number in the sidebar, sound + desktop pop-up (per device), @mentions highlighted, pasted client links show a card (only if the reader may open that client) | ✅ | Own **Socket.IO** server (`realtime/`, runs next to Next.js; see `realtime/README.md`). Database first; the socket only carries ids; without it chat refreshes every 10 minutes. Needs migration `staff_chat` + `REALTIME_SECRET` |
 
 ---
 
@@ -56,7 +58,7 @@ Last updated: **7 Dec 2026**. Updated at the end of every phase.
 |---|---|---|
 | Lead pipeline: enquiry → telecalling → visit → counselling → convert | ✅ | Queues, call outcomes, visits with reminders, reject/cold/convert, registration created |
 | WhatsApp / Facebook / Instagram / IVR leads auto-created | ✅ 🔒 | Built; real test needs the Meta setup |
-| **Tablet intake & auto-routing:** tablet-friendly form creates the lead and assigns the **primary counsellor**, **fallback to partners** if busy | 🟡 | Profile captures everything and Reception can assign. Left: a tablet intake form (big, simple, kiosk-style), primary-counsellor rule and fallback to partners. 🔒 Define "busy" (e.g. in a session, or more than N open leads?) |
+| **Tablet intake & auto-routing:** walk-in details entered at the office, lead assigned to a counsellor (or telecaller) | ✅ | Done (user, 15 Dec): Reception enters the walk-in as a manual lead (source Walk-in/Call) and sends it to a counsellor or telecaller; the same profile data reaches Filing after conversion. No separate kiosk form or automatic "busy counsellor" routing is needed |
 | **48-hour follow-up:** walk-in not converted on day one → follow-up task for the counsellor 48 h later | 🟡 | Follow-ups with reminders exist (from notes). Left: create it **automatically** for walk-ins not converted the same day |
 | **Unified WhatsApp inbox (Helpdesk)** | 🟡 | Inbox exists (one inbox per branch, replies, attachments, close/reopen). Left: **internal tags and routing** to Filing, Teaching or Finance, invisible to the student |
 | **SLA escalation:** enquiry not "Resolved" within e.g. 24 h → escalate to Admin | ⬜ | Needs a "resolved" state per enquiry, a configurable time, and an escalation job + notification |
@@ -78,13 +80,13 @@ Last updated: **7 Dec 2026**. Updated at the end of every phase.
 
 | Requirement (owner) | Status | What exists / what is left |
 |---|---|---|
-| **Digital intake form** (tablet) with in-depth data incl. **past visa refusals**, synced to the profile | 🟡 | All sections are on the profile and editable by role. Left: the tablet intake form, and a **travel history** section |
+| **Digital intake form** (tablet) with in-depth data incl. **past visa refusals**, synced to the profile | 🟡 | Done through the manual lead + profile (same data for Filing after conversion). Left: a **travel history** section |
 | **Credential vault**: student email + password, USA **CGI / DS-160**, other; Admin + Filing only | ✅ | Profile → Credentials: unlimited accounts per application, AES-256-GCM encrypted, reveal 30 s (no password prompt, every reveal audited, rate-limited), copy, add/edit/delete |
 | Application status (intake → … → visa stamped / denied / cancelled) | ✅ | |
 | **Document checklist** per visa type (Study / Tourist, not per country) | ✅ | **Settings → Documents** (Admin): list per visa type, add / edit / remove / switch off / reorder, "Alert when missing" toggle, suggested starting list. Every converted client gets a checklist (on convert; older ones when first opened or by the job). Profile → **Documents**: upload (PDF/JPG/PNG/WebP, 15 MB), view (image popup, PDF in a new tab), download, file history. Only **Filing (+Admin) verifies** / rejects with a reason / marks missing / not required (reason) / reopens |
 | **Missing document "Other" needs a reason** | ✅ | "Other document" asks what it is and why it is needed |
-| **5-day stagnation:** document still missing → WhatsApp reminder to student + internal alert to Filing every 5 days (interval configurable) | 🟡 | Internal alerts done: "Alert when missing" items still waiting → Filing (high priority, Filing badge), Reception and Admin, every N days (Settings → General → Documents, per branch), office hours only, one reminder per application. Left: the WhatsApp message to the student (needs approved templates 🔒) and the **Action center** Documents tab for Reception |
-| **Urgent prep ping** to Teaching when only the language score blocks submission | ⬜ | Teacher sees "Student is blocking file submission". Needs Teaching |
+| **5-day stagnation:** document still missing → WhatsApp reminder to student + internal alert to Filing every 5 days (interval configurable) | 🟡 | Internal alerts done: "Alert when missing" items still waiting → Filing (high priority, Filing badge), Reception and Admin, every N days (Settings → General → Documents, per branch), office hours only, one reminder per application. Left: the WhatsApp message to the student (needs approved templates 🔒). Reception already has a Documents tab in Action Center. |
+| **Urgent prep ping** to Teaching when only the language score blocks submission | ✅ | Filing: profile → "Urgent prep (alert teacher)" with what is needed. The teacher gets an urgent notification + a task in Action Center → Teaching; the student page shows a red banner. One open request per student |
 | IELTS/PTE result: **exactly one file**; a new upload replaces the old one | ✅ | A new upload becomes the current file; older ones stay only as history |
 
 ---
@@ -93,13 +95,19 @@ Last updated: **7 Dec 2026**. Updated at the end of every phase.
 
 | Requirement (owner) | Status | Notes |
 |---|---|---|
-| **10-day free language sprint** (IELTS/PTE) per study-visa student, strict limit | ⬜ | Tables exist: TeachingEnrollment, TeachingDailyRecord |
-| Daily toggles: **Online/Offline**, **Group / Special attention** | ⬜ | |
-| **Attendance**; **2 absences in a row → Reception task "call parents/guardian"** | ⬜ | |
-| **One-click discipline flag** → Reception notified to contact parents | ⬜ | |
-| **Private teacher log** (daily strategy, weak/strong areas, days to exam readiness): **only that teacher + Admin** | ⬜ | Table exists: TeacherDailyProgress |
-| **Exam booking broadcast:** exam date logged → notify Counsellor, Reception, Filing; Reception task "collect exam fee" | ⬜ | |
-| **Tourist visa:** skip the sprint → **Tourist Prep Queue**; worksheet with **Itinerary Builder** + **Interview Q&A**; complete → itinerary attached to profile + Filing notified | ⬜ | Table exists: TouristPrep. Visa type (study/tourist) already chosen per lead ✅ |
+| **10-day free language sprint** (IELTS/PTE) per study-visa student, strict limit | ✅ | Tables exist: TeachingEnrollment, TeachingDailyRecord |
+| Daily toggles: **Online/Offline**, **Group / Special attention** | ✅ | Available when recording attendance. |
+| **Attendance**; **2 absences in a row → Reception task "call parents/guardian"** | ✅ | |
+| **One-click discipline flag** → Reception notified to contact parents | ✅ | |
+| **Private teacher log** (daily strategy, weak/strong areas, days to exam readiness): **only that teacher + Admin** | ✅ | Table exists: TeacherDailyProgress |
+| **Exam booking broadcast:** exam date logged → notify Counsellor, Reception, Filing; Reception task "collect exam fee" | ✅ | The student's own counsellor (not every counsellor) + Reception + Filing of the branch |
+| **Tourist visa:** skip the sprint → **Tourist Prep Queue**; worksheet with **Itinerary Builder** + **Interview Q&A**; complete → itinerary attached to profile + Filing notified | — | Not built: the owner/user decided on 15 Dec to skip it for now. Table exists: TouristPrep |
+| **Today's class** (15 Dec): one screen with every sprint running today; Present/Absent in one tap, Online/Offline and Group/1-on-1 toggles, one-click discipline flag | ✅ | Default Teaching view. Flag and 2 absences → a Reception task on the **shared Reception list of the student's branch** (every active receptionist whose primary branch it is sees it and can mark it done; one is named as responsible) + an alert to **all of them**. Flagging again re-opens the task and alerts again. Exam booked → the student's counsellor + Reception and Filing of that primary branch. **Attendance and flags lock when the day ends**: teachers mark today only; Admin can correct a past day (audited) |
+| **No class (off day)** (15 Dec): a past working day nobody marked can only be set to "No class" (never Present/Absent); a holiday today via "No class today" | ✅ | Migration `teaching_off_day`. Left out of attendance %, "not marked" and the absence streak (like the weekly off). Today's class lists earlier days not marked with one "Mark as no class" button. After that only Admin can change it. Audited |
+| **Teacher actions in Action center → Teaching** (15 Dec) | ✅ | Worked out live, no "Mark done": "Attendance not marked today" (one item per teacher) and "Exam not booked" from Day 9 until logged (up to 30 days after the sprint). Teacher: own students; Admin: all teachers; Reception doesn't see them |
+| **Change teacher / sprint, Stop sprint** (15 Dec) | ✅ | Migration `teaching_sprint_stop`. **Change teacher** (Reception + Admin, profile → More): the new teacher gets all history and any open urgent prep; old teacher loses access; both + Admin told. **Start date / course**: same people, only before any attendance. **Stop sprint** (the teacher or Admin, with a reason): no more recording, parent-call and urgent prep tasks cancelled (exam fee stays), teacher + counsellor + Admin told; shows "Stopped". **Resume**: Admin only. All audited |
+| **Mock tests & target score** (15 Dec): per-section scores (IELTS bands auto-averaged to the overall; PTE 10–90), trend chart against the target, roster shows latest vs target | ✅ | Migration `teaching_mock_tests`. Teacher + Admin only |
+| Roster & student page (15 Dec): cards (students, need attention, exams this week), Day X of 10, attendance %, exam countdown, alert badges; 10-day tile strip, private log timeline, "sprint completed" summary | ✅ | Date limits: start −7 / +60 days (never before conversion), exam today → 1 year |
 
 ---
 
@@ -107,13 +115,13 @@ Last updated: **7 Dec 2026**. Updated at the end of every phase.
 
 | Requirement (owner) | Status | Notes |
 |---|---|---|
-| **Smart invoice ₹36,000**; **18% GST only if paid online / bank transfer** | ⬜ | Tables exist: Invoice, Payment, Refund. 🔒 Confirm: is GST added on top (₹42,480) or included in ₹36,000? |
+| **Smart invoice ₹36,000**; **18% GST only if paid online / bank transfer** | ⬜ | Tables exist: Invoice, Payment, Refund. **Decided (15 Dec):** GST is **on top** (₹36,000 + 18% = ₹42,480). Staff choose the **payment mode**: online → "Add GST" ticked, offline/cash → unticked, but the box stays **visible and changeable** either way (their choice, audited) |
 | **Partial payments** (e.g. ₹10k / ₹15k) with balance tracked as **Due** | ⬜ | |
 | **WhatsApp payment reminders** at set intervals (e.g. day 3) + notify the assigned staff | ⬜ | Uses the same WhatsApp connection; needs approved templates 🔒 |
 | **Revenue vs pass-through:** blocked account (₹12 L), embassy fees = non-revenue pipeline steps; university commission, flight margin = company revenue | ⬜ | Table exists: FinancialEntry |
 | Staff see only their leads and the **₹36k invoice**, never company revenue or expenses | ⬜ | Rule decided; applies when Finance is built |
-| **Hidden commissions:** ₹1,000 telecaller + ₹4,000 counsellor credited **when the registration payment is logged**; **reversed if the client backs out** | ⬜ | Table exists: CommissionEntry. (Earlier note said "on convert"; the owner's wording is "registration payment logged", which is followed.) |
-| **Partner dashboard** (owner + partners only): **Net Profit** by default, toggle to show Gross Revenue vs Total Expenses | ⬜ | Needs the Partner role |
+| **Hidden commissions:** ₹1,000 telecaller + ₹4,000 counsellor credited **when the registration payment is logged**; **reversed if the client backs out** | ⬜ | Table exists: CommissionEntry. **Decided (15 Dec):** "backs out" = the client asks for the money back / stops → refund + **reverse** the commissions. **Counsellor changed** → commission moves (deduct from the old, credit the new), visible in a **Commission section**. Admin/HR can adjust there (e.g. wrong telecaller/counsellor); **HR validates as final**, then marks it paid out. Kept as a ledger (credits, reversals, adjustments), never edited in place |
+| **Partner dashboard** (owner + partners only): **Net Profit** by default, toggle to show Gross Revenue vs Total Expenses | ⬜ | Shown to **Admin** (Admin is the partner) |
 | **Credit-card feeds** (IDFC, ICICI): statement upload, auto-categorise Meta ads and subscriptions | ⬜ | 🔒 Direct bank feeds in India need a licensed aggregator; **statement upload (CSV/PDF)** is the practical start |
 | **Quick misc expense** on the Partner Dashboard (lunch, repairs) | ⬜ | Table exists: Expense |
 | Post-visa **€1,100 invoice** (study visa) | ⬜ | Needs EUR invoices (see Customer Relations) |
@@ -131,12 +139,13 @@ Last updated: **7 Dec 2026**. Updated at the end of every phase.
 
 ## 🔒 Decisions needed from the owner
 
-1. **GST:** added on top of ₹36,000 or included? And is the GST invoice numbered separately?
-2. **"Busy" counsellor** for tablet auto-routing, and which partners are the fallback.
-3. **SLA:** the time limit (24 h?), whether it counts office hours only, and what counts as "Resolved".
-4. **Payment reminder** schedule (day 3, then?) and the WhatsApp **message templates** (Meta must approve them).
-5. **Late-fine rules** per shift, and the **biometric device model**.
-6. **Commission reversal:** what "backs out" means (registration cancelled? refund issued?).
+Answered on 15 Dec: ~~GST~~ (on top, checkbox by payment mode), ~~"busy" counsellor / tablet routing~~ (not needed, tablet intake done), ~~commission reversal~~ (client asks for money back / stops), ~~partner~~ (Admin is the partner).
+
+Still open:
+1. **SLA:** the time limit (24 h?), whether it counts office hours only, and what counts as "Resolved".
+2. **Payment reminder** schedule (day 3, then?) and the WhatsApp **message templates** (Meta must approve them).
+3. **Late-fine rules** per shift, and the **biometric device model**.
+4. **Invoice numbering:** one series for all invoices, or a separate series for GST invoices? (to check with the accountant)
 
 ## 🔒 Before going live
 
@@ -146,16 +155,17 @@ Last updated: **7 Dec 2026**. Updated at the end of every phase.
 - [ ] New random **CRON_SECRET** on the server; rotate the **Sukam token** (both appeared in chat).
 - [ ] Change the admin credentials in `scripts/create-admin.ts` (they are in git) and reset the database.
 - [ ] Secrets only in the host's environment settings; database backups.
-- [ ] Clean-up: `app/test/page.tsx`, the old demo profile files (`features/clients/components/profile/`), and the older lint errors.
-- [ ] Optional: instant notifications (the chat's real-time server can carry them too).
+- [ ] Clean-up: `app/test/page.tsx`, the old demo profile files (`features/clients/components/profile/`), and any remaining demo routes.
+- [x] Notification refresh signals use the existing real-time server. Restart both processes together.
 
 ---
 
 ## Suggested order from here
 
-3. **Finance core**: Partner role, ₹36k invoice with GST rule, partial payments and Due, **hidden commissions** (credit/reverse), payment reminders
-4. **Customer Relations automations**: tablet intake + routing, 48 h follow-up, inbox tags/routing, SLA escalation
-5. **Teaching**: sprint, attendance, flags, private log, exam booking; then **Tourist prep**; then the **urgent prep** ping
+3. **Now (no decisions needed):** 48 h follow-up, inbox internal tags + routing, "My follow-ups" page, dashboard per role, travel history
+4. **Finance core**: ₹36k invoice with the GST checkbox, partial payments and Due, commission ledger (credit / move on counsellor change / reverse on back-out / HR validates / paid), payment reminders; financial view for Admin
+4b. **SLA escalation** (after the owner sets the time limit)
+5. ~~Teaching~~: done 15 Dec (Tourist prep skipped)
 6. **Post-visa**: €1,100 invoice + flights/forex/accommodation checklist
 7. **Partner dashboard & expenses**: net profit toggle, quick expense, card statement upload
 8. **HR payroll**: biometric attendance, salary run
@@ -192,7 +202,7 @@ Checks against the OWASP web and API risk categories covered sign-in, object and
 
 Verification after resuming on 8 December 2026: the production build and TypeScript passed. A local production server served the login page with HTTP 200 and rejected an anonymous account request with HTTP 401. The full test suite had 157 passes and seven failures in the demo sidebar expectations. All 14 added tests passed. Repository lint reported 11 errors and 43 warnings. The tracked README and project status and the local project guide have been updated. The migration has not been applied. Staging acceptance checks and remaining dependency advisories are listed in docs/PROJECT-STATUS.md.
 
-Account access follow-up. The login screen verifies the CRM session before opening the dashboard. Open CRM tabs check again when the realtime server disconnects them, when the tab regains focus or connectivity, and every 15 seconds while visible. A confirmed loss of access returns the employee to login. A temporary network error is retried. The sign-in regression test uses the real Better Auth email handler with isolated in-memory records and covers both disabled statuses, inconsistent historical records, and fresh sign-in after reactivation. Production browsers must load the updated app to receive the tab monitor.
+Account access follow-up. The login screen verifies the CRM session before opening the dashboard. Open CRM tabs check again when the realtime server disconnects them, when connectivity returns, and every minute while visible. A confirmed loss of access returns the employee to login. A temporary network error is retried. The sign-in regression test uses the real Better Auth email handler with isolated in-memory records and covers both disabled statuses, inconsistent historical records, and fresh sign-in after reactivation. Production browsers must load the updated app to receive the tab monitor.
 
 ### Staff status and CRM access
 
@@ -205,3 +215,42 @@ Account access follow-up. The login screen verifies the CRM session before openi
 In the CRM, save the status in Edit Employee. The status save and login update commit together. The database migration `20261209090000_sync_employee_status_to_login` also synchronizes explicit updates to the Employee employmentStatus column, including saving Active again to repair a historical disabled login. Installing the migration alone does not enable any accounts. Direct database edits bypass CRM permissions, activity logging and immediate socket notifications. Use the CRM for normal staff changes.
 
 These statuses control CRM access and eligibility for work such as new lead assignments. Changing status does not calculate salary deductions, mark attendance, end a compensation record, or delete a schedule. Payroll policy is a separate decision.
+
+### Teaching sprint
+
+- After Counselling converts a study-visa lead, Reception, the assigned Counsellor, the assigned Telecaller, or Admin can open its profile and choose **Assign teacher**. Select an active teacher with access to the branch, IELTS or PTE, and the start date. One sprint is allowed per converted study application.
+- **Teaching** uses the shared header branch and date filters. The roster shows assignments whose sprint overlaps the selected dates. Teachers see their own students. Admin can review the branch roster. A student link in a notification opens the individual assignment after the server checks access.
+- The start date is Day 1 and the sprint ends on Day 10 on the calendar. Weekly off days come from **Settings → General** for the application branch. Attendance cannot be recorded on an off day or in the future. Two consecutive marked absences generate one Reception action per streak, even when an off day falls between them. A present or unmarked working day breaks the streak. Discipline flags create their own Reception action.
+- **Action Center → Teaching** gives Reception parent-contact tasks and exam-fee tasks. Parent contact uses the phone numbers on the profile's family records. The WhatsApp button opens the selected parent's chat for Reception to send manually. Staff mark the action done after handling it. Exam-fee tasks record the handoff, while Finance will handle payment records.
+- **Settings → Notifications** includes **Student assigned to Teaching** and **Language exam booked**. Admin can switch either off or choose the recipient roles. The assignment defaults to the selected teacher and the exam update defaults to Counselling, Reception and Filing. Action Center tasks remain available independently of those settings.
+- Daily progress notes: one log per student per day, private to the student's teacher and Admin (both can create or edit it; the last save is kept). They are excluded from other users' responses and from audit metadata. The profile keeps its existing permissions for sensitive sections.
+- Tourist Prep (skipped by the owner) and holiday dates beyond the configured weekly off days remain separate work.
+
+The Teaching roster uses the same summary cards, table, pagination, and page layout as Call Performance. Select a student row to open the daily records table. The forms use the shared dialogs and fields, and Reception actions use the same row layout as the other Action Center tabs.
+
+The Teaching roster's shared search matches student names and application codes across all pages within the selected branch and dates. The summary counts follow the search.
+
+While Teaching loads, the roster shows its three summary cards and a seven-column table skeleton. Opening a student shows the student header and ten daily attendance row placeholders.
+
+### Live inbox updates
+
+The inbox uses the existing staff Socket.IO connection. The server signals conversation readers after it saves an incoming message, accepts a reply, records a delivery update, or closes or reopens a conversation. The signal contains the conversation ID and which inbox queries to refresh. Inbox APIs still check permissions when serving data. Delivery receipts refresh the thread. New messages and conversation changes refresh the list, thread, and header. The inbox refreshes again on reconnect.
+
+The list, thread and header have a ten-minute backup refresh. The header also refreshes when the WhatsApp reply window expires. Deployment needs the Next.js and realtime processes restarted together so both use the same event catalogue.
+
+### Production readiness checks, 13 December 2026
+
+All 184 automated tests, TypeScript, repository lint, Prisma validation, the production build and four signed-out Chrome checks passed.
+
+- The bell and sidebar share one scheduled summary refresh. Notifications refresh after commit and on reconnect. Notifications, call tasks, Action Center and Inbox use a ten-minute safety refresh. Switching tabs no longer triggers TanStack Query refetches. Visible online tabs check the session every minute.
+- The Reports and Action Center badges share a branch lookup. Teaching requests daily attendance, private notes and weekly settings only for a selected student. Call performance includes table placeholders on both screens.
+- All 25 SQL migrations replayed on an empty disposable PostgreSQL 17 instance. The existing Notification_userId_readAt_idx served the sample unread-count query. With 30 fake users and 30,000 notifications, 30 concurrent readers completed 300 count queries in 1.04 seconds on the local machine. This measures database reads only. The deployed migration history and full staff traffic still need verification.
+- Run `npm test` for role and branch checks and notification delivery tests. With the local server running, `node scripts/check-browser.mjs` checks the sign-in form on Login, Teaching, Users and Settings with an isolated Chrome profile. Set CHROME_PATH if needed.
+- Production request failures log the route pattern, request type and error category. Set up log collection and alert delivery on the host. The loader demo returns 404 in production. The admin setup script blocks NODE_ENV=production. Retire development credentials and rotate exposed secrets before launch.
+- Pending checks include real signed-in sessions across departments, each endpoint's permissions, simultaneous staff workflows with background jobs, slow-network page transitions and interrupted saves. Review the schedule edit sheet before enabling it, as its submit handler currently only closes the sheet.
+
+### Security headers and cross-site protection, 15 December 2026
+
+- `proxy.ts` checks the Origin of every POST / PUT / PATCH / DELETE to `/api` against `BETTER_AUTH_URL` (webhooks, the job tick and Better Auth are exempt). **On every host, `BETTER_AUTH_URL` must be the exact public address of the CRM**, or every save is refused.
+- `next.config.ts` adds Strict-Transport-Security (production), Permissions-Policy, Cross-Origin-Opener-Policy and `form-action 'self'` to the existing frame, nosniff and referrer headers.
+- Still to do: a strict script Content-Security-Policy with a per-request nonce (Next.js guide `content-security-policy.md`). Test it first in Report-Only mode on the VPS: next-themes and the UI components need checking.

@@ -293,6 +293,11 @@ export type TeachingEnrollment = Prisma.TeachingEnrollmentModel
  */
 export type TeachingDailyRecord = Prisma.TeachingDailyRecordModel
 /**
+ * Model TeachingMockTest
+ * 
+ */
+export type TeachingMockTest = Prisma.TeachingMockTestModel
+/**
  * Model TeacherDailyProgress
  * 
  */

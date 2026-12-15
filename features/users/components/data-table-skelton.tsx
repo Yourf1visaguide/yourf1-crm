@@ -3,26 +3,35 @@ import { Skeleton } from "@/components/ui/skeleton";
 export function DataTableSkeleton({
   columns = 6,
   rows = 8,
+  showTopAction = true,
+  showToolbar = true,
+  toolbarActions = 2,
+  firstColumnAvatar = true,
+  lastColumnAction = true,
 }: {
   columns?: number;
   rows?: number;
+  showTopAction?: boolean;
+  showToolbar?: boolean;
+  toolbarActions?: number;
+  firstColumnAvatar?: boolean;
+  lastColumnAction?: boolean;
 }) {
   return (
     <div className="w-full">
       {/* Top action */}
-      <div className="mb-8 flex items-center justify-end">
+      {showTopAction && <div className="mb-8 flex items-center justify-end">
         <Skeleton className="h-10 w-32 rounded-md" />
-      </div>
+      </div>}
 
       {/* Search + actions */}
-      <div className="mb-4 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+      {showToolbar && <div className="mb-4 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
         <Skeleton className="h-10 w-full max-w-sm rounded-md" />
 
         <div className="flex gap-4">
-          <Skeleton className="h-10 w-24 rounded-md" />
-          <Skeleton className="h-10 w-24 rounded-md" />
+          {Array.from({ length: toolbarActions }, (_, index) => <Skeleton key={index} className="h-10 w-24 rounded-md" />)}
         </div>
-      </div>
+      </div>}
 
       {/* Table  */}
       <div className="w-full overflow-hidden rounded-md border border-border/70 bg-card shadow-sm">
@@ -58,7 +67,7 @@ export function DataTableSkeleton({
                       key={columnIndex}
                       className="flex-1"
                     >
-                      {columnIndex === 0 ? (
+                      {columnIndex === 0 && firstColumnAvatar ? (
                         <div className="flex items-center gap-3">
                           <Skeleton className="size-9 rounded-full" />
 
@@ -67,7 +76,7 @@ export function DataTableSkeleton({
                             <Skeleton className="h-3 w-20" />
                           </div>
                         </div>
-                      ) : columnIndex === columns - 1 ? (
+                      ) : columnIndex === columns - 1 && lastColumnAction ? (
                         <Skeleton className="size-8 rounded-md" />
                       ) : (
                         <Skeleton

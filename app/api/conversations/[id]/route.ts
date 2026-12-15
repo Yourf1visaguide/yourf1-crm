@@ -6,6 +6,7 @@ import { handleApiError, successResponse } from "@/lib/api-response";
 import { prisma } from "@/lib/prisma";
 import { writeAudit } from "@/lib/audit/audit";
 import { requireConversationAccess } from "@/features/conversations/server/conversation-access";
+import { publishInboxChange } from "@/features/conversations/server/inbox-realtime";
 import { getConversationDetail } from "@/features/conversations/server/conversation-queries";
 import { updateConversationSchema } from "@/features/conversations/schemas/conversation-schemas";
 
@@ -32,10 +33,10 @@ export async function PATCH(request: NextRequest, { params }: RouteContext) {
     const body = await readJson(request);
     const { status } = updateConversationSchema.parse(body);
 
-    await prisma.$transaction(async (tx) => {
+    const changed = await prisma.$transaction(async (tx) => {
       const current = await tx.conversation.findUnique({ where: { id }, select: { status: true, clientId: true } });
       if (!current) throw new ApiError("NOT_FOUND", "Conversation not found.", 404);
-      if (current.status === status) return; // nothing changed, nothing to record
+      if (current.status === status) return false; // nothing changed, nothing to record
 
       await tx.conversation.update({
         where: { id },
@@ -48,7 +49,9 @@ export async function PATCH(request: NextRequest, { params }: RouteContext) {
         entityId: current.clientId,
         metadata: { conversationId: id, from: current.status, to: status },
       });
+      return true;
     });
+    if (changed) await publishInboxChange({ conversationId: id });
 
     return successResponse({ id, status }, { message: status === "CLOSED" ? "Conversation closed." : "Conversation reopened." });
   } catch (error) {

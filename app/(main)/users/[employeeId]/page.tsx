@@ -17,6 +17,8 @@ type EmployeeProfilePageProps = {
   }>;
 };
 
+export const metadata = { title: "Employee profile" };
+
 export default async function EmployeeProfilePage({
   params,
 }: EmployeeProfilePageProps) {

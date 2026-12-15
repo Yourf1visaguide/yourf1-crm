@@ -4,8 +4,11 @@ import { ApiClientError } from "@/lib/api-client-response";
 
 import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
+import { BACKGROUND_REFRESH_MS } from "@/lib/query-refresh";
 import { apiFetch } from "@/lib/api-fetch";
 import { branchHeaders } from "@/lib/branch/branch-headers";
+import { REALTIME_EVENTS, type InboxChangedEvent } from "@/lib/realtime/events";
+import { useRealtimeEvent } from "@/lib/realtime/realtime-provider";
 import { toast } from "@/components/ui/toast";
 import { useBranchContext } from "@/providers/branch-provider";
 import type { WhatsAppContent } from "@/features/messaging/whatsapp-message-content";
@@ -21,9 +24,19 @@ export const conversationKeys = {
   messages: (id: string) => ["conversations", "messages", id] as const,
 };
 
-// Polling until live updates exist. React Query pauses it while the tab is hidden.
-const LIST_REFRESH_MS = 15_000;
-const THREAD_REFRESH_MS = 5_000;
+export function useInboxRealtimeSync() {
+  const queryClient = useQueryClient();
+  useRealtimeEvent<InboxChangedEvent>(REALTIME_EVENTS.inboxChanged, ({ conversationId, scope }) => {
+    void queryClient.invalidateQueries({ queryKey: conversationKeys.messages(conversationId) });
+    if (scope === "conversation") {
+      void queryClient.invalidateQueries({ queryKey: conversationKeys.detail(conversationId) });
+      void queryClient.invalidateQueries({ queryKey: ["conversations", "list"] });
+    }
+  });
+  useRealtimeEvent("reconnected", () => {
+    void queryClient.invalidateQueries({ queryKey: conversationKeys.all });
+  });
+}
 
 export function useConversationList(search: string, filter: ConversationFilter) {
   const { selectedBranchId, isReady } = useBranchContext();
@@ -38,7 +51,7 @@ export function useConversationList(search: string, filter: ConversationFilter) 
     initialPageParam: 1,
     getNextPageParam: (lastPage, pages) => (lastPage.hasMore ? pages.length + 1 : undefined),
     enabled: isReady && selectedBranchId !== null,
-    refetchInterval: LIST_REFRESH_MS,
+    refetchInterval: BACKGROUND_REFRESH_MS,
     retry: false,
   });
 }
@@ -48,8 +61,12 @@ export function useConversationDetail(conversationId: string | null) {
     queryKey: conversationKeys.detail(conversationId ?? ""),
     queryFn: async () => (await apiFetch<ConversationDetail>(`/api/conversations/${conversationId}`)).data,
     enabled: Boolean(conversationId),
-    // The 24-hour window changes over time.
-    refetchInterval: 60_000,
+    // Also refresh once as the WhatsApp reply window closes.
+    refetchInterval: ({ state }) => {
+      const expiresAt = state.data?.windowExpiresAt;
+      const remaining = expiresAt ? Date.parse(expiresAt) - Date.now() : 0;
+      return remaining > 0 ? Math.min(remaining + 1000, BACKGROUND_REFRESH_MS) : BACKGROUND_REFRESH_MS;
+    },
     retry: false,
   });
 }
@@ -65,7 +82,7 @@ export function useConversationMessages(conversationId: string | null) {
     // Older pages are loaded upwards.
     getNextPageParam: (lastPage) => lastPage.nextCursor,
     enabled: Boolean(conversationId),
-    refetchInterval: THREAD_REFRESH_MS,
+    refetchInterval: BACKGROUND_REFRESH_MS,
     retry: false,
   });
 }

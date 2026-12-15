@@ -4,6 +4,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
 import { toast } from "@/components/ui/toast";
 import { usePermission } from "@/hooks/use-permission";
+import { BACKGROUND_REFRESH_MS } from "@/lib/query-refresh";
 import { apiFetch } from "@/lib/api-fetch";
 
 import type { MyCallTask, MyCallTasksResponse } from "../types";
@@ -14,8 +15,7 @@ export const callTaskKeys = {
 };
 
 /**
- * My due and upcoming calls. Refreshed every minute and when the tab gets focus; the bar decides
- * locally (every few seconds) which ones are due, so a call appears on time without a refetch.
+ * The bar checks cached calls locally every few seconds to decide which ones are due, so a call appears on time without a refetch.
  */
 export function useMyCallTasks() {
   const canCall = usePermission("TELECALLING_READ");
@@ -23,8 +23,7 @@ export function useMyCallTasks() {
     queryKey: callTaskKeys.mine(),
     queryFn: async () => (await apiFetch<MyCallTasksResponse>("/api/call-tasks")).data,
     enabled: canCall,
-    refetchInterval: 60_000,
-    refetchOnWindowFocus: true,
+    refetchInterval: BACKGROUND_REFRESH_MS,
     retry: false,
   });
 }

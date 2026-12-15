@@ -106,6 +106,7 @@ export const ModelName = {
   ConversationMessage: 'ConversationMessage',
   TeachingEnrollment: 'TeachingEnrollment',
   TeachingDailyRecord: 'TeachingDailyRecord',
+  TeachingMockTest: 'TeachingMockTest',
   TeacherDailyProgress: 'TeacherDailyProgress',
   TouristPrep: 'TouristPrep',
   BranchIntegrationEndpoint: 'BranchIntegrationEndpoint',
@@ -1085,8 +1086,11 @@ export const TeachingEnrollmentScalarFieldEnum = {
   teacherId: 'teacherId',
   courseType: 'courseType',
   status: 'status',
+  stoppedAt: 'stoppedAt',
+  stopReason: 'stopReason',
   startDate: 'startDate',
   endDate: 'endDate',
+  targetScore: 'targetScore',
   finalExamType: 'finalExamType',
   finalExamDate: 'finalExamDate',
   examBookedAt: 'examBookedAt',
@@ -1114,6 +1118,25 @@ export const TeachingDailyRecordScalarFieldEnum = {
 } as const
 
 export type TeachingDailyRecordScalarFieldEnum = (typeof TeachingDailyRecordScalarFieldEnum)[keyof typeof TeachingDailyRecordScalarFieldEnum]
+
+
+export const TeachingMockTestScalarFieldEnum = {
+  id: 'id',
+  enrollmentId: 'enrollmentId',
+  testDate: 'testDate',
+  courseType: 'courseType',
+  listening: 'listening',
+  reading: 'reading',
+  writing: 'writing',
+  speaking: 'speaking',
+  overall: 'overall',
+  note: 'note',
+  recordedById: 'recordedById',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type TeachingMockTestScalarFieldEnum = (typeof TeachingMockTestScalarFieldEnum)[keyof typeof TeachingMockTestScalarFieldEnum]
 
 
 export const TeacherDailyProgressScalarFieldEnum = {

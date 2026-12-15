@@ -15,6 +15,8 @@ type ReportsPageProps = {
 
 // Clients = every lead (manual, WhatsApp, Facebook, IVR): Admin + Reception.
 // Telecallers / counsellors work in their own sections (Telecalling / Counselling).
+export const metadata = { title: "Clients" };
+
 export default async function ReportsPage({ searchParams }: ReportsPageProps) {
   const params = await searchParams;
 

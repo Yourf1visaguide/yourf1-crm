@@ -1,3 +1,4 @@
+import { publishInboxChange } from "@/features/conversations/server/inbox-realtime";
 import { confirmWhatsAppAcceptance } from "@/features/messaging/whatsapp-acceptance";
 import "server-only";
 
@@ -43,7 +44,7 @@ export const whatsappStatusHandler: InboundEventHandler = {
     if (callback) await confirmWhatsAppAcceptance(callback[1], callback[2], endpoint.id, status.id, new Date(Number(status.timestamp) * 1000));
     const message = await prisma.conversationMessage.findUnique({
       where: { channel_externalMessageId: { channel: "WHATSAPP", externalMessageId: status.id } },
-      select: { id: true, direction: true, endpointId: true },
+      select: { id: true, conversationId: true, direction: true, endpointId: true },
     });
 
     if (!message || message.endpointId !== endpoint.id || message.direction !== "OUTBOUND") {
@@ -56,7 +57,7 @@ export const whatsappStatusHandler: InboundEventHandler = {
     const failure = status.status === "failed" ? explainMetaError({ error: status.errors?.[0] }, null) : null;
 
     // Atomic forward-only move: only rows still in an earlier status change.
-    await prisma.conversationMessage.updateMany({
+    const changed = await prisma.conversationMessage.updateMany({
       where: { id: message.id, status: { in: transition.from } },
       data: {
         status: transition.to,
@@ -67,11 +68,12 @@ export const whatsappStatusHandler: InboundEventHandler = {
 
     // Keep the timestamp even when the status itself was already further along
     // (e.g. "delivered" arriving after "read").
-    await prisma.conversationMessage.updateMany({
+    const timestamp = await prisma.conversationMessage.updateMany({
       where: { id: message.id, [transition.timeField]: null },
       data: { [transition.timeField]: at },
     });
 
+    if (changed.count || timestamp.count) await publishInboxChange({ conversationId: message.conversationId }, "messages");
     return { action: "handled" };
   },
 };

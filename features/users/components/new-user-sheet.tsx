@@ -1,6 +1,6 @@
 "use client";
 
-import { ShieldCheck, Users } from "lucide-react";
+import { Users } from "lucide-react";
 
 import {
   Sheet,

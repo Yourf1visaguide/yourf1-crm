@@ -1,5 +1,7 @@
 import "server-only";
 
+import { REALTIME_EVENTS } from "@/lib/realtime/events";
+import { publishToUsers } from "@/lib/realtime/publish";
 import { prisma } from "@/lib/prisma";
 import type { Prisma } from "@/prisma/generated/prisma/client";
 import { ROLES } from "@/prisma/generated/prisma/enums";
@@ -7,6 +9,35 @@ import { ROLES } from "@/prisma/generated/prisma/enums";
 import { NOTIFICATION_EVENTS, type NotificationEventType } from "./catalogue";
 
 type Db = Prisma.TransactionClient | typeof prisma;
+
+// Queue each recipient once per transaction. A rollback discards the queue.
+const pending = new WeakMap<Db, Set<string>>();
+
+export async function notificationTransaction<T>(
+  work: (tx: Prisma.TransactionClient) => Promise<T>,
+  options?: { maxWait?: number; timeout?: number; isolationLevel?: Prisma.TransactionIsolationLevel },
+): Promise<T> {
+  const recipients = new Set<string>();
+  const result = await prisma.$transaction(async (tx) => {
+    pending.set(tx, recipients);
+    try {
+      return await work(tx);
+    } finally {
+      pending.delete(tx);
+    }
+  }, options);
+  if (recipients.size) await publishToUsers([...recipients], REALTIME_EVENTS.notificationsChanged, {});
+  return result;
+}
+
+async function notificationsSaved(db: Db, recipients: string[]) {
+  const queue = pending.get(db);
+  if (queue) {
+    for (const id of recipients) queue.add(id);
+  } else if (db === prisma) {
+    await publishToUsers(recipients, REALTIME_EVENTS.notificationsChanged, {});
+  }
+}
 
 export type NotificationContext = {
   studentName?: string | null;
@@ -53,7 +84,7 @@ export async function getEffectiveRule(event: NotificationEventType, db: Db = pr
 
 /**
  * Creates one notification PER RECIPIENT (read/archived state is personal).
- * Call it inside the same transaction as the change, so a failed change never notifies.
+ * Use notificationTransaction for writes that call notify so live updates follow commit.
  * Returns how many people were notified.
  */
 export async function notify(db: Db, input: NotifyInput): Promise<number> {
@@ -82,6 +113,7 @@ export async function notify(db: Db, input: NotifyInput): Promise<number> {
 
   if (!input.dedupeKey) {
     await db.notification.createMany({ data: recipients.map((userId) => ({ ...data, userId })) });
+    await notificationsSaved(db, recipients);
     return recipients.length;
   }
 
@@ -94,6 +126,7 @@ export async function notify(db: Db, input: NotifyInput): Promise<number> {
       update: { ...data, readAt: null, archivedAt: null, createdAt: new Date() },
     });
   }
+  await notificationsSaved(db, recipients);
   return recipients.length;
 }
 

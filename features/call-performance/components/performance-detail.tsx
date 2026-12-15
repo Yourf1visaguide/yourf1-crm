@@ -13,6 +13,7 @@ import { DataTable } from "@/components/table/data-table";
 import { type DataTableFeatures } from "@/components/table/data-table-features";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { DataTableSkeleton } from "@/features/users/components/data-table-skelton";
 import { Skeleton } from "@/components/ui/skeleton";
 import { leadProfileLink } from "@/features/client-profile/links";
 import { CALL_OUTCOMES } from "@/features/lead-work/views";
@@ -38,11 +39,23 @@ export function PerformanceDetailView({ userId, range, backHref }: { userId: str
 
   if (isPending) {
     return (
-      <section className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
-        {Array.from({ length: 3 }).map((_, index) => (
-          <Skeleton key={index} className="h-44 rounded-xl" />
-        ))}
-      </section>
+      <div aria-busy="true" role="region" aria-label="Loading call performance">
+        <section className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
+          {Array.from({ length: 3 }, (_, index) => <Skeleton key={index} className="h-48 rounded-md" />)}
+        </section>
+        <Container>
+          <div className="flex items-center gap-4 border-b border-border/60 pb-6">
+            <Skeleton className="size-8 rounded-full" />
+            <Skeleton className="h-12 w-48" />
+          </div>
+          <div className="grid grid-cols-1 gap-3 py-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
+            {Array.from({ length: 6 }, (_, index) => <Skeleton key={index} className="h-20" />)}
+          </div>
+          <Skeleton className="mb-4 h-9 w-44" />
+          <DataTableSkeleton columns={tab === "alerts" ? alertColumns.length : callColumns.length}
+            showTopAction={false} showToolbar={false} firstColumnAvatar={false} lastColumnAction={false} />
+        </Container>
+      </div>
     );
   }
 

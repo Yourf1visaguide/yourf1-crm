@@ -12,6 +12,8 @@ type UsersPageProps = {
 
 // Same pattern as office reports: dates come from the URL (global DateFilter),
 // branch comes from the global BranchSelector inside the client components.
+export const metadata = { title: "Users" };
+
 export default async function UsersPage({ searchParams }: UsersPageProps) {
   const params = await searchParams;
 

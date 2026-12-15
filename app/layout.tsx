@@ -14,7 +14,10 @@ const manrope = Manrope({
 
 
 export const metadata: Metadata = {
-  title: "Your F1 Visa Guide CRM",
+  title: {
+    default: "Your F1 Visa Guide CRM",
+    template: "%s | Your F1 Visa Guide CRM",
+  },
   description: "CRM for Your F1 Visa Guide",
 };
 

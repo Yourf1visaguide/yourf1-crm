@@ -131,7 +131,7 @@ export function UsersTable({ from, to }: { from: string; to: string }) {
           </h3>
 
           <p className="mt-1.5 text-sm leading-6 text-muted-foreground">
-            We couldn't retrieve the employee list. Please try again.
+            We couldn&apos;t retrieve the employee list. Please try again.
           </p>
 
           <Button
@@ -156,7 +156,7 @@ export function UsersTable({ from, to }: { from: string; to: string }) {
             Employees
           </h1>
 
-          <p className="text-sm text-muted-foreground">"Manage employees, roles, schedules and access."</p>
+          <p className="text-sm text-muted-foreground">&quot;Manage employees, roles, schedules and access.&quot;</p>
         </div>
 
         {canCreate && (

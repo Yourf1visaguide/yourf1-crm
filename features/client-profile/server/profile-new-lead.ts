@@ -2,8 +2,7 @@ import "server-only";
 
 import { ApiError } from "@/lib/api-error";
 import { writeAudit } from "@/lib/audit/audit";
-import { notify } from "@/lib/notifications/notify";
-import { prisma } from "@/lib/prisma";
+import { notify, notificationTransaction } from "@/lib/notifications/notify";
 import { generateRecordCode } from "@/lib/record-code";
 import { requireEligibleAssignee } from "@/features/lead-work/server/lead-actions";
 
@@ -22,7 +21,7 @@ export async function startNewLead(clientId: string, input: NewLeadInput) {
   const branchId = client.branchId;
   if (!branchId) throw new ApiError("BAD_REQUEST", "This client has no branch yet. Ask an administrator.", 400);
 
-  return prisma.$transaction(async (tx) => {
+  return notificationTransaction(async (tx) => {
     // Lock the client: two people cannot start two new leads at the same moment.
     await tx.$queryRaw`SELECT id FROM "Client" WHERE id = ${clientId} FOR UPDATE`;
 

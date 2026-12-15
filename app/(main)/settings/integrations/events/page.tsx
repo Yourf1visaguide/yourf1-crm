@@ -7,6 +7,8 @@ import { hasPermission } from "@/lib/auth/branch-access";
 import { InboundEventsTable } from "@/features/integrations/events/inbound-events-table";
 
 // Admin-only (BRANCH_UPDATE); the API enforces this too.
+export const metadata = { title: "Inbound events" };
+
 export default async function InboundEventsPage() {
   const user = await getCurrentUser();
 

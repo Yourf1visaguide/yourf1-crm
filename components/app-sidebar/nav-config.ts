@@ -1,34 +1,4 @@
-import {
-  Activity,
-  Bell,
-  BellRing,
-  BarChart3,
-  BookOpen,
-  Building2,
-  CalendarDays,
-  CalendarClock,
-  CreditCard,
-  FileCheck2,
-  FilePenLine,
-  FolderKanban,
-  Gauge,
-  Headset,
-  HeadsetIcon,
-  Inbox,
-  LayoutDashboard,
-  ListTodo,
-  Megaphone,
-  MessageCircle,
-  MessagesSquare,
-  Plug,
-  Settings,
-  ShieldCheck,
-  Speech,
-  UserRound,
-  UserRoundPlus,
-  Users,
-  Wallet,
-} from "lucide-react";
+import { Activity, Bell, BellRing, BarChart3, BookOpen, Building2, CalendarDays, CreditCard, FileCheck2, FilePenLine, FolderKanban, Gauge, Headset, HeadsetIcon, Inbox, LayoutDashboard, ListTodo, Megaphone, MessageCircle, MessagesSquare, Plug, Settings, ShieldCheck, Speech, UserRound, UserRoundPlus, Users, Wallet } from "lucide-react";
 
 import type { ElementType } from "react";
 
@@ -69,22 +39,22 @@ export const NAVIGATION: NavSection[] = [
     items: [
       { title: "Dashboard", href: "/dashboard", icon: LayoutDashboard, access: "signed-in", status: "ready" },
       // Everything I must do (calls due, documents, follow-ups, office issues). Admin: everyone's.
-      // { title: "Action center", href: "/action-center", icon: ListTodo, access: ["ACTION_CENTER_READ"], status: "soon" /* DEMO: hidden until reviewed; set back to "ready" */, badge: "ACTION_CENTER" },
+      { title: "Action center", href: "/action-center", icon: ListTodo, access: ["ACTION_CENTER_READ"], status: "ready" /* DEMO: hidden until reviewed; set back to "ready" */, badge: "ACTION_CENTER" },
       // Every lead (manual, WhatsApp, Facebook, IVR): Admin + Reception.
       { title: "Clients", href: "/clients", icon: UserRoundPlus, access: ["LEAD_READ_ALL"], status: "ready", badge: "CLIENTS" },
-      { title: "Inbox", href: "/inbox", icon: MessageCircle, access: ["CONVERSATION_READ_ALL", "CONVERSATION_READ_ASSIGNED"], status: "soon", badge: "INBOX" },
+      { title: "Inbox", href: "/inbox", icon: MessageCircle, access: ["CONVERSATION_READ_ALL", "CONVERSATION_READ_ASSIGNED"], status: "ready", badge: "INBOX" },
       { title: "Notifications", href: "/notifications", icon: Bell, access: "signed-in", status: "ready", badge: "NOTIFICATIONS" },
       // Staff chat: one-to-one with colleagues of the same branch (Admin with everyone).
-      // { title: "Chat", href: "/chat", icon: MessagesSquare, access: ["CHAT_USE"], status: "soon" /* DEMO: hidden until reviewed; set back to "ready" */, badge: "CHAT" },
+      { title: "Chat", href: "/chat", icon: MessagesSquare, access: ["CHAT_USE"], status: "ready" /* DEMO: hidden until reviewed; set back to "ready" */, badge: "CHAT" },
       // Leads assigned to me for calling (any status).
       { title: "Telecalling", href: "/telecalling", icon: HeadsetIcon, access: ["TELECALLING_READ"], status: "ready", badge: "TELECALLING" },
       // Telecaller: own calls and alerts. Admin: every telecaller (team table → one person).
-      // { title: "Call performance", href: "/call-performance", icon: Gauge, access: ["CALL_PERFORMANCE_READ_OWN", "CALL_PERFORMANCE_READ_ALL"], status: "soon" /* DEMO: hidden until reviewed; set back to "ready" */ },
+      { title: "Call performance", href: "/call-performance", icon: Gauge, access: ["CALL_PERFORMANCE_READ_OWN", "CALL_PERFORMANCE_READ_ALL"], status: "ready" /* DEMO: hidden until reviewed; set back to "ready" */ },
       // Leads assigned to me for counselling.
       { title: "Counselling", href: "/counselling", icon: Speech, access: ["COUNSELLING_READ"], status: "ready", badge: "COUNSELLING" },
       // Converted leads in the filing process.
       { title: "Filing", href: "/filing", icon: FilePenLine, access: ["FILING_READ"], status: "ready", badge: "FILING" },
-      { title: "Follow-ups", href: "/follow-ups", icon: CalendarClock, access: ["LEAD_READ_ALL", "TELECALLING_READ", "COUNSELLING_READ"], status: "soon" },
+      // { title: "Follow-ups", href: "/follow-ups", icon: CalendarClock, access: ["LEAD_READ_ALL", "TELECALLING_READ", "COUNSELLING_READ"], status: "soon" },
       { title: "Students", href: "/students", icon: Users, access: ["APPLICATION_READ_ALL", "APPLICATION_READ_ASSIGNED"], status: "soon" },
       // No "Documents" page: documents live in each client's profile (Documents tab).
       { title: "Payments", href: "/payments", icon: Wallet, access: ["PAYMENT_READ"], status: "soon" },
@@ -108,7 +78,7 @@ export const NAVIGATION: NavSection[] = [
     title: "Operations",
     icon: FolderKanban,
     items: [
-      { title: "Teaching", href: "/teaching", icon: BookOpen, access: ["TEACHING_READ"], status: "soon" },
+      { title: "Teaching", href: "/teaching", icon: BookOpen, access: ["TEACHING_READ"], status: "ready" },
       { title: "Helpdesk", href: "/helpdesk", icon: Headset, access: ["CONVERSATION_READ_ALL"], status: "soon" },
     ],
   },
@@ -120,7 +90,7 @@ export const NAVIGATION: NavSection[] = [
     // Admin only (BRANCH_UPDATE). The header branch selector is separate and for everyone.
     items: [
       { title: "General", href: "/settings", icon: Settings, access: ["SETTINGS_MANAGE"], status: "ready" },
-      { title: "Documents", href: "/settings/documents", icon: FileCheck2, access: ["SETTINGS_MANAGE"], status: "soon" /* DEMO: hidden until reviewed; set back to "ready" */ },
+      { title: "Documents", href: "/settings/documents", icon: FileCheck2, access: ["SETTINGS_MANAGE"], status: "ready" /* DEMO: hidden until reviewed; set back to "ready" */ },
       { title: "Branches", href: "/settings/branches", icon: Building2, access: ["BRANCH_UPDATE"], status: "ready" },
       { title: "Integrations", href: "/settings/integrations", icon: Plug, access: ["BRANCH_UPDATE"], status: "ready" },
       { title: "Inbound events", href: "/settings/integrations/events", icon: Inbox, access: ["BRANCH_UPDATE"], status: "ready" },
@@ -136,8 +106,8 @@ export const NAVIGATION: NavSection[] = [
       { title: "Marketing", href: "/marketing", icon: Megaphone, access: ["MARKETING_REPORT_READ"], status: "soon" },
       // Number = open office issues (not notifications); it drops when issues are fixed.
       { title: "Reports", href: "/office-reports", icon: BarChart3, access: ["OFFICE_REPORT_READ"], status: "ready", badge: "OFFICE_REPORTS" },
-      // { title: "Activity", href: "/activity", icon: Activity, access: ["AUDIT_LOG_READ"], status: "ready" },
-      { title: "Activity", href: "/activity", icon: Activity, access: ["AUDIT_LOG_READ"], status: "soon" },
+      { title: "Activity", href: "/activity", icon: Activity, access: ["AUDIT_LOG_READ"], status: "ready" },
+      // { title: "Activity", href: "/activity", icon: Activity, access: ["AUDIT_LOG_READ"], status: "soon" },
     ],
   },
 ];

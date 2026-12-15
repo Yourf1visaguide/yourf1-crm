@@ -31,6 +31,9 @@ export type ProfileRules = {
     scheduleVisit: boolean;
     counselling: boolean;
     convert: boolean;
+    assignTeacher: boolean;
+    changeTeacher: boolean; // change teacher / start date / course (Reception + Admin)
+    urgentPrep: boolean; // Filing → Teaching ping when the language score blocks the file
     applicationStatus: boolean;
   };
 };
@@ -126,6 +129,9 @@ export function profileRules({ viewer, lead, branchWritable, newLeadBlockedReaso
       logCall: write(open && has("LEAD_UPDATE") && worker("TELECALLING", "TELECALLING_READ")),
       scheduleVisit: write(open && has("LEAD_UPDATE") && worker("TELECALLING", "TELECALLING_READ")),
       counselling: write(open && has("LEAD_UPDATE") && worker("COUNSELLING", "COUNSELLING_READ")),
+      assignTeacher: write(lead?.status === "CONVERTED" && has("TEACHING_ASSIGN")),
+      changeTeacher: write(lead?.status === "CONVERTED" && has("TEACHING_REASSIGN")),
+      urgentPrep: write(lead?.status === "CONVERTED" && has("TEACHING_URGENT_PREP")),
       convert: write(open && has("LEAD_CONVERT") && worker("COUNSELLING", "COUNSELLING_READ")),
       applicationStatus: write(lead?.status === "CONVERTED" && has("APPLICATION_UPDATE") && (admin || has("FILING_READ"))),
     },

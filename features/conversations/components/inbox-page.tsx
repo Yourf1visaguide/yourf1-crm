@@ -6,6 +6,7 @@ import { MessageCircle } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 
+import { useInboxRealtimeSync } from "../api/use-conversations";
 import { ConversationList } from "./conversation-list";
 import { ConversationThread } from "./conversation-thread";
 
@@ -14,6 +15,7 @@ import { ConversationThread } from "./conversation-thread";
  * The open conversation lives in the URL (?c=<id>) so back/refresh and shared links work.
  */
 export function InboxPage() {
+  useInboxRealtimeSync();
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();

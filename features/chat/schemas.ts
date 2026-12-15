@@ -7,8 +7,6 @@ import { z } from "zod";
 export const MAX_MESSAGE_LENGTH = 4000;
 // The sender may edit a message for this long (then it is final). Delete is allowed any time.
 export const EDIT_WINDOW_MS = 24 * 60 * 60_000;
-// Fallback refresh when the real-time connection is down (user's choice: low server load).
-export const CHAT_FALLBACK_REFRESH_MS = 3 * 60_000;
 
 const id = z.string().trim().min(1).max(64).regex(/^[A-Za-z0-9_-]+$/, "Invalid id.");
 

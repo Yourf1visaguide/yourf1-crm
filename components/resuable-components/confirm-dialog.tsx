@@ -25,12 +25,6 @@ export function ConfirmDialog() {
   const [isPending, setIsPending] =
     React.useState(false);
 
-  React.useEffect(() => {
-    if (!isOpen) {
-      setIsPending(false);
-    }
-  }, [isOpen]);
-
   if (!options) {
     return null;
   }
@@ -66,6 +60,7 @@ export function ConfirmDialog() {
        * The mutation/API layer should handle the
        * actual error notification.
        */
+    } finally {
       setIsPending(false);
     }
   }

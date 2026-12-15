@@ -1,9 +1,9 @@
 import "server-only";
 
-import { prisma } from "@/lib/prisma";
 import { normalizePhone } from "@/lib/phone/normalize-phone";
 import { generateRecordCode } from "@/lib/record-code";
-import { notify } from "@/lib/notifications/notify";
+import { notify, notificationTransaction } from "@/lib/notifications/notify";
+import { publishInboxChange } from "@/features/conversations/server/inbox-realtime";
 import { leadProfileLink } from "@/features/client-profile/links";
 import { stripMarkup } from "@/lib/validation/text";
 import { writeAudit } from "@/lib/audit/audit";
@@ -59,7 +59,7 @@ export async function runLeadIntake(input: IntakeInput, endpoint: ResolvedEndpoi
   const name = cleanName(input.contactName);
   const branchId = endpoint.branchId;
 
-  return prisma.$transaction(
+  const result = await notificationTransaction<IntakeResult>(
     async (tx) => {
       for (const key of lockKeys(branchId, identity)) {
         await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtextextended(${key}, 0))`;
@@ -240,6 +240,8 @@ export async function runLeadIntake(input: IntakeInput, endpoint: ResolvedEndpoi
     // Locks may wait for a parallel event of the same person; allow a little more than the default.
     { maxWait: 10_000, timeout: 20_000 },
   );
+  if (result.messageId) await publishInboxChange({ messageId: result.messageId });
+  return result;
 }
 
 const SOURCE_LABEL: Partial<Record<string, string>> = {

@@ -1,16 +1,4 @@
-import Image from "next/image";
-import {
-  Check,
-  CircleAlert,
-  FileText,
-  Plane,
-  UserRound,
-  WalletCards,
-  MessageCircle,
-  GraduationCap,
-  FolderOpen,
-  Globe2,
-} from "lucide-react";
+import { Check, CircleAlert, FileText, UserRound, WalletCards, MessageCircle } from "lucide-react";
 
 export default function LeftLogin() {
   return (

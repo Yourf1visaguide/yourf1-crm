@@ -3,7 +3,7 @@ import "server-only";
 import type { Prisma } from "@/prisma/generated/prisma/client";
 import { ApiError } from "@/lib/api-error";
 import { writeAudit } from "@/lib/audit/audit";
-import { notify } from "@/lib/notifications/notify";
+import { notify, notificationTransaction } from "@/lib/notifications/notify";
 import { prisma } from "@/lib/prisma";
 
 import { isAdminRole } from "../rules";
@@ -170,7 +170,7 @@ export async function createNote(clientId: string, input: CreateNoteInput) {
   const link = (noteId: string) => `/clients/${clientId}?note=${noteId}`;
   const context = { studentName, leadCode: lead.leadCode, branchName: client.branch?.name ?? null };
 
-  return prisma.$transaction(async (tx) => {
+  return notificationTransaction(async (tx) => {
     const task = input.followUp
       ? await tx.task.create({
           data: {
@@ -244,7 +244,7 @@ export async function updateNote(clientId: string, noteId: string, type: "comple
   assertProfileWritable(client);
   const admin = isAdminRole(actor.roles);
 
-  return prisma.$transaction(async (tx) => {
+  return notificationTransaction(async (tx) => {
     const note = await tx.clientNote.findFirst({
       where: { id: noteId, clientId, deletedAt: null, ...visibleTo(actor.id, admin) },
       select: { id: true, authorId: true, leadId: true, body: true, followUp: { select: { id: true, status: true, assigneeId: true } } },

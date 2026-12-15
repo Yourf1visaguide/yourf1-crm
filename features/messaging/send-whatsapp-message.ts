@@ -1,3 +1,4 @@
+import { publishInboxChange } from "@/features/conversations/server/inbox-realtime";
 import "server-only";
 
 import { z } from "zod";
@@ -193,6 +194,7 @@ export async function sendWhatsAppMessage(rawInput: SendWhatsAppInput): Promise<
     return { messageId, wamid, status: "SENT", duplicate: false };
   } catch (error) {
     if (dispatched && (accepted || !(error instanceof WhatsAppApiError && error.definitelyRejected))) {
+      await publishInboxChange({ messageId }, "messages");
       // The provider may have accepted this send. Only a signed delivery receipt may settle it.
       throw new SendWhatsAppError("DELIVERY_PENDING", "Delivery is awaiting confirmation. Check the thread before sending again.", 503, false, messageId);
     }
@@ -407,12 +409,13 @@ async function recordFailure(messageId: string, endpointId: string, error: unkno
   const reason =
     explanation?.summary ?? (error instanceof SendWhatsAppError ? error.message : "Sending failed (network or unexpected error).");
 
-  await prisma.conversationMessage
+  const updated = await prisma.conversationMessage
     .updateMany({
       where: { id: messageId, status: "PENDING", externalMessageId: null },
       data: { status: "FAILED", failedAt: new Date(), failureCode: explanation?.code ?? null, failureReason: reason },
     })
-    .catch((storeError) => logError("whatsapp.record_failure", storeError));
+    .catch((storeError) => { logError("whatsapp.record_failure", storeError); return null; });
+  if (updated?.count) await publishInboxChange({ messageId }, "messages");
 
   // Token/permission/registration problems show on the integrations page.
   if (explanation?.integrationProblem) {

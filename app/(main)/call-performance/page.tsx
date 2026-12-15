@@ -6,6 +6,8 @@ type PageProps = { searchParams: Promise<{ from?: string; to?: string }> };
 
 // Call performance: Admin sees every telecaller; a telecaller sees their own numbers.
 // Branch from the header selector, dates from the header date filter (default last 7 days).
+export const metadata = { title: "Call performance" };
+
 export default async function CallPerformancePage({ searchParams }: PageProps) {
   const range = resolveDateRange(await searchParams);
   return (

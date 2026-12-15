@@ -17,10 +17,9 @@ import { isAdmin } from "@/lib/auth/admin-guard";
 import { assertBranchWritable, assertCanAccessBranch, getAccessibleBranchIds, hasPermission } from "@/lib/auth/branch-access";
 import type { Permission } from "@/lib/auth/permissions";
 import { requirePermission } from "@/lib/auth/require-permission";
-import { notify } from "@/lib/notifications/notify";
+import { notify, notificationTransaction } from "@/lib/notifications/notify";
 import { leadProfileLink } from "@/features/client-profile/links";
 import { ensureChecklist } from "@/features/documents/server/checklist";
-import { prisma } from "@/lib/prisma";
 import { generateRecordCode } from "@/lib/record-code";
 
 import type { LeadActionInput } from "../schemas";
@@ -62,7 +61,7 @@ const MAX_VISIT_DAYS_AHEAD = 90;
 export async function runLeadAction(leadId: string, input: LeadActionInput) {
   const actor = await requirePermission(ACTION_PERMISSION[input.type]);
 
-  return prisma.$transaction(async (tx) => {
+  return notificationTransaction(async (tx) => {
     // Lock the lead row until this transaction ends.
     await tx.$queryRaw`SELECT id FROM "Lead" WHERE id = ${leadId} FOR UPDATE`;
     const lead = await loadLead(tx, leadId);

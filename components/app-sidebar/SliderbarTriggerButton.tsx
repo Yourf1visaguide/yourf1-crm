@@ -5,7 +5,7 @@ import { LayoutDashboard } from "lucide-react"
 import { Button } from "../ui/button"
 
 function SliderbarTriggerButton() {
-  const {toggleSidebar, isMobile, openMobile, setOpenMobile} = useSidebar();
+  const {isMobile, openMobile, setOpenMobile} = useSidebar();
   if(isMobile){
     return (
       <div className="absolute top-4 left-6 z-50">

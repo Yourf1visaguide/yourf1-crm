@@ -2,11 +2,7 @@
 
 import * as React from "react";
 
-import type {
-  PaginationState,
-  RowSelectionState,
-  SortingState,
-} from "@tanstack/react-table";
+import type { PaginationState, SortingState } from "@tanstack/react-table";
 
 import { AlertCircle, RefreshCw } from "lucide-react";
 

@@ -10,6 +10,8 @@ type ReportsPageProps = {
   }>;
 };
 
+export const metadata = { title: "Reports" };
+
 export default async function ReportsPage({
   searchParams,
 }: ReportsPageProps) {

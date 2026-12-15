@@ -30,10 +30,19 @@ export async function GET(request: NextRequest) {
       }
     }
 
+    // Resolve the same selector once for both badge queries.
+    const canReadReports = hasPermission(user.roles, "OFFICE_REPORT_READ");
+    const canReadActions = hasPermission(user.roles, "ACTION_CENTER_READ");
+    const branchContext = canReadReports || canReadActions
+      ? await resolveRequestBranchContext(request, user).catch((error) => {
+          if (error instanceof ApiError) return null;
+          throw error;
+        })
+      : null;
+
     // Reports badge = open office issues in the selected branch (or all the user may see).
-    if (hasPermission(user.roles, "OFFICE_REPORT_READ")) {
+    if (branchContext && canReadReports) {
       try {
-        const branchContext = await resolveRequestBranchContext(request, user);
         summary.sections.OFFICE_REPORTS = await countOpenIssues({ branchId: branchContext.branchId, accessibleBranchIds: getAccessibleBranchIds(user) });
       } catch (error) {
         if (!(error instanceof ApiError)) throw error;
@@ -41,9 +50,8 @@ export async function GET(request: NextRequest) {
     }
 
     // Action center badge = open required actions of this person (same branch selector).
-    if (hasPermission(user.roles, "ACTION_CENTER_READ")) {
+    if (branchContext && canReadActions) {
       try {
-        const branchContext = await resolveRequestBranchContext(request, user);
         summary.sections.ACTION_CENTER = await countActions(user, { branchIds: branchContext.branchIds });
       } catch (error) {
         if (!(error instanceof ApiError)) throw error;

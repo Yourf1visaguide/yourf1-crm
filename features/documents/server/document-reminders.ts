@@ -1,6 +1,6 @@
 import "server-only";
 
-import { notify } from "@/lib/notifications/notify";
+import { notify, notificationTransaction } from "@/lib/notifications/notify";
 import { prisma } from "@/lib/prisma";
 import { settingsResolver } from "@/lib/settings/settings";
 import { leadProfileLink } from "@/features/client-profile/links";
@@ -97,7 +97,7 @@ async function remindMissingDocuments(now: Date, limit = 1000) {
     if (!officeOpen(now, { weeklyOff: settings["office.weeklyOff"], shift: settings["office.defaultShift"] })) continue;
 
     const lead = application.originatingLead;
-    await prisma.$transaction(async (tx) => {
+    await notificationTransaction(async (tx) => {
       // All of this application's chased items, so the message lists everything still missing.
       const missing = await tx.applicationDocument.findMany({
         where: { applicationId, status: { in: [...OUTSTANDING_DOCUMENT_STATUSES] }, requirement: { alertWhenMissing: true } },

@@ -53,7 +53,7 @@ export default function NotFound() {
             Route not found
           </h2>
           <p className="text-sm leading-6 text-muted-foreground max-w-xs mx-auto">
-            The page or record you are looking for doesn't exist, may have been moved, or you might not have permission to view it.
+            The page or record you are looking for doesn&apos;t exist, may have been moved, or you might not have permission to view it.
           </p>
         </div>
 

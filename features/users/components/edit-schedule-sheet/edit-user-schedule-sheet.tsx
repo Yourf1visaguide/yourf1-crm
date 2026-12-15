@@ -9,8 +9,6 @@ import UserForm from "./UserForm";
 import { FormHeading } from "@/components/resuable-components/form-heading";
 import { useChangeSchedule } from "@/features/users/api/use-edit-employee-schedule";
 
-import type { WorkScheduleInput } from "@/features/users/schemas/user-schema";
-
 export default function EditUserScheduleSheet() {
   const isOpen = useUserSheet((state) => state.isOpen);
   const onClose = useUserSheet((state) => state.onClose);
@@ -22,13 +20,8 @@ export default function EditUserScheduleSheet() {
     return null;
   }
 
-  async function handleSubmit(
-    values: WorkScheduleInput,
-  ) {
-    // await mutation.mutateAsync({
-    //   employeeId: employee.id,
-    //   data: values,
-    // });
+  async function handleSubmit() {
+    // Schedule persistence is still pending.
 
     onClose();
   }

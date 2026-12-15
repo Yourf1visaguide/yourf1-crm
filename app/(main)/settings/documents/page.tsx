@@ -3,6 +3,8 @@ import { PermissionGate } from "@/components/auth/permission-gate";
 import { DocumentListSettings } from "@/features/documents/components/document-list-settings";
 
 // The documents asked for each visa type. Admin only; every change is audited.
+export const metadata = { title: "Documents · Settings" };
+
 export default function DocumentSettingsPage() {
   return (
     <PermissionGate anyOf={["SETTINGS_MANAGE"]}>

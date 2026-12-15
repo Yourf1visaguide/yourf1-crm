@@ -1,6 +1,6 @@
 "use client";
 
-import { Building2, CheckCircle2, Lock, Users } from "lucide-react";
+import { Building2, CheckCircle2, Lock } from "lucide-react";
 
 import { DataShowingCard } from "@/components/resuable-components/data-showing-card";
 import { Skeleton } from "@/components/ui/skeleton";

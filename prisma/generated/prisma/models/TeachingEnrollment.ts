@@ -20,8 +20,18 @@ export type TeachingEnrollmentModel = runtime.Types.Result.DefaultSelection<Pris
 
 export type AggregateTeachingEnrollment = {
   _count: TeachingEnrollmentCountAggregateOutputType | null
+  _avg: TeachingEnrollmentAvgAggregateOutputType | null
+  _sum: TeachingEnrollmentSumAggregateOutputType | null
   _min: TeachingEnrollmentMinAggregateOutputType | null
   _max: TeachingEnrollmentMaxAggregateOutputType | null
+}
+
+export type TeachingEnrollmentAvgAggregateOutputType = {
+  targetScore: runtime.Decimal | null
+}
+
+export type TeachingEnrollmentSumAggregateOutputType = {
+  targetScore: runtime.Decimal | null
 }
 
 export type TeachingEnrollmentMinAggregateOutputType = {
@@ -30,8 +40,11 @@ export type TeachingEnrollmentMinAggregateOutputType = {
   teacherId: string | null
   courseType: $Enums.LanguageCourseType | null
   status: $Enums.TeachingEnrollmentStatus | null
+  stoppedAt: Date | null
+  stopReason: string | null
   startDate: Date | null
   endDate: Date | null
+  targetScore: runtime.Decimal | null
   finalExamType: $Enums.LanguageCourseType | null
   finalExamDate: Date | null
   examBookedAt: Date | null
@@ -47,8 +60,11 @@ export type TeachingEnrollmentMaxAggregateOutputType = {
   teacherId: string | null
   courseType: $Enums.LanguageCourseType | null
   status: $Enums.TeachingEnrollmentStatus | null
+  stoppedAt: Date | null
+  stopReason: string | null
   startDate: Date | null
   endDate: Date | null
+  targetScore: runtime.Decimal | null
   finalExamType: $Enums.LanguageCourseType | null
   finalExamDate: Date | null
   examBookedAt: Date | null
@@ -64,8 +80,11 @@ export type TeachingEnrollmentCountAggregateOutputType = {
   teacherId: number
   courseType: number
   status: number
+  stoppedAt: number
+  stopReason: number
   startDate: number
   endDate: number
+  targetScore: number
   finalExamType: number
   finalExamDate: number
   examBookedAt: number
@@ -77,14 +96,25 @@ export type TeachingEnrollmentCountAggregateOutputType = {
 }
 
 
+export type TeachingEnrollmentAvgAggregateInputType = {
+  targetScore?: true
+}
+
+export type TeachingEnrollmentSumAggregateInputType = {
+  targetScore?: true
+}
+
 export type TeachingEnrollmentMinAggregateInputType = {
   id?: true
   applicationId?: true
   teacherId?: true
   courseType?: true
   status?: true
+  stoppedAt?: true
+  stopReason?: true
   startDate?: true
   endDate?: true
+  targetScore?: true
   finalExamType?: true
   finalExamDate?: true
   examBookedAt?: true
@@ -100,8 +130,11 @@ export type TeachingEnrollmentMaxAggregateInputType = {
   teacherId?: true
   courseType?: true
   status?: true
+  stoppedAt?: true
+  stopReason?: true
   startDate?: true
   endDate?: true
+  targetScore?: true
   finalExamType?: true
   finalExamDate?: true
   examBookedAt?: true
@@ -117,8 +150,11 @@ export type TeachingEnrollmentCountAggregateInputType = {
   teacherId?: true
   courseType?: true
   status?: true
+  stoppedAt?: true
+  stopReason?: true
   startDate?: true
   endDate?: true
+  targetScore?: true
   finalExamType?: true
   finalExamDate?: true
   examBookedAt?: true
@@ -167,6 +203,18 @@ export type TeachingEnrollmentAggregateArgs<ExtArgs extends runtime.Types.Extens
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
    * 
+   * Select which fields to average
+  **/
+  _avg?: TeachingEnrollmentAvgAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to sum
+  **/
+  _sum?: TeachingEnrollmentSumAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
    * Select which fields to find the minimum value
   **/
   _min?: TeachingEnrollmentMinAggregateInputType
@@ -197,6 +245,8 @@ export type TeachingEnrollmentGroupByArgs<ExtArgs extends runtime.Types.Extensio
   take?: number
   skip?: number
   _count?: TeachingEnrollmentCountAggregateInputType | true
+  _avg?: TeachingEnrollmentAvgAggregateInputType
+  _sum?: TeachingEnrollmentSumAggregateInputType
   _min?: TeachingEnrollmentMinAggregateInputType
   _max?: TeachingEnrollmentMaxAggregateInputType
 }
@@ -207,8 +257,11 @@ export type TeachingEnrollmentGroupByOutputType = {
   teacherId: string
   courseType: $Enums.LanguageCourseType
   status: $Enums.TeachingEnrollmentStatus
+  stoppedAt: Date | null
+  stopReason: string | null
   startDate: Date
   endDate: Date
+  targetScore: runtime.Decimal | null
   finalExamType: $Enums.LanguageCourseType | null
   finalExamDate: Date | null
   examBookedAt: Date | null
@@ -217,6 +270,8 @@ export type TeachingEnrollmentGroupByOutputType = {
   updatedAt: Date
   branchId: string
   _count: TeachingEnrollmentCountAggregateOutputType | null
+  _avg: TeachingEnrollmentAvgAggregateOutputType | null
+  _sum: TeachingEnrollmentSumAggregateOutputType | null
   _min: TeachingEnrollmentMinAggregateOutputType | null
   _max: TeachingEnrollmentMaxAggregateOutputType | null
 }
@@ -245,8 +300,11 @@ export type TeachingEnrollmentWhereInput = {
   teacherId?: Prisma.StringFilter<"TeachingEnrollment"> | string
   courseType?: Prisma.EnumLanguageCourseTypeFilter<"TeachingEnrollment"> | $Enums.LanguageCourseType
   status?: Prisma.EnumTeachingEnrollmentStatusFilter<"TeachingEnrollment"> | $Enums.TeachingEnrollmentStatus
+  stoppedAt?: Prisma.DateTimeNullableFilter<"TeachingEnrollment"> | Date | string | null
+  stopReason?: Prisma.StringNullableFilter<"TeachingEnrollment"> | string | null
   startDate?: Prisma.DateTimeFilter<"TeachingEnrollment"> | Date | string
   endDate?: Prisma.DateTimeFilter<"TeachingEnrollment"> | Date | string
+  targetScore?: Prisma.DecimalNullableFilter<"TeachingEnrollment"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   finalExamType?: Prisma.EnumLanguageCourseTypeNullableFilter<"TeachingEnrollment"> | $Enums.LanguageCourseType | null
   finalExamDate?: Prisma.DateTimeNullableFilter<"TeachingEnrollment"> | Date | string | null
   examBookedAt?: Prisma.DateTimeNullableFilter<"TeachingEnrollment"> | Date | string | null
@@ -260,6 +318,7 @@ export type TeachingEnrollmentWhereInput = {
   branch?: Prisma.XOR<Prisma.BranchScalarRelationFilter, Prisma.BranchWhereInput>
   dailyRecords?: Prisma.TeachingDailyRecordListRelationFilter
   progressLogs?: Prisma.TeacherDailyProgressListRelationFilter
+  mockTests?: Prisma.TeachingMockTestListRelationFilter
 }
 
 export type TeachingEnrollmentOrderByWithRelationInput = {
@@ -268,8 +327,11 @@ export type TeachingEnrollmentOrderByWithRelationInput = {
   teacherId?: Prisma.SortOrder
   courseType?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  stoppedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  stopReason?: Prisma.SortOrderInput | Prisma.SortOrder
   startDate?: Prisma.SortOrder
   endDate?: Prisma.SortOrder
+  targetScore?: Prisma.SortOrderInput | Prisma.SortOrder
   finalExamType?: Prisma.SortOrderInput | Prisma.SortOrder
   finalExamDate?: Prisma.SortOrderInput | Prisma.SortOrder
   examBookedAt?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -283,6 +345,7 @@ export type TeachingEnrollmentOrderByWithRelationInput = {
   branch?: Prisma.BranchOrderByWithRelationInput
   dailyRecords?: Prisma.TeachingDailyRecordOrderByRelationAggregateInput
   progressLogs?: Prisma.TeacherDailyProgressOrderByRelationAggregateInput
+  mockTests?: Prisma.TeachingMockTestOrderByRelationAggregateInput
 }
 
 export type TeachingEnrollmentWhereUniqueInput = Prisma.AtLeast<{
@@ -294,8 +357,11 @@ export type TeachingEnrollmentWhereUniqueInput = Prisma.AtLeast<{
   teacherId?: Prisma.StringFilter<"TeachingEnrollment"> | string
   courseType?: Prisma.EnumLanguageCourseTypeFilter<"TeachingEnrollment"> | $Enums.LanguageCourseType
   status?: Prisma.EnumTeachingEnrollmentStatusFilter<"TeachingEnrollment"> | $Enums.TeachingEnrollmentStatus
+  stoppedAt?: Prisma.DateTimeNullableFilter<"TeachingEnrollment"> | Date | string | null
+  stopReason?: Prisma.StringNullableFilter<"TeachingEnrollment"> | string | null
   startDate?: Prisma.DateTimeFilter<"TeachingEnrollment"> | Date | string
   endDate?: Prisma.DateTimeFilter<"TeachingEnrollment"> | Date | string
+  targetScore?: Prisma.DecimalNullableFilter<"TeachingEnrollment"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   finalExamType?: Prisma.EnumLanguageCourseTypeNullableFilter<"TeachingEnrollment"> | $Enums.LanguageCourseType | null
   finalExamDate?: Prisma.DateTimeNullableFilter<"TeachingEnrollment"> | Date | string | null
   examBookedAt?: Prisma.DateTimeNullableFilter<"TeachingEnrollment"> | Date | string | null
@@ -309,6 +375,7 @@ export type TeachingEnrollmentWhereUniqueInput = Prisma.AtLeast<{
   branch?: Prisma.XOR<Prisma.BranchScalarRelationFilter, Prisma.BranchWhereInput>
   dailyRecords?: Prisma.TeachingDailyRecordListRelationFilter
   progressLogs?: Prisma.TeacherDailyProgressListRelationFilter
+  mockTests?: Prisma.TeachingMockTestListRelationFilter
 }, "id" | "applicationId">
 
 export type TeachingEnrollmentOrderByWithAggregationInput = {
@@ -317,8 +384,11 @@ export type TeachingEnrollmentOrderByWithAggregationInput = {
   teacherId?: Prisma.SortOrder
   courseType?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  stoppedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  stopReason?: Prisma.SortOrderInput | Prisma.SortOrder
   startDate?: Prisma.SortOrder
   endDate?: Prisma.SortOrder
+  targetScore?: Prisma.SortOrderInput | Prisma.SortOrder
   finalExamType?: Prisma.SortOrderInput | Prisma.SortOrder
   finalExamDate?: Prisma.SortOrderInput | Prisma.SortOrder
   examBookedAt?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -327,8 +397,10 @@ export type TeachingEnrollmentOrderByWithAggregationInput = {
   updatedAt?: Prisma.SortOrder
   branchId?: Prisma.SortOrder
   _count?: Prisma.TeachingEnrollmentCountOrderByAggregateInput
+  _avg?: Prisma.TeachingEnrollmentAvgOrderByAggregateInput
   _max?: Prisma.TeachingEnrollmentMaxOrderByAggregateInput
   _min?: Prisma.TeachingEnrollmentMinOrderByAggregateInput
+  _sum?: Prisma.TeachingEnrollmentSumOrderByAggregateInput
 }
 
 export type TeachingEnrollmentScalarWhereWithAggregatesInput = {
@@ -340,8 +412,11 @@ export type TeachingEnrollmentScalarWhereWithAggregatesInput = {
   teacherId?: Prisma.StringWithAggregatesFilter<"TeachingEnrollment"> | string
   courseType?: Prisma.EnumLanguageCourseTypeWithAggregatesFilter<"TeachingEnrollment"> | $Enums.LanguageCourseType
   status?: Prisma.EnumTeachingEnrollmentStatusWithAggregatesFilter<"TeachingEnrollment"> | $Enums.TeachingEnrollmentStatus
+  stoppedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"TeachingEnrollment"> | Date | string | null
+  stopReason?: Prisma.StringNullableWithAggregatesFilter<"TeachingEnrollment"> | string | null
   startDate?: Prisma.DateTimeWithAggregatesFilter<"TeachingEnrollment"> | Date | string
   endDate?: Prisma.DateTimeWithAggregatesFilter<"TeachingEnrollment"> | Date | string
+  targetScore?: Prisma.DecimalNullableWithAggregatesFilter<"TeachingEnrollment"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   finalExamType?: Prisma.EnumLanguageCourseTypeNullableWithAggregatesFilter<"TeachingEnrollment"> | $Enums.LanguageCourseType | null
   finalExamDate?: Prisma.DateTimeNullableWithAggregatesFilter<"TeachingEnrollment"> | Date | string | null
   examBookedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"TeachingEnrollment"> | Date | string | null
@@ -355,8 +430,11 @@ export type TeachingEnrollmentCreateInput = {
   id?: string
   courseType: $Enums.LanguageCourseType
   status?: $Enums.TeachingEnrollmentStatus
+  stoppedAt?: Date | string | null
+  stopReason?: string | null
   startDate: Date | string
   endDate: Date | string
+  targetScore?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   finalExamType?: $Enums.LanguageCourseType | null
   finalExamDate?: Date | string | null
   examBookedAt?: Date | string | null
@@ -368,6 +446,7 @@ export type TeachingEnrollmentCreateInput = {
   branch: Prisma.BranchCreateNestedOneWithoutTeachingEnrollmentsInput
   dailyRecords?: Prisma.TeachingDailyRecordCreateNestedManyWithoutEnrollmentInput
   progressLogs?: Prisma.TeacherDailyProgressCreateNestedManyWithoutEnrollmentInput
+  mockTests?: Prisma.TeachingMockTestCreateNestedManyWithoutEnrollmentInput
 }
 
 export type TeachingEnrollmentUncheckedCreateInput = {
@@ -376,8 +455,11 @@ export type TeachingEnrollmentUncheckedCreateInput = {
   teacherId: string
   courseType: $Enums.LanguageCourseType
   status?: $Enums.TeachingEnrollmentStatus
+  stoppedAt?: Date | string | null
+  stopReason?: string | null
   startDate: Date | string
   endDate: Date | string
+  targetScore?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   finalExamType?: $Enums.LanguageCourseType | null
   finalExamDate?: Date | string | null
   examBookedAt?: Date | string | null
@@ -387,14 +469,18 @@ export type TeachingEnrollmentUncheckedCreateInput = {
   branchId: string
   dailyRecords?: Prisma.TeachingDailyRecordUncheckedCreateNestedManyWithoutEnrollmentInput
   progressLogs?: Prisma.TeacherDailyProgressUncheckedCreateNestedManyWithoutEnrollmentInput
+  mockTests?: Prisma.TeachingMockTestUncheckedCreateNestedManyWithoutEnrollmentInput
 }
 
 export type TeachingEnrollmentUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   courseType?: Prisma.EnumLanguageCourseTypeFieldUpdateOperationsInput | $Enums.LanguageCourseType
   status?: Prisma.EnumTeachingEnrollmentStatusFieldUpdateOperationsInput | $Enums.TeachingEnrollmentStatus
+  stoppedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  stopReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  targetScore?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   finalExamType?: Prisma.NullableEnumLanguageCourseTypeFieldUpdateOperationsInput | $Enums.LanguageCourseType | null
   finalExamDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   examBookedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -406,6 +492,7 @@ export type TeachingEnrollmentUpdateInput = {
   branch?: Prisma.BranchUpdateOneRequiredWithoutTeachingEnrollmentsNestedInput
   dailyRecords?: Prisma.TeachingDailyRecordUpdateManyWithoutEnrollmentNestedInput
   progressLogs?: Prisma.TeacherDailyProgressUpdateManyWithoutEnrollmentNestedInput
+  mockTests?: Prisma.TeachingMockTestUpdateManyWithoutEnrollmentNestedInput
 }
 
 export type TeachingEnrollmentUncheckedUpdateInput = {
@@ -414,8 +501,11 @@ export type TeachingEnrollmentUncheckedUpdateInput = {
   teacherId?: Prisma.StringFieldUpdateOperationsInput | string
   courseType?: Prisma.EnumLanguageCourseTypeFieldUpdateOperationsInput | $Enums.LanguageCourseType
   status?: Prisma.EnumTeachingEnrollmentStatusFieldUpdateOperationsInput | $Enums.TeachingEnrollmentStatus
+  stoppedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  stopReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  targetScore?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   finalExamType?: Prisma.NullableEnumLanguageCourseTypeFieldUpdateOperationsInput | $Enums.LanguageCourseType | null
   finalExamDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   examBookedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -425,6 +515,7 @@ export type TeachingEnrollmentUncheckedUpdateInput = {
   branchId?: Prisma.StringFieldUpdateOperationsInput | string
   dailyRecords?: Prisma.TeachingDailyRecordUncheckedUpdateManyWithoutEnrollmentNestedInput
   progressLogs?: Prisma.TeacherDailyProgressUncheckedUpdateManyWithoutEnrollmentNestedInput
+  mockTests?: Prisma.TeachingMockTestUncheckedUpdateManyWithoutEnrollmentNestedInput
 }
 
 export type TeachingEnrollmentCreateManyInput = {
@@ -433,8 +524,11 @@ export type TeachingEnrollmentCreateManyInput = {
   teacherId: string
   courseType: $Enums.LanguageCourseType
   status?: $Enums.TeachingEnrollmentStatus
+  stoppedAt?: Date | string | null
+  stopReason?: string | null
   startDate: Date | string
   endDate: Date | string
+  targetScore?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   finalExamType?: $Enums.LanguageCourseType | null
   finalExamDate?: Date | string | null
   examBookedAt?: Date | string | null
@@ -448,8 +542,11 @@ export type TeachingEnrollmentUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   courseType?: Prisma.EnumLanguageCourseTypeFieldUpdateOperationsInput | $Enums.LanguageCourseType
   status?: Prisma.EnumTeachingEnrollmentStatusFieldUpdateOperationsInput | $Enums.TeachingEnrollmentStatus
+  stoppedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  stopReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  targetScore?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   finalExamType?: Prisma.NullableEnumLanguageCourseTypeFieldUpdateOperationsInput | $Enums.LanguageCourseType | null
   finalExamDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   examBookedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -463,8 +560,11 @@ export type TeachingEnrollmentUncheckedUpdateManyInput = {
   teacherId?: Prisma.StringFieldUpdateOperationsInput | string
   courseType?: Prisma.EnumLanguageCourseTypeFieldUpdateOperationsInput | $Enums.LanguageCourseType
   status?: Prisma.EnumTeachingEnrollmentStatusFieldUpdateOperationsInput | $Enums.TeachingEnrollmentStatus
+  stoppedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  stopReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  targetScore?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   finalExamType?: Prisma.NullableEnumLanguageCourseTypeFieldUpdateOperationsInput | $Enums.LanguageCourseType | null
   finalExamDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   examBookedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -495,8 +595,11 @@ export type TeachingEnrollmentCountOrderByAggregateInput = {
   teacherId?: Prisma.SortOrder
   courseType?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  stoppedAt?: Prisma.SortOrder
+  stopReason?: Prisma.SortOrder
   startDate?: Prisma.SortOrder
   endDate?: Prisma.SortOrder
+  targetScore?: Prisma.SortOrder
   finalExamType?: Prisma.SortOrder
   finalExamDate?: Prisma.SortOrder
   examBookedAt?: Prisma.SortOrder
@@ -506,14 +609,21 @@ export type TeachingEnrollmentCountOrderByAggregateInput = {
   branchId?: Prisma.SortOrder
 }
 
+export type TeachingEnrollmentAvgOrderByAggregateInput = {
+  targetScore?: Prisma.SortOrder
+}
+
 export type TeachingEnrollmentMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   applicationId?: Prisma.SortOrder
   teacherId?: Prisma.SortOrder
   courseType?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  stoppedAt?: Prisma.SortOrder
+  stopReason?: Prisma.SortOrder
   startDate?: Prisma.SortOrder
   endDate?: Prisma.SortOrder
+  targetScore?: Prisma.SortOrder
   finalExamType?: Prisma.SortOrder
   finalExamDate?: Prisma.SortOrder
   examBookedAt?: Prisma.SortOrder
@@ -529,8 +639,11 @@ export type TeachingEnrollmentMinOrderByAggregateInput = {
   teacherId?: Prisma.SortOrder
   courseType?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  stoppedAt?: Prisma.SortOrder
+  stopReason?: Prisma.SortOrder
   startDate?: Prisma.SortOrder
   endDate?: Prisma.SortOrder
+  targetScore?: Prisma.SortOrder
   finalExamType?: Prisma.SortOrder
   finalExamDate?: Prisma.SortOrder
   examBookedAt?: Prisma.SortOrder
@@ -538,6 +651,10 @@ export type TeachingEnrollmentMinOrderByAggregateInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   branchId?: Prisma.SortOrder
+}
+
+export type TeachingEnrollmentSumOrderByAggregateInput = {
+  targetScore?: Prisma.SortOrder
 }
 
 export type TeachingEnrollmentScalarRelationFilter = {
@@ -729,6 +846,20 @@ export type TeachingEnrollmentUpdateOneRequiredWithoutDailyRecordsNestedInput = 
   update?: Prisma.XOR<Prisma.XOR<Prisma.TeachingEnrollmentUpdateToOneWithWhereWithoutDailyRecordsInput, Prisma.TeachingEnrollmentUpdateWithoutDailyRecordsInput>, Prisma.TeachingEnrollmentUncheckedUpdateWithoutDailyRecordsInput>
 }
 
+export type TeachingEnrollmentCreateNestedOneWithoutMockTestsInput = {
+  create?: Prisma.XOR<Prisma.TeachingEnrollmentCreateWithoutMockTestsInput, Prisma.TeachingEnrollmentUncheckedCreateWithoutMockTestsInput>
+  connectOrCreate?: Prisma.TeachingEnrollmentCreateOrConnectWithoutMockTestsInput
+  connect?: Prisma.TeachingEnrollmentWhereUniqueInput
+}
+
+export type TeachingEnrollmentUpdateOneRequiredWithoutMockTestsNestedInput = {
+  create?: Prisma.XOR<Prisma.TeachingEnrollmentCreateWithoutMockTestsInput, Prisma.TeachingEnrollmentUncheckedCreateWithoutMockTestsInput>
+  connectOrCreate?: Prisma.TeachingEnrollmentCreateOrConnectWithoutMockTestsInput
+  upsert?: Prisma.TeachingEnrollmentUpsertWithoutMockTestsInput
+  connect?: Prisma.TeachingEnrollmentWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.TeachingEnrollmentUpdateToOneWithWhereWithoutMockTestsInput, Prisma.TeachingEnrollmentUpdateWithoutMockTestsInput>, Prisma.TeachingEnrollmentUncheckedUpdateWithoutMockTestsInput>
+}
+
 export type TeachingEnrollmentCreateNestedOneWithoutProgressLogsInput = {
   create?: Prisma.XOR<Prisma.TeachingEnrollmentCreateWithoutProgressLogsInput, Prisma.TeachingEnrollmentUncheckedCreateWithoutProgressLogsInput>
   connectOrCreate?: Prisma.TeachingEnrollmentCreateOrConnectWithoutProgressLogsInput
@@ -747,8 +878,11 @@ export type TeachingEnrollmentCreateWithoutBranchInput = {
   id?: string
   courseType: $Enums.LanguageCourseType
   status?: $Enums.TeachingEnrollmentStatus
+  stoppedAt?: Date | string | null
+  stopReason?: string | null
   startDate: Date | string
   endDate: Date | string
+  targetScore?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   finalExamType?: $Enums.LanguageCourseType | null
   finalExamDate?: Date | string | null
   examBookedAt?: Date | string | null
@@ -759,6 +893,7 @@ export type TeachingEnrollmentCreateWithoutBranchInput = {
   examBookedBy?: Prisma.UserCreateNestedOneWithoutTeachingExamBookingsInput
   dailyRecords?: Prisma.TeachingDailyRecordCreateNestedManyWithoutEnrollmentInput
   progressLogs?: Prisma.TeacherDailyProgressCreateNestedManyWithoutEnrollmentInput
+  mockTests?: Prisma.TeachingMockTestCreateNestedManyWithoutEnrollmentInput
 }
 
 export type TeachingEnrollmentUncheckedCreateWithoutBranchInput = {
@@ -767,8 +902,11 @@ export type TeachingEnrollmentUncheckedCreateWithoutBranchInput = {
   teacherId: string
   courseType: $Enums.LanguageCourseType
   status?: $Enums.TeachingEnrollmentStatus
+  stoppedAt?: Date | string | null
+  stopReason?: string | null
   startDate: Date | string
   endDate: Date | string
+  targetScore?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   finalExamType?: $Enums.LanguageCourseType | null
   finalExamDate?: Date | string | null
   examBookedAt?: Date | string | null
@@ -777,6 +915,7 @@ export type TeachingEnrollmentUncheckedCreateWithoutBranchInput = {
   updatedAt?: Date | string
   dailyRecords?: Prisma.TeachingDailyRecordUncheckedCreateNestedManyWithoutEnrollmentInput
   progressLogs?: Prisma.TeacherDailyProgressUncheckedCreateNestedManyWithoutEnrollmentInput
+  mockTests?: Prisma.TeachingMockTestUncheckedCreateNestedManyWithoutEnrollmentInput
 }
 
 export type TeachingEnrollmentCreateOrConnectWithoutBranchInput = {
@@ -814,8 +953,11 @@ export type TeachingEnrollmentScalarWhereInput = {
   teacherId?: Prisma.StringFilter<"TeachingEnrollment"> | string
   courseType?: Prisma.EnumLanguageCourseTypeFilter<"TeachingEnrollment"> | $Enums.LanguageCourseType
   status?: Prisma.EnumTeachingEnrollmentStatusFilter<"TeachingEnrollment"> | $Enums.TeachingEnrollmentStatus
+  stoppedAt?: Prisma.DateTimeNullableFilter<"TeachingEnrollment"> | Date | string | null
+  stopReason?: Prisma.StringNullableFilter<"TeachingEnrollment"> | string | null
   startDate?: Prisma.DateTimeFilter<"TeachingEnrollment"> | Date | string
   endDate?: Prisma.DateTimeFilter<"TeachingEnrollment"> | Date | string
+  targetScore?: Prisma.DecimalNullableFilter<"TeachingEnrollment"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   finalExamType?: Prisma.EnumLanguageCourseTypeNullableFilter<"TeachingEnrollment"> | $Enums.LanguageCourseType | null
   finalExamDate?: Prisma.DateTimeNullableFilter<"TeachingEnrollment"> | Date | string | null
   examBookedAt?: Prisma.DateTimeNullableFilter<"TeachingEnrollment"> | Date | string | null
@@ -829,8 +971,11 @@ export type TeachingEnrollmentCreateWithoutTeacherInput = {
   id?: string
   courseType: $Enums.LanguageCourseType
   status?: $Enums.TeachingEnrollmentStatus
+  stoppedAt?: Date | string | null
+  stopReason?: string | null
   startDate: Date | string
   endDate: Date | string
+  targetScore?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   finalExamType?: $Enums.LanguageCourseType | null
   finalExamDate?: Date | string | null
   examBookedAt?: Date | string | null
@@ -841,6 +986,7 @@ export type TeachingEnrollmentCreateWithoutTeacherInput = {
   branch: Prisma.BranchCreateNestedOneWithoutTeachingEnrollmentsInput
   dailyRecords?: Prisma.TeachingDailyRecordCreateNestedManyWithoutEnrollmentInput
   progressLogs?: Prisma.TeacherDailyProgressCreateNestedManyWithoutEnrollmentInput
+  mockTests?: Prisma.TeachingMockTestCreateNestedManyWithoutEnrollmentInput
 }
 
 export type TeachingEnrollmentUncheckedCreateWithoutTeacherInput = {
@@ -848,8 +994,11 @@ export type TeachingEnrollmentUncheckedCreateWithoutTeacherInput = {
   applicationId: string
   courseType: $Enums.LanguageCourseType
   status?: $Enums.TeachingEnrollmentStatus
+  stoppedAt?: Date | string | null
+  stopReason?: string | null
   startDate: Date | string
   endDate: Date | string
+  targetScore?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   finalExamType?: $Enums.LanguageCourseType | null
   finalExamDate?: Date | string | null
   examBookedAt?: Date | string | null
@@ -859,6 +1008,7 @@ export type TeachingEnrollmentUncheckedCreateWithoutTeacherInput = {
   branchId: string
   dailyRecords?: Prisma.TeachingDailyRecordUncheckedCreateNestedManyWithoutEnrollmentInput
   progressLogs?: Prisma.TeacherDailyProgressUncheckedCreateNestedManyWithoutEnrollmentInput
+  mockTests?: Prisma.TeachingMockTestUncheckedCreateNestedManyWithoutEnrollmentInput
 }
 
 export type TeachingEnrollmentCreateOrConnectWithoutTeacherInput = {
@@ -875,8 +1025,11 @@ export type TeachingEnrollmentCreateWithoutExamBookedByInput = {
   id?: string
   courseType: $Enums.LanguageCourseType
   status?: $Enums.TeachingEnrollmentStatus
+  stoppedAt?: Date | string | null
+  stopReason?: string | null
   startDate: Date | string
   endDate: Date | string
+  targetScore?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   finalExamType?: $Enums.LanguageCourseType | null
   finalExamDate?: Date | string | null
   examBookedAt?: Date | string | null
@@ -887,6 +1040,7 @@ export type TeachingEnrollmentCreateWithoutExamBookedByInput = {
   branch: Prisma.BranchCreateNestedOneWithoutTeachingEnrollmentsInput
   dailyRecords?: Prisma.TeachingDailyRecordCreateNestedManyWithoutEnrollmentInput
   progressLogs?: Prisma.TeacherDailyProgressCreateNestedManyWithoutEnrollmentInput
+  mockTests?: Prisma.TeachingMockTestCreateNestedManyWithoutEnrollmentInput
 }
 
 export type TeachingEnrollmentUncheckedCreateWithoutExamBookedByInput = {
@@ -895,8 +1049,11 @@ export type TeachingEnrollmentUncheckedCreateWithoutExamBookedByInput = {
   teacherId: string
   courseType: $Enums.LanguageCourseType
   status?: $Enums.TeachingEnrollmentStatus
+  stoppedAt?: Date | string | null
+  stopReason?: string | null
   startDate: Date | string
   endDate: Date | string
+  targetScore?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   finalExamType?: $Enums.LanguageCourseType | null
   finalExamDate?: Date | string | null
   examBookedAt?: Date | string | null
@@ -905,6 +1062,7 @@ export type TeachingEnrollmentUncheckedCreateWithoutExamBookedByInput = {
   branchId: string
   dailyRecords?: Prisma.TeachingDailyRecordUncheckedCreateNestedManyWithoutEnrollmentInput
   progressLogs?: Prisma.TeacherDailyProgressUncheckedCreateNestedManyWithoutEnrollmentInput
+  mockTests?: Prisma.TeachingMockTestUncheckedCreateNestedManyWithoutEnrollmentInput
 }
 
 export type TeachingEnrollmentCreateOrConnectWithoutExamBookedByInput = {
@@ -953,8 +1111,11 @@ export type TeachingEnrollmentCreateWithoutApplicationInput = {
   id?: string
   courseType: $Enums.LanguageCourseType
   status?: $Enums.TeachingEnrollmentStatus
+  stoppedAt?: Date | string | null
+  stopReason?: string | null
   startDate: Date | string
   endDate: Date | string
+  targetScore?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   finalExamType?: $Enums.LanguageCourseType | null
   finalExamDate?: Date | string | null
   examBookedAt?: Date | string | null
@@ -965,6 +1126,7 @@ export type TeachingEnrollmentCreateWithoutApplicationInput = {
   branch: Prisma.BranchCreateNestedOneWithoutTeachingEnrollmentsInput
   dailyRecords?: Prisma.TeachingDailyRecordCreateNestedManyWithoutEnrollmentInput
   progressLogs?: Prisma.TeacherDailyProgressCreateNestedManyWithoutEnrollmentInput
+  mockTests?: Prisma.TeachingMockTestCreateNestedManyWithoutEnrollmentInput
 }
 
 export type TeachingEnrollmentUncheckedCreateWithoutApplicationInput = {
@@ -972,8 +1134,11 @@ export type TeachingEnrollmentUncheckedCreateWithoutApplicationInput = {
   teacherId: string
   courseType: $Enums.LanguageCourseType
   status?: $Enums.TeachingEnrollmentStatus
+  stoppedAt?: Date | string | null
+  stopReason?: string | null
   startDate: Date | string
   endDate: Date | string
+  targetScore?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   finalExamType?: $Enums.LanguageCourseType | null
   finalExamDate?: Date | string | null
   examBookedAt?: Date | string | null
@@ -983,6 +1148,7 @@ export type TeachingEnrollmentUncheckedCreateWithoutApplicationInput = {
   branchId: string
   dailyRecords?: Prisma.TeachingDailyRecordUncheckedCreateNestedManyWithoutEnrollmentInput
   progressLogs?: Prisma.TeacherDailyProgressUncheckedCreateNestedManyWithoutEnrollmentInput
+  mockTests?: Prisma.TeachingMockTestUncheckedCreateNestedManyWithoutEnrollmentInput
 }
 
 export type TeachingEnrollmentCreateOrConnectWithoutApplicationInput = {
@@ -1005,8 +1171,11 @@ export type TeachingEnrollmentUpdateWithoutApplicationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   courseType?: Prisma.EnumLanguageCourseTypeFieldUpdateOperationsInput | $Enums.LanguageCourseType
   status?: Prisma.EnumTeachingEnrollmentStatusFieldUpdateOperationsInput | $Enums.TeachingEnrollmentStatus
+  stoppedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  stopReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  targetScore?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   finalExamType?: Prisma.NullableEnumLanguageCourseTypeFieldUpdateOperationsInput | $Enums.LanguageCourseType | null
   finalExamDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   examBookedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1017,6 +1186,7 @@ export type TeachingEnrollmentUpdateWithoutApplicationInput = {
   branch?: Prisma.BranchUpdateOneRequiredWithoutTeachingEnrollmentsNestedInput
   dailyRecords?: Prisma.TeachingDailyRecordUpdateManyWithoutEnrollmentNestedInput
   progressLogs?: Prisma.TeacherDailyProgressUpdateManyWithoutEnrollmentNestedInput
+  mockTests?: Prisma.TeachingMockTestUpdateManyWithoutEnrollmentNestedInput
 }
 
 export type TeachingEnrollmentUncheckedUpdateWithoutApplicationInput = {
@@ -1024,8 +1194,11 @@ export type TeachingEnrollmentUncheckedUpdateWithoutApplicationInput = {
   teacherId?: Prisma.StringFieldUpdateOperationsInput | string
   courseType?: Prisma.EnumLanguageCourseTypeFieldUpdateOperationsInput | $Enums.LanguageCourseType
   status?: Prisma.EnumTeachingEnrollmentStatusFieldUpdateOperationsInput | $Enums.TeachingEnrollmentStatus
+  stoppedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  stopReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  targetScore?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   finalExamType?: Prisma.NullableEnumLanguageCourseTypeFieldUpdateOperationsInput | $Enums.LanguageCourseType | null
   finalExamDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   examBookedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1035,14 +1208,18 @@ export type TeachingEnrollmentUncheckedUpdateWithoutApplicationInput = {
   branchId?: Prisma.StringFieldUpdateOperationsInput | string
   dailyRecords?: Prisma.TeachingDailyRecordUncheckedUpdateManyWithoutEnrollmentNestedInput
   progressLogs?: Prisma.TeacherDailyProgressUncheckedUpdateManyWithoutEnrollmentNestedInput
+  mockTests?: Prisma.TeachingMockTestUncheckedUpdateManyWithoutEnrollmentNestedInput
 }
 
 export type TeachingEnrollmentCreateWithoutDailyRecordsInput = {
   id?: string
   courseType: $Enums.LanguageCourseType
   status?: $Enums.TeachingEnrollmentStatus
+  stoppedAt?: Date | string | null
+  stopReason?: string | null
   startDate: Date | string
   endDate: Date | string
+  targetScore?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   finalExamType?: $Enums.LanguageCourseType | null
   finalExamDate?: Date | string | null
   examBookedAt?: Date | string | null
@@ -1053,6 +1230,7 @@ export type TeachingEnrollmentCreateWithoutDailyRecordsInput = {
   examBookedBy?: Prisma.UserCreateNestedOneWithoutTeachingExamBookingsInput
   branch: Prisma.BranchCreateNestedOneWithoutTeachingEnrollmentsInput
   progressLogs?: Prisma.TeacherDailyProgressCreateNestedManyWithoutEnrollmentInput
+  mockTests?: Prisma.TeachingMockTestCreateNestedManyWithoutEnrollmentInput
 }
 
 export type TeachingEnrollmentUncheckedCreateWithoutDailyRecordsInput = {
@@ -1061,8 +1239,11 @@ export type TeachingEnrollmentUncheckedCreateWithoutDailyRecordsInput = {
   teacherId: string
   courseType: $Enums.LanguageCourseType
   status?: $Enums.TeachingEnrollmentStatus
+  stoppedAt?: Date | string | null
+  stopReason?: string | null
   startDate: Date | string
   endDate: Date | string
+  targetScore?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   finalExamType?: $Enums.LanguageCourseType | null
   finalExamDate?: Date | string | null
   examBookedAt?: Date | string | null
@@ -1071,6 +1252,7 @@ export type TeachingEnrollmentUncheckedCreateWithoutDailyRecordsInput = {
   updatedAt?: Date | string
   branchId: string
   progressLogs?: Prisma.TeacherDailyProgressUncheckedCreateNestedManyWithoutEnrollmentInput
+  mockTests?: Prisma.TeachingMockTestUncheckedCreateNestedManyWithoutEnrollmentInput
 }
 
 export type TeachingEnrollmentCreateOrConnectWithoutDailyRecordsInput = {
@@ -1093,8 +1275,11 @@ export type TeachingEnrollmentUpdateWithoutDailyRecordsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   courseType?: Prisma.EnumLanguageCourseTypeFieldUpdateOperationsInput | $Enums.LanguageCourseType
   status?: Prisma.EnumTeachingEnrollmentStatusFieldUpdateOperationsInput | $Enums.TeachingEnrollmentStatus
+  stoppedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  stopReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  targetScore?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   finalExamType?: Prisma.NullableEnumLanguageCourseTypeFieldUpdateOperationsInput | $Enums.LanguageCourseType | null
   finalExamDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   examBookedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1105,6 +1290,7 @@ export type TeachingEnrollmentUpdateWithoutDailyRecordsInput = {
   examBookedBy?: Prisma.UserUpdateOneWithoutTeachingExamBookingsNestedInput
   branch?: Prisma.BranchUpdateOneRequiredWithoutTeachingEnrollmentsNestedInput
   progressLogs?: Prisma.TeacherDailyProgressUpdateManyWithoutEnrollmentNestedInput
+  mockTests?: Prisma.TeachingMockTestUpdateManyWithoutEnrollmentNestedInput
 }
 
 export type TeachingEnrollmentUncheckedUpdateWithoutDailyRecordsInput = {
@@ -1113,8 +1299,11 @@ export type TeachingEnrollmentUncheckedUpdateWithoutDailyRecordsInput = {
   teacherId?: Prisma.StringFieldUpdateOperationsInput | string
   courseType?: Prisma.EnumLanguageCourseTypeFieldUpdateOperationsInput | $Enums.LanguageCourseType
   status?: Prisma.EnumTeachingEnrollmentStatusFieldUpdateOperationsInput | $Enums.TeachingEnrollmentStatus
+  stoppedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  stopReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  targetScore?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   finalExamType?: Prisma.NullableEnumLanguageCourseTypeFieldUpdateOperationsInput | $Enums.LanguageCourseType | null
   finalExamDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   examBookedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1123,14 +1312,18 @@ export type TeachingEnrollmentUncheckedUpdateWithoutDailyRecordsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   branchId?: Prisma.StringFieldUpdateOperationsInput | string
   progressLogs?: Prisma.TeacherDailyProgressUncheckedUpdateManyWithoutEnrollmentNestedInput
+  mockTests?: Prisma.TeachingMockTestUncheckedUpdateManyWithoutEnrollmentNestedInput
 }
 
-export type TeachingEnrollmentCreateWithoutProgressLogsInput = {
+export type TeachingEnrollmentCreateWithoutMockTestsInput = {
   id?: string
   courseType: $Enums.LanguageCourseType
   status?: $Enums.TeachingEnrollmentStatus
+  stoppedAt?: Date | string | null
+  stopReason?: string | null
   startDate: Date | string
   endDate: Date | string
+  targetScore?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   finalExamType?: $Enums.LanguageCourseType | null
   finalExamDate?: Date | string | null
   examBookedAt?: Date | string | null
@@ -1141,16 +1334,20 @@ export type TeachingEnrollmentCreateWithoutProgressLogsInput = {
   examBookedBy?: Prisma.UserCreateNestedOneWithoutTeachingExamBookingsInput
   branch: Prisma.BranchCreateNestedOneWithoutTeachingEnrollmentsInput
   dailyRecords?: Prisma.TeachingDailyRecordCreateNestedManyWithoutEnrollmentInput
+  progressLogs?: Prisma.TeacherDailyProgressCreateNestedManyWithoutEnrollmentInput
 }
 
-export type TeachingEnrollmentUncheckedCreateWithoutProgressLogsInput = {
+export type TeachingEnrollmentUncheckedCreateWithoutMockTestsInput = {
   id?: string
   applicationId: string
   teacherId: string
   courseType: $Enums.LanguageCourseType
   status?: $Enums.TeachingEnrollmentStatus
+  stoppedAt?: Date | string | null
+  stopReason?: string | null
   startDate: Date | string
   endDate: Date | string
+  targetScore?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   finalExamType?: $Enums.LanguageCourseType | null
   finalExamDate?: Date | string | null
   examBookedAt?: Date | string | null
@@ -1159,6 +1356,111 @@ export type TeachingEnrollmentUncheckedCreateWithoutProgressLogsInput = {
   updatedAt?: Date | string
   branchId: string
   dailyRecords?: Prisma.TeachingDailyRecordUncheckedCreateNestedManyWithoutEnrollmentInput
+  progressLogs?: Prisma.TeacherDailyProgressUncheckedCreateNestedManyWithoutEnrollmentInput
+}
+
+export type TeachingEnrollmentCreateOrConnectWithoutMockTestsInput = {
+  where: Prisma.TeachingEnrollmentWhereUniqueInput
+  create: Prisma.XOR<Prisma.TeachingEnrollmentCreateWithoutMockTestsInput, Prisma.TeachingEnrollmentUncheckedCreateWithoutMockTestsInput>
+}
+
+export type TeachingEnrollmentUpsertWithoutMockTestsInput = {
+  update: Prisma.XOR<Prisma.TeachingEnrollmentUpdateWithoutMockTestsInput, Prisma.TeachingEnrollmentUncheckedUpdateWithoutMockTestsInput>
+  create: Prisma.XOR<Prisma.TeachingEnrollmentCreateWithoutMockTestsInput, Prisma.TeachingEnrollmentUncheckedCreateWithoutMockTestsInput>
+  where?: Prisma.TeachingEnrollmentWhereInput
+}
+
+export type TeachingEnrollmentUpdateToOneWithWhereWithoutMockTestsInput = {
+  where?: Prisma.TeachingEnrollmentWhereInput
+  data: Prisma.XOR<Prisma.TeachingEnrollmentUpdateWithoutMockTestsInput, Prisma.TeachingEnrollmentUncheckedUpdateWithoutMockTestsInput>
+}
+
+export type TeachingEnrollmentUpdateWithoutMockTestsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  courseType?: Prisma.EnumLanguageCourseTypeFieldUpdateOperationsInput | $Enums.LanguageCourseType
+  status?: Prisma.EnumTeachingEnrollmentStatusFieldUpdateOperationsInput | $Enums.TeachingEnrollmentStatus
+  stoppedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  stopReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  targetScore?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  finalExamType?: Prisma.NullableEnumLanguageCourseTypeFieldUpdateOperationsInput | $Enums.LanguageCourseType | null
+  finalExamDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  examBookedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  application?: Prisma.ApplicationUpdateOneRequiredWithoutTeachingEnrollmentNestedInput
+  teacher?: Prisma.UserUpdateOneRequiredWithoutTeachingEnrollmentsNestedInput
+  examBookedBy?: Prisma.UserUpdateOneWithoutTeachingExamBookingsNestedInput
+  branch?: Prisma.BranchUpdateOneRequiredWithoutTeachingEnrollmentsNestedInput
+  dailyRecords?: Prisma.TeachingDailyRecordUpdateManyWithoutEnrollmentNestedInput
+  progressLogs?: Prisma.TeacherDailyProgressUpdateManyWithoutEnrollmentNestedInput
+}
+
+export type TeachingEnrollmentUncheckedUpdateWithoutMockTestsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  applicationId?: Prisma.StringFieldUpdateOperationsInput | string
+  teacherId?: Prisma.StringFieldUpdateOperationsInput | string
+  courseType?: Prisma.EnumLanguageCourseTypeFieldUpdateOperationsInput | $Enums.LanguageCourseType
+  status?: Prisma.EnumTeachingEnrollmentStatusFieldUpdateOperationsInput | $Enums.TeachingEnrollmentStatus
+  stoppedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  stopReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  targetScore?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  finalExamType?: Prisma.NullableEnumLanguageCourseTypeFieldUpdateOperationsInput | $Enums.LanguageCourseType | null
+  finalExamDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  examBookedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  examBookedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  branchId?: Prisma.StringFieldUpdateOperationsInput | string
+  dailyRecords?: Prisma.TeachingDailyRecordUncheckedUpdateManyWithoutEnrollmentNestedInput
+  progressLogs?: Prisma.TeacherDailyProgressUncheckedUpdateManyWithoutEnrollmentNestedInput
+}
+
+export type TeachingEnrollmentCreateWithoutProgressLogsInput = {
+  id?: string
+  courseType: $Enums.LanguageCourseType
+  status?: $Enums.TeachingEnrollmentStatus
+  stoppedAt?: Date | string | null
+  stopReason?: string | null
+  startDate: Date | string
+  endDate: Date | string
+  targetScore?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  finalExamType?: $Enums.LanguageCourseType | null
+  finalExamDate?: Date | string | null
+  examBookedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  application: Prisma.ApplicationCreateNestedOneWithoutTeachingEnrollmentInput
+  teacher: Prisma.UserCreateNestedOneWithoutTeachingEnrollmentsInput
+  examBookedBy?: Prisma.UserCreateNestedOneWithoutTeachingExamBookingsInput
+  branch: Prisma.BranchCreateNestedOneWithoutTeachingEnrollmentsInput
+  dailyRecords?: Prisma.TeachingDailyRecordCreateNestedManyWithoutEnrollmentInput
+  mockTests?: Prisma.TeachingMockTestCreateNestedManyWithoutEnrollmentInput
+}
+
+export type TeachingEnrollmentUncheckedCreateWithoutProgressLogsInput = {
+  id?: string
+  applicationId: string
+  teacherId: string
+  courseType: $Enums.LanguageCourseType
+  status?: $Enums.TeachingEnrollmentStatus
+  stoppedAt?: Date | string | null
+  stopReason?: string | null
+  startDate: Date | string
+  endDate: Date | string
+  targetScore?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  finalExamType?: $Enums.LanguageCourseType | null
+  finalExamDate?: Date | string | null
+  examBookedAt?: Date | string | null
+  examBookedById?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  branchId: string
+  dailyRecords?: Prisma.TeachingDailyRecordUncheckedCreateNestedManyWithoutEnrollmentInput
+  mockTests?: Prisma.TeachingMockTestUncheckedCreateNestedManyWithoutEnrollmentInput
 }
 
 export type TeachingEnrollmentCreateOrConnectWithoutProgressLogsInput = {
@@ -1181,8 +1483,11 @@ export type TeachingEnrollmentUpdateWithoutProgressLogsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   courseType?: Prisma.EnumLanguageCourseTypeFieldUpdateOperationsInput | $Enums.LanguageCourseType
   status?: Prisma.EnumTeachingEnrollmentStatusFieldUpdateOperationsInput | $Enums.TeachingEnrollmentStatus
+  stoppedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  stopReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  targetScore?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   finalExamType?: Prisma.NullableEnumLanguageCourseTypeFieldUpdateOperationsInput | $Enums.LanguageCourseType | null
   finalExamDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   examBookedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1193,6 +1498,7 @@ export type TeachingEnrollmentUpdateWithoutProgressLogsInput = {
   examBookedBy?: Prisma.UserUpdateOneWithoutTeachingExamBookingsNestedInput
   branch?: Prisma.BranchUpdateOneRequiredWithoutTeachingEnrollmentsNestedInput
   dailyRecords?: Prisma.TeachingDailyRecordUpdateManyWithoutEnrollmentNestedInput
+  mockTests?: Prisma.TeachingMockTestUpdateManyWithoutEnrollmentNestedInput
 }
 
 export type TeachingEnrollmentUncheckedUpdateWithoutProgressLogsInput = {
@@ -1201,8 +1507,11 @@ export type TeachingEnrollmentUncheckedUpdateWithoutProgressLogsInput = {
   teacherId?: Prisma.StringFieldUpdateOperationsInput | string
   courseType?: Prisma.EnumLanguageCourseTypeFieldUpdateOperationsInput | $Enums.LanguageCourseType
   status?: Prisma.EnumTeachingEnrollmentStatusFieldUpdateOperationsInput | $Enums.TeachingEnrollmentStatus
+  stoppedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  stopReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  targetScore?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   finalExamType?: Prisma.NullableEnumLanguageCourseTypeFieldUpdateOperationsInput | $Enums.LanguageCourseType | null
   finalExamDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   examBookedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1211,6 +1520,7 @@ export type TeachingEnrollmentUncheckedUpdateWithoutProgressLogsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   branchId?: Prisma.StringFieldUpdateOperationsInput | string
   dailyRecords?: Prisma.TeachingDailyRecordUncheckedUpdateManyWithoutEnrollmentNestedInput
+  mockTests?: Prisma.TeachingMockTestUncheckedUpdateManyWithoutEnrollmentNestedInput
 }
 
 export type TeachingEnrollmentCreateManyBranchInput = {
@@ -1219,8 +1529,11 @@ export type TeachingEnrollmentCreateManyBranchInput = {
   teacherId: string
   courseType: $Enums.LanguageCourseType
   status?: $Enums.TeachingEnrollmentStatus
+  stoppedAt?: Date | string | null
+  stopReason?: string | null
   startDate: Date | string
   endDate: Date | string
+  targetScore?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   finalExamType?: $Enums.LanguageCourseType | null
   finalExamDate?: Date | string | null
   examBookedAt?: Date | string | null
@@ -1233,8 +1546,11 @@ export type TeachingEnrollmentUpdateWithoutBranchInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   courseType?: Prisma.EnumLanguageCourseTypeFieldUpdateOperationsInput | $Enums.LanguageCourseType
   status?: Prisma.EnumTeachingEnrollmentStatusFieldUpdateOperationsInput | $Enums.TeachingEnrollmentStatus
+  stoppedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  stopReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  targetScore?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   finalExamType?: Prisma.NullableEnumLanguageCourseTypeFieldUpdateOperationsInput | $Enums.LanguageCourseType | null
   finalExamDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   examBookedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1245,6 +1561,7 @@ export type TeachingEnrollmentUpdateWithoutBranchInput = {
   examBookedBy?: Prisma.UserUpdateOneWithoutTeachingExamBookingsNestedInput
   dailyRecords?: Prisma.TeachingDailyRecordUpdateManyWithoutEnrollmentNestedInput
   progressLogs?: Prisma.TeacherDailyProgressUpdateManyWithoutEnrollmentNestedInput
+  mockTests?: Prisma.TeachingMockTestUpdateManyWithoutEnrollmentNestedInput
 }
 
 export type TeachingEnrollmentUncheckedUpdateWithoutBranchInput = {
@@ -1253,8 +1570,11 @@ export type TeachingEnrollmentUncheckedUpdateWithoutBranchInput = {
   teacherId?: Prisma.StringFieldUpdateOperationsInput | string
   courseType?: Prisma.EnumLanguageCourseTypeFieldUpdateOperationsInput | $Enums.LanguageCourseType
   status?: Prisma.EnumTeachingEnrollmentStatusFieldUpdateOperationsInput | $Enums.TeachingEnrollmentStatus
+  stoppedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  stopReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  targetScore?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   finalExamType?: Prisma.NullableEnumLanguageCourseTypeFieldUpdateOperationsInput | $Enums.LanguageCourseType | null
   finalExamDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   examBookedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1263,6 +1583,7 @@ export type TeachingEnrollmentUncheckedUpdateWithoutBranchInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   dailyRecords?: Prisma.TeachingDailyRecordUncheckedUpdateManyWithoutEnrollmentNestedInput
   progressLogs?: Prisma.TeacherDailyProgressUncheckedUpdateManyWithoutEnrollmentNestedInput
+  mockTests?: Prisma.TeachingMockTestUncheckedUpdateManyWithoutEnrollmentNestedInput
 }
 
 export type TeachingEnrollmentUncheckedUpdateManyWithoutBranchInput = {
@@ -1271,8 +1592,11 @@ export type TeachingEnrollmentUncheckedUpdateManyWithoutBranchInput = {
   teacherId?: Prisma.StringFieldUpdateOperationsInput | string
   courseType?: Prisma.EnumLanguageCourseTypeFieldUpdateOperationsInput | $Enums.LanguageCourseType
   status?: Prisma.EnumTeachingEnrollmentStatusFieldUpdateOperationsInput | $Enums.TeachingEnrollmentStatus
+  stoppedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  stopReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  targetScore?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   finalExamType?: Prisma.NullableEnumLanguageCourseTypeFieldUpdateOperationsInput | $Enums.LanguageCourseType | null
   finalExamDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   examBookedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1286,8 +1610,11 @@ export type TeachingEnrollmentCreateManyTeacherInput = {
   applicationId: string
   courseType: $Enums.LanguageCourseType
   status?: $Enums.TeachingEnrollmentStatus
+  stoppedAt?: Date | string | null
+  stopReason?: string | null
   startDate: Date | string
   endDate: Date | string
+  targetScore?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   finalExamType?: $Enums.LanguageCourseType | null
   finalExamDate?: Date | string | null
   examBookedAt?: Date | string | null
@@ -1303,8 +1630,11 @@ export type TeachingEnrollmentCreateManyExamBookedByInput = {
   teacherId: string
   courseType: $Enums.LanguageCourseType
   status?: $Enums.TeachingEnrollmentStatus
+  stoppedAt?: Date | string | null
+  stopReason?: string | null
   startDate: Date | string
   endDate: Date | string
+  targetScore?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   finalExamType?: $Enums.LanguageCourseType | null
   finalExamDate?: Date | string | null
   examBookedAt?: Date | string | null
@@ -1317,8 +1647,11 @@ export type TeachingEnrollmentUpdateWithoutTeacherInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   courseType?: Prisma.EnumLanguageCourseTypeFieldUpdateOperationsInput | $Enums.LanguageCourseType
   status?: Prisma.EnumTeachingEnrollmentStatusFieldUpdateOperationsInput | $Enums.TeachingEnrollmentStatus
+  stoppedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  stopReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  targetScore?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   finalExamType?: Prisma.NullableEnumLanguageCourseTypeFieldUpdateOperationsInput | $Enums.LanguageCourseType | null
   finalExamDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   examBookedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1329,6 +1662,7 @@ export type TeachingEnrollmentUpdateWithoutTeacherInput = {
   branch?: Prisma.BranchUpdateOneRequiredWithoutTeachingEnrollmentsNestedInput
   dailyRecords?: Prisma.TeachingDailyRecordUpdateManyWithoutEnrollmentNestedInput
   progressLogs?: Prisma.TeacherDailyProgressUpdateManyWithoutEnrollmentNestedInput
+  mockTests?: Prisma.TeachingMockTestUpdateManyWithoutEnrollmentNestedInput
 }
 
 export type TeachingEnrollmentUncheckedUpdateWithoutTeacherInput = {
@@ -1336,8 +1670,11 @@ export type TeachingEnrollmentUncheckedUpdateWithoutTeacherInput = {
   applicationId?: Prisma.StringFieldUpdateOperationsInput | string
   courseType?: Prisma.EnumLanguageCourseTypeFieldUpdateOperationsInput | $Enums.LanguageCourseType
   status?: Prisma.EnumTeachingEnrollmentStatusFieldUpdateOperationsInput | $Enums.TeachingEnrollmentStatus
+  stoppedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  stopReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  targetScore?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   finalExamType?: Prisma.NullableEnumLanguageCourseTypeFieldUpdateOperationsInput | $Enums.LanguageCourseType | null
   finalExamDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   examBookedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1347,6 +1684,7 @@ export type TeachingEnrollmentUncheckedUpdateWithoutTeacherInput = {
   branchId?: Prisma.StringFieldUpdateOperationsInput | string
   dailyRecords?: Prisma.TeachingDailyRecordUncheckedUpdateManyWithoutEnrollmentNestedInput
   progressLogs?: Prisma.TeacherDailyProgressUncheckedUpdateManyWithoutEnrollmentNestedInput
+  mockTests?: Prisma.TeachingMockTestUncheckedUpdateManyWithoutEnrollmentNestedInput
 }
 
 export type TeachingEnrollmentUncheckedUpdateManyWithoutTeacherInput = {
@@ -1354,8 +1692,11 @@ export type TeachingEnrollmentUncheckedUpdateManyWithoutTeacherInput = {
   applicationId?: Prisma.StringFieldUpdateOperationsInput | string
   courseType?: Prisma.EnumLanguageCourseTypeFieldUpdateOperationsInput | $Enums.LanguageCourseType
   status?: Prisma.EnumTeachingEnrollmentStatusFieldUpdateOperationsInput | $Enums.TeachingEnrollmentStatus
+  stoppedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  stopReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  targetScore?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   finalExamType?: Prisma.NullableEnumLanguageCourseTypeFieldUpdateOperationsInput | $Enums.LanguageCourseType | null
   finalExamDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   examBookedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1369,8 +1710,11 @@ export type TeachingEnrollmentUpdateWithoutExamBookedByInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   courseType?: Prisma.EnumLanguageCourseTypeFieldUpdateOperationsInput | $Enums.LanguageCourseType
   status?: Prisma.EnumTeachingEnrollmentStatusFieldUpdateOperationsInput | $Enums.TeachingEnrollmentStatus
+  stoppedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  stopReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  targetScore?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   finalExamType?: Prisma.NullableEnumLanguageCourseTypeFieldUpdateOperationsInput | $Enums.LanguageCourseType | null
   finalExamDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   examBookedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1381,6 +1725,7 @@ export type TeachingEnrollmentUpdateWithoutExamBookedByInput = {
   branch?: Prisma.BranchUpdateOneRequiredWithoutTeachingEnrollmentsNestedInput
   dailyRecords?: Prisma.TeachingDailyRecordUpdateManyWithoutEnrollmentNestedInput
   progressLogs?: Prisma.TeacherDailyProgressUpdateManyWithoutEnrollmentNestedInput
+  mockTests?: Prisma.TeachingMockTestUpdateManyWithoutEnrollmentNestedInput
 }
 
 export type TeachingEnrollmentUncheckedUpdateWithoutExamBookedByInput = {
@@ -1389,8 +1734,11 @@ export type TeachingEnrollmentUncheckedUpdateWithoutExamBookedByInput = {
   teacherId?: Prisma.StringFieldUpdateOperationsInput | string
   courseType?: Prisma.EnumLanguageCourseTypeFieldUpdateOperationsInput | $Enums.LanguageCourseType
   status?: Prisma.EnumTeachingEnrollmentStatusFieldUpdateOperationsInput | $Enums.TeachingEnrollmentStatus
+  stoppedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  stopReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  targetScore?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   finalExamType?: Prisma.NullableEnumLanguageCourseTypeFieldUpdateOperationsInput | $Enums.LanguageCourseType | null
   finalExamDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   examBookedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1399,6 +1747,7 @@ export type TeachingEnrollmentUncheckedUpdateWithoutExamBookedByInput = {
   branchId?: Prisma.StringFieldUpdateOperationsInput | string
   dailyRecords?: Prisma.TeachingDailyRecordUncheckedUpdateManyWithoutEnrollmentNestedInput
   progressLogs?: Prisma.TeacherDailyProgressUncheckedUpdateManyWithoutEnrollmentNestedInput
+  mockTests?: Prisma.TeachingMockTestUncheckedUpdateManyWithoutEnrollmentNestedInput
 }
 
 export type TeachingEnrollmentUncheckedUpdateManyWithoutExamBookedByInput = {
@@ -1407,8 +1756,11 @@ export type TeachingEnrollmentUncheckedUpdateManyWithoutExamBookedByInput = {
   teacherId?: Prisma.StringFieldUpdateOperationsInput | string
   courseType?: Prisma.EnumLanguageCourseTypeFieldUpdateOperationsInput | $Enums.LanguageCourseType
   status?: Prisma.EnumTeachingEnrollmentStatusFieldUpdateOperationsInput | $Enums.TeachingEnrollmentStatus
+  stoppedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  stopReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  targetScore?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   finalExamType?: Prisma.NullableEnumLanguageCourseTypeFieldUpdateOperationsInput | $Enums.LanguageCourseType | null
   finalExamDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   examBookedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1425,11 +1777,13 @@ export type TeachingEnrollmentUncheckedUpdateManyWithoutExamBookedByInput = {
 export type TeachingEnrollmentCountOutputType = {
   dailyRecords: number
   progressLogs: number
+  mockTests: number
 }
 
 export type TeachingEnrollmentCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   dailyRecords?: boolean | TeachingEnrollmentCountOutputTypeCountDailyRecordsArgs
   progressLogs?: boolean | TeachingEnrollmentCountOutputTypeCountProgressLogsArgs
+  mockTests?: boolean | TeachingEnrollmentCountOutputTypeCountMockTestsArgs
 }
 
 /**
@@ -1456,6 +1810,13 @@ export type TeachingEnrollmentCountOutputTypeCountProgressLogsArgs<ExtArgs exten
   where?: Prisma.TeacherDailyProgressWhereInput
 }
 
+/**
+ * TeachingEnrollmentCountOutputType without action
+ */
+export type TeachingEnrollmentCountOutputTypeCountMockTestsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.TeachingMockTestWhereInput
+}
+
 
 export type TeachingEnrollmentSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1463,8 +1824,11 @@ export type TeachingEnrollmentSelect<ExtArgs extends runtime.Types.Extensions.In
   teacherId?: boolean
   courseType?: boolean
   status?: boolean
+  stoppedAt?: boolean
+  stopReason?: boolean
   startDate?: boolean
   endDate?: boolean
+  targetScore?: boolean
   finalExamType?: boolean
   finalExamDate?: boolean
   examBookedAt?: boolean
@@ -1478,6 +1842,7 @@ export type TeachingEnrollmentSelect<ExtArgs extends runtime.Types.Extensions.In
   branch?: boolean | Prisma.BranchDefaultArgs<ExtArgs>
   dailyRecords?: boolean | Prisma.TeachingEnrollment$dailyRecordsArgs<ExtArgs>
   progressLogs?: boolean | Prisma.TeachingEnrollment$progressLogsArgs<ExtArgs>
+  mockTests?: boolean | Prisma.TeachingEnrollment$mockTestsArgs<ExtArgs>
   _count?: boolean | Prisma.TeachingEnrollmentCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["teachingEnrollment"]>
 
@@ -1487,8 +1852,11 @@ export type TeachingEnrollmentSelectCreateManyAndReturn<ExtArgs extends runtime.
   teacherId?: boolean
   courseType?: boolean
   status?: boolean
+  stoppedAt?: boolean
+  stopReason?: boolean
   startDate?: boolean
   endDate?: boolean
+  targetScore?: boolean
   finalExamType?: boolean
   finalExamDate?: boolean
   examBookedAt?: boolean
@@ -1508,8 +1876,11 @@ export type TeachingEnrollmentSelectUpdateManyAndReturn<ExtArgs extends runtime.
   teacherId?: boolean
   courseType?: boolean
   status?: boolean
+  stoppedAt?: boolean
+  stopReason?: boolean
   startDate?: boolean
   endDate?: boolean
+  targetScore?: boolean
   finalExamType?: boolean
   finalExamDate?: boolean
   examBookedAt?: boolean
@@ -1529,8 +1900,11 @@ export type TeachingEnrollmentSelectScalar = {
   teacherId?: boolean
   courseType?: boolean
   status?: boolean
+  stoppedAt?: boolean
+  stopReason?: boolean
   startDate?: boolean
   endDate?: boolean
+  targetScore?: boolean
   finalExamType?: boolean
   finalExamDate?: boolean
   examBookedAt?: boolean
@@ -1540,7 +1914,7 @@ export type TeachingEnrollmentSelectScalar = {
   branchId?: boolean
 }
 
-export type TeachingEnrollmentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "applicationId" | "teacherId" | "courseType" | "status" | "startDate" | "endDate" | "finalExamType" | "finalExamDate" | "examBookedAt" | "examBookedById" | "createdAt" | "updatedAt" | "branchId", ExtArgs["result"]["teachingEnrollment"]>
+export type TeachingEnrollmentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "applicationId" | "teacherId" | "courseType" | "status" | "stoppedAt" | "stopReason" | "startDate" | "endDate" | "targetScore" | "finalExamType" | "finalExamDate" | "examBookedAt" | "examBookedById" | "createdAt" | "updatedAt" | "branchId", ExtArgs["result"]["teachingEnrollment"]>
 export type TeachingEnrollmentInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   application?: boolean | Prisma.ApplicationDefaultArgs<ExtArgs>
   teacher?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -1548,6 +1922,7 @@ export type TeachingEnrollmentInclude<ExtArgs extends runtime.Types.Extensions.I
   branch?: boolean | Prisma.BranchDefaultArgs<ExtArgs>
   dailyRecords?: boolean | Prisma.TeachingEnrollment$dailyRecordsArgs<ExtArgs>
   progressLogs?: boolean | Prisma.TeachingEnrollment$progressLogsArgs<ExtArgs>
+  mockTests?: boolean | Prisma.TeachingEnrollment$mockTestsArgs<ExtArgs>
   _count?: boolean | Prisma.TeachingEnrollmentCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type TeachingEnrollmentIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1572,6 +1947,7 @@ export type $TeachingEnrollmentPayload<ExtArgs extends runtime.Types.Extensions.
     branch: Prisma.$BranchPayload<ExtArgs>
     dailyRecords: Prisma.$TeachingDailyRecordPayload<ExtArgs>[]
     progressLogs: Prisma.$TeacherDailyProgressPayload<ExtArgs>[]
+    mockTests: Prisma.$TeachingMockTestPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1579,8 +1955,11 @@ export type $TeachingEnrollmentPayload<ExtArgs extends runtime.Types.Extensions.
     teacherId: string
     courseType: $Enums.LanguageCourseType
     status: $Enums.TeachingEnrollmentStatus
+    stoppedAt: Date | null
+    stopReason: string | null
     startDate: Date
     endDate: Date
+    targetScore: runtime.Decimal | null
     finalExamType: $Enums.LanguageCourseType | null
     finalExamDate: Date | null
     examBookedAt: Date | null
@@ -1988,6 +2367,7 @@ export interface Prisma__TeachingEnrollmentClient<T, Null = never, ExtArgs exten
   branch<T extends Prisma.BranchDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.BranchDefaultArgs<ExtArgs>>): Prisma.Prisma__BranchClient<runtime.Types.Result.GetResult<Prisma.$BranchPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   dailyRecords<T extends Prisma.TeachingEnrollment$dailyRecordsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.TeachingEnrollment$dailyRecordsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TeachingDailyRecordPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   progressLogs<T extends Prisma.TeachingEnrollment$progressLogsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.TeachingEnrollment$progressLogsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TeacherDailyProgressPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  mockTests<T extends Prisma.TeachingEnrollment$mockTestsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.TeachingEnrollment$mockTestsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TeachingMockTestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2022,8 +2402,11 @@ export interface TeachingEnrollmentFieldRefs {
   readonly teacherId: Prisma.FieldRef<"TeachingEnrollment", 'String'>
   readonly courseType: Prisma.FieldRef<"TeachingEnrollment", 'LanguageCourseType'>
   readonly status: Prisma.FieldRef<"TeachingEnrollment", 'TeachingEnrollmentStatus'>
+  readonly stoppedAt: Prisma.FieldRef<"TeachingEnrollment", 'DateTime'>
+  readonly stopReason: Prisma.FieldRef<"TeachingEnrollment", 'String'>
   readonly startDate: Prisma.FieldRef<"TeachingEnrollment", 'DateTime'>
   readonly endDate: Prisma.FieldRef<"TeachingEnrollment", 'DateTime'>
+  readonly targetScore: Prisma.FieldRef<"TeachingEnrollment", 'Decimal'>
   readonly finalExamType: Prisma.FieldRef<"TeachingEnrollment", 'LanguageCourseType'>
   readonly finalExamDate: Prisma.FieldRef<"TeachingEnrollment", 'DateTime'>
   readonly examBookedAt: Prisma.FieldRef<"TeachingEnrollment", 'DateTime'>
@@ -2496,6 +2879,30 @@ export type TeachingEnrollment$progressLogsArgs<ExtArgs extends runtime.Types.Ex
   take?: number
   skip?: number
   distinct?: Prisma.TeacherDailyProgressScalarFieldEnum | Prisma.TeacherDailyProgressScalarFieldEnum[]
+}
+
+/**
+ * TeachingEnrollment.mockTests
+ */
+export type TeachingEnrollment$mockTestsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the TeachingMockTest
+   */
+  select?: Prisma.TeachingMockTestSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the TeachingMockTest
+   */
+  omit?: Prisma.TeachingMockTestOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TeachingMockTestInclude<ExtArgs> | null
+  where?: Prisma.TeachingMockTestWhereInput
+  orderBy?: Prisma.TeachingMockTestOrderByWithRelationInput | Prisma.TeachingMockTestOrderByWithRelationInput[]
+  cursor?: Prisma.TeachingMockTestWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.TeachingMockTestScalarFieldEnum | Prisma.TeachingMockTestScalarFieldEnum[]
 }
 
 /**

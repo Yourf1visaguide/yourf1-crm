@@ -73,6 +73,20 @@ describe("what each role sees and edits", () => {
     expect(rules.notes.seeAll).toBe(false);
   });
 
+  it("offers Teaching assignment to the intake roles only after conversion", () => {
+    expect(rulesFor(["RECEPTION"]).actions.assignTeacher).toBe(false);
+    expect(rulesFor(["RECEPTION"], null, "CONVERTED").actions.assignTeacher).toBe(true);
+    expect(rulesFor(["COUNSELOR"], "COUNSELLING", "CONVERTED").actions.assignTeacher).toBe(true);
+    expect(rulesFor(["TELECALLER"], "TELECALLING", "CONVERTED").actions.assignTeacher).toBe(true);
+    expect(rulesFor(["TEACHER"], null, "CONVERTED").actions.assignTeacher).toBe(false);
+    expect(rulesFor(["FILING"], null, "CONVERTED").actions.assignTeacher).toBe(false);
+    // Change teacher / dates: Reception + Admin only (owner's rule, 15 Dec).
+    expect(rulesFor(["RECEPTION"], null, "CONVERTED").actions.changeTeacher).toBe(true);
+    expect(rulesFor(["COUNSELOR"], "COUNSELLING", "CONVERTED").actions.changeTeacher).toBe(false);
+    expect(rulesFor(["TELECALLER"], "TELECALLING", "CONVERTED").actions.changeTeacher).toBe(false);
+    expect(rulesFor(["TEACHER"], null, "CONVERTED").actions.changeTeacher).toBe(false);
+  });
+
   it("admin sees every note; an inactive branch makes everything read-only", () => {
     expect(rulesFor(["ADMIN"]).notes.seeAll).toBe(true);
     const readOnly = profileRules({ viewer: viewer(["ADMIN"]), lead: { status: "COUNSELLING", assignments: [] }, branchWritable: false, newLeadBlockedReason: null });

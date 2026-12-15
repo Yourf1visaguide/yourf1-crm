@@ -75,7 +75,6 @@ export function BranchProvider({
   primaryBranchId: string | null;
   children: React.ReactNode;
 }) {
-  // Refetches on window focus, so a branch deactivated elsewhere shows up without re-login.
   const query = useQuery({
     queryKey: branchSelectorKey(userId),
     queryFn: async () =>
@@ -85,7 +84,6 @@ export function BranchProvider({
         })
       ).data,
     staleTime: 60 * 1000,
-    refetchOnWindowFocus: true,
     retry: 1,
   });
 

@@ -2,6 +2,10 @@
 
 import { useInfiniteQuery, useMutation, useQuery, useQueryClient, type InfiniteData } from "@tanstack/react-query";
 
+import { useEffect, useRef } from "react";
+import { REALTIME_EVENTS, type InboxChangedEvent } from "@/lib/realtime/events";
+import { useRealtimeEvent } from "@/lib/realtime/realtime-provider";
+import { BACKGROUND_REFRESH_MS } from "@/lib/query-refresh";
 import { apiFetch } from "@/lib/api-fetch";
 import { branchHeaders } from "@/lib/branch/branch-headers";
 import { toast } from "@/components/ui/toast";
@@ -25,11 +29,30 @@ export type NotificationListFilters = {
   limit?: number;
 };
 
-// Until live push exists: check every 30 s and when the window regains focus.
-const SUMMARY_REFRESH_MS = 30_000;
+// One subscription per workspace. Batch bursts of reminders from the scheduler.
+export function useNotificationSync() {
+  const client = useQueryClient();
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  function refresh() {
+    if (timer.current !== null) return;
+    timer.current = setTimeout(() => {
+      timer.current = null;
+      void client.invalidateQueries({ queryKey: notificationKeys.all });
+    }, 250);
+  }
+  useEffect(() => () => {
+    if (timer.current !== null) clearTimeout(timer.current);
+    timer.current = null;
+  }, []);
+  useRealtimeEvent(REALTIME_EVENTS.notificationsChanged, refresh);
+  useRealtimeEvent<InboxChangedEvent>(REALTIME_EVENTS.inboxChanged, ({ scope }) => {
+    if (scope === "conversation") refresh();
+  });
+  useRealtimeEvent("reconnected", refresh);
+}
 
 /** Bell count + sidebar badges. */
-export function useNotificationSummary() {
+export function useNotificationSummary({ poll = true } = {}) {
   const { selectedBranchId } = useBranchContext();
   const branchKey = selectedBranchId ?? "all";
 
@@ -37,8 +60,7 @@ export function useNotificationSummary() {
     queryKey: notificationKeys.summary(branchKey),
     queryFn: async () =>
       (await apiFetch<NotificationSummary>("/api/notifications/summary", { headers: branchHeaders(selectedBranchId) })).data,
-    refetchInterval: SUMMARY_REFRESH_MS,
-    refetchOnWindowFocus: true,
+    refetchInterval: poll ? BACKGROUND_REFRESH_MS : false,
     retry: false,
   });
 }
@@ -57,7 +79,7 @@ export function useNotificationList(filters: NotificationListFilters, enabled = 
     initialPageParam: null as string | null,
     getNextPageParam: (lastPage) => lastPage.nextCursor,
     enabled,
-    refetchInterval: SUMMARY_REFRESH_MS,
+    refetchInterval: BACKGROUND_REFRESH_MS,
     retry: false,
   });
 }

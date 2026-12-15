@@ -9,6 +9,8 @@ import type {
   EmployeeProfileData,
 } from "@/features/users/queries/employee-profile-queries";
 
+export const metadata = { title: "Profile" };
+
 export default async function ProfilePage() {
   const user = await getCurrentUser();
 

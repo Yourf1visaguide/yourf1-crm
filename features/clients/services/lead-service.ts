@@ -21,7 +21,7 @@ import { dateOnlyUTC } from "@/lib/utils";
 import { getAccessibleBranchIds } from "@/lib/auth/branch-access";
 // Shared with WhatsApp/Facebook/IVR intake so the same person is always the same client.
 import { normalizePhone } from "@/lib/phone/normalize-phone";
-import { notify } from "@/lib/notifications/notify";
+import { notify, notificationTransaction } from "@/lib/notifications/notify";
 import { leadProfileLink } from "@/features/client-profile/links";
 
 import type { CreateLeadInput } from "../schemas/leads-schema";
@@ -253,7 +253,7 @@ export async function createLead(data: CreateLeadInput, actor: Actor) {
   const motherPhone = clean(data.motherPhone);
 
   try {
-    return await prisma.$transaction(async (tx) => {
+    return await notificationTransaction(async (tx) => {
       const activeBranch = await tx.branch.findFirst({
         where: { id: data.branchId, isActive: true },
         select: { id: true },

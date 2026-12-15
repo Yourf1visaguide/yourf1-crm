@@ -37,7 +37,7 @@ export default function AppSidebar() {
   const sections = React.useMemo(() => visibleNavigation(roles), [roles]);
 
   // Badges: unread notifications per section (+ conversations waiting for a reply on Inbox).
-  const summary = useNotificationSummary().data;
+  const summary = useNotificationSummary({ poll: false }).data;
   // Chat has its own count (updated by real-time events; every 3 minutes without them).
   const chatUnread = useChatUnread(roles.length > 0).data?.unread ?? 0;
   const countFor = (item: NavItem) => {

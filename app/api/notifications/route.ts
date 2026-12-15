@@ -1,3 +1,5 @@
+import { REALTIME_EVENTS } from "@/lib/realtime/events";
+import { publishToUsers } from "@/lib/realtime/publish";
 import { readJson } from "@/lib/http/read-body";
 import { NextRequest } from "next/server";
 
@@ -29,6 +31,7 @@ export async function PATCH(request: NextRequest) {
 
     const action = notificationActionSchema.parse(body);
     const changed = await applyNotificationAction(user.id, action);
+    if (changed) await publishToUsers([user.id], REALTIME_EVENTS.notificationsChanged, {});
     return successResponse({ changed });
   } catch (error) {
     return handleApiError(error);

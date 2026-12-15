@@ -5,6 +5,8 @@ import { hasPermission } from "@/lib/auth/branch-access";
 import { prisma } from "@/lib/prisma";
 import type { Prisma } from "@/prisma/generated/prisma/client";
 import type { ROLES } from "@/prisma/generated/prisma/enums";
+import { loadTeachingTasks, teachingTaskVisibility, teachingTaskWhere } from "@/features/teaching/server/tasks";
+import { loadTeacherActions } from "@/features/teaching/server/teacher-actions";
 import { leadProfileLink } from "@/features/client-profile/links";
 import { CALL_TASK_TYPES } from "@/features/lead-work/server/call-tasks";
 import { DOCUMENT_ALERT_STOP_STATUSES, OUTSTANDING_DOCUMENT_STATUSES } from "@/features/documents/document-config";
@@ -22,7 +24,7 @@ import type { ActionCenterData, ActionTab, CallAction, DocumentAction, FollowUpA
  * Everything follows the header branch selector (branchIds null = all branches this person may see).
  */
 
-type Actor = { id: string; roles: ROLES[] };
+type Actor = { id: string; roles: ROLES[]; branchId: string | null };
 type Scope = { branchIds: string[] | null };
 
 const LIMIT = 200;
@@ -243,6 +245,21 @@ async function loadIssues(actor: Actor, scope: Scope): Promise<IssueAction[]> {
 
 // ----------------------------------------------------------------------------------------- api
 
+/** Teaching tab: Reception (parent calls, exam fees), teachers (urgent prep) and Admin. Each sees only their own tasks. */
+function seesTeaching(actor: Actor) {
+  return hasPermission(actor.roles, "TEACHING_CONTACT_PARENT") || hasPermission(actor.roles, "TEACHING_RECORD");
+}
+
+/** Teaching tab: the tasks plus the teacher's live actions (attendance due today, exam not booked). */
+async function loadTeaching(actor: Actor, scope: Scope) {
+  if (!seesTeaching(actor)) return [];
+  const [tasks, live] = await Promise.all([
+    loadTeachingTasks(actor, scope.branchIds),
+    hasPermission(actor.roles, "TEACHING_RECORD") ? loadTeacherActions(actor, scope.branchIds) : [],
+  ]);
+  return [...live, ...tasks];
+}
+
 function visibleTabs(actor: Actor): ActionTab[] {
   const roles = actionRoles(actor);
   const tabs: ActionTab[] = [];
@@ -250,17 +267,19 @@ function visibleTabs(actor: Actor): ActionTab[] {
   if (roles.documents) tabs.push("documents");
   tabs.push("followUps"); // anyone can be given a follow-up
   if (roles.issues) tabs.push("issues");
+  if (seesTeaching(actor)) tabs.push("teaching");
   return tabs;
 }
 
 export async function loadActionCenter(actor: Actor, scope: Scope, now = new Date()): Promise<ActionCenterData> {
-  const [calls, documents, followUps, issues] = await Promise.all([
+  const [calls, documents, followUps, issues, teaching] = await Promise.all([
     loadCalls(actor, scope, now),
     loadDocuments(actor, scope),
     loadFollowUps(actor, scope),
     loadIssues(actor, scope),
+    loadTeaching(actor, scope),
   ]);
-  const counts: Record<ActionTab, number> = { calls: calls.length, documents: documents.length, followUps: followUps.length, issues: issues.length };
+  const counts: Record<ActionTab, number> = { calls: calls.length, documents: documents.length, followUps: followUps.length, issues: issues.length, teaching: teaching.length };
   const roles = actionRoles(actor);
   return {
     tabs: visibleTabs(actor).map((key) => ({ key, count: counts[key] })),
@@ -269,6 +288,7 @@ export async function loadActionCenter(actor: Actor, scope: Scope, now = new Dat
     documents,
     followUps,
     issues,
+    teaching,
   };
 }
 
@@ -276,11 +296,13 @@ export async function loadActionCenter(actor: Actor, scope: Scope, now = new Dat
 export async function countActions(actor: Actor, scope: Scope, now = new Date()): Promise<number> {
   const callFilter = callWhere(actor, scope, now);
   const documentFilter = documentWhere(actor, scope);
-  const [calls, documentGroups, followUps, issues] = await Promise.all([
+  const [calls, documentGroups, followUps, issues, teaching, teacherLive] = await Promise.all([
     callFilter ? prisma.task.count({ where: callFilter }) : 0,
     documentFilter ? prisma.applicationDocument.findMany({ where: documentFilter, distinct: ["applicationId"], select: { applicationId: true }, take: 1000 }).then((rows) => rows.length) : 0,
     prisma.task.count({ where: followUpWhere(actor, scope) }),
     actionRoles(actor).issues ? prisma.officeIssue.count({ where: { status: "OPEN", ...branchWhere(scope) } }) : 0,
+    seesTeaching(actor) ? prisma.task.count({ where: { ...teachingTaskWhere(scope.branchIds), ...teachingTaskVisibility(actor) } }) : 0,
+    hasPermission(actor.roles, "TEACHING_RECORD") ? loadTeacherActions(actor, scope.branchIds).then((rows) => rows.length) : 0,
   ]);
-  return calls + documentGroups + followUps + issues;
+  return calls + documentGroups + followUps + issues + teaching + teacherLive;
 }

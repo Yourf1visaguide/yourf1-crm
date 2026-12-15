@@ -11,6 +11,7 @@ function makeQueryClient() {
         // With SSR, set a staleTime above 0 to avoid 
         // refetching immediately on the client
         staleTime: 60 * 1000,
+        refetchOnWindowFocus: false,
       },
     },
   })

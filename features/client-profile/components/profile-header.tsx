@@ -5,6 +5,9 @@ import Link from "next/link";
 import { format, formatDistanceToNowStrict } from "date-fns";
 import { CalendarClock, ChevronRight, Mail, MessageCircle, MoreHorizontal, Phone } from "lucide-react";
 
+import { AssignTeacherDialog } from "@/features/teaching/components/assign-teacher-dialog";
+import { UrgentPrepDialog } from "@/features/teaching/components/urgent-prep-dialog";
+import { FINISHED_APPLICATION_STATUSES } from "../rules";
 import { Button } from "@/components/ui/button";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { initialsOf } from "@/components/resuable-components/initials-avatar";
@@ -72,6 +75,8 @@ type Item = { label: string; onSelect: () => void; destructive?: boolean };
  */
 export function ProfileHeader({ profile, lead, onSelectLead }: { profile: ProfileResponse; lead: ProfileLead; onSelectLead: (leadId: string) => void }) {
   const [request, setRequest] = React.useState<ActionRequest | null>(null);
+  const [assignTeacher, setAssignTeacher] = React.useState(false);
+  const [urgentPrep, setUrgentPrep] = React.useState(false);
   const [newLeadOpen, setNewLeadOpen] = React.useState(false);
   const openConfirm = useConfirmDialogStore((state) => state.openConfirm);
   const action = useLeadAction();
@@ -111,6 +116,20 @@ export function ProfileHeader({ profile, lead, onSelectLead }: { profile: Profil
   if (rules.actions.counselling && !closed) {
     if (lead.status === "COUNSELORASSIGNED" || lead.status === "COLD") more.push({ label: "Start counselling", onSelect: () => confirmStatus("COUNSELLING") });
     if (lead.status !== "COLD") more.push({ label: "Mark cold", onSelect: () => confirmStatus("COLD") });
+  }
+  const teaching = lead.application?.teachingEnrollment;
+  if (rules.actions.assignTeacher && lead.application?.type === "STUDY" &&
+      !FINISHED_APPLICATION_STATUSES.some((status) => status === lead.application?.status) && !teaching) {
+    primary.push({ label: "Assign teacher", onSelect: () => setAssignTeacher(true) });
+  }
+  // Reception + Admin: change the teacher / start date / course of a running sprint.
+  if (rules.actions.changeTeacher && teaching && teaching.status !== "CANCELLED" &&
+      !FINISHED_APPLICATION_STATUSES.some((status) => status === lead.application?.status)) {
+    more.push({ label: "Change teacher / sprint", onSelect: () => setAssignTeacher(true) });
+  }
+  // Filing: the language score is the only thing blocking the file → ping the student's teacher.
+  if (rules.actions.urgentPrep && teaching && teaching.status !== "CANCELLED" && !FINISHED_APPLICATION_STATUSES.some((status) => status === lead.application?.status)) {
+    more.push({ label: "Urgent prep (alert teacher)", onSelect: () => setUrgentPrep(true) });
   }
   if (rules.actions.applicationStatus) primary.push({ label: "Update application", onSelect: () => open("application_status") });
   if (rules.actions.changeCounsellor) {
@@ -183,8 +202,9 @@ export function ProfileHeader({ profile, lead, onSelectLead }: { profile: Profil
           </div>
         </div>
 
-        {(primary.length > 0 || more.length > 0 || canStartNew) && (
+        {(primary.length > 0 || more.length > 0 || canStartNew || (teaching && rules.actions.assignTeacher)) && (
           <div className="flex shrink-0 flex-wrap items-center gap-2">
+            {teaching && rules.actions.assignTeacher && <span className="rounded-full border px-3 py-1 text-sm text-muted-foreground">Teacher assigned</span>}
             {primary.map((item, index) => (
               <Button key={item.label} variant={index === 0 ? "default" : "outline"} onClick={item.onSelect}>
                 {item.label}
@@ -278,6 +298,8 @@ export function ProfileHeader({ profile, lead, onSelectLead }: { profile: Profil
           </div>
       </div>
 
+      {assignTeacher && <AssignTeacherDialog clientId={client.id} leadId={lead.id} onClose={() => setAssignTeacher(false)} />}
+      {urgentPrep && <UrgentPrepDialog clientId={client.id} leadId={lead.id} onClose={() => setUrgentPrep(false)} />}
       <LeadActionDialogs request={request} onClose={() => setRequest(null)} />
       {canStartNew && (
         <NewLeadDialog

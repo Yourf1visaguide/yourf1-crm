@@ -18,6 +18,7 @@ import {
   X,
   XCircle,
   type LucideIcon,
+  GraduationCap,
 } from "lucide-react";
 
 import { InitialsAvatar } from "@/components/resuable-components/initials-avatar";
@@ -51,6 +52,7 @@ import { ActivityDetails } from "./activity-details";
 const GROUP_STYLE: Record<ActivityGroup, { icon: LucideIcon; tile: string }> = {
   LEADS: { icon: UserPlus, tile: "bg-blue-500/10 text-blue-600 dark:text-blue-400" },
   APPLICATIONS: { icon: FileText, tile: "bg-amber-500/10 text-amber-600 dark:text-amber-400" },
+  TEACHING: { icon: GraduationCap, tile: "bg-indigo-500/10 text-indigo-600 dark:text-indigo-400" },
   PEOPLE: { icon: Users, tile: "bg-violet-500/10 text-violet-600 dark:text-violet-400" },
   SIGN_IN: { icon: KeyRound, tile: "bg-slate-500/10 text-slate-600 dark:text-slate-300" },
   MESSAGES: { icon: MessageCircle, tile: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400" },

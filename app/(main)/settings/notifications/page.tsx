@@ -3,6 +3,8 @@ import { PermissionGate } from "@/components/auth/permission-gate";
 import { NotificationRulesSettings } from "@/features/notifications/components/notification-rules-settings";
 
 // Who receives which notification. Admin only; every change is audited.
+export const metadata = { title: "Notifications · Settings" };
+
 export default function NotificationSettingsPage() {
   return (
     <PermissionGate anyOf={["NOTIFICATION_RULE_MANAGE"]}>

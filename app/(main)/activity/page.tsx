@@ -7,6 +7,8 @@ type ActivityPageProps = { searchParams: Promise<{ from?: string; to?: string }>
 
 // Activity (audit log): admin only (AUDIT_LOG_READ). The API checks the same permission.
 // Dates: header date filter (URL); branch: header branch selector.
+export const metadata = { title: "Activity" };
+
 export default async function ActivityPage({ searchParams }: ActivityPageProps) {
   const { from, to } = resolveDateRange(await searchParams);
 

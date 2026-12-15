@@ -1,13 +1,6 @@
 "use client";
 
-import {
-  AlertTriangle,
-  ClipboardCheck,
-  ListChecks,
-  Percent,
-  RotateCcw,
-  Target,
-} from "lucide-react";
+import { AlertTriangle, ClipboardCheck, ListChecks, Target } from "lucide-react";
 
 import { DataShowingCard } from "@/components/resuable-components/data-showing-card";
 
@@ -121,12 +114,6 @@ export function ReportsSummaryCard({
             : "days"
         } without a report`;
 
-  const issueRateChange =
-    data.applicableChecks > 0
-      ? `${data.issueRatePercent.toFixed(
-          1,
-        )}% of applicable checks`
-      : "No applicable checks";
 
   return (
     <section className="space-y-5">

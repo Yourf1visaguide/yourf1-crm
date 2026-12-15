@@ -214,6 +214,7 @@ model User {
   teachingDailyRecords TeachingDailyRecord[] @relation("TeachingDailyRecordRecordedBy")
 
   teacherDailyProgress TeacherDailyProgress[] @relation("TeacherDailyProgressTeacher")
+  teachingMockTestsRecorded TeachingMockTest[] @relation("TeachingMockTestRecordedBy")
 
   touristPrepsCompleted TouristPrep[] @relation("TouristPrepCompletedBy")
   touristPrepsCreated   TouristPrep[] @relation("TouristPrepTeacher")
@@ -2256,6 +2257,8 @@ enum TeachingEnrollmentStatus {
 enum TeachingAttendanceStatus {
   PRESENT
   ABSENT
+  // No class that day (holiday / class not held): left out of attendance %, like the weekly off day.
+  OFF
 }
 
 enum TeachingDeliveryMode {
@@ -2278,9 +2281,16 @@ model TeachingEnrollment {
 
   status TeachingEnrollmentStatus @default(ACTIVE)
 
+  // "Stop sprint" (teacher or Admin): status CANCELLED + when and why (e.g. "Student stopped coming").
+  stoppedAt  DateTime?
+  stopReason String?
+
   // Inclusive 10-day free language sprint.
   startDate DateTime @db.Date
   endDate   DateTime @db.Date
+
+  // Score the student is aiming for (IELTS band 0–9 in 0.5 steps, PTE 10–90). Set by the teacher.
+  targetScore Decimal? @db.Decimal(4, 1)
 
   // Final exam booking
   finalExamType  LanguageCourseType?
@@ -2300,6 +2310,7 @@ model TeachingEnrollment {
   branch       Branch                 @relation(fields: [branchId], references: [id], onDelete: Restrict)
   dailyRecords TeachingDailyRecord[]
   progressLogs TeacherDailyProgress[]
+  mockTests    TeachingMockTest[]
 
   @@index([teacherId, status])
   @@index([startDate, endDate])
@@ -2333,6 +2344,34 @@ model TeachingDailyRecord {
   @@index([enrollmentId, recordDate])
   @@index([attendance, recordDate])
   @@index([recordedById])
+}
+
+// A practice (mock) test during the sprint, scored per section. IELTS: bands 0–9 in 0.5 steps.
+// PTE: 10–90. Visible to the student's teacher and Admin (Teaching), like the roster.
+model TeachingMockTest {
+  id String @id @default(cuid())
+
+  enrollmentId String
+  enrollment   TeachingEnrollment @relation(fields: [enrollmentId], references: [id], onDelete: Cascade)
+
+  testDate   DateTime           @db.Date
+  courseType LanguageCourseType
+
+  listening Decimal @db.Decimal(4, 1)
+  reading   Decimal @db.Decimal(4, 1)
+  writing   Decimal @db.Decimal(4, 1)
+  speaking  Decimal @db.Decimal(4, 1)
+  overall   Decimal @db.Decimal(4, 1)
+
+  note String?
+
+  recordedById String
+  recordedBy   User   @relation("TeachingMockTestRecordedBy", fields: [recordedById], references: [id], onDelete: Restrict)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([enrollmentId, testDate])
 }
 
 model TeacherDailyProgress {

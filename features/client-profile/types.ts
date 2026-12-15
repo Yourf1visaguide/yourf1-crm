@@ -15,7 +15,7 @@ export type ProfileLead = {
   previousLeadId: string | null;
   telecaller: ProfilePerson | null;
   counsellor: ProfilePerson | null;
-  application: { id: string; status: string; type: string } | null;
+  application: { id: string; status: string; type: string; teachingEnrollment?: { id: string; status: string } | null } | null;
   // Open call back the telecaller promised (null = none).
   callbackAt: string | null;
 };

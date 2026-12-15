@@ -30,6 +30,42 @@ export type NotificationEventDefinition = {
 };
 
 export const NOTIFICATION_EVENTS = {
+  TEACHING_ASSIGNED: {
+    label: "Student assigned to Teaching",
+    description: "A study-visa student has been assigned to a teacher for the 10-day language sprint.",
+    category: "APPLICATIONS", section: null, priority: "NORMAL",
+    recipientRoles: [], includeAssignee: true, includeAdmins: true, available: true,
+  },
+  // Owner's rule: notify the Counselor, Reception and the Filing team: the student's own counsellor +
+  // the Reception and Filing staff whose primary branch is the student's branch (chosen in code).
+  TEACHING_EXAM_BOOKED: {
+    label: "Language exam booked",
+    description: "The teacher logged (or changed) the student's IELTS or PTE exam date. Goes to the student's counsellor and the Reception and Filing team of the student's branch.",
+    category: "APPLICATIONS", section: null, priority: "NORMAL",
+    recipientRoles: [], includeAssignee: true, includeAdmins: false, available: true,
+  },
+  // Every active receptionist whose PRIMARY branch is the student's branch is alerted; the task is a
+  // shared Reception list for that branch (Action Center → Teaching).
+  TEACHING_RECEPTION_ACTION: {
+    label: "Teaching action for Reception",
+    description: "Call the parents (2 absences in a row or a discipline flag) or collect the exam fee. Every receptionist whose primary branch is the student's branch is alerted.",
+    category: "TASKS", section: null, priority: "HIGH",
+    recipientRoles: [], includeAssignee: true, includeAdmins: false, available: true,
+  },
+  // Teacher changed, start date / course changed, sprint stopped or resumed. Recipients chosen in code:
+  // the old and new teacher, and on a stop the student's counsellor; Admin by default.
+  TEACHING_SPRINT_CHANGED: {
+    label: "Teaching sprint changed",
+    description: "The student's teacher, start date or course was changed, or the sprint was stopped or resumed.",
+    category: "APPLICATIONS", section: null, priority: "NORMAL",
+    recipientRoles: [], includeAssignee: true, includeAdmins: true, available: true,
+  },
+  TEACHING_URGENT_PREP: {
+    label: "Urgent prep (from Filing)",
+    description: "Filing says the language score is the only thing blocking the file submission.",
+    category: "TASKS", section: null, priority: "URGENT",
+    recipientRoles: [], includeAssignee: true, includeAdmins: true, available: true,
+  },
   LEAD_NEW: {
     label: "New lead",
     description: "A new lead arrived (manual entry, WhatsApp, Facebook/Instagram or IVR).",

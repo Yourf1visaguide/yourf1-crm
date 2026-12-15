@@ -4,7 +4,7 @@ import type { LucideIcon } from "lucide-react";
 interface DataShowingCardProps {
   title: string;
   dateRange: string;
-  value: string;
+  value: React.ReactNode;
   change: string;
   icon: LucideIcon;
   variant?: "primary" | "success" | "danger" | "danger2" | "warning" | "info" | "violet";
@@ -114,9 +114,9 @@ export function DataShowingCard({
 
         {/* Value and comparison */}
         <div className="mt-7 space-y-1">
-          <p className="text-lg font-semibold tracking-tight tabular-nums sm:text-2xl text-card-foreground">
+          <div className="text-lg font-semibold tracking-tight tabular-nums sm:text-2xl text-card-foreground">
             {value}
-          </p>
+          </div>
 
           <div className="flex items-center gap-1.5 text-sm text-card-foreground/70">
             <span>{change}</span>

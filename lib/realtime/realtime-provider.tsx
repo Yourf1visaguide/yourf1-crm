@@ -7,7 +7,7 @@ import { ApiClientError } from "@/lib/api-client-response";
 import { apiFetch } from "@/lib/api-fetch";
 import { usePermission } from "@/providers/permission-provider";
 
-import { CLIENT_EVENTS, REALTIME_EVENTS, type PresenceEvent, type PresenceSnapshotEvent, type RealtimeEvent } from "./events";
+import { CLIENT_EVENTS, PUBLISHABLE_EVENTS, REALTIME_EVENTS, type PresenceEvent, type PresenceSnapshotEvent, type RealtimeEvent } from "./events";
 
 /**
  * The browser side of real-time (the "adapter"): one connection per tab, shared by every screen.
@@ -160,19 +160,18 @@ export function RealtimeProvider({ children }: { children: React.ReactNode }) {
           return next;
         });
       });
-      for (const event of [REALTIME_EVENTS.chatMessage, REALTIME_EVENTS.chatUpdated, REALTIME_EVENTS.chatRead, REALTIME_EVENTS.chatAccess]) {
+      for (const event of PUBLISHABLE_EVENTS) {
         current.on(event, (data: unknown) => emitLocal(event, data));
       }
     }
 
-    // Back on the tab / network: try at once instead of waiting for the backoff.
+    // Reconnect immediately when the network returns. Tab switches keep the normal retry schedule.
     const wakeUp = () => {
       if (document.visibilityState === "visible" && !socket && !stopped) {
         clearTimeout(retryTimer);
         void connect();
       }
     };
-    document.addEventListener("visibilitychange", wakeUp);
     window.addEventListener("online", wakeUp);
 
     void connect();
@@ -180,7 +179,6 @@ export function RealtimeProvider({ children }: { children: React.ReactNode }) {
       stopped = true;
       clearTimers();
       dropSocket();
-      document.removeEventListener("visibilitychange", wakeUp);
       window.removeEventListener("online", wakeUp);
     };
   }, [allowed, emitLocal]);

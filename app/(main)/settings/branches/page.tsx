@@ -7,6 +7,8 @@ import { BranchSummaryCards } from "@/features/branches/components/branch-summar
 import { BranchesTable } from "@/features/branches/components/branches-table";
 
 // Branch management is for administrators (BRANCH_UPDATE); the APIs enforce this too.
+export const metadata = { title: "Branches · Settings" };
+
 export default async function BranchesPage() {
   const user = await getCurrentUser();
 

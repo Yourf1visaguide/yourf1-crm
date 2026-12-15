@@ -23,7 +23,7 @@ export const accessLeadSelect = {
     where: { endedAt: null },
     select: { type: true, assignedToId: true, assignedAt: true, assignedTo: { select: { id: true, name: true, email: true, username: true } } },
   },
-  originatedApplication: { select: { id: true, status: true, type: true } },
+  originatedApplication: { select: { id: true, status: true, type: true, teachingEnrollment: { select: { id: true, status: true } } } },
 } satisfies Prisma.LeadSelect;
 
 export type AccessLead = Prisma.LeadGetPayload<{ select: typeof accessLeadSelect }>;

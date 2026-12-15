@@ -7,12 +7,13 @@
 
 import { credentialTitle } from "@/features/applications/visa-types";
 
-export type ActivityGroup = "LEADS" | "APPLICATIONS" | "PEOPLE" | "SIGN_IN" | "MESSAGES" | "SETTINGS" | "OFFICE";
+export type ActivityGroup = "LEADS" | "APPLICATIONS" | "TEACHING" | "PEOPLE" | "SIGN_IN" | "MESSAGES" | "SETTINGS" | "OFFICE";
 export type ActivitySeverity = "normal" | "sensitive" | "failed";
 
 export const ACTIVITY_GROUP_LABEL: Record<ActivityGroup, string> = {
   LEADS: "Leads",
   APPLICATIONS: "Applications",
+  TEACHING: "Teaching",
   PEOPLE: "Employees",
   SIGN_IN: "Sign-in",
   MESSAGES: "Messages & files",
@@ -88,6 +89,27 @@ const ACTIONS: Record<string, ActionInfo> = {
   DOCUMENT_REOPENED: { group: "APPLICATIONS", title: "Reopened a document", text: (m, t) => `reopened ${documentName(m)} of ${t}` },
   DOCUMENT_OTHER_ADDED: { group: "APPLICATIONS", title: "Added another document", text: (m, t) => `added ${documentName(m)} to the checklist of ${t}${reasonText(m)}` },
   DOCUMENTS_ADDED_FROM_LIST: { group: "APPLICATIONS", title: "Added documents from the list", text: (m, t) => `added ${m.added ?? "?"} document(s) from the list to ${t}` },
+
+  // Teaching (the private progress notes and the scores are never in the audit data)
+  TEACHING_ASSIGNED: { group: "TEACHING", title: "Assigned a teacher", text: (m, t) => `assigned ${t} to a teacher for ${m.courseType ?? "language"} preparation${m.startDate ? ` from ${m.startDate}` : ""}` },
+  TEACHING_ATTENDANCE_RECORDED: { group: "TEACHING", title: "Recorded attendance", text: (m, t) => m.attendance === "OFF"
+    ? `marked ${m.date ?? "a day"} as no class (off day) for ${t}`
+    : `marked ${t} ${m.attendance ? words(m.attendance) : "attendance"}${m.date ? ` on ${m.date}` : ""}` },
+  TEACHING_DISCIPLINE_FLAGGED: { group: "TEACHING", title: "Discipline flag", text: (m, t) => `${m.flagged === false ? "removed the discipline flag of" : "flagged"} ${t}${m.date ? ` on ${m.date}` : ""}` },
+  TEACHING_PROGRESS_RECORDED: { group: "TEACHING", title: "Wrote a private progress log", text: (m, t) => `wrote a private progress log for ${t}${m.date ? ` (${m.date})` : ""}` },
+  TEACHING_MOCK_TEST_RECORDED: { group: "TEACHING", title: "Recorded a mock test", text: (m, t) => `recorded a mock test for ${t}${m.date ? ` (${m.date})` : ""}` },
+  TEACHING_MOCK_TEST_DELETED: { group: "TEACHING", title: "Deleted a mock test", text: (_m, t) => `deleted a mock test of ${t}` },
+  TEACHING_TARGET_SET: { group: "TEACHING", title: "Set the target score", text: (_m, t) => `set the target score of ${t}` },
+  TEACHING_EXAM_BOOKED: { group: "TEACHING", title: "Booked the language exam", text: (m, t) => `booked the ${m.exam ?? "language"} exam of ${t}${m.date ? ` for ${m.date}` : ""}` },
+  TEACHING_SPRINT_UPDATED: { group: "TEACHING", title: "Changed a Teaching sprint", text: (m, t) => [
+    m.toTeacher ? `moved ${t} from ${m.fromTeacher ?? "a teacher"} to ${m.toTeacher}` : `changed the sprint of ${t}`,
+    m.toStartDate ? `start ${m.fromStartDate ?? "?"} → ${m.toStartDate}` : null,
+    m.toCourse ? `course ${m.fromCourse ?? "?"} → ${m.toCourse}` : null,
+  ].filter(Boolean).join(", ") },
+  TEACHING_SPRINT_STOPPED: { group: "TEACHING", title: "Stopped a Teaching sprint", text: (m, t) => `stopped the language sprint of ${t}${m.reason ? ` (${String(m.reason)})` : ""}` },
+  TEACHING_SPRINT_RESUMED: { group: "TEACHING", title: "Resumed a Teaching sprint", text: (_m, t) => `resumed the language sprint of ${t}` },
+  TEACHING_URGENT_PREP_SENT: { group: "TEACHING", title: "Sent an urgent prep request", severity: "sensitive", text: (m, t) => `asked Teaching for urgent prep for ${t}${reasonText(m)}` },
+  TEACHING_TASK_COMPLETED: { group: "TEACHING", title: "Finished a Teaching action", text: (m, t) => `finished a Teaching action (${words(m.taskType)}) for ${t}` },
 
   // Employees
   EMPLOYEE_CREATED: { group: "PEOPLE", title: "Created employee", severity: "sensitive", text: (_m, t) => `created the account of ${t}` },

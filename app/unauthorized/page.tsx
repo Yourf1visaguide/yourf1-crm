@@ -43,7 +43,7 @@ export default function UnauthorizedPage() {
 
         <div className="space-y-2 animate-in fade-in slide-in-from-bottom-4 duration-700 delay-100">
           <p className="text-sm leading-6 text-muted-foreground max-w-xs mx-auto">
-            You don't have the required permissions to view this section. 
+            You don&apos;t have the required permissions to view this section.
             If you believe this is a mistake, please contact your system administrator.
           </p>
         </div>

@@ -11,6 +11,7 @@ import { DataTable } from "@/components/table/data-table";
 import { type DataTableFeatures } from "@/components/table/data-table-features";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { DataTableSkeleton } from "@/features/users/components/data-table-skelton";
 import { Skeleton } from "@/components/ui/skeleton";
 import { formatDateRangeLabel } from "@/lib/date-range";
 
@@ -56,11 +57,19 @@ export function TeamPerformance({ range }: { range: Range }) {
 
   if (isPending) {
     return (
-      <section className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
-        {Array.from({ length: 3 }).map((_, index) => (
-          <Skeleton key={index} className="h-44 rounded-xl" />
-        ))}
-      </section>
+      <div aria-busy="true" role="region" aria-label="Loading call performance">
+        <section className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
+          {Array.from({ length: 3 }, (_, index) => <Skeleton key={index} className="h-48 rounded-md" />)}
+        </section>
+        <Container>
+          <div className="mb-6 space-y-1">
+            <Skeleton className="h-8 w-52" />
+            <Skeleton className="h-5 w-full max-w-lg" />
+          </div>
+          <div className="mb-6 flex justify-end"><Skeleton className="h-9 w-24" /></div>
+          <DataTableSkeleton columns={teamColumns.length} showTopAction={false} showToolbar={false} lastColumnAction={false} />
+        </Container>
+      </div>
     );
   }
 

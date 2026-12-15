@@ -3,6 +3,7 @@ import { loadEnvConfig } from "@next/env";
 loadEnvConfig(process.cwd());
 
 async function main() {
+  if (process.env.NODE_ENV === "production") throw new Error("Development setup is disabled in production.");
   const { auth } = await import("../lib/auth");
   const { prisma } = await import("../lib/prisma");
   const { ROLES, DEPARTMENT, EmploymentStatus } =

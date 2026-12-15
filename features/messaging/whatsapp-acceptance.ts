@@ -1,12 +1,13 @@
 import "server-only";
 
+import { publishInboxChange } from "@/features/conversations/server/inbox-realtime";
 import { prisma } from "@/lib/prisma";
 import { writeAudit } from "@/lib/audit/audit";
 import { contentFileIds, whatsappContentSchema } from "./whatsapp-message-content";
 
 /** The HTTP response and the signed receipt may race. Only one transaction records acceptance. */
 export async function confirmWhatsAppAcceptance(id: string, attempt: string, endpointId: string, wamid: string, at: Date) {
-  await prisma.$transaction(async (tx) => {
+  const conversationId = await prisma.$transaction(async (tx) => {
     const claimed = await tx.conversationMessage.updateMany({
       where: { id, endpointId, channel: "WHATSAPP", direction: "OUTBOUND", status: "PENDING",
         externalMessageId: null, details: { path: ["attempt"], equals: attempt } },
@@ -33,5 +34,7 @@ export async function confirmWhatsAppAcceptance(id: string, attempt: string, end
       metadata: { messageId: id, contentType: content.type, attachments: contentFileIds(content).length,
         ...(details.sentBy.startsWith("system:") ? { automatic: details.sentBy.slice(7) } : {}) },
     });
+    return row.conversationId;
   });
+  if (conversationId) await publishInboxChange({ conversationId });
 }
