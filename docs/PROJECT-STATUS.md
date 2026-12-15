@@ -19,7 +19,7 @@ Workspace pages have individual browser tab titles. Settings pages identify thei
 | Department | Done | Left |
 |---|---|---|
 | Foundations (sign-in, roles, branches, users, audit, notifications) | ✅ most | attendance/payroll |
-| Customer Relations (leads, intake, inbox, follow-ups, SLA, post-visa) | 🟡 | post-visa |
+| Customer Relations (leads, intake, inbox, follow-ups, SLA, post-visa) | 🟡 | post-visa; inbox to be tested once WhatsApp is connected |
 | Filing | 🟡 | student WhatsApp document reminders (needs templates) |
 | Teaching | ✅ study visas | Tourist Prep skipped (owner decision, 15 Dec); public-holiday calendar later |
 | Finance (invoices, payments, commissions, expenses, partner dashboard) | ⬜ | everything |
@@ -70,8 +70,8 @@ Workspace pages have individual browser tab titles. Settings pages identify thei
 | Lead form: **Send to** Telecaller or Counsellor; new source **Call** (client phoned the office) | ✅ | |
 | Reception hands a walk-in to a counsellor | ✅ | Allowed without the telecaller's update; the telecaller is notified; her open calls are closed |
 | Notifications open the lead's profile | ✅ | Not a list |
-| "My follow-ups" page across all clients | ⬜ | Sidebar item is "soon" |
-| Dashboard per role (today's calls, visits, follow-ups, conversions) | ⬜ | Page is a placeholder |
+| ~~"My follow-ups" page across all clients~~ | — | Dropped (user, 15 Dec): the Action center covers anything needing action; notifications cover news |
+| Dashboard per role (today's calls, visits, follow-ups, conversions) | ⬜ | Page is a placeholder. **Build LAST**, after a detailed discussion (user, 15 Dec) |
 | Marketing report: conversion rate by lead source | ⬜ | Marketing role |
 
 ---
@@ -153,7 +153,8 @@ Still open:
 - [ ] Production env: `REALTIME_SECRET`, `REALTIME_ALLOWED_ORIGINS=https://<crm domain>`, `REALTIME_TRUST_PROXY=1`, `REALTIME_PUBLIC_URL` empty.
 - [ ] **Meta setup:** business verification, Blue Tick WhatsApp number, app with WhatsApp + Lead Ads, approved templates.
 - [ ] New random **CRON_SECRET** on the server; rotate the **Sukam token** (both appeared in chat).
-- [ ] Change the admin credentials in `scripts/create-admin.ts` (they are in git) and reset the database.
+- [ ] Change the admin credentials in `scripts/create-admin.ts` (they are in git) and reset the database. **Needed:** a production-safe first-admin step (asks for email + strong password on the server; nothing in code), since `create-admin` is development-only.
+- [ ] **Client starts 20 Dec 2026** (user, 15 Dec): Hostinger KVM 2 (2 vCPU, 8 GB, measured need ~1.2 GB running, ~3.5 GB while building), Singapore/Mumbai near the Neon database. Step-by-step setup notes: `local-docs/PRODUCTION-GUIDE.md` (kept out of git).
 - [ ] Secrets only in the host's environment settings; database backups.
 - [ ] Clean-up: `app/test/page.tsx`, the old demo profile files (`features/clients/components/profile/`), and any remaining demo routes.
 - [x] Notification refresh signals use the existing real-time server. Restart both processes together.
@@ -170,8 +171,8 @@ Still open:
 7. **Partner dashboard & expenses**: net profit toggle, quick expense, card statement upload
 8. **HR payroll**: biometric attendance, salary run
 9. Marketing report
-10. **Dashboard per role: LAST** (user, 15 Dec): discuss it in detail first
 10. Going live
+11. **Dashboard per role: LAST** (user, 15 Dec): discuss it in detail first
 
 ## Security and performance review, 8 December 2026
 
