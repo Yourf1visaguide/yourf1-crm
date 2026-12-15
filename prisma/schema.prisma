@@ -733,6 +733,8 @@ model Client {
   educationRecords      ClientEducation[]
   tests                 ClientTest[]
   workExperiences       ClientWorkExperience[]
+  travelHistory         ClientTravelHistory[]
+  visaRefusals          ClientVisaRefusal[]
   passport              ClientPassport?
   leads                 Lead[]
   applications          Application[]
@@ -1126,6 +1128,57 @@ model ClientTest {
 
   @@index([clientId])
   @@index([clientId, testType])
+}
+
+/// Purpose of a trip abroad / type of a refused visa (embassy forms ask for both).
+enum ClientVisaPurpose {
+  STUDY
+  TOURIST
+  WORK
+  BUSINESS
+  FAMILY_VISIT
+  TRANSIT
+  OTHER
+}
+
+/// Earlier trips abroad (Background → Travel history). Filing uses them for visa forms.
+model ClientTravelHistory {
+  id       String @id @default(cuid())
+  clientId String
+
+  country      Country
+  otherCountry String?
+  purpose      ClientVisaPurpose
+  visaType     String? // as written on the visa, e.g. "B1/B2", "Schengen C"
+  fromDate     DateTime  @db.Date
+  toDate       DateTime? @db.Date
+  notes        String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  client Client @relation(fields: [clientId], references: [id], onDelete: Cascade)
+
+  @@index([clientId])
+}
+
+/// Earlier visa refusals (Background → Visa refusals): country, year, visa type and the reason.
+model ClientVisaRefusal {
+  id       String @id @default(cuid())
+  clientId String
+
+  country      Country
+  otherCountry String?
+  purpose      ClientVisaPurpose
+  refusalYear  Int
+  reason       String? // e.g. "214(b)", "insufficient funds"
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  client Client @relation(fields: [clientId], references: [id], onDelete: Cascade)
+
+  @@index([clientId])
 }
 
 model ClientWorkExperience {

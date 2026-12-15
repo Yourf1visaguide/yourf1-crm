@@ -20,7 +20,7 @@ Workspace pages have individual browser tab titles. Settings pages identify thei
 |---|---|---|
 | Foundations (sign-in, roles, branches, users, audit, notifications) | ✅ most | attendance/payroll |
 | Customer Relations (leads, intake, inbox, follow-ups, SLA, post-visa) | 🟡 | 48 h task, inbox routing, SLA, post-visa |
-| Filing | 🟡 | student WhatsApp document reminders (needs templates), travel history |
+| Filing | 🟡 | student WhatsApp document reminders (needs templates) |
 | Teaching | ✅ study visas | Tourist Prep skipped (owner decision, 15 Dec); public-holiday calendar later |
 | Finance (invoices, payments, commissions, expenses, partner dashboard) | ⬜ | everything |
 | HR payroll (biometric, salary) | ⬜ | everything |
@@ -47,7 +47,7 @@ Workspace pages have individual browser tab titles. Settings pages identify thei
 | Working time per person: weekly off → biometric attendance → own schedule → default shift | ✅ | Uses biometric punches automatically once attendance is connected |
 | **Partner view** | ✅ decided | **Admin is the partner** (user, 15 Dec): financial details (revenue, profit, expenses) go to Admin only; no separate Partner role for now |
 | Staff see only their own leads | ✅ | Telecaller/counsellor: assigned leads; Filing: converted leads of the branch |
-| **Action center** (7 Dec): one sidebar page + number for everything a person must do. Calls due (telecaller: own; Reception: escalated; Admin: all), Documents of converted clients (Reception: missing alert documents; Filing: + files to check; Admin: all), Follow-ups (own, "Done" button; Admin: everyone's), Office issues (Reception + Admin) | ✅ | Follows the branch selector; items leave the list when the work is done where it belongs. Teaching tasks are also available. Later tabs: payments, post-visa, 48 h follow-up, SLA |
+| **Action center** (7 Dec): one sidebar page + number for everything a person must do. Calls due (telecaller: own; Reception: escalated; Admin: all), Documents of converted clients (Reception: missing alert documents; Filing: + files to check; Admin: all), Follow-ups (own, "Done" button; Admin: everyone's), Office issues (Reception + Admin) | ✅ | Follows the branch selector; items leave the list when the work is done where it belongs. Teaching tasks are also available. Counselling check-ins added 15 Dec. Later tabs: payments, post-visa, SLA. **Rule (user, 15 Dec):** anything needing action goes here, news goes to notifications; no separate "My follow-ups" page |
 | **Staff chat** (7 Dec): one-to-one with colleagues of the same branch (Admin with everyone); text, emoji, photo/PDF (10 MB), edit (24 h) / delete for both, seen ticks, online dot, unread number in the sidebar, sound + desktop pop-up (per device), @mentions highlighted, pasted client links show a card (only if the reader may open that client) | ✅ | Own **Socket.IO** server (`realtime/`, runs next to Next.js; see `realtime/README.md`). Database first; the socket only carries ids; without it chat refreshes every 10 minutes. Needs migration `staff_chat` + `REALTIME_SECRET` |
 
 ---
@@ -59,9 +59,9 @@ Workspace pages have individual browser tab titles. Settings pages identify thei
 | Lead pipeline: enquiry → telecalling → visit → counselling → convert | ✅ | Queues, call outcomes, visits with reminders, reject/cold/convert, registration created |
 | WhatsApp / Facebook / Instagram / IVR leads auto-created | ✅ 🔒 | Built; real test needs the Meta setup |
 | **Tablet intake & auto-routing:** walk-in details entered at the office, lead assigned to a counsellor (or telecaller) | ✅ | Done (user, 15 Dec): Reception enters the walk-in as a manual lead (source Walk-in/Call) and sends it to a counsellor or telecaller; the same profile data reaches Filing after conversion. No separate kiosk form or automatic "busy counsellor" routing is needed |
-| **48-hour follow-up:** walk-in not converted on day one → follow-up task for the counsellor 48 h later | 🟡 | Follow-ups with reminders exist (from notes). Left: create it **automatically** for walk-ins not converted the same day |
-| **Unified WhatsApp inbox (Helpdesk)** | 🟡 | Inbox exists (one inbox per branch, replies, attachments, close/reopen). Left: **internal tags and routing** to Filing, Teaching or Finance, invisible to the student |
-| **SLA escalation:** enquiry not "Resolved" within e.g. 24 h → escalate to Admin | ⬜ | Needs a "resolved" state per enquiry, a configurable time, and an escalation job + notification |
+| **48-hour follow-up:** walk-in not converted on day one → follow-up task for the counsellor 48 h later | ✅ | Built 15 Dec as the **counselling check-in** (Action center → Counselling). The clock starts when Reception/Admin assigns a counsellor, and again on every status change. After **48 clock hours** (weekly off days skipped; Settings → General → Counselling alerts) the counsellor is asked: Start counselling / **Continue** (restarts the clock, optional note, shown as "Check-in" on the timeline) · Mark cold · Reject · Convert (these end it). It repeats every 48 h. Admin sees everyone's. No notification (it is an action). No migration |
+| **Unified WhatsApp inbox (Helpdesk)** | 🟡 | Inbox exists (one inbox per branch, replies, attachments, close/reopen) and is **visible again** (15 Dec). Left: **internal notes, tags and routing** to Filing, Teaching or Finance only (owner's list), invisible to the student. Agreed flow: Reception routes with a note → the department answers with an internal note → Reception replies to the student |
+| **SLA escalation:** enquiry not "Resolved" within e.g. 24 h → escalate to Admin | ⬜ | Decided 15 Dec: **24 hours, Sundays (weekly off) not counted**, a Settings → General value Admin can change. **A staff reply to the student stops the clock.** Breach → Admin (Action center + urgent notification). Build together with the inbox routing |
 | **Post-visa automation:** "Visa stamped" → auto **€1,100 invoice** (study visa) + checklist for **Flights, Forex, Accommodation** | ⬜ | `PostVisaTask` table exists. Needs the Finance invoices (EUR) |
 | Client profile: one shared record, per-role sections, notes & @mentions, follow-ups, timeline, re-enquiry | ✅ | Phase 4a |
 | **Call backs & visit confirmations the telecaller cannot ignore** | ✅ | Call back with date/time; "call due" bar on every page (clears only by logging the call, 2 short snoozes); "Due now" list + Call back tab in Telecalling; confirm-visit call the day before; missed visit → call to reschedule; **escalation to Reception + Admin after 1 working hour** of her shift (absent → at office opening). Biometric-ready |
@@ -80,7 +80,7 @@ Workspace pages have individual browser tab titles. Settings pages identify thei
 
 | Requirement (owner) | Status | What exists / what is left |
 |---|---|---|
-| **Digital intake form** (tablet) with in-depth data incl. **past visa refusals**, synced to the profile | 🟡 | Done through the manual lead + profile (same data for Filing after conversion). Left: a **travel history** section |
+| **Digital intake form** (tablet) with in-depth data incl. **past visa refusals**, synced to the profile | ✅ | Done through the manual lead + profile (same data for Filing after conversion). 15 Dec: **Travel history** (country, purpose, visa type, departure/return, notes) and **Visa refusals** (country, year, visa type, reason) as lists on the profile Overview. Edited by whoever edits Background; audited. Migration `client_travel_history`. The old yes/no "previous refusal" in Personal details stays; the empty Refusals card shows its text as a reminder |
 | **Credential vault**: student email + password, USA **CGI / DS-160**, other; Admin + Filing only | ✅ | Profile → Credentials: unlimited accounts per application, AES-256-GCM encrypted, reveal 30 s (no password prompt, every reveal audited, rate-limited), copy, add/edit/delete |
 | Application status (intake → … → visa stamped / denied / cancelled) | ✅ | |
 | **Document checklist** per visa type (Study / Tourist, not per country) | ✅ | **Settings → Documents** (Admin): list per visa type, add / edit / remove / switch off / reorder, "Alert when missing" toggle, suggested starting list. Every converted client gets a checklist (on convert; older ones when first opened or by the job). Profile → **Documents**: upload (PDF/JPG/PNG/WebP, 15 MB), view (image popup, PDF in a new tab), download, file history. Only **Filing (+Admin) verifies** / rejects with a reason / marks missing / not required (reason) / reopens |
@@ -142,7 +142,7 @@ Workspace pages have individual browser tab titles. Settings pages identify thei
 Answered on 15 Dec: ~~GST~~ (on top, checkbox by payment mode), ~~"busy" counsellor / tablet routing~~ (not needed, tablet intake done), ~~commission reversal~~ (client asks for money back / stops), ~~partner~~ (Admin is the partner).
 
 Still open:
-1. **SLA:** the time limit (24 h?), whether it counts office hours only, and what counts as "Resolved".
+1. ~~SLA~~: decided 15 Dec (24 h excluding Sunday, setting; a staff reply stops the clock).
 2. **Payment reminder** schedule (day 3, then?) and the WhatsApp **message templates** (Meta must approve them).
 3. **Late-fine rules** per shift, and the **biometric device model**.
 4. **Invoice numbering:** one series for all invoices, or a separate series for GST invoices? (to check with the accountant)
@@ -162,14 +162,15 @@ Still open:
 
 ## Suggested order from here
 
-3. **Now (no decisions needed):** 48 h follow-up, inbox internal tags + routing, "My follow-ups" page, dashboard per role, travel history
+3. **Now:** ~~48 h follow-up~~ (counselling check-in, 15 Dec) → ~~travel history + visa refusals~~ (15 Dec) → **inbox internal notes, tags, routing (Filing/Teaching/Finance) + SLA**. ("My follow-ups" page dropped: the Action center covers it.)
 4. **Finance core**: ₹36k invoice with the GST checkbox, partial payments and Due, commission ledger (credit / move on counsellor change / reverse on back-out / HR validates / paid), payment reminders; financial view for Admin
-4b. **SLA escalation** (after the owner sets the time limit)
+4b. ~~SLA escalation~~ → moved into step 3 with the inbox
 5. ~~Teaching~~: done 15 Dec (Tourist prep skipped)
 6. **Post-visa**: €1,100 invoice + flights/forex/accommodation checklist
 7. **Partner dashboard & expenses**: net profit toggle, quick expense, card statement upload
 8. **HR payroll**: biometric attendance, salary run
-9. Dashboard per role, follow-ups page, marketing report
+9. Marketing report
+10. **Dashboard per role: LAST** (user, 15 Dec): discuss it in detail first
 10. Going live
 
 ## Security and performance review, 8 December 2026

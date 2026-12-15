@@ -6,6 +6,7 @@ import {
   ClientFamilyRelationship,
   ClientGender,
   ClientTestType,
+  ClientVisaPurpose,
   Country,
   LeadAssignmentType,
   LeadSource,
@@ -158,6 +159,52 @@ export const workSectionSchema = z
   })
   .strict();
 
+const otherCountryRule = { message: "Please enter the country name.", path: ["otherCountry"] };
+
+export const travelSectionSchema = z
+  .object({
+    records: z
+      .array(
+        z
+          .object({
+            id,
+            country: z.enum(Country),
+            otherCountry: text(100),
+            purpose: z.enum(ClientVisaPurpose),
+            visaType: text(60),
+            fromDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Enter the date of travel"),
+            toDate: date,
+            notes: text(500),
+          })
+          .strict()
+          .refine((row) => row.country !== "OTHER" || Boolean(row.otherCountry), otherCountryRule)
+          .refine((row) => !row.toDate || row.toDate >= row.fromDate, { message: "Return must be after departure.", path: ["toDate"] }),
+      )
+      .max(30),
+  })
+  .strict();
+
+export const refusalsSectionSchema = z
+  .object({
+    records: z
+      .array(
+        z
+          .object({
+            id,
+            country: z.enum(Country),
+            otherCountry: text(100),
+            purpose: z.enum(ClientVisaPurpose),
+            refusalYear: z.number({ error: "Enter the year" }).int().min(1950, "Enter a valid year").max(2100, "Enter a valid year"),
+            reason: text(500),
+          })
+          .strict()
+          .refine((row) => row.country !== "OTHER" || Boolean(row.otherCountry), otherCountryRule)
+          .refine((row) => row.refusalYear <= new Date().getFullYear(), { message: "The year cannot be in the future.", path: ["refusalYear"] }),
+      )
+      .max(20),
+  })
+  .strict();
+
 export const identitySectionSchema = z
   .object({
     nationalId: z.string().trim().max(30).regex(/^[A-Za-z0-9 -]*$/, "Letters, digits, space and - only").nullable().optional(),
@@ -183,6 +230,8 @@ export const SECTION_SCHEMAS = {
   education: educationSectionSchema,
   tests: testsSectionSchema,
   work: workSectionSchema,
+  travel: travelSectionSchema,
+  refusals: refusalsSectionSchema,
   identity: identitySectionSchema,
 } as const;
 

@@ -87,7 +87,9 @@ export async function getTimeline(clientId: string, leadId: string | null): Prom
   }
   for (const row of history) {
     if (!row.fromStatus) continue; // the first status is shown as "Lead created"
-    add({ id: `status-${row.id}`, at: row.changedAt, kind: "status", leadCode: codeOf.get(row.leadId) ?? null, actor: who(row.changedBy), title: `Status: ${status(row.fromStatus)} → ${status(row.toStatus)}`, detail: row.reason });
+    // Same status = a counselling check-in ("Continue"), not a move.
+    const title = row.fromStatus === row.toStatus ? `Check-in: still ${status(row.toStatus)}` : `Status: ${status(row.fromStatus)} → ${status(row.toStatus)}`;
+    add({ id: `status-${row.id}`, at: row.changedAt, kind: "status", leadCode: codeOf.get(row.leadId) ?? null, actor: who(row.changedBy), title, detail: row.reason });
   }
   for (const row of calls) {
     add({ id: `call-${row.id}`, at: row.attemptedAt, kind: "call", leadCode: codeOf.get(row.leadId) ?? null, actor: who(row.attemptedBy), title: `Call: ${words(row.outcome)}`, detail: row.notes });

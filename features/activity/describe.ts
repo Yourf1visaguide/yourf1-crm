@@ -71,6 +71,7 @@ const ACTIONS: Record<string, ActionInfo> = {
   LEAD_ASSIGNED: { group: "LEADS", title: "Assigned lead", text: (m, t) => `assigned ${t} for ${words(m.assignmentType)}` },
   LEAD_REASSIGNED: { group: "LEADS", title: "Reassigned lead", text: (m, t) => `reassigned ${t} for ${words(m.assignmentType)}` },
   LEAD_STATUS_CHANGED: { group: "LEADS", title: "Changed lead status", text: (m, t) => `moved ${t}${statusChange(m)}` },
+  LEAD_COUNSELLING_CONTINUED: { group: "LEADS", title: "Counselling check-in", text: (_m, t) => `confirmed ${t} is still in counselling` },
   LEAD_REJECTED: { group: "LEADS", title: "Rejected lead", text: (m, t) => `rejected ${t} (${words(m.reason)})` },
   LEAD_CONVERTED: { group: "LEADS", title: "Converted lead", text: (_m, t) => `converted ${t}` },
   CLIENT_PHONES_NORMALIZED: { group: "LEADS", title: "Cleaned phone numbers", severity: "sensitive", text: (m) => `normalised ${m.changed ?? 0} client phone number(s)` },

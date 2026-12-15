@@ -715,6 +715,40 @@ export type EnumClientTestTypeWithAggregatesFilter<$PrismaModel = never> = {
   _max?: Prisma.NestedEnumClientTestTypeFilter<$PrismaModel>
 }
 
+export type EnumCountryFilter<$PrismaModel = never> = {
+  equals?: $Enums.Country | Prisma.EnumCountryFieldRefInput<$PrismaModel>
+  in?: $Enums.Country[] | Prisma.ListEnumCountryFieldRefInput<$PrismaModel>
+  notIn?: $Enums.Country[] | Prisma.ListEnumCountryFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumCountryFilter<$PrismaModel> | $Enums.Country
+}
+
+export type EnumClientVisaPurposeFilter<$PrismaModel = never> = {
+  equals?: $Enums.ClientVisaPurpose | Prisma.EnumClientVisaPurposeFieldRefInput<$PrismaModel>
+  in?: $Enums.ClientVisaPurpose[] | Prisma.ListEnumClientVisaPurposeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.ClientVisaPurpose[] | Prisma.ListEnumClientVisaPurposeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumClientVisaPurposeFilter<$PrismaModel> | $Enums.ClientVisaPurpose
+}
+
+export type EnumCountryWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.Country | Prisma.EnumCountryFieldRefInput<$PrismaModel>
+  in?: $Enums.Country[] | Prisma.ListEnumCountryFieldRefInput<$PrismaModel>
+  notIn?: $Enums.Country[] | Prisma.ListEnumCountryFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumCountryWithAggregatesFilter<$PrismaModel> | $Enums.Country
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumCountryFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumCountryFilter<$PrismaModel>
+}
+
+export type EnumClientVisaPurposeWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.ClientVisaPurpose | Prisma.EnumClientVisaPurposeFieldRefInput<$PrismaModel>
+  in?: $Enums.ClientVisaPurpose[] | Prisma.ListEnumClientVisaPurposeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.ClientVisaPurpose[] | Prisma.ListEnumClientVisaPurposeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumClientVisaPurposeWithAggregatesFilter<$PrismaModel> | $Enums.ClientVisaPurpose
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumClientVisaPurposeFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumClientVisaPurposeFilter<$PrismaModel>
+}
+
 export type EnumApplicationTypeFilter<$PrismaModel = never> = {
   equals?: $Enums.ApplicationType | Prisma.EnumApplicationTypeFieldRefInput<$PrismaModel>
   in?: $Enums.ApplicationType[] | Prisma.ListEnumApplicationTypeFieldRefInput<$PrismaModel>
@@ -2243,6 +2277,40 @@ export type NestedEnumClientTestTypeWithAggregatesFilter<$PrismaModel = never> =
   _count?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedEnumClientTestTypeFilter<$PrismaModel>
   _max?: Prisma.NestedEnumClientTestTypeFilter<$PrismaModel>
+}
+
+export type NestedEnumCountryFilter<$PrismaModel = never> = {
+  equals?: $Enums.Country | Prisma.EnumCountryFieldRefInput<$PrismaModel>
+  in?: $Enums.Country[] | Prisma.ListEnumCountryFieldRefInput<$PrismaModel>
+  notIn?: $Enums.Country[] | Prisma.ListEnumCountryFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumCountryFilter<$PrismaModel> | $Enums.Country
+}
+
+export type NestedEnumClientVisaPurposeFilter<$PrismaModel = never> = {
+  equals?: $Enums.ClientVisaPurpose | Prisma.EnumClientVisaPurposeFieldRefInput<$PrismaModel>
+  in?: $Enums.ClientVisaPurpose[] | Prisma.ListEnumClientVisaPurposeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.ClientVisaPurpose[] | Prisma.ListEnumClientVisaPurposeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumClientVisaPurposeFilter<$PrismaModel> | $Enums.ClientVisaPurpose
+}
+
+export type NestedEnumCountryWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.Country | Prisma.EnumCountryFieldRefInput<$PrismaModel>
+  in?: $Enums.Country[] | Prisma.ListEnumCountryFieldRefInput<$PrismaModel>
+  notIn?: $Enums.Country[] | Prisma.ListEnumCountryFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumCountryWithAggregatesFilter<$PrismaModel> | $Enums.Country
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumCountryFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumCountryFilter<$PrismaModel>
+}
+
+export type NestedEnumClientVisaPurposeWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.ClientVisaPurpose | Prisma.EnumClientVisaPurposeFieldRefInput<$PrismaModel>
+  in?: $Enums.ClientVisaPurpose[] | Prisma.ListEnumClientVisaPurposeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.ClientVisaPurpose[] | Prisma.ListEnumClientVisaPurposeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumClientVisaPurposeWithAggregatesFilter<$PrismaModel> | $Enums.ClientVisaPurpose
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumClientVisaPurposeFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumClientVisaPurposeFilter<$PrismaModel>
 }
 
 export type NestedEnumApplicationTypeFilter<$PrismaModel = never> = {

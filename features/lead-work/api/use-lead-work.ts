@@ -61,6 +61,8 @@ export function useLeadAction() {
         queryClient.invalidateQueries({ queryKey: ["client-profile"] }),
         // Logging a call / visit clears it from the due-call bar.
         queryClient.invalidateQueries({ queryKey: ["call-tasks"] }),
+        // Answering a counselling check-in (or logging a call) clears it from the Action center.
+        queryClient.invalidateQueries({ queryKey: ["action-center"] }),
       ]);
       toast.add({ type: "success", title: variables.successMessage ?? "Lead updated" });
     },

@@ -352,6 +352,19 @@ export const ClientTestType = {
 export type ClientTestType = (typeof ClientTestType)[keyof typeof ClientTestType]
 
 
+export const ClientVisaPurpose = {
+  STUDY: 'STUDY',
+  TOURIST: 'TOURIST',
+  WORK: 'WORK',
+  BUSINESS: 'BUSINESS',
+  FAMILY_VISIT: 'FAMILY_VISIT',
+  TRANSIT: 'TRANSIT',
+  OTHER: 'OTHER'
+} as const
+
+export type ClientVisaPurpose = (typeof ClientVisaPurpose)[keyof typeof ClientVisaPurpose]
+
+
 export const ApplicationType = {
   STUDY: 'STUDY',
   TOURIST: 'TOURIST'

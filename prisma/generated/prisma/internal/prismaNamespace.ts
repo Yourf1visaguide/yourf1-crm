@@ -424,6 +424,8 @@ export const ModelName = {
   ClientFamilyMember: 'ClientFamilyMember',
   ClientEducation: 'ClientEducation',
   ClientTest: 'ClientTest',
+  ClientTravelHistory: 'ClientTravelHistory',
+  ClientVisaRefusal: 'ClientVisaRefusal',
   ClientWorkExperience: 'ClientWorkExperience',
   ClientPassport: 'ClientPassport',
   Application: 'Application',
@@ -473,7 +475,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "branch" | "storedFile" | "userBranchAccess" | "user" | "session" | "account" | "verification" | "employee" | "employeeCompensation" | "employeeWorkSchedule" | "payrollEntry" | "employeeAttendance" | "employeeSalaryAdvance" | "officeDailyReport" | "officeIssue" | "officeDailyReportCheck" | "client" | "lead" | "leadStatusHistory" | "leadAssignment" | "leadCallAttempt" | "leadVisit" | "leadVisitEvent" | "clientAddress" | "clientFamilyMember" | "clientEducation" | "clientTest" | "clientWorkExperience" | "clientPassport" | "application" | "applicationCredential" | "clientNote" | "clientNoteMention" | "registration" | "commissionEntry" | "task" | "appSetting" | "notification" | "notificationRule" | "auditLog" | "documentRequirement" | "applicationDocument" | "applicationDocumentVersion" | "chatConversation" | "chatMessage" | "invoice" | "payment" | "refund" | "expense" | "financialEntry" | "postVisaTask" | "conversation" | "conversationMessage" | "teachingEnrollment" | "teachingDailyRecord" | "teachingMockTest" | "teacherDailyProgress" | "touristPrep" | "branchIntegrationEndpoint" | "inboundEvent" | "leadSourceRef"
+    modelProps: "branch" | "storedFile" | "userBranchAccess" | "user" | "session" | "account" | "verification" | "employee" | "employeeCompensation" | "employeeWorkSchedule" | "payrollEntry" | "employeeAttendance" | "employeeSalaryAdvance" | "officeDailyReport" | "officeIssue" | "officeDailyReportCheck" | "client" | "lead" | "leadStatusHistory" | "leadAssignment" | "leadCallAttempt" | "leadVisit" | "leadVisitEvent" | "clientAddress" | "clientFamilyMember" | "clientEducation" | "clientTest" | "clientTravelHistory" | "clientVisaRefusal" | "clientWorkExperience" | "clientPassport" | "application" | "applicationCredential" | "clientNote" | "clientNoteMention" | "registration" | "commissionEntry" | "task" | "appSetting" | "notification" | "notificationRule" | "auditLog" | "documentRequirement" | "applicationDocument" | "applicationDocumentVersion" | "chatConversation" | "chatMessage" | "invoice" | "payment" | "refund" | "expense" | "financialEntry" | "postVisaTask" | "conversation" | "conversationMessage" | "teachingEnrollment" | "teachingDailyRecord" | "teachingMockTest" | "teacherDailyProgress" | "touristPrep" | "branchIntegrationEndpoint" | "inboundEvent" | "leadSourceRef"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -2472,6 +2474,154 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.ClientTestCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.ClientTestCountAggregateOutputType> | number
+        }
+      }
+    }
+    ClientTravelHistory: {
+      payload: Prisma.$ClientTravelHistoryPayload<ExtArgs>
+      fields: Prisma.ClientTravelHistoryFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ClientTravelHistoryFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClientTravelHistoryPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ClientTravelHistoryFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClientTravelHistoryPayload>
+        }
+        findFirst: {
+          args: Prisma.ClientTravelHistoryFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClientTravelHistoryPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ClientTravelHistoryFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClientTravelHistoryPayload>
+        }
+        findMany: {
+          args: Prisma.ClientTravelHistoryFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClientTravelHistoryPayload>[]
+        }
+        create: {
+          args: Prisma.ClientTravelHistoryCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClientTravelHistoryPayload>
+        }
+        createMany: {
+          args: Prisma.ClientTravelHistoryCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.ClientTravelHistoryCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClientTravelHistoryPayload>[]
+        }
+        delete: {
+          args: Prisma.ClientTravelHistoryDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClientTravelHistoryPayload>
+        }
+        update: {
+          args: Prisma.ClientTravelHistoryUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClientTravelHistoryPayload>
+        }
+        deleteMany: {
+          args: Prisma.ClientTravelHistoryDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ClientTravelHistoryUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.ClientTravelHistoryUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClientTravelHistoryPayload>[]
+        }
+        upsert: {
+          args: Prisma.ClientTravelHistoryUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClientTravelHistoryPayload>
+        }
+        aggregate: {
+          args: Prisma.ClientTravelHistoryAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateClientTravelHistory>
+        }
+        groupBy: {
+          args: Prisma.ClientTravelHistoryGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ClientTravelHistoryGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ClientTravelHistoryCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ClientTravelHistoryCountAggregateOutputType> | number
+        }
+      }
+    }
+    ClientVisaRefusal: {
+      payload: Prisma.$ClientVisaRefusalPayload<ExtArgs>
+      fields: Prisma.ClientVisaRefusalFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ClientVisaRefusalFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClientVisaRefusalPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ClientVisaRefusalFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClientVisaRefusalPayload>
+        }
+        findFirst: {
+          args: Prisma.ClientVisaRefusalFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClientVisaRefusalPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ClientVisaRefusalFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClientVisaRefusalPayload>
+        }
+        findMany: {
+          args: Prisma.ClientVisaRefusalFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClientVisaRefusalPayload>[]
+        }
+        create: {
+          args: Prisma.ClientVisaRefusalCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClientVisaRefusalPayload>
+        }
+        createMany: {
+          args: Prisma.ClientVisaRefusalCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.ClientVisaRefusalCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClientVisaRefusalPayload>[]
+        }
+        delete: {
+          args: Prisma.ClientVisaRefusalDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClientVisaRefusalPayload>
+        }
+        update: {
+          args: Prisma.ClientVisaRefusalUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClientVisaRefusalPayload>
+        }
+        deleteMany: {
+          args: Prisma.ClientVisaRefusalDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ClientVisaRefusalUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.ClientVisaRefusalUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClientVisaRefusalPayload>[]
+        }
+        upsert: {
+          args: Prisma.ClientVisaRefusalUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClientVisaRefusalPayload>
+        }
+        aggregate: {
+          args: Prisma.ClientVisaRefusalAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateClientVisaRefusal>
+        }
+        groupBy: {
+          args: Prisma.ClientVisaRefusalGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ClientVisaRefusalGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ClientVisaRefusalCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ClientVisaRefusalCountAggregateOutputType> | number
         }
       }
     }
@@ -5494,6 +5644,38 @@ export const ClientTestScalarFieldEnum = {
 export type ClientTestScalarFieldEnum = (typeof ClientTestScalarFieldEnum)[keyof typeof ClientTestScalarFieldEnum]
 
 
+export const ClientTravelHistoryScalarFieldEnum = {
+  id: 'id',
+  clientId: 'clientId',
+  country: 'country',
+  otherCountry: 'otherCountry',
+  purpose: 'purpose',
+  visaType: 'visaType',
+  fromDate: 'fromDate',
+  toDate: 'toDate',
+  notes: 'notes',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ClientTravelHistoryScalarFieldEnum = (typeof ClientTravelHistoryScalarFieldEnum)[keyof typeof ClientTravelHistoryScalarFieldEnum]
+
+
+export const ClientVisaRefusalScalarFieldEnum = {
+  id: 'id',
+  clientId: 'clientId',
+  country: 'country',
+  otherCountry: 'otherCountry',
+  purpose: 'purpose',
+  refusalYear: 'refusalYear',
+  reason: 'reason',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ClientVisaRefusalScalarFieldEnum = (typeof ClientVisaRefusalScalarFieldEnum)[keyof typeof ClientVisaRefusalScalarFieldEnum]
+
+
 export const ClientWorkExperienceScalarFieldEnum = {
   id: 'id',
   clientId: 'clientId',
@@ -6614,6 +6796,20 @@ export type ListEnumClientTestTypeFieldRefInput<$PrismaModel> = FieldRefInputTyp
 
 
 /**
+ * Reference to a field of type 'ClientVisaPurpose'
+ */
+export type EnumClientVisaPurposeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ClientVisaPurpose'>
+    
+
+
+/**
+ * Reference to a field of type 'ClientVisaPurpose[]'
+ */
+export type ListEnumClientVisaPurposeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ClientVisaPurpose[]'>
+    
+
+
+/**
  * Reference to a field of type 'ApplicationType'
  */
 export type EnumApplicationTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ApplicationType'>
@@ -7364,6 +7560,8 @@ export type GlobalOmitConfig = {
   clientFamilyMember?: Prisma.ClientFamilyMemberOmit
   clientEducation?: Prisma.ClientEducationOmit
   clientTest?: Prisma.ClientTestOmit
+  clientTravelHistory?: Prisma.ClientTravelHistoryOmit
+  clientVisaRefusal?: Prisma.ClientVisaRefusalOmit
   clientWorkExperience?: Prisma.ClientWorkExperienceOmit
   clientPassport?: Prisma.ClientPassportOmit
   application?: Prisma.ApplicationOmit

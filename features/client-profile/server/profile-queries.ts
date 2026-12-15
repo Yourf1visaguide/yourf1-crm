@@ -81,6 +81,8 @@ export async function getClientProfile(clientId: string, leadId?: string | null)
         educationRecords: { orderBy: [{ passingYear: "desc" }, { createdAt: "desc" }] },
         tests: { orderBy: [{ testDate: "desc" }, { createdAt: "desc" }] },
         workExperiences: { orderBy: { startDate: "desc" } },
+        travelHistory: { orderBy: [{ fromDate: "desc" }, { createdAt: "desc" }] },
+        visaRefusals: { orderBy: [{ refusalYear: "desc" }, { createdAt: "desc" }] },
       },
     }),
     selected.originatedApplication
@@ -201,6 +203,24 @@ export async function getClientProfile(clientId: string, leadId?: string | null)
         currentlyWorking: row.currentlyWorking,
         startDate: dateOnly(row.startDate) ?? "",
         endDate: dateOnly(row.endDate),
+      })),
+      travel: data.travelHistory.map((row) => ({
+        id: row.id,
+        country: row.country,
+        otherCountry: row.otherCountry,
+        purpose: row.purpose,
+        visaType: row.visaType,
+        fromDate: dateOnly(row.fromDate) ?? "",
+        toDate: dateOnly(row.toDate),
+        notes: row.notes,
+      })),
+      refusals: data.visaRefusals.map((row) => ({
+        id: row.id,
+        country: row.country,
+        otherCountry: row.otherCountry,
+        purpose: row.purpose,
+        refusalYear: row.refusalYear,
+        reason: row.reason,
       })),
     },
     identity: rules.sections.identity.view

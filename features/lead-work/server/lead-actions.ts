@@ -53,6 +53,7 @@ const ACTION_PERMISSION: Record<LeadActionInput["type"], Permission> = {
 };
 
 const MAX_VISIT_DAYS_AHEAD = 90;
+const STILL_IN_COUNSELLING = "Still in counselling";
 
 /**
  * Runs one action on a lead. Everything (status, history, audit, notifications) happens in ONE
@@ -521,6 +522,24 @@ async function counsellingStatus(tx: Tx, actor: Actor, lead: Lead, input: Extrac
   requireWorker(actor, lead, "COUNSELLING");
   if (!COUNSELLING_PHASE.includes(lead.status)) throw new ApiError("BAD_REQUEST", "This lead is not in counselling.", 400);
   const note = clean(input.note);
+
+  // "Continue" from the counselling check-in: the lead stays in counselling. The history row is
+  // what restarts the check-in clock (features/lead-work/server/counselling-check-ins.ts).
+  if (input.status === "COUNSELLING" && lead.status === "COUNSELLING") {
+    const reason = note ? `${STILL_IN_COUNSELLING} - ${note}` : STILL_IN_COUNSELLING;
+    await tx.leadStatusHistory.create({
+      data: { leadId: lead.id, fromStatus: "COUNSELLING", toStatus: "COUNSELLING", changedById: actor.id, source: "USER", reason: reason.slice(0, 500) },
+    });
+    await writeAudit(tx, {
+      actorId: actor.id,
+      action: "LEAD_COUNSELLING_CONTINUED",
+      entityType: "Lead",
+      entityId: lead.id,
+      metadata: { leadCode: lead.leadCode },
+    });
+    return { leadId: lead.id, status: lead.status };
+  }
+
   const label = input.status === "COUNSELLING" ? "Counselling started" : "Marked cold";
   await setStatus(tx, lead, input.status, actor.id, note ? `${label} - ${note}` : label);
   await writeAudit(tx, {

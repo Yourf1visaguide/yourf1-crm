@@ -9,11 +9,12 @@ import { z } from "zod";
  * it is created, so changing a setting never rewrites history.
  */
 
-export type SettingGroup = "OFFICE" | "TELECALLING" | "DOCUMENTS" | "FINANCE";
+export type SettingGroup = "OFFICE" | "TELECALLING" | "COUNSELLING" | "DOCUMENTS" | "FINANCE";
 
 export const SETTING_GROUPS: Record<SettingGroup, { label: string; description: string }> = {
   OFFICE: { label: "Office hours", description: "Used when a person has no work schedule, and for weekly offs." },
   TELECALLING: { label: "Telecalling alerts", description: "Call backs and visit confirmations: reminders, snooze and escalation." },
+  COUNSELLING: { label: "Counselling alerts", description: "Check-in for leads the counsellor has not moved: continue, mark cold, reject or convert." },
   DOCUMENTS: { label: "Documents", description: "Alerts for documents still missing (only those marked “Alert when missing” in Settings → Documents)." },
   FINANCE: { label: "Fees & commissions", description: "Used when Finance is built. Changes apply to new records only." },
 };
@@ -98,6 +99,14 @@ export const SETTINGS = {
     kind: "count",
     schema: z.number().int().min(0).max(5),
     default: 2,
+  }),
+  "counselling.checkInAfterHours": define({
+    group: "COUNSELLING",
+    label: "Ask the counsellor to check in after",
+    description: "Hours since the counsellor was assigned or last updated the lead (clock hours; weekly off days are skipped). Repeats until the lead is cold, rejected or converted.",
+    kind: "hours",
+    schema: z.number().int().min(12).max(240),
+    default: 48,
   }),
   "documents.alertEveryDays": define({
     group: "DOCUMENTS",

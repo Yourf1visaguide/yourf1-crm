@@ -9,6 +9,7 @@ import { loadTeachingTasks, teachingTaskVisibility, teachingTaskWhere } from "@/
 import { loadTeacherActions } from "@/features/teaching/server/teacher-actions";
 import { leadProfileLink } from "@/features/client-profile/links";
 import { CALL_TASK_TYPES } from "@/features/lead-work/server/call-tasks";
+import { loadCounsellingCheckIns, seesCounsellingCheckIns } from "@/features/lead-work/server/counselling-check-ins";
 import { DOCUMENT_ALERT_STOP_STATUSES, OUTSTANDING_DOCUMENT_STATUSES } from "@/features/documents/document-config";
 
 import type { ActionCenterData, ActionTab, CallAction, DocumentAction, FollowUpAction, IssueAction } from "../types";
@@ -21,6 +22,7 @@ import type { ActionCenterData, ActionTab, CallAction, DocumentAction, FollowUpA
  *    verifies uploaded ones; Admin both.
  *  - Follow-ups (from profile notes): own open ones. Admin: everyone's.
  *  - Office issues: open ones (Reception + Admin).
+ *  - Counselling check-ins: leads the counsellor has not moved for 48 h (own; Admin: all).
  * Everything follows the header branch selector (branchIds null = all branches this person may see).
  */
 
@@ -264,6 +266,7 @@ function visibleTabs(actor: Actor): ActionTab[] {
   const roles = actionRoles(actor);
   const tabs: ActionTab[] = [];
   if (roles.admin || roles.ownCalls || roles.escalatedCalls) tabs.push("calls");
+  if (seesCounsellingCheckIns(actor)) tabs.push("counselling");
   if (roles.documents) tabs.push("documents");
   tabs.push("followUps"); // anyone can be given a follow-up
   if (roles.issues) tabs.push("issues");
@@ -272,19 +275,21 @@ function visibleTabs(actor: Actor): ActionTab[] {
 }
 
 export async function loadActionCenter(actor: Actor, scope: Scope, now = new Date()): Promise<ActionCenterData> {
-  const [calls, documents, followUps, issues, teaching] = await Promise.all([
+  const [calls, counselling, documents, followUps, issues, teaching] = await Promise.all([
     loadCalls(actor, scope, now),
+    loadCounsellingCheckIns(actor, scope.branchIds, now),
     loadDocuments(actor, scope),
     loadFollowUps(actor, scope),
     loadIssues(actor, scope),
     loadTeaching(actor, scope),
   ]);
-  const counts: Record<ActionTab, number> = { calls: calls.length, documents: documents.length, followUps: followUps.length, issues: issues.length, teaching: teaching.length };
+  const counts: Record<ActionTab, number> = { calls: calls.length, counselling: counselling.length, documents: documents.length, followUps: followUps.length, issues: issues.length, teaching: teaching.length };
   const roles = actionRoles(actor);
   return {
     tabs: visibleTabs(actor).map((key) => ({ key, count: counts[key] })),
     seesTeam: roles.admin || roles.escalatedCalls || roles.verifyDocuments,
     calls,
+    counselling,
     documents,
     followUps,
     issues,
@@ -296,13 +301,14 @@ export async function loadActionCenter(actor: Actor, scope: Scope, now = new Dat
 export async function countActions(actor: Actor, scope: Scope, now = new Date()): Promise<number> {
   const callFilter = callWhere(actor, scope, now);
   const documentFilter = documentWhere(actor, scope);
-  const [calls, documentGroups, followUps, issues, teaching, teacherLive] = await Promise.all([
+  const [calls, counselling, documentGroups, followUps, issues, teaching, teacherLive] = await Promise.all([
     callFilter ? prisma.task.count({ where: callFilter }) : 0,
+    loadCounsellingCheckIns(actor, scope.branchIds, now).then((rows) => rows.length),
     documentFilter ? prisma.applicationDocument.findMany({ where: documentFilter, distinct: ["applicationId"], select: { applicationId: true }, take: 1000 }).then((rows) => rows.length) : 0,
     prisma.task.count({ where: followUpWhere(actor, scope) }),
     actionRoles(actor).issues ? prisma.officeIssue.count({ where: { status: "OPEN", ...branchWhere(scope) } }) : 0,
     seesTeaching(actor) ? prisma.task.count({ where: { ...teachingTaskWhere(scope.branchIds), ...teachingTaskVisibility(actor) } }) : 0,
     hasPermission(actor.roles, "TEACHING_RECORD") ? loadTeacherActions(actor, scope.branchIds).then((rows) => rows.length) : 0,
   ]);
-  return calls + documentGroups + followUps + issues + teaching + teacherLive;
+  return calls + counselling + documentGroups + followUps + issues + teaching + teacherLive;
 }

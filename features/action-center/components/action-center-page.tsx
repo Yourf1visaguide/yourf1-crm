@@ -4,20 +4,27 @@ import * as React from "react";
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { format, formatDistanceStrict } from "date-fns";
-import { AlertTriangle, CalendarCheck2, CalendarClock, CheckCircle2, ClipboardCheck, FileWarning, Loader2, PhoneCall, type LucideIcon, GraduationCap, Siren, Wallet } from "lucide-react";
+import { AlertTriangle, CalendarCheck2, CalendarClock, CheckCircle2, ClipboardCheck, FileWarning, Loader2, MessagesSquare, PhoneCall, type LucideIcon, GraduationCap, Siren, Wallet } from "lucide-react";
 
+import { FormDialog } from "@/components/resuable-components/form-dialog";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
+import { usePermission } from "@/hooks/use-permission";
 import { cn } from "@/lib/utils";
 import { useNow } from "@/features/lead-work/components/due-call-bar";
+import { useLeadAction } from "@/features/lead-work/api/use-lead-work";
+import { LeadActionDialogs, type ActionRequest } from "@/features/lead-work/components/lead-action-dialogs";
 
 import { useActionCenter, useCompleteFollowUp, useCompleteTeachingAction } from "../api/use-action-center";
-import { ACTION_TAB_LABEL, type ActionTab, type TeachingAction, type CallAction, type DocumentAction, type FollowUpAction, type IssueAction } from "../types";
+import { ACTION_TAB_LABEL, type ActionTab, type CounsellingAction, type TeachingAction, type CallAction, type DocumentAction, type FollowUpAction, type IssueAction } from "../types";
 
-const TAB_ICON: Record<ActionTab, LucideIcon> = { calls: PhoneCall, documents: FileWarning, followUps: CalendarClock, issues: AlertTriangle, teaching: GraduationCap };
+const TAB_ICON: Record<ActionTab, LucideIcon> = { calls: PhoneCall, counselling: MessagesSquare, documents: FileWarning, followUps: CalendarClock, issues: AlertTriangle, teaching: GraduationCap };
 
 const EMPTY_TEXT: Record<ActionTab, string> = {
   calls: "No calls due right now.",
+  counselling: "No counselling check-ins due.",
   documents: "No documents to collect or check.",
   followUps: "No open follow-ups.",
   issues: "No open office issues.",
@@ -102,6 +109,7 @@ export function ActionCenterPage() {
 
       <section role="tabpanel" className="overflow-hidden rounded-2xl border border-border/80 bg-card shadow-sm">
         {active === "calls" && <List items={data.calls} empty={EMPTY_TEXT.calls} render={(item) => <CallRow key={item.id} item={item} now={now} />} />}
+        {active === "counselling" && (data.counselling.length === 0 ? <List items={[]} empty={EMPTY_TEXT.counselling} render={() => null} /> : <CounsellingCheckInList items={data.counselling} now={now} />)}
         {active === "documents" && <List items={data.documents} empty={EMPTY_TEXT.documents} render={(item) => <DocumentRow key={item.applicationId} item={item} />} />}
         {active === "followUps" && <List items={data.followUps} empty={EMPTY_TEXT.followUps} render={(item) => <FollowUpRow key={item.taskId} item={item} now={now} />} />}
         {active === "teaching" && <List items={data.teaching} empty={EMPTY_TEXT.teaching} render={(item) => <TeachingActionRow key={item.id} item={item} />} />}
@@ -261,5 +269,112 @@ function TeachingActionRow({ item }: { item: TeachingAction }) {
       {item.parentContact && item.canComplete && item.contacts.length === 0 &&
         <p className="text-sm text-muted-foreground">No parent phone number on the profile. Add it in the Family section.</p>}
     </Row>
+  );
+}
+
+// ------------------------------------------------------------------------- counselling check-in
+
+/** How long since the counsellor last moved the lead ("No update for 2 days"). */
+function waitingText(since: string, now: number) {
+  return `No update for ${formatDistanceStrict(new Date(since).getTime(), now)}`;
+}
+
+/**
+ * Counselling check-ins: the counsellor answers here. Continue / Start counselling restarts the
+ * clock; Mark cold, Reject and Convert end it. Admin sees everyone's and opens the lead.
+ */
+function CounsellingCheckInList({ items, now }: { items: CounsellingAction[]; now: number }) {
+  const [request, setRequest] = React.useState<ActionRequest | null>(null);
+  const [checkIn, setCheckIn] = React.useState<{ item: CounsellingAction; status: "COUNSELLING" | "COLD" } | null>(null);
+  return (
+    <>
+      <ul className="divide-y divide-border/60">
+        {items.map((item) => (
+          <CounsellingRow
+            key={item.leadId}
+            item={item}
+            now={now}
+            onStatus={(status) => setCheckIn({ item, status })}
+            onAction={(kind) => setRequest({ kind, lead: { id: item.leadId, clientName: item.clientName, leadCode: item.leadCode, applicationType: item.applicationType } })}
+          />
+        ))}
+      </ul>
+      <LeadActionDialogs request={request} onClose={() => setRequest(null)} />
+      {checkIn && <CheckInDialog key={`${checkIn.item.leadId}:${checkIn.status}`} {...checkIn} onClose={() => setCheckIn(null)} />}
+    </>
+  );
+}
+
+function CounsellingRow({ item, now, onStatus, onAction }: {
+  item: CounsellingAction;
+  now: number;
+  onStatus: (status: "COUNSELLING" | "COLD") => void;
+  onAction: (kind: "reject" | "convert") => void;
+}) {
+  const canConvert = usePermission("LEAD_CONVERT");
+  const started = item.status === "COUNSELLING";
+  return (
+    <Row
+      icon={MessagesSquare}
+      tone="warning"
+      actions={
+        <div className="flex flex-wrap gap-2">
+          <OpenButton href={item.link} label="Open lead" />
+          {item.canAct && (
+            <>
+              <Button size="sm" onClick={() => onStatus("COUNSELLING")}>{started ? "Continue" : "Start counselling"}</Button>
+              <Button size="sm" variant="outline" onClick={() => onStatus("COLD")}>Mark cold</Button>
+              <Button size="sm" variant="outline" onClick={() => onAction("reject")}>Reject</Button>
+              {canConvert && <Button size="sm" variant="outline" onClick={() => onAction("convert")}>Convert</Button>}
+            </>
+          )}
+        </div>
+      }
+    >
+      <p className="flex flex-wrap items-center gap-2 text-sm font-medium">
+        Check-in: {item.clientName}
+        <Badge variant="neutral">{started ? "Counselling" : "Not started"}</Badge>
+      </p>
+      <p className="text-xs text-muted-foreground">
+        <span className="font-mono">{item.leadCode}</span> · {waitingText(item.since, now)}
+        {item.assignee ? ` · Counsellor: ${item.assignee}` : ""}
+      </p>
+      {item.canAct && <p className="text-xs text-muted-foreground">Still working on it? Continue. Otherwise mark it cold, reject or convert.</p>}
+    </Row>
+  );
+}
+
+function CheckInDialog({ item, status, onClose }: { item: CounsellingAction; status: "COUNSELLING" | "COLD"; onClose: () => void }) {
+  const action = useLeadAction();
+  const [note, setNote] = React.useState("");
+  const cold = status === "COLD";
+  const title = cold ? "Mark as cold?" : item.status === "COUNSELLING" ? "Continue counselling?" : "Start counselling?";
+  const submitLabel = cold ? "Mark cold" : item.status === "COUNSELLING" ? "Continue" : "Start counselling";
+  return (
+    <FormDialog
+      open
+      onOpenChange={(open) => !open && onClose()}
+      title={title}
+      description={
+        <>
+          <span className="font-medium text-foreground">{item.clientName}</span> · <span className="font-mono text-xs">{item.leadCode}</span>
+          {!cold && <span className="mt-1 block">You will be asked again if there is no update in the next check-in period.</span>}
+        </>
+      }
+      icon={<MessagesSquare className="size-5" />}
+      submitLabel={submitLabel}
+      pending={action.isPending}
+      onSubmit={() =>
+        action.mutate(
+          { leadId: item.leadId, input: { type: "counselling_status", status, note }, successMessage: cold ? "Marked cold" : "Check-in saved" },
+          { onSuccess: onClose },
+        )
+      }
+    >
+      <div className="space-y-2">
+        <Label htmlFor="check-in-note">What happened? (optional)</Label>
+        <Textarea id="check-in-note" value={note} onChange={(event) => setNote(event.target.value)} maxLength={1000} rows={3} />
+      </div>
+    </FormDialog>
   );
 }

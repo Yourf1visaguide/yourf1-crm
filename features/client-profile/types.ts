@@ -90,6 +90,27 @@ export type ProfileWork = {
   endDate: string | null;
 };
 
+// Earlier trips abroad and visa refusals (Background).
+export type ProfileTravel = {
+  id: string;
+  country: string;
+  otherCountry: string | null;
+  purpose: string;
+  visaType: string | null;
+  fromDate: string;
+  toDate: string | null;
+  notes: string | null;
+};
+
+export type ProfileRefusal = {
+  id: string;
+  country: string;
+  otherCountry: string | null;
+  purpose: string;
+  refusalYear: number;
+  reason: string | null;
+};
+
 // Visa type / study plan of the selected lead's application.
 export type ProfilePlan = {
   applicationId: string;
@@ -107,6 +128,8 @@ export type ProfileBackground = {
   education: ProfileEducation[];
   tests: ProfileTest[];
   work: ProfileWork[];
+  travel: ProfileTravel[];
+  refusals: ProfileRefusal[];
 };
 
 export type ProfileIdentity = {

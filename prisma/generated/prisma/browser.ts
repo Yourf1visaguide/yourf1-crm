@@ -153,6 +153,16 @@ export type ClientEducation = Prisma.ClientEducationModel
  */
 export type ClientTest = Prisma.ClientTestModel
 /**
+ * Model ClientTravelHistory
+ * Earlier trips abroad (Background → Travel history). Filing uses them for visa forms.
+ */
+export type ClientTravelHistory = Prisma.ClientTravelHistoryModel
+/**
+ * Model ClientVisaRefusal
+ * Earlier visa refusals (Background → Visa refusals): country, year, visa type and the reason.
+ */
+export type ClientVisaRefusal = Prisma.ClientVisaRefusalModel
+/**
  * Model ClientWorkExperience
  * 
  */

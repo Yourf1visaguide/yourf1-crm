@@ -24,6 +24,8 @@ const SECTION_PERMISSION: Record<EditableSection, Permission> = {
   education: "CLIENT_BACKGROUND_UPDATE",
   tests: "CLIENT_BACKGROUND_UPDATE",
   work: "CLIENT_BACKGROUND_UPDATE",
+  travel: "CLIENT_BACKGROUND_UPDATE",
+  refusals: "CLIENT_BACKGROUND_UPDATE",
   identity: "CLIENT_IDENTITY_UPDATE",
 };
 
@@ -34,6 +36,8 @@ export const SECTION_LABEL: Record<EditableSection, string> = {
   education: "education",
   tests: "English tests",
   work: "work experience",
+  travel: "travel history",
+  refusals: "visa refusals",
   identity: "passport & ID",
 };
 
@@ -142,6 +146,27 @@ async function snapshot(tx: Tx, clientId: string, section: EditableSection, lead
         })),
       };
     }
+    case "travel": {
+      const rows = await tx.clientTravelHistory.findMany({ where: { clientId }, orderBy: { createdAt: "asc" } });
+      return {
+        records: rows.map((row) => ({
+          id: row.id,
+          country: row.country,
+          otherCountry: row.otherCountry,
+          purpose: row.purpose,
+          visaType: row.visaType,
+          fromDate: day(row.fromDate),
+          toDate: day(row.toDate),
+          notes: row.notes,
+        })),
+      };
+    }
+    case "refusals": {
+      const rows = await tx.clientVisaRefusal.findMany({ where: { clientId }, orderBy: { createdAt: "asc" } });
+      return {
+        records: rows.map((row) => ({ id: row.id, country: row.country, otherCountry: row.otherCountry, purpose: row.purpose, refusalYear: row.refusalYear, reason: row.reason })),
+      };
+    }
     case "identity": {
       const client = await tx.client.findUniqueOrThrow({ where: { id: clientId }, select: { nationalId: true, passport: true } });
       const passport = client.passport;
@@ -171,7 +196,7 @@ export function versionOf(value: Snapshot) {
 export async function sectionVersions(clientId: string, leadId: string, rules: ProfileRules): Promise<Partial<Record<EditableSection, string>>> {
   const sections: EditableSection[] = [];
   if (rules.sections.personal.edit) sections.push("personal", "family");
-  if (rules.sections.background.edit) sections.push("plan", "education", "tests", "work");
+  if (rules.sections.background.edit) sections.push("plan", "education", "tests", "work", "travel", "refusals");
   if (rules.sections.identity.edit) sections.push("identity");
   const entries = await Promise.all(sections.map(async (section) => [section, versionOf(await snapshot(prisma, clientId, section, leadId))] as const));
   return Object.fromEntries(entries);
@@ -202,14 +227,18 @@ function describeRecord(section: EditableSection, row: Record<string, unknown>) 
         ? [row.testType, row.overallScore ? `overall ${row.overallScore}` : null, row.testDate]
         : section === "work"
           ? [row.jobTitle, row.companyName, row.startDate]
-          : [row.relationship, row.name];
+          : section === "travel"
+            ? [row.country === "OTHER" ? row.otherCountry : row.country, row.purpose, row.fromDate]
+            : section === "refusals"
+              ? [row.country === "OTHER" ? row.otherCountry : row.country, row.purpose, row.refusalYear]
+              : [row.relationship, row.name];
   return parts.filter((part) => part !== null && part !== undefined && part !== "").join(" · ");
 }
 
 /** { field: { from, to } } for changed values; list items by their description. */
 function diff(section: EditableSection, before: Snapshot, after: Snapshot) {
   const changes: Record<string, { from: unknown; to: unknown }> = {};
-  const listKey = section === "family" ? "members" : section === "education" || section === "tests" || section === "work" ? "records" : null;
+  const listKey = section === "family" ? "members" : (["education", "tests", "work", "travel", "refusals"] as EditableSection[]).includes(section) ? "records" : null;
 
   if (listKey) {
     const old = new Map(((before[listKey] as Record<string, unknown>[]) ?? []).map((row) => [row.id as string, row]));
@@ -377,6 +406,42 @@ async function apply(tx: Tx, clientId: string, section: EditableSection, input: 
         create: (row) => tx.clientWorkExperience.create({ data: { clientId, ...fields(row) } }),
         update: (id, row) => tx.clientWorkExperience.update({ where: { id }, data: fields(row) }),
         remove: (ids) => tx.clientWorkExperience.deleteMany({ where: { id: { in: ids }, clientId } }),
+      });
+      return;
+    }
+    case "travel": {
+      const data = SECTION_SCHEMAS.travel.parse(input);
+      const existing = await tx.clientTravelHistory.findMany({ where: { clientId }, select: { id: true } });
+      const fields = (row: (typeof data.records)[number]) => ({
+        country: row.country,
+        otherCountry: row.country === "OTHER" ? blank(row.otherCountry) : null,
+        purpose: row.purpose,
+        visaType: blank(row.visaType),
+        fromDate: toDate(row.fromDate) as Date,
+        toDate: toDate(row.toDate),
+        notes: blank(row.notes),
+      });
+      await replaceList(existing.map((row) => row.id), data.records, {
+        create: (row) => tx.clientTravelHistory.create({ data: { clientId, ...fields(row) } }),
+        update: (id, row) => tx.clientTravelHistory.update({ where: { id }, data: fields(row) }),
+        remove: (ids) => tx.clientTravelHistory.deleteMany({ where: { id: { in: ids }, clientId } }),
+      });
+      return;
+    }
+    case "refusals": {
+      const data = SECTION_SCHEMAS.refusals.parse(input);
+      const existing = await tx.clientVisaRefusal.findMany({ where: { clientId }, select: { id: true } });
+      const fields = (row: (typeof data.records)[number]) => ({
+        country: row.country,
+        otherCountry: row.country === "OTHER" ? blank(row.otherCountry) : null,
+        purpose: row.purpose,
+        refusalYear: row.refusalYear,
+        reason: blank(row.reason),
+      });
+      await replaceList(existing.map((row) => row.id), data.records, {
+        create: (row) => tx.clientVisaRefusal.create({ data: { clientId, ...fields(row) } }),
+        update: (id, row) => tx.clientVisaRefusal.update({ where: { id }, data: fields(row) }),
+        remove: (ids) => tx.clientVisaRefusal.deleteMany({ where: { id: { in: ids }, clientId } }),
       });
       return;
     }

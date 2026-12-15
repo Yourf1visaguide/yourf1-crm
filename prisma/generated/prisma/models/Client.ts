@@ -332,6 +332,8 @@ export type ClientWhereInput = {
   educationRecords?: Prisma.ClientEducationListRelationFilter
   tests?: Prisma.ClientTestListRelationFilter
   workExperiences?: Prisma.ClientWorkExperienceListRelationFilter
+  travelHistory?: Prisma.ClientTravelHistoryListRelationFilter
+  visaRefusals?: Prisma.ClientVisaRefusalListRelationFilter
   passport?: Prisma.XOR<Prisma.ClientPassportNullableScalarRelationFilter, Prisma.ClientPassportWhereInput> | null
   leads?: Prisma.LeadListRelationFilter
   applications?: Prisma.ApplicationListRelationFilter
@@ -372,6 +374,8 @@ export type ClientOrderByWithRelationInput = {
   educationRecords?: Prisma.ClientEducationOrderByRelationAggregateInput
   tests?: Prisma.ClientTestOrderByRelationAggregateInput
   workExperiences?: Prisma.ClientWorkExperienceOrderByRelationAggregateInput
+  travelHistory?: Prisma.ClientTravelHistoryOrderByRelationAggregateInput
+  visaRefusals?: Prisma.ClientVisaRefusalOrderByRelationAggregateInput
   passport?: Prisma.ClientPassportOrderByWithRelationInput
   leads?: Prisma.LeadOrderByRelationAggregateInput
   applications?: Prisma.ApplicationOrderByRelationAggregateInput
@@ -418,6 +422,8 @@ export type ClientWhereUniqueInput = Prisma.AtLeast<{
   educationRecords?: Prisma.ClientEducationListRelationFilter
   tests?: Prisma.ClientTestListRelationFilter
   workExperiences?: Prisma.ClientWorkExperienceListRelationFilter
+  travelHistory?: Prisma.ClientTravelHistoryListRelationFilter
+  visaRefusals?: Prisma.ClientVisaRefusalListRelationFilter
   passport?: Prisma.XOR<Prisma.ClientPassportNullableScalarRelationFilter, Prisma.ClientPassportWhereInput> | null
   leads?: Prisma.LeadListRelationFilter
   applications?: Prisma.ApplicationListRelationFilter
@@ -515,6 +521,8 @@ export type ClientCreateInput = {
   educationRecords?: Prisma.ClientEducationCreateNestedManyWithoutClientInput
   tests?: Prisma.ClientTestCreateNestedManyWithoutClientInput
   workExperiences?: Prisma.ClientWorkExperienceCreateNestedManyWithoutClientInput
+  travelHistory?: Prisma.ClientTravelHistoryCreateNestedManyWithoutClientInput
+  visaRefusals?: Prisma.ClientVisaRefusalCreateNestedManyWithoutClientInput
   passport?: Prisma.ClientPassportCreateNestedOneWithoutClientInput
   leads?: Prisma.LeadCreateNestedManyWithoutClientInput
   applications?: Prisma.ApplicationCreateNestedManyWithoutClientInput
@@ -554,6 +562,8 @@ export type ClientUncheckedCreateInput = {
   educationRecords?: Prisma.ClientEducationUncheckedCreateNestedManyWithoutClientInput
   tests?: Prisma.ClientTestUncheckedCreateNestedManyWithoutClientInput
   workExperiences?: Prisma.ClientWorkExperienceUncheckedCreateNestedManyWithoutClientInput
+  travelHistory?: Prisma.ClientTravelHistoryUncheckedCreateNestedManyWithoutClientInput
+  visaRefusals?: Prisma.ClientVisaRefusalUncheckedCreateNestedManyWithoutClientInput
   passport?: Prisma.ClientPassportUncheckedCreateNestedOneWithoutClientInput
   leads?: Prisma.LeadUncheckedCreateNestedManyWithoutClientInput
   applications?: Prisma.ApplicationUncheckedCreateNestedManyWithoutClientInput
@@ -593,6 +603,8 @@ export type ClientUpdateInput = {
   educationRecords?: Prisma.ClientEducationUpdateManyWithoutClientNestedInput
   tests?: Prisma.ClientTestUpdateManyWithoutClientNestedInput
   workExperiences?: Prisma.ClientWorkExperienceUpdateManyWithoutClientNestedInput
+  travelHistory?: Prisma.ClientTravelHistoryUpdateManyWithoutClientNestedInput
+  visaRefusals?: Prisma.ClientVisaRefusalUpdateManyWithoutClientNestedInput
   passport?: Prisma.ClientPassportUpdateOneWithoutClientNestedInput
   leads?: Prisma.LeadUpdateManyWithoutClientNestedInput
   applications?: Prisma.ApplicationUpdateManyWithoutClientNestedInput
@@ -632,6 +644,8 @@ export type ClientUncheckedUpdateInput = {
   educationRecords?: Prisma.ClientEducationUncheckedUpdateManyWithoutClientNestedInput
   tests?: Prisma.ClientTestUncheckedUpdateManyWithoutClientNestedInput
   workExperiences?: Prisma.ClientWorkExperienceUncheckedUpdateManyWithoutClientNestedInput
+  travelHistory?: Prisma.ClientTravelHistoryUncheckedUpdateManyWithoutClientNestedInput
+  visaRefusals?: Prisma.ClientVisaRefusalUncheckedUpdateManyWithoutClientNestedInput
   passport?: Prisma.ClientPassportUncheckedUpdateOneWithoutClientNestedInput
   leads?: Prisma.LeadUncheckedUpdateManyWithoutClientNestedInput
   applications?: Prisma.ApplicationUncheckedUpdateManyWithoutClientNestedInput
@@ -956,6 +970,34 @@ export type ClientUpdateOneRequiredWithoutTestsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.ClientUpdateToOneWithWhereWithoutTestsInput, Prisma.ClientUpdateWithoutTestsInput>, Prisma.ClientUncheckedUpdateWithoutTestsInput>
 }
 
+export type ClientCreateNestedOneWithoutTravelHistoryInput = {
+  create?: Prisma.XOR<Prisma.ClientCreateWithoutTravelHistoryInput, Prisma.ClientUncheckedCreateWithoutTravelHistoryInput>
+  connectOrCreate?: Prisma.ClientCreateOrConnectWithoutTravelHistoryInput
+  connect?: Prisma.ClientWhereUniqueInput
+}
+
+export type ClientUpdateOneRequiredWithoutTravelHistoryNestedInput = {
+  create?: Prisma.XOR<Prisma.ClientCreateWithoutTravelHistoryInput, Prisma.ClientUncheckedCreateWithoutTravelHistoryInput>
+  connectOrCreate?: Prisma.ClientCreateOrConnectWithoutTravelHistoryInput
+  upsert?: Prisma.ClientUpsertWithoutTravelHistoryInput
+  connect?: Prisma.ClientWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ClientUpdateToOneWithWhereWithoutTravelHistoryInput, Prisma.ClientUpdateWithoutTravelHistoryInput>, Prisma.ClientUncheckedUpdateWithoutTravelHistoryInput>
+}
+
+export type ClientCreateNestedOneWithoutVisaRefusalsInput = {
+  create?: Prisma.XOR<Prisma.ClientCreateWithoutVisaRefusalsInput, Prisma.ClientUncheckedCreateWithoutVisaRefusalsInput>
+  connectOrCreate?: Prisma.ClientCreateOrConnectWithoutVisaRefusalsInput
+  connect?: Prisma.ClientWhereUniqueInput
+}
+
+export type ClientUpdateOneRequiredWithoutVisaRefusalsNestedInput = {
+  create?: Prisma.XOR<Prisma.ClientCreateWithoutVisaRefusalsInput, Prisma.ClientUncheckedCreateWithoutVisaRefusalsInput>
+  connectOrCreate?: Prisma.ClientCreateOrConnectWithoutVisaRefusalsInput
+  upsert?: Prisma.ClientUpsertWithoutVisaRefusalsInput
+  connect?: Prisma.ClientWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ClientUpdateToOneWithWhereWithoutVisaRefusalsInput, Prisma.ClientUpdateWithoutVisaRefusalsInput>, Prisma.ClientUncheckedUpdateWithoutVisaRefusalsInput>
+}
+
 export type ClientCreateNestedOneWithoutWorkExperiencesInput = {
   create?: Prisma.XOR<Prisma.ClientCreateWithoutWorkExperiencesInput, Prisma.ClientUncheckedCreateWithoutWorkExperiencesInput>
   connectOrCreate?: Prisma.ClientCreateOrConnectWithoutWorkExperiencesInput
@@ -1098,6 +1140,8 @@ export type ClientCreateWithoutBranchInput = {
   educationRecords?: Prisma.ClientEducationCreateNestedManyWithoutClientInput
   tests?: Prisma.ClientTestCreateNestedManyWithoutClientInput
   workExperiences?: Prisma.ClientWorkExperienceCreateNestedManyWithoutClientInput
+  travelHistory?: Prisma.ClientTravelHistoryCreateNestedManyWithoutClientInput
+  visaRefusals?: Prisma.ClientVisaRefusalCreateNestedManyWithoutClientInput
   passport?: Prisma.ClientPassportCreateNestedOneWithoutClientInput
   leads?: Prisma.LeadCreateNestedManyWithoutClientInput
   applications?: Prisma.ApplicationCreateNestedManyWithoutClientInput
@@ -1136,6 +1180,8 @@ export type ClientUncheckedCreateWithoutBranchInput = {
   educationRecords?: Prisma.ClientEducationUncheckedCreateNestedManyWithoutClientInput
   tests?: Prisma.ClientTestUncheckedCreateNestedManyWithoutClientInput
   workExperiences?: Prisma.ClientWorkExperienceUncheckedCreateNestedManyWithoutClientInput
+  travelHistory?: Prisma.ClientTravelHistoryUncheckedCreateNestedManyWithoutClientInput
+  visaRefusals?: Prisma.ClientVisaRefusalUncheckedCreateNestedManyWithoutClientInput
   passport?: Prisma.ClientPassportUncheckedCreateNestedOneWithoutClientInput
   leads?: Prisma.LeadUncheckedCreateNestedManyWithoutClientInput
   applications?: Prisma.ApplicationUncheckedCreateNestedManyWithoutClientInput
@@ -1230,6 +1276,8 @@ export type ClientCreateWithoutLeadsInput = {
   educationRecords?: Prisma.ClientEducationCreateNestedManyWithoutClientInput
   tests?: Prisma.ClientTestCreateNestedManyWithoutClientInput
   workExperiences?: Prisma.ClientWorkExperienceCreateNestedManyWithoutClientInput
+  travelHistory?: Prisma.ClientTravelHistoryCreateNestedManyWithoutClientInput
+  visaRefusals?: Prisma.ClientVisaRefusalCreateNestedManyWithoutClientInput
   passport?: Prisma.ClientPassportCreateNestedOneWithoutClientInput
   applications?: Prisma.ApplicationCreateNestedManyWithoutClientInput
   invoices?: Prisma.InvoiceCreateNestedManyWithoutClientInput
@@ -1268,6 +1316,8 @@ export type ClientUncheckedCreateWithoutLeadsInput = {
   educationRecords?: Prisma.ClientEducationUncheckedCreateNestedManyWithoutClientInput
   tests?: Prisma.ClientTestUncheckedCreateNestedManyWithoutClientInput
   workExperiences?: Prisma.ClientWorkExperienceUncheckedCreateNestedManyWithoutClientInput
+  travelHistory?: Prisma.ClientTravelHistoryUncheckedCreateNestedManyWithoutClientInput
+  visaRefusals?: Prisma.ClientVisaRefusalUncheckedCreateNestedManyWithoutClientInput
   passport?: Prisma.ClientPassportUncheckedCreateNestedOneWithoutClientInput
   applications?: Prisma.ApplicationUncheckedCreateNestedManyWithoutClientInput
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutClientInput
@@ -1322,6 +1372,8 @@ export type ClientUpdateWithoutLeadsInput = {
   educationRecords?: Prisma.ClientEducationUpdateManyWithoutClientNestedInput
   tests?: Prisma.ClientTestUpdateManyWithoutClientNestedInput
   workExperiences?: Prisma.ClientWorkExperienceUpdateManyWithoutClientNestedInput
+  travelHistory?: Prisma.ClientTravelHistoryUpdateManyWithoutClientNestedInput
+  visaRefusals?: Prisma.ClientVisaRefusalUpdateManyWithoutClientNestedInput
   passport?: Prisma.ClientPassportUpdateOneWithoutClientNestedInput
   applications?: Prisma.ApplicationUpdateManyWithoutClientNestedInput
   invoices?: Prisma.InvoiceUpdateManyWithoutClientNestedInput
@@ -1360,6 +1412,8 @@ export type ClientUncheckedUpdateWithoutLeadsInput = {
   educationRecords?: Prisma.ClientEducationUncheckedUpdateManyWithoutClientNestedInput
   tests?: Prisma.ClientTestUncheckedUpdateManyWithoutClientNestedInput
   workExperiences?: Prisma.ClientWorkExperienceUncheckedUpdateManyWithoutClientNestedInput
+  travelHistory?: Prisma.ClientTravelHistoryUncheckedUpdateManyWithoutClientNestedInput
+  visaRefusals?: Prisma.ClientVisaRefusalUncheckedUpdateManyWithoutClientNestedInput
   passport?: Prisma.ClientPassportUncheckedUpdateOneWithoutClientNestedInput
   applications?: Prisma.ApplicationUncheckedUpdateManyWithoutClientNestedInput
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutClientNestedInput
@@ -1397,6 +1451,8 @@ export type ClientCreateWithoutAddressesInput = {
   educationRecords?: Prisma.ClientEducationCreateNestedManyWithoutClientInput
   tests?: Prisma.ClientTestCreateNestedManyWithoutClientInput
   workExperiences?: Prisma.ClientWorkExperienceCreateNestedManyWithoutClientInput
+  travelHistory?: Prisma.ClientTravelHistoryCreateNestedManyWithoutClientInput
+  visaRefusals?: Prisma.ClientVisaRefusalCreateNestedManyWithoutClientInput
   passport?: Prisma.ClientPassportCreateNestedOneWithoutClientInput
   leads?: Prisma.LeadCreateNestedManyWithoutClientInput
   applications?: Prisma.ApplicationCreateNestedManyWithoutClientInput
@@ -1435,6 +1491,8 @@ export type ClientUncheckedCreateWithoutAddressesInput = {
   educationRecords?: Prisma.ClientEducationUncheckedCreateNestedManyWithoutClientInput
   tests?: Prisma.ClientTestUncheckedCreateNestedManyWithoutClientInput
   workExperiences?: Prisma.ClientWorkExperienceUncheckedCreateNestedManyWithoutClientInput
+  travelHistory?: Prisma.ClientTravelHistoryUncheckedCreateNestedManyWithoutClientInput
+  visaRefusals?: Prisma.ClientVisaRefusalUncheckedCreateNestedManyWithoutClientInput
   passport?: Prisma.ClientPassportUncheckedCreateNestedOneWithoutClientInput
   leads?: Prisma.LeadUncheckedCreateNestedManyWithoutClientInput
   applications?: Prisma.ApplicationUncheckedCreateNestedManyWithoutClientInput
@@ -1489,6 +1547,8 @@ export type ClientUpdateWithoutAddressesInput = {
   educationRecords?: Prisma.ClientEducationUpdateManyWithoutClientNestedInput
   tests?: Prisma.ClientTestUpdateManyWithoutClientNestedInput
   workExperiences?: Prisma.ClientWorkExperienceUpdateManyWithoutClientNestedInput
+  travelHistory?: Prisma.ClientTravelHistoryUpdateManyWithoutClientNestedInput
+  visaRefusals?: Prisma.ClientVisaRefusalUpdateManyWithoutClientNestedInput
   passport?: Prisma.ClientPassportUpdateOneWithoutClientNestedInput
   leads?: Prisma.LeadUpdateManyWithoutClientNestedInput
   applications?: Prisma.ApplicationUpdateManyWithoutClientNestedInput
@@ -1527,6 +1587,8 @@ export type ClientUncheckedUpdateWithoutAddressesInput = {
   educationRecords?: Prisma.ClientEducationUncheckedUpdateManyWithoutClientNestedInput
   tests?: Prisma.ClientTestUncheckedUpdateManyWithoutClientNestedInput
   workExperiences?: Prisma.ClientWorkExperienceUncheckedUpdateManyWithoutClientNestedInput
+  travelHistory?: Prisma.ClientTravelHistoryUncheckedUpdateManyWithoutClientNestedInput
+  visaRefusals?: Prisma.ClientVisaRefusalUncheckedUpdateManyWithoutClientNestedInput
   passport?: Prisma.ClientPassportUncheckedUpdateOneWithoutClientNestedInput
   leads?: Prisma.LeadUncheckedUpdateManyWithoutClientNestedInput
   applications?: Prisma.ApplicationUncheckedUpdateManyWithoutClientNestedInput
@@ -1565,6 +1627,8 @@ export type ClientCreateWithoutFamilyMembersInput = {
   educationRecords?: Prisma.ClientEducationCreateNestedManyWithoutClientInput
   tests?: Prisma.ClientTestCreateNestedManyWithoutClientInput
   workExperiences?: Prisma.ClientWorkExperienceCreateNestedManyWithoutClientInput
+  travelHistory?: Prisma.ClientTravelHistoryCreateNestedManyWithoutClientInput
+  visaRefusals?: Prisma.ClientVisaRefusalCreateNestedManyWithoutClientInput
   passport?: Prisma.ClientPassportCreateNestedOneWithoutClientInput
   leads?: Prisma.LeadCreateNestedManyWithoutClientInput
   applications?: Prisma.ApplicationCreateNestedManyWithoutClientInput
@@ -1603,6 +1667,8 @@ export type ClientUncheckedCreateWithoutFamilyMembersInput = {
   educationRecords?: Prisma.ClientEducationUncheckedCreateNestedManyWithoutClientInput
   tests?: Prisma.ClientTestUncheckedCreateNestedManyWithoutClientInput
   workExperiences?: Prisma.ClientWorkExperienceUncheckedCreateNestedManyWithoutClientInput
+  travelHistory?: Prisma.ClientTravelHistoryUncheckedCreateNestedManyWithoutClientInput
+  visaRefusals?: Prisma.ClientVisaRefusalUncheckedCreateNestedManyWithoutClientInput
   passport?: Prisma.ClientPassportUncheckedCreateNestedOneWithoutClientInput
   leads?: Prisma.LeadUncheckedCreateNestedManyWithoutClientInput
   applications?: Prisma.ApplicationUncheckedCreateNestedManyWithoutClientInput
@@ -1657,6 +1723,8 @@ export type ClientUpdateWithoutFamilyMembersInput = {
   educationRecords?: Prisma.ClientEducationUpdateManyWithoutClientNestedInput
   tests?: Prisma.ClientTestUpdateManyWithoutClientNestedInput
   workExperiences?: Prisma.ClientWorkExperienceUpdateManyWithoutClientNestedInput
+  travelHistory?: Prisma.ClientTravelHistoryUpdateManyWithoutClientNestedInput
+  visaRefusals?: Prisma.ClientVisaRefusalUpdateManyWithoutClientNestedInput
   passport?: Prisma.ClientPassportUpdateOneWithoutClientNestedInput
   leads?: Prisma.LeadUpdateManyWithoutClientNestedInput
   applications?: Prisma.ApplicationUpdateManyWithoutClientNestedInput
@@ -1695,6 +1763,8 @@ export type ClientUncheckedUpdateWithoutFamilyMembersInput = {
   educationRecords?: Prisma.ClientEducationUncheckedUpdateManyWithoutClientNestedInput
   tests?: Prisma.ClientTestUncheckedUpdateManyWithoutClientNestedInput
   workExperiences?: Prisma.ClientWorkExperienceUncheckedUpdateManyWithoutClientNestedInput
+  travelHistory?: Prisma.ClientTravelHistoryUncheckedUpdateManyWithoutClientNestedInput
+  visaRefusals?: Prisma.ClientVisaRefusalUncheckedUpdateManyWithoutClientNestedInput
   passport?: Prisma.ClientPassportUncheckedUpdateOneWithoutClientNestedInput
   leads?: Prisma.LeadUncheckedUpdateManyWithoutClientNestedInput
   applications?: Prisma.ApplicationUncheckedUpdateManyWithoutClientNestedInput
@@ -1733,6 +1803,8 @@ export type ClientCreateWithoutEducationRecordsInput = {
   familyMembers?: Prisma.ClientFamilyMemberCreateNestedManyWithoutClientInput
   tests?: Prisma.ClientTestCreateNestedManyWithoutClientInput
   workExperiences?: Prisma.ClientWorkExperienceCreateNestedManyWithoutClientInput
+  travelHistory?: Prisma.ClientTravelHistoryCreateNestedManyWithoutClientInput
+  visaRefusals?: Prisma.ClientVisaRefusalCreateNestedManyWithoutClientInput
   passport?: Prisma.ClientPassportCreateNestedOneWithoutClientInput
   leads?: Prisma.LeadCreateNestedManyWithoutClientInput
   applications?: Prisma.ApplicationCreateNestedManyWithoutClientInput
@@ -1771,6 +1843,8 @@ export type ClientUncheckedCreateWithoutEducationRecordsInput = {
   familyMembers?: Prisma.ClientFamilyMemberUncheckedCreateNestedManyWithoutClientInput
   tests?: Prisma.ClientTestUncheckedCreateNestedManyWithoutClientInput
   workExperiences?: Prisma.ClientWorkExperienceUncheckedCreateNestedManyWithoutClientInput
+  travelHistory?: Prisma.ClientTravelHistoryUncheckedCreateNestedManyWithoutClientInput
+  visaRefusals?: Prisma.ClientVisaRefusalUncheckedCreateNestedManyWithoutClientInput
   passport?: Prisma.ClientPassportUncheckedCreateNestedOneWithoutClientInput
   leads?: Prisma.LeadUncheckedCreateNestedManyWithoutClientInput
   applications?: Prisma.ApplicationUncheckedCreateNestedManyWithoutClientInput
@@ -1825,6 +1899,8 @@ export type ClientUpdateWithoutEducationRecordsInput = {
   familyMembers?: Prisma.ClientFamilyMemberUpdateManyWithoutClientNestedInput
   tests?: Prisma.ClientTestUpdateManyWithoutClientNestedInput
   workExperiences?: Prisma.ClientWorkExperienceUpdateManyWithoutClientNestedInput
+  travelHistory?: Prisma.ClientTravelHistoryUpdateManyWithoutClientNestedInput
+  visaRefusals?: Prisma.ClientVisaRefusalUpdateManyWithoutClientNestedInput
   passport?: Prisma.ClientPassportUpdateOneWithoutClientNestedInput
   leads?: Prisma.LeadUpdateManyWithoutClientNestedInput
   applications?: Prisma.ApplicationUpdateManyWithoutClientNestedInput
@@ -1863,6 +1939,8 @@ export type ClientUncheckedUpdateWithoutEducationRecordsInput = {
   familyMembers?: Prisma.ClientFamilyMemberUncheckedUpdateManyWithoutClientNestedInput
   tests?: Prisma.ClientTestUncheckedUpdateManyWithoutClientNestedInput
   workExperiences?: Prisma.ClientWorkExperienceUncheckedUpdateManyWithoutClientNestedInput
+  travelHistory?: Prisma.ClientTravelHistoryUncheckedUpdateManyWithoutClientNestedInput
+  visaRefusals?: Prisma.ClientVisaRefusalUncheckedUpdateManyWithoutClientNestedInput
   passport?: Prisma.ClientPassportUncheckedUpdateOneWithoutClientNestedInput
   leads?: Prisma.LeadUncheckedUpdateManyWithoutClientNestedInput
   applications?: Prisma.ApplicationUncheckedUpdateManyWithoutClientNestedInput
@@ -1901,6 +1979,8 @@ export type ClientCreateWithoutTestsInput = {
   familyMembers?: Prisma.ClientFamilyMemberCreateNestedManyWithoutClientInput
   educationRecords?: Prisma.ClientEducationCreateNestedManyWithoutClientInput
   workExperiences?: Prisma.ClientWorkExperienceCreateNestedManyWithoutClientInput
+  travelHistory?: Prisma.ClientTravelHistoryCreateNestedManyWithoutClientInput
+  visaRefusals?: Prisma.ClientVisaRefusalCreateNestedManyWithoutClientInput
   passport?: Prisma.ClientPassportCreateNestedOneWithoutClientInput
   leads?: Prisma.LeadCreateNestedManyWithoutClientInput
   applications?: Prisma.ApplicationCreateNestedManyWithoutClientInput
@@ -1939,6 +2019,8 @@ export type ClientUncheckedCreateWithoutTestsInput = {
   familyMembers?: Prisma.ClientFamilyMemberUncheckedCreateNestedManyWithoutClientInput
   educationRecords?: Prisma.ClientEducationUncheckedCreateNestedManyWithoutClientInput
   workExperiences?: Prisma.ClientWorkExperienceUncheckedCreateNestedManyWithoutClientInput
+  travelHistory?: Prisma.ClientTravelHistoryUncheckedCreateNestedManyWithoutClientInput
+  visaRefusals?: Prisma.ClientVisaRefusalUncheckedCreateNestedManyWithoutClientInput
   passport?: Prisma.ClientPassportUncheckedCreateNestedOneWithoutClientInput
   leads?: Prisma.LeadUncheckedCreateNestedManyWithoutClientInput
   applications?: Prisma.ApplicationUncheckedCreateNestedManyWithoutClientInput
@@ -1993,6 +2075,8 @@ export type ClientUpdateWithoutTestsInput = {
   familyMembers?: Prisma.ClientFamilyMemberUpdateManyWithoutClientNestedInput
   educationRecords?: Prisma.ClientEducationUpdateManyWithoutClientNestedInput
   workExperiences?: Prisma.ClientWorkExperienceUpdateManyWithoutClientNestedInput
+  travelHistory?: Prisma.ClientTravelHistoryUpdateManyWithoutClientNestedInput
+  visaRefusals?: Prisma.ClientVisaRefusalUpdateManyWithoutClientNestedInput
   passport?: Prisma.ClientPassportUpdateOneWithoutClientNestedInput
   leads?: Prisma.LeadUpdateManyWithoutClientNestedInput
   applications?: Prisma.ApplicationUpdateManyWithoutClientNestedInput
@@ -2031,6 +2115,360 @@ export type ClientUncheckedUpdateWithoutTestsInput = {
   familyMembers?: Prisma.ClientFamilyMemberUncheckedUpdateManyWithoutClientNestedInput
   educationRecords?: Prisma.ClientEducationUncheckedUpdateManyWithoutClientNestedInput
   workExperiences?: Prisma.ClientWorkExperienceUncheckedUpdateManyWithoutClientNestedInput
+  travelHistory?: Prisma.ClientTravelHistoryUncheckedUpdateManyWithoutClientNestedInput
+  visaRefusals?: Prisma.ClientVisaRefusalUncheckedUpdateManyWithoutClientNestedInput
+  passport?: Prisma.ClientPassportUncheckedUpdateOneWithoutClientNestedInput
+  leads?: Prisma.LeadUncheckedUpdateManyWithoutClientNestedInput
+  applications?: Prisma.ApplicationUncheckedUpdateManyWithoutClientNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutClientNestedInput
+  registrations?: Prisma.RegistrationUncheckedUpdateManyWithoutClientNestedInput
+  financialEntries?: Prisma.FinancialEntryUncheckedUpdateManyWithoutClientNestedInput
+  conversation?: Prisma.ConversationUncheckedUpdateOneWithoutClientNestedInput
+  notes?: Prisma.ClientNoteUncheckedUpdateManyWithoutClientNestedInput
+}
+
+export type ClientCreateWithoutTravelHistoryInput = {
+  id?: string
+  clientCode: string
+  givenName?: string | null
+  middleName?: string | null
+  surname?: string | null
+  email?: string | null
+  communicationEmail?: string | null
+  phone?: string | null
+  normalizedPhone?: string | null
+  alternatePhone?: string | null
+  whatsappPhone?: string | null
+  whatsappUserId?: string | null
+  whatsappUsername?: string | null
+  dateOfBirth?: Date | string | null
+  gender?: $Enums.ClientGender | null
+  maritalStatus?: $Enums.MaritalStatus | null
+  nationality?: $Enums.Country | null
+  nationalId?: string | null
+  isPreviousVisaRefusal?: boolean
+  previousVisaRefusalDetails?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  branch?: Prisma.BranchCreateNestedOneWithoutClientsInput
+  addresses?: Prisma.ClientAddressCreateNestedManyWithoutClientInput
+  familyMembers?: Prisma.ClientFamilyMemberCreateNestedManyWithoutClientInput
+  educationRecords?: Prisma.ClientEducationCreateNestedManyWithoutClientInput
+  tests?: Prisma.ClientTestCreateNestedManyWithoutClientInput
+  workExperiences?: Prisma.ClientWorkExperienceCreateNestedManyWithoutClientInput
+  visaRefusals?: Prisma.ClientVisaRefusalCreateNestedManyWithoutClientInput
+  passport?: Prisma.ClientPassportCreateNestedOneWithoutClientInput
+  leads?: Prisma.LeadCreateNestedManyWithoutClientInput
+  applications?: Prisma.ApplicationCreateNestedManyWithoutClientInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutClientInput
+  registrations?: Prisma.RegistrationCreateNestedManyWithoutClientInput
+  financialEntries?: Prisma.FinancialEntryCreateNestedManyWithoutClientInput
+  conversation?: Prisma.ConversationCreateNestedOneWithoutClientInput
+  notes?: Prisma.ClientNoteCreateNestedManyWithoutClientInput
+}
+
+export type ClientUncheckedCreateWithoutTravelHistoryInput = {
+  id?: string
+  clientCode: string
+  givenName?: string | null
+  middleName?: string | null
+  surname?: string | null
+  email?: string | null
+  communicationEmail?: string | null
+  phone?: string | null
+  normalizedPhone?: string | null
+  alternatePhone?: string | null
+  whatsappPhone?: string | null
+  whatsappUserId?: string | null
+  whatsappUsername?: string | null
+  dateOfBirth?: Date | string | null
+  gender?: $Enums.ClientGender | null
+  maritalStatus?: $Enums.MaritalStatus | null
+  nationality?: $Enums.Country | null
+  nationalId?: string | null
+  isPreviousVisaRefusal?: boolean
+  previousVisaRefusalDetails?: string | null
+  branchId?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  addresses?: Prisma.ClientAddressUncheckedCreateNestedManyWithoutClientInput
+  familyMembers?: Prisma.ClientFamilyMemberUncheckedCreateNestedManyWithoutClientInput
+  educationRecords?: Prisma.ClientEducationUncheckedCreateNestedManyWithoutClientInput
+  tests?: Prisma.ClientTestUncheckedCreateNestedManyWithoutClientInput
+  workExperiences?: Prisma.ClientWorkExperienceUncheckedCreateNestedManyWithoutClientInput
+  visaRefusals?: Prisma.ClientVisaRefusalUncheckedCreateNestedManyWithoutClientInput
+  passport?: Prisma.ClientPassportUncheckedCreateNestedOneWithoutClientInput
+  leads?: Prisma.LeadUncheckedCreateNestedManyWithoutClientInput
+  applications?: Prisma.ApplicationUncheckedCreateNestedManyWithoutClientInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutClientInput
+  registrations?: Prisma.RegistrationUncheckedCreateNestedManyWithoutClientInput
+  financialEntries?: Prisma.FinancialEntryUncheckedCreateNestedManyWithoutClientInput
+  conversation?: Prisma.ConversationUncheckedCreateNestedOneWithoutClientInput
+  notes?: Prisma.ClientNoteUncheckedCreateNestedManyWithoutClientInput
+}
+
+export type ClientCreateOrConnectWithoutTravelHistoryInput = {
+  where: Prisma.ClientWhereUniqueInput
+  create: Prisma.XOR<Prisma.ClientCreateWithoutTravelHistoryInput, Prisma.ClientUncheckedCreateWithoutTravelHistoryInput>
+}
+
+export type ClientUpsertWithoutTravelHistoryInput = {
+  update: Prisma.XOR<Prisma.ClientUpdateWithoutTravelHistoryInput, Prisma.ClientUncheckedUpdateWithoutTravelHistoryInput>
+  create: Prisma.XOR<Prisma.ClientCreateWithoutTravelHistoryInput, Prisma.ClientUncheckedCreateWithoutTravelHistoryInput>
+  where?: Prisma.ClientWhereInput
+}
+
+export type ClientUpdateToOneWithWhereWithoutTravelHistoryInput = {
+  where?: Prisma.ClientWhereInput
+  data: Prisma.XOR<Prisma.ClientUpdateWithoutTravelHistoryInput, Prisma.ClientUncheckedUpdateWithoutTravelHistoryInput>
+}
+
+export type ClientUpdateWithoutTravelHistoryInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  clientCode?: Prisma.StringFieldUpdateOperationsInput | string
+  givenName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  middleName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  surname?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  communicationEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  normalizedPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  alternatePhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  whatsappPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  whatsappUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  whatsappUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  gender?: Prisma.NullableEnumClientGenderFieldUpdateOperationsInput | $Enums.ClientGender | null
+  maritalStatus?: Prisma.NullableEnumMaritalStatusFieldUpdateOperationsInput | $Enums.MaritalStatus | null
+  nationality?: Prisma.NullableEnumCountryFieldUpdateOperationsInput | $Enums.Country | null
+  nationalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isPreviousVisaRefusal?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  previousVisaRefusalDetails?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  branch?: Prisma.BranchUpdateOneWithoutClientsNestedInput
+  addresses?: Prisma.ClientAddressUpdateManyWithoutClientNestedInput
+  familyMembers?: Prisma.ClientFamilyMemberUpdateManyWithoutClientNestedInput
+  educationRecords?: Prisma.ClientEducationUpdateManyWithoutClientNestedInput
+  tests?: Prisma.ClientTestUpdateManyWithoutClientNestedInput
+  workExperiences?: Prisma.ClientWorkExperienceUpdateManyWithoutClientNestedInput
+  visaRefusals?: Prisma.ClientVisaRefusalUpdateManyWithoutClientNestedInput
+  passport?: Prisma.ClientPassportUpdateOneWithoutClientNestedInput
+  leads?: Prisma.LeadUpdateManyWithoutClientNestedInput
+  applications?: Prisma.ApplicationUpdateManyWithoutClientNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutClientNestedInput
+  registrations?: Prisma.RegistrationUpdateManyWithoutClientNestedInput
+  financialEntries?: Prisma.FinancialEntryUpdateManyWithoutClientNestedInput
+  conversation?: Prisma.ConversationUpdateOneWithoutClientNestedInput
+  notes?: Prisma.ClientNoteUpdateManyWithoutClientNestedInput
+}
+
+export type ClientUncheckedUpdateWithoutTravelHistoryInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  clientCode?: Prisma.StringFieldUpdateOperationsInput | string
+  givenName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  middleName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  surname?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  communicationEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  normalizedPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  alternatePhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  whatsappPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  whatsappUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  whatsappUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  gender?: Prisma.NullableEnumClientGenderFieldUpdateOperationsInput | $Enums.ClientGender | null
+  maritalStatus?: Prisma.NullableEnumMaritalStatusFieldUpdateOperationsInput | $Enums.MaritalStatus | null
+  nationality?: Prisma.NullableEnumCountryFieldUpdateOperationsInput | $Enums.Country | null
+  nationalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isPreviousVisaRefusal?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  previousVisaRefusalDetails?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  branchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  addresses?: Prisma.ClientAddressUncheckedUpdateManyWithoutClientNestedInput
+  familyMembers?: Prisma.ClientFamilyMemberUncheckedUpdateManyWithoutClientNestedInput
+  educationRecords?: Prisma.ClientEducationUncheckedUpdateManyWithoutClientNestedInput
+  tests?: Prisma.ClientTestUncheckedUpdateManyWithoutClientNestedInput
+  workExperiences?: Prisma.ClientWorkExperienceUncheckedUpdateManyWithoutClientNestedInput
+  visaRefusals?: Prisma.ClientVisaRefusalUncheckedUpdateManyWithoutClientNestedInput
+  passport?: Prisma.ClientPassportUncheckedUpdateOneWithoutClientNestedInput
+  leads?: Prisma.LeadUncheckedUpdateManyWithoutClientNestedInput
+  applications?: Prisma.ApplicationUncheckedUpdateManyWithoutClientNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutClientNestedInput
+  registrations?: Prisma.RegistrationUncheckedUpdateManyWithoutClientNestedInput
+  financialEntries?: Prisma.FinancialEntryUncheckedUpdateManyWithoutClientNestedInput
+  conversation?: Prisma.ConversationUncheckedUpdateOneWithoutClientNestedInput
+  notes?: Prisma.ClientNoteUncheckedUpdateManyWithoutClientNestedInput
+}
+
+export type ClientCreateWithoutVisaRefusalsInput = {
+  id?: string
+  clientCode: string
+  givenName?: string | null
+  middleName?: string | null
+  surname?: string | null
+  email?: string | null
+  communicationEmail?: string | null
+  phone?: string | null
+  normalizedPhone?: string | null
+  alternatePhone?: string | null
+  whatsappPhone?: string | null
+  whatsappUserId?: string | null
+  whatsappUsername?: string | null
+  dateOfBirth?: Date | string | null
+  gender?: $Enums.ClientGender | null
+  maritalStatus?: $Enums.MaritalStatus | null
+  nationality?: $Enums.Country | null
+  nationalId?: string | null
+  isPreviousVisaRefusal?: boolean
+  previousVisaRefusalDetails?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  branch?: Prisma.BranchCreateNestedOneWithoutClientsInput
+  addresses?: Prisma.ClientAddressCreateNestedManyWithoutClientInput
+  familyMembers?: Prisma.ClientFamilyMemberCreateNestedManyWithoutClientInput
+  educationRecords?: Prisma.ClientEducationCreateNestedManyWithoutClientInput
+  tests?: Prisma.ClientTestCreateNestedManyWithoutClientInput
+  workExperiences?: Prisma.ClientWorkExperienceCreateNestedManyWithoutClientInput
+  travelHistory?: Prisma.ClientTravelHistoryCreateNestedManyWithoutClientInput
+  passport?: Prisma.ClientPassportCreateNestedOneWithoutClientInput
+  leads?: Prisma.LeadCreateNestedManyWithoutClientInput
+  applications?: Prisma.ApplicationCreateNestedManyWithoutClientInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutClientInput
+  registrations?: Prisma.RegistrationCreateNestedManyWithoutClientInput
+  financialEntries?: Prisma.FinancialEntryCreateNestedManyWithoutClientInput
+  conversation?: Prisma.ConversationCreateNestedOneWithoutClientInput
+  notes?: Prisma.ClientNoteCreateNestedManyWithoutClientInput
+}
+
+export type ClientUncheckedCreateWithoutVisaRefusalsInput = {
+  id?: string
+  clientCode: string
+  givenName?: string | null
+  middleName?: string | null
+  surname?: string | null
+  email?: string | null
+  communicationEmail?: string | null
+  phone?: string | null
+  normalizedPhone?: string | null
+  alternatePhone?: string | null
+  whatsappPhone?: string | null
+  whatsappUserId?: string | null
+  whatsappUsername?: string | null
+  dateOfBirth?: Date | string | null
+  gender?: $Enums.ClientGender | null
+  maritalStatus?: $Enums.MaritalStatus | null
+  nationality?: $Enums.Country | null
+  nationalId?: string | null
+  isPreviousVisaRefusal?: boolean
+  previousVisaRefusalDetails?: string | null
+  branchId?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  addresses?: Prisma.ClientAddressUncheckedCreateNestedManyWithoutClientInput
+  familyMembers?: Prisma.ClientFamilyMemberUncheckedCreateNestedManyWithoutClientInput
+  educationRecords?: Prisma.ClientEducationUncheckedCreateNestedManyWithoutClientInput
+  tests?: Prisma.ClientTestUncheckedCreateNestedManyWithoutClientInput
+  workExperiences?: Prisma.ClientWorkExperienceUncheckedCreateNestedManyWithoutClientInput
+  travelHistory?: Prisma.ClientTravelHistoryUncheckedCreateNestedManyWithoutClientInput
+  passport?: Prisma.ClientPassportUncheckedCreateNestedOneWithoutClientInput
+  leads?: Prisma.LeadUncheckedCreateNestedManyWithoutClientInput
+  applications?: Prisma.ApplicationUncheckedCreateNestedManyWithoutClientInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutClientInput
+  registrations?: Prisma.RegistrationUncheckedCreateNestedManyWithoutClientInput
+  financialEntries?: Prisma.FinancialEntryUncheckedCreateNestedManyWithoutClientInput
+  conversation?: Prisma.ConversationUncheckedCreateNestedOneWithoutClientInput
+  notes?: Prisma.ClientNoteUncheckedCreateNestedManyWithoutClientInput
+}
+
+export type ClientCreateOrConnectWithoutVisaRefusalsInput = {
+  where: Prisma.ClientWhereUniqueInput
+  create: Prisma.XOR<Prisma.ClientCreateWithoutVisaRefusalsInput, Prisma.ClientUncheckedCreateWithoutVisaRefusalsInput>
+}
+
+export type ClientUpsertWithoutVisaRefusalsInput = {
+  update: Prisma.XOR<Prisma.ClientUpdateWithoutVisaRefusalsInput, Prisma.ClientUncheckedUpdateWithoutVisaRefusalsInput>
+  create: Prisma.XOR<Prisma.ClientCreateWithoutVisaRefusalsInput, Prisma.ClientUncheckedCreateWithoutVisaRefusalsInput>
+  where?: Prisma.ClientWhereInput
+}
+
+export type ClientUpdateToOneWithWhereWithoutVisaRefusalsInput = {
+  where?: Prisma.ClientWhereInput
+  data: Prisma.XOR<Prisma.ClientUpdateWithoutVisaRefusalsInput, Prisma.ClientUncheckedUpdateWithoutVisaRefusalsInput>
+}
+
+export type ClientUpdateWithoutVisaRefusalsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  clientCode?: Prisma.StringFieldUpdateOperationsInput | string
+  givenName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  middleName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  surname?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  communicationEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  normalizedPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  alternatePhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  whatsappPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  whatsappUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  whatsappUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  gender?: Prisma.NullableEnumClientGenderFieldUpdateOperationsInput | $Enums.ClientGender | null
+  maritalStatus?: Prisma.NullableEnumMaritalStatusFieldUpdateOperationsInput | $Enums.MaritalStatus | null
+  nationality?: Prisma.NullableEnumCountryFieldUpdateOperationsInput | $Enums.Country | null
+  nationalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isPreviousVisaRefusal?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  previousVisaRefusalDetails?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  branch?: Prisma.BranchUpdateOneWithoutClientsNestedInput
+  addresses?: Prisma.ClientAddressUpdateManyWithoutClientNestedInput
+  familyMembers?: Prisma.ClientFamilyMemberUpdateManyWithoutClientNestedInput
+  educationRecords?: Prisma.ClientEducationUpdateManyWithoutClientNestedInput
+  tests?: Prisma.ClientTestUpdateManyWithoutClientNestedInput
+  workExperiences?: Prisma.ClientWorkExperienceUpdateManyWithoutClientNestedInput
+  travelHistory?: Prisma.ClientTravelHistoryUpdateManyWithoutClientNestedInput
+  passport?: Prisma.ClientPassportUpdateOneWithoutClientNestedInput
+  leads?: Prisma.LeadUpdateManyWithoutClientNestedInput
+  applications?: Prisma.ApplicationUpdateManyWithoutClientNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutClientNestedInput
+  registrations?: Prisma.RegistrationUpdateManyWithoutClientNestedInput
+  financialEntries?: Prisma.FinancialEntryUpdateManyWithoutClientNestedInput
+  conversation?: Prisma.ConversationUpdateOneWithoutClientNestedInput
+  notes?: Prisma.ClientNoteUpdateManyWithoutClientNestedInput
+}
+
+export type ClientUncheckedUpdateWithoutVisaRefusalsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  clientCode?: Prisma.StringFieldUpdateOperationsInput | string
+  givenName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  middleName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  surname?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  communicationEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  normalizedPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  alternatePhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  whatsappPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  whatsappUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  whatsappUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  gender?: Prisma.NullableEnumClientGenderFieldUpdateOperationsInput | $Enums.ClientGender | null
+  maritalStatus?: Prisma.NullableEnumMaritalStatusFieldUpdateOperationsInput | $Enums.MaritalStatus | null
+  nationality?: Prisma.NullableEnumCountryFieldUpdateOperationsInput | $Enums.Country | null
+  nationalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isPreviousVisaRefusal?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  previousVisaRefusalDetails?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  branchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  addresses?: Prisma.ClientAddressUncheckedUpdateManyWithoutClientNestedInput
+  familyMembers?: Prisma.ClientFamilyMemberUncheckedUpdateManyWithoutClientNestedInput
+  educationRecords?: Prisma.ClientEducationUncheckedUpdateManyWithoutClientNestedInput
+  tests?: Prisma.ClientTestUncheckedUpdateManyWithoutClientNestedInput
+  workExperiences?: Prisma.ClientWorkExperienceUncheckedUpdateManyWithoutClientNestedInput
+  travelHistory?: Prisma.ClientTravelHistoryUncheckedUpdateManyWithoutClientNestedInput
   passport?: Prisma.ClientPassportUncheckedUpdateOneWithoutClientNestedInput
   leads?: Prisma.LeadUncheckedUpdateManyWithoutClientNestedInput
   applications?: Prisma.ApplicationUncheckedUpdateManyWithoutClientNestedInput
@@ -2069,6 +2507,8 @@ export type ClientCreateWithoutWorkExperiencesInput = {
   familyMembers?: Prisma.ClientFamilyMemberCreateNestedManyWithoutClientInput
   educationRecords?: Prisma.ClientEducationCreateNestedManyWithoutClientInput
   tests?: Prisma.ClientTestCreateNestedManyWithoutClientInput
+  travelHistory?: Prisma.ClientTravelHistoryCreateNestedManyWithoutClientInput
+  visaRefusals?: Prisma.ClientVisaRefusalCreateNestedManyWithoutClientInput
   passport?: Prisma.ClientPassportCreateNestedOneWithoutClientInput
   leads?: Prisma.LeadCreateNestedManyWithoutClientInput
   applications?: Prisma.ApplicationCreateNestedManyWithoutClientInput
@@ -2107,6 +2547,8 @@ export type ClientUncheckedCreateWithoutWorkExperiencesInput = {
   familyMembers?: Prisma.ClientFamilyMemberUncheckedCreateNestedManyWithoutClientInput
   educationRecords?: Prisma.ClientEducationUncheckedCreateNestedManyWithoutClientInput
   tests?: Prisma.ClientTestUncheckedCreateNestedManyWithoutClientInput
+  travelHistory?: Prisma.ClientTravelHistoryUncheckedCreateNestedManyWithoutClientInput
+  visaRefusals?: Prisma.ClientVisaRefusalUncheckedCreateNestedManyWithoutClientInput
   passport?: Prisma.ClientPassportUncheckedCreateNestedOneWithoutClientInput
   leads?: Prisma.LeadUncheckedCreateNestedManyWithoutClientInput
   applications?: Prisma.ApplicationUncheckedCreateNestedManyWithoutClientInput
@@ -2161,6 +2603,8 @@ export type ClientUpdateWithoutWorkExperiencesInput = {
   familyMembers?: Prisma.ClientFamilyMemberUpdateManyWithoutClientNestedInput
   educationRecords?: Prisma.ClientEducationUpdateManyWithoutClientNestedInput
   tests?: Prisma.ClientTestUpdateManyWithoutClientNestedInput
+  travelHistory?: Prisma.ClientTravelHistoryUpdateManyWithoutClientNestedInput
+  visaRefusals?: Prisma.ClientVisaRefusalUpdateManyWithoutClientNestedInput
   passport?: Prisma.ClientPassportUpdateOneWithoutClientNestedInput
   leads?: Prisma.LeadUpdateManyWithoutClientNestedInput
   applications?: Prisma.ApplicationUpdateManyWithoutClientNestedInput
@@ -2199,6 +2643,8 @@ export type ClientUncheckedUpdateWithoutWorkExperiencesInput = {
   familyMembers?: Prisma.ClientFamilyMemberUncheckedUpdateManyWithoutClientNestedInput
   educationRecords?: Prisma.ClientEducationUncheckedUpdateManyWithoutClientNestedInput
   tests?: Prisma.ClientTestUncheckedUpdateManyWithoutClientNestedInput
+  travelHistory?: Prisma.ClientTravelHistoryUncheckedUpdateManyWithoutClientNestedInput
+  visaRefusals?: Prisma.ClientVisaRefusalUncheckedUpdateManyWithoutClientNestedInput
   passport?: Prisma.ClientPassportUncheckedUpdateOneWithoutClientNestedInput
   leads?: Prisma.LeadUncheckedUpdateManyWithoutClientNestedInput
   applications?: Prisma.ApplicationUncheckedUpdateManyWithoutClientNestedInput
@@ -2238,6 +2684,8 @@ export type ClientCreateWithoutPassportInput = {
   educationRecords?: Prisma.ClientEducationCreateNestedManyWithoutClientInput
   tests?: Prisma.ClientTestCreateNestedManyWithoutClientInput
   workExperiences?: Prisma.ClientWorkExperienceCreateNestedManyWithoutClientInput
+  travelHistory?: Prisma.ClientTravelHistoryCreateNestedManyWithoutClientInput
+  visaRefusals?: Prisma.ClientVisaRefusalCreateNestedManyWithoutClientInput
   leads?: Prisma.LeadCreateNestedManyWithoutClientInput
   applications?: Prisma.ApplicationCreateNestedManyWithoutClientInput
   invoices?: Prisma.InvoiceCreateNestedManyWithoutClientInput
@@ -2276,6 +2724,8 @@ export type ClientUncheckedCreateWithoutPassportInput = {
   educationRecords?: Prisma.ClientEducationUncheckedCreateNestedManyWithoutClientInput
   tests?: Prisma.ClientTestUncheckedCreateNestedManyWithoutClientInput
   workExperiences?: Prisma.ClientWorkExperienceUncheckedCreateNestedManyWithoutClientInput
+  travelHistory?: Prisma.ClientTravelHistoryUncheckedCreateNestedManyWithoutClientInput
+  visaRefusals?: Prisma.ClientVisaRefusalUncheckedCreateNestedManyWithoutClientInput
   leads?: Prisma.LeadUncheckedCreateNestedManyWithoutClientInput
   applications?: Prisma.ApplicationUncheckedCreateNestedManyWithoutClientInput
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutClientInput
@@ -2330,6 +2780,8 @@ export type ClientUpdateWithoutPassportInput = {
   educationRecords?: Prisma.ClientEducationUpdateManyWithoutClientNestedInput
   tests?: Prisma.ClientTestUpdateManyWithoutClientNestedInput
   workExperiences?: Prisma.ClientWorkExperienceUpdateManyWithoutClientNestedInput
+  travelHistory?: Prisma.ClientTravelHistoryUpdateManyWithoutClientNestedInput
+  visaRefusals?: Prisma.ClientVisaRefusalUpdateManyWithoutClientNestedInput
   leads?: Prisma.LeadUpdateManyWithoutClientNestedInput
   applications?: Prisma.ApplicationUpdateManyWithoutClientNestedInput
   invoices?: Prisma.InvoiceUpdateManyWithoutClientNestedInput
@@ -2368,6 +2820,8 @@ export type ClientUncheckedUpdateWithoutPassportInput = {
   educationRecords?: Prisma.ClientEducationUncheckedUpdateManyWithoutClientNestedInput
   tests?: Prisma.ClientTestUncheckedUpdateManyWithoutClientNestedInput
   workExperiences?: Prisma.ClientWorkExperienceUncheckedUpdateManyWithoutClientNestedInput
+  travelHistory?: Prisma.ClientTravelHistoryUncheckedUpdateManyWithoutClientNestedInput
+  visaRefusals?: Prisma.ClientVisaRefusalUncheckedUpdateManyWithoutClientNestedInput
   leads?: Prisma.LeadUncheckedUpdateManyWithoutClientNestedInput
   applications?: Prisma.ApplicationUncheckedUpdateManyWithoutClientNestedInput
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutClientNestedInput
@@ -2406,6 +2860,8 @@ export type ClientCreateWithoutApplicationsInput = {
   educationRecords?: Prisma.ClientEducationCreateNestedManyWithoutClientInput
   tests?: Prisma.ClientTestCreateNestedManyWithoutClientInput
   workExperiences?: Prisma.ClientWorkExperienceCreateNestedManyWithoutClientInput
+  travelHistory?: Prisma.ClientTravelHistoryCreateNestedManyWithoutClientInput
+  visaRefusals?: Prisma.ClientVisaRefusalCreateNestedManyWithoutClientInput
   passport?: Prisma.ClientPassportCreateNestedOneWithoutClientInput
   leads?: Prisma.LeadCreateNestedManyWithoutClientInput
   invoices?: Prisma.InvoiceCreateNestedManyWithoutClientInput
@@ -2444,6 +2900,8 @@ export type ClientUncheckedCreateWithoutApplicationsInput = {
   educationRecords?: Prisma.ClientEducationUncheckedCreateNestedManyWithoutClientInput
   tests?: Prisma.ClientTestUncheckedCreateNestedManyWithoutClientInput
   workExperiences?: Prisma.ClientWorkExperienceUncheckedCreateNestedManyWithoutClientInput
+  travelHistory?: Prisma.ClientTravelHistoryUncheckedCreateNestedManyWithoutClientInput
+  visaRefusals?: Prisma.ClientVisaRefusalUncheckedCreateNestedManyWithoutClientInput
   passport?: Prisma.ClientPassportUncheckedCreateNestedOneWithoutClientInput
   leads?: Prisma.LeadUncheckedCreateNestedManyWithoutClientInput
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutClientInput
@@ -2498,6 +2956,8 @@ export type ClientUpdateWithoutApplicationsInput = {
   educationRecords?: Prisma.ClientEducationUpdateManyWithoutClientNestedInput
   tests?: Prisma.ClientTestUpdateManyWithoutClientNestedInput
   workExperiences?: Prisma.ClientWorkExperienceUpdateManyWithoutClientNestedInput
+  travelHistory?: Prisma.ClientTravelHistoryUpdateManyWithoutClientNestedInput
+  visaRefusals?: Prisma.ClientVisaRefusalUpdateManyWithoutClientNestedInput
   passport?: Prisma.ClientPassportUpdateOneWithoutClientNestedInput
   leads?: Prisma.LeadUpdateManyWithoutClientNestedInput
   invoices?: Prisma.InvoiceUpdateManyWithoutClientNestedInput
@@ -2536,6 +2996,8 @@ export type ClientUncheckedUpdateWithoutApplicationsInput = {
   educationRecords?: Prisma.ClientEducationUncheckedUpdateManyWithoutClientNestedInput
   tests?: Prisma.ClientTestUncheckedUpdateManyWithoutClientNestedInput
   workExperiences?: Prisma.ClientWorkExperienceUncheckedUpdateManyWithoutClientNestedInput
+  travelHistory?: Prisma.ClientTravelHistoryUncheckedUpdateManyWithoutClientNestedInput
+  visaRefusals?: Prisma.ClientVisaRefusalUncheckedUpdateManyWithoutClientNestedInput
   passport?: Prisma.ClientPassportUncheckedUpdateOneWithoutClientNestedInput
   leads?: Prisma.LeadUncheckedUpdateManyWithoutClientNestedInput
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutClientNestedInput
@@ -2574,6 +3036,8 @@ export type ClientCreateWithoutNotesInput = {
   educationRecords?: Prisma.ClientEducationCreateNestedManyWithoutClientInput
   tests?: Prisma.ClientTestCreateNestedManyWithoutClientInput
   workExperiences?: Prisma.ClientWorkExperienceCreateNestedManyWithoutClientInput
+  travelHistory?: Prisma.ClientTravelHistoryCreateNestedManyWithoutClientInput
+  visaRefusals?: Prisma.ClientVisaRefusalCreateNestedManyWithoutClientInput
   passport?: Prisma.ClientPassportCreateNestedOneWithoutClientInput
   leads?: Prisma.LeadCreateNestedManyWithoutClientInput
   applications?: Prisma.ApplicationCreateNestedManyWithoutClientInput
@@ -2612,6 +3076,8 @@ export type ClientUncheckedCreateWithoutNotesInput = {
   educationRecords?: Prisma.ClientEducationUncheckedCreateNestedManyWithoutClientInput
   tests?: Prisma.ClientTestUncheckedCreateNestedManyWithoutClientInput
   workExperiences?: Prisma.ClientWorkExperienceUncheckedCreateNestedManyWithoutClientInput
+  travelHistory?: Prisma.ClientTravelHistoryUncheckedCreateNestedManyWithoutClientInput
+  visaRefusals?: Prisma.ClientVisaRefusalUncheckedCreateNestedManyWithoutClientInput
   passport?: Prisma.ClientPassportUncheckedCreateNestedOneWithoutClientInput
   leads?: Prisma.LeadUncheckedCreateNestedManyWithoutClientInput
   applications?: Prisma.ApplicationUncheckedCreateNestedManyWithoutClientInput
@@ -2666,6 +3132,8 @@ export type ClientUpdateWithoutNotesInput = {
   educationRecords?: Prisma.ClientEducationUpdateManyWithoutClientNestedInput
   tests?: Prisma.ClientTestUpdateManyWithoutClientNestedInput
   workExperiences?: Prisma.ClientWorkExperienceUpdateManyWithoutClientNestedInput
+  travelHistory?: Prisma.ClientTravelHistoryUpdateManyWithoutClientNestedInput
+  visaRefusals?: Prisma.ClientVisaRefusalUpdateManyWithoutClientNestedInput
   passport?: Prisma.ClientPassportUpdateOneWithoutClientNestedInput
   leads?: Prisma.LeadUpdateManyWithoutClientNestedInput
   applications?: Prisma.ApplicationUpdateManyWithoutClientNestedInput
@@ -2704,6 +3172,8 @@ export type ClientUncheckedUpdateWithoutNotesInput = {
   educationRecords?: Prisma.ClientEducationUncheckedUpdateManyWithoutClientNestedInput
   tests?: Prisma.ClientTestUncheckedUpdateManyWithoutClientNestedInput
   workExperiences?: Prisma.ClientWorkExperienceUncheckedUpdateManyWithoutClientNestedInput
+  travelHistory?: Prisma.ClientTravelHistoryUncheckedUpdateManyWithoutClientNestedInput
+  visaRefusals?: Prisma.ClientVisaRefusalUncheckedUpdateManyWithoutClientNestedInput
   passport?: Prisma.ClientPassportUncheckedUpdateOneWithoutClientNestedInput
   leads?: Prisma.LeadUncheckedUpdateManyWithoutClientNestedInput
   applications?: Prisma.ApplicationUncheckedUpdateManyWithoutClientNestedInput
@@ -2742,6 +3212,8 @@ export type ClientCreateWithoutRegistrationsInput = {
   educationRecords?: Prisma.ClientEducationCreateNestedManyWithoutClientInput
   tests?: Prisma.ClientTestCreateNestedManyWithoutClientInput
   workExperiences?: Prisma.ClientWorkExperienceCreateNestedManyWithoutClientInput
+  travelHistory?: Prisma.ClientTravelHistoryCreateNestedManyWithoutClientInput
+  visaRefusals?: Prisma.ClientVisaRefusalCreateNestedManyWithoutClientInput
   passport?: Prisma.ClientPassportCreateNestedOneWithoutClientInput
   leads?: Prisma.LeadCreateNestedManyWithoutClientInput
   applications?: Prisma.ApplicationCreateNestedManyWithoutClientInput
@@ -2780,6 +3252,8 @@ export type ClientUncheckedCreateWithoutRegistrationsInput = {
   educationRecords?: Prisma.ClientEducationUncheckedCreateNestedManyWithoutClientInput
   tests?: Prisma.ClientTestUncheckedCreateNestedManyWithoutClientInput
   workExperiences?: Prisma.ClientWorkExperienceUncheckedCreateNestedManyWithoutClientInput
+  travelHistory?: Prisma.ClientTravelHistoryUncheckedCreateNestedManyWithoutClientInput
+  visaRefusals?: Prisma.ClientVisaRefusalUncheckedCreateNestedManyWithoutClientInput
   passport?: Prisma.ClientPassportUncheckedCreateNestedOneWithoutClientInput
   leads?: Prisma.LeadUncheckedCreateNestedManyWithoutClientInput
   applications?: Prisma.ApplicationUncheckedCreateNestedManyWithoutClientInput
@@ -2834,6 +3308,8 @@ export type ClientUpdateWithoutRegistrationsInput = {
   educationRecords?: Prisma.ClientEducationUpdateManyWithoutClientNestedInput
   tests?: Prisma.ClientTestUpdateManyWithoutClientNestedInput
   workExperiences?: Prisma.ClientWorkExperienceUpdateManyWithoutClientNestedInput
+  travelHistory?: Prisma.ClientTravelHistoryUpdateManyWithoutClientNestedInput
+  visaRefusals?: Prisma.ClientVisaRefusalUpdateManyWithoutClientNestedInput
   passport?: Prisma.ClientPassportUpdateOneWithoutClientNestedInput
   leads?: Prisma.LeadUpdateManyWithoutClientNestedInput
   applications?: Prisma.ApplicationUpdateManyWithoutClientNestedInput
@@ -2872,6 +3348,8 @@ export type ClientUncheckedUpdateWithoutRegistrationsInput = {
   educationRecords?: Prisma.ClientEducationUncheckedUpdateManyWithoutClientNestedInput
   tests?: Prisma.ClientTestUncheckedUpdateManyWithoutClientNestedInput
   workExperiences?: Prisma.ClientWorkExperienceUncheckedUpdateManyWithoutClientNestedInput
+  travelHistory?: Prisma.ClientTravelHistoryUncheckedUpdateManyWithoutClientNestedInput
+  visaRefusals?: Prisma.ClientVisaRefusalUncheckedUpdateManyWithoutClientNestedInput
   passport?: Prisma.ClientPassportUncheckedUpdateOneWithoutClientNestedInput
   leads?: Prisma.LeadUncheckedUpdateManyWithoutClientNestedInput
   applications?: Prisma.ApplicationUncheckedUpdateManyWithoutClientNestedInput
@@ -2910,6 +3388,8 @@ export type ClientCreateWithoutInvoicesInput = {
   educationRecords?: Prisma.ClientEducationCreateNestedManyWithoutClientInput
   tests?: Prisma.ClientTestCreateNestedManyWithoutClientInput
   workExperiences?: Prisma.ClientWorkExperienceCreateNestedManyWithoutClientInput
+  travelHistory?: Prisma.ClientTravelHistoryCreateNestedManyWithoutClientInput
+  visaRefusals?: Prisma.ClientVisaRefusalCreateNestedManyWithoutClientInput
   passport?: Prisma.ClientPassportCreateNestedOneWithoutClientInput
   leads?: Prisma.LeadCreateNestedManyWithoutClientInput
   applications?: Prisma.ApplicationCreateNestedManyWithoutClientInput
@@ -2948,6 +3428,8 @@ export type ClientUncheckedCreateWithoutInvoicesInput = {
   educationRecords?: Prisma.ClientEducationUncheckedCreateNestedManyWithoutClientInput
   tests?: Prisma.ClientTestUncheckedCreateNestedManyWithoutClientInput
   workExperiences?: Prisma.ClientWorkExperienceUncheckedCreateNestedManyWithoutClientInput
+  travelHistory?: Prisma.ClientTravelHistoryUncheckedCreateNestedManyWithoutClientInput
+  visaRefusals?: Prisma.ClientVisaRefusalUncheckedCreateNestedManyWithoutClientInput
   passport?: Prisma.ClientPassportUncheckedCreateNestedOneWithoutClientInput
   leads?: Prisma.LeadUncheckedCreateNestedManyWithoutClientInput
   applications?: Prisma.ApplicationUncheckedCreateNestedManyWithoutClientInput
@@ -3002,6 +3484,8 @@ export type ClientUpdateWithoutInvoicesInput = {
   educationRecords?: Prisma.ClientEducationUpdateManyWithoutClientNestedInput
   tests?: Prisma.ClientTestUpdateManyWithoutClientNestedInput
   workExperiences?: Prisma.ClientWorkExperienceUpdateManyWithoutClientNestedInput
+  travelHistory?: Prisma.ClientTravelHistoryUpdateManyWithoutClientNestedInput
+  visaRefusals?: Prisma.ClientVisaRefusalUpdateManyWithoutClientNestedInput
   passport?: Prisma.ClientPassportUpdateOneWithoutClientNestedInput
   leads?: Prisma.LeadUpdateManyWithoutClientNestedInput
   applications?: Prisma.ApplicationUpdateManyWithoutClientNestedInput
@@ -3040,6 +3524,8 @@ export type ClientUncheckedUpdateWithoutInvoicesInput = {
   educationRecords?: Prisma.ClientEducationUncheckedUpdateManyWithoutClientNestedInput
   tests?: Prisma.ClientTestUncheckedUpdateManyWithoutClientNestedInput
   workExperiences?: Prisma.ClientWorkExperienceUncheckedUpdateManyWithoutClientNestedInput
+  travelHistory?: Prisma.ClientTravelHistoryUncheckedUpdateManyWithoutClientNestedInput
+  visaRefusals?: Prisma.ClientVisaRefusalUncheckedUpdateManyWithoutClientNestedInput
   passport?: Prisma.ClientPassportUncheckedUpdateOneWithoutClientNestedInput
   leads?: Prisma.LeadUncheckedUpdateManyWithoutClientNestedInput
   applications?: Prisma.ApplicationUncheckedUpdateManyWithoutClientNestedInput
@@ -3078,6 +3564,8 @@ export type ClientCreateWithoutFinancialEntriesInput = {
   educationRecords?: Prisma.ClientEducationCreateNestedManyWithoutClientInput
   tests?: Prisma.ClientTestCreateNestedManyWithoutClientInput
   workExperiences?: Prisma.ClientWorkExperienceCreateNestedManyWithoutClientInput
+  travelHistory?: Prisma.ClientTravelHistoryCreateNestedManyWithoutClientInput
+  visaRefusals?: Prisma.ClientVisaRefusalCreateNestedManyWithoutClientInput
   passport?: Prisma.ClientPassportCreateNestedOneWithoutClientInput
   leads?: Prisma.LeadCreateNestedManyWithoutClientInput
   applications?: Prisma.ApplicationCreateNestedManyWithoutClientInput
@@ -3116,6 +3604,8 @@ export type ClientUncheckedCreateWithoutFinancialEntriesInput = {
   educationRecords?: Prisma.ClientEducationUncheckedCreateNestedManyWithoutClientInput
   tests?: Prisma.ClientTestUncheckedCreateNestedManyWithoutClientInput
   workExperiences?: Prisma.ClientWorkExperienceUncheckedCreateNestedManyWithoutClientInput
+  travelHistory?: Prisma.ClientTravelHistoryUncheckedCreateNestedManyWithoutClientInput
+  visaRefusals?: Prisma.ClientVisaRefusalUncheckedCreateNestedManyWithoutClientInput
   passport?: Prisma.ClientPassportUncheckedCreateNestedOneWithoutClientInput
   leads?: Prisma.LeadUncheckedCreateNestedManyWithoutClientInput
   applications?: Prisma.ApplicationUncheckedCreateNestedManyWithoutClientInput
@@ -3170,6 +3660,8 @@ export type ClientUpdateWithoutFinancialEntriesInput = {
   educationRecords?: Prisma.ClientEducationUpdateManyWithoutClientNestedInput
   tests?: Prisma.ClientTestUpdateManyWithoutClientNestedInput
   workExperiences?: Prisma.ClientWorkExperienceUpdateManyWithoutClientNestedInput
+  travelHistory?: Prisma.ClientTravelHistoryUpdateManyWithoutClientNestedInput
+  visaRefusals?: Prisma.ClientVisaRefusalUpdateManyWithoutClientNestedInput
   passport?: Prisma.ClientPassportUpdateOneWithoutClientNestedInput
   leads?: Prisma.LeadUpdateManyWithoutClientNestedInput
   applications?: Prisma.ApplicationUpdateManyWithoutClientNestedInput
@@ -3208,6 +3700,8 @@ export type ClientUncheckedUpdateWithoutFinancialEntriesInput = {
   educationRecords?: Prisma.ClientEducationUncheckedUpdateManyWithoutClientNestedInput
   tests?: Prisma.ClientTestUncheckedUpdateManyWithoutClientNestedInput
   workExperiences?: Prisma.ClientWorkExperienceUncheckedUpdateManyWithoutClientNestedInput
+  travelHistory?: Prisma.ClientTravelHistoryUncheckedUpdateManyWithoutClientNestedInput
+  visaRefusals?: Prisma.ClientVisaRefusalUncheckedUpdateManyWithoutClientNestedInput
   passport?: Prisma.ClientPassportUncheckedUpdateOneWithoutClientNestedInput
   leads?: Prisma.LeadUncheckedUpdateManyWithoutClientNestedInput
   applications?: Prisma.ApplicationUncheckedUpdateManyWithoutClientNestedInput
@@ -3246,6 +3740,8 @@ export type ClientCreateWithoutConversationInput = {
   educationRecords?: Prisma.ClientEducationCreateNestedManyWithoutClientInput
   tests?: Prisma.ClientTestCreateNestedManyWithoutClientInput
   workExperiences?: Prisma.ClientWorkExperienceCreateNestedManyWithoutClientInput
+  travelHistory?: Prisma.ClientTravelHistoryCreateNestedManyWithoutClientInput
+  visaRefusals?: Prisma.ClientVisaRefusalCreateNestedManyWithoutClientInput
   passport?: Prisma.ClientPassportCreateNestedOneWithoutClientInput
   leads?: Prisma.LeadCreateNestedManyWithoutClientInput
   applications?: Prisma.ApplicationCreateNestedManyWithoutClientInput
@@ -3284,6 +3780,8 @@ export type ClientUncheckedCreateWithoutConversationInput = {
   educationRecords?: Prisma.ClientEducationUncheckedCreateNestedManyWithoutClientInput
   tests?: Prisma.ClientTestUncheckedCreateNestedManyWithoutClientInput
   workExperiences?: Prisma.ClientWorkExperienceUncheckedCreateNestedManyWithoutClientInput
+  travelHistory?: Prisma.ClientTravelHistoryUncheckedCreateNestedManyWithoutClientInput
+  visaRefusals?: Prisma.ClientVisaRefusalUncheckedCreateNestedManyWithoutClientInput
   passport?: Prisma.ClientPassportUncheckedCreateNestedOneWithoutClientInput
   leads?: Prisma.LeadUncheckedCreateNestedManyWithoutClientInput
   applications?: Prisma.ApplicationUncheckedCreateNestedManyWithoutClientInput
@@ -3338,6 +3836,8 @@ export type ClientUpdateWithoutConversationInput = {
   educationRecords?: Prisma.ClientEducationUpdateManyWithoutClientNestedInput
   tests?: Prisma.ClientTestUpdateManyWithoutClientNestedInput
   workExperiences?: Prisma.ClientWorkExperienceUpdateManyWithoutClientNestedInput
+  travelHistory?: Prisma.ClientTravelHistoryUpdateManyWithoutClientNestedInput
+  visaRefusals?: Prisma.ClientVisaRefusalUpdateManyWithoutClientNestedInput
   passport?: Prisma.ClientPassportUpdateOneWithoutClientNestedInput
   leads?: Prisma.LeadUpdateManyWithoutClientNestedInput
   applications?: Prisma.ApplicationUpdateManyWithoutClientNestedInput
@@ -3376,6 +3876,8 @@ export type ClientUncheckedUpdateWithoutConversationInput = {
   educationRecords?: Prisma.ClientEducationUncheckedUpdateManyWithoutClientNestedInput
   tests?: Prisma.ClientTestUncheckedUpdateManyWithoutClientNestedInput
   workExperiences?: Prisma.ClientWorkExperienceUncheckedUpdateManyWithoutClientNestedInput
+  travelHistory?: Prisma.ClientTravelHistoryUncheckedUpdateManyWithoutClientNestedInput
+  visaRefusals?: Prisma.ClientVisaRefusalUncheckedUpdateManyWithoutClientNestedInput
   passport?: Prisma.ClientPassportUncheckedUpdateOneWithoutClientNestedInput
   leads?: Prisma.LeadUncheckedUpdateManyWithoutClientNestedInput
   applications?: Prisma.ApplicationUncheckedUpdateManyWithoutClientNestedInput
@@ -3438,6 +3940,8 @@ export type ClientUpdateWithoutBranchInput = {
   educationRecords?: Prisma.ClientEducationUpdateManyWithoutClientNestedInput
   tests?: Prisma.ClientTestUpdateManyWithoutClientNestedInput
   workExperiences?: Prisma.ClientWorkExperienceUpdateManyWithoutClientNestedInput
+  travelHistory?: Prisma.ClientTravelHistoryUpdateManyWithoutClientNestedInput
+  visaRefusals?: Prisma.ClientVisaRefusalUpdateManyWithoutClientNestedInput
   passport?: Prisma.ClientPassportUpdateOneWithoutClientNestedInput
   leads?: Prisma.LeadUpdateManyWithoutClientNestedInput
   applications?: Prisma.ApplicationUpdateManyWithoutClientNestedInput
@@ -3476,6 +3980,8 @@ export type ClientUncheckedUpdateWithoutBranchInput = {
   educationRecords?: Prisma.ClientEducationUncheckedUpdateManyWithoutClientNestedInput
   tests?: Prisma.ClientTestUncheckedUpdateManyWithoutClientNestedInput
   workExperiences?: Prisma.ClientWorkExperienceUncheckedUpdateManyWithoutClientNestedInput
+  travelHistory?: Prisma.ClientTravelHistoryUncheckedUpdateManyWithoutClientNestedInput
+  visaRefusals?: Prisma.ClientVisaRefusalUncheckedUpdateManyWithoutClientNestedInput
   passport?: Prisma.ClientPassportUncheckedUpdateOneWithoutClientNestedInput
   leads?: Prisma.LeadUncheckedUpdateManyWithoutClientNestedInput
   applications?: Prisma.ApplicationUncheckedUpdateManyWithoutClientNestedInput
@@ -3522,6 +4028,8 @@ export type ClientCountOutputType = {
   educationRecords: number
   tests: number
   workExperiences: number
+  travelHistory: number
+  visaRefusals: number
   leads: number
   applications: number
   invoices: number
@@ -3536,6 +4044,8 @@ export type ClientCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions
   educationRecords?: boolean | ClientCountOutputTypeCountEducationRecordsArgs
   tests?: boolean | ClientCountOutputTypeCountTestsArgs
   workExperiences?: boolean | ClientCountOutputTypeCountWorkExperiencesArgs
+  travelHistory?: boolean | ClientCountOutputTypeCountTravelHistoryArgs
+  visaRefusals?: boolean | ClientCountOutputTypeCountVisaRefusalsArgs
   leads?: boolean | ClientCountOutputTypeCountLeadsArgs
   applications?: boolean | ClientCountOutputTypeCountApplicationsArgs
   invoices?: boolean | ClientCountOutputTypeCountInvoicesArgs
@@ -3587,6 +4097,20 @@ export type ClientCountOutputTypeCountTestsArgs<ExtArgs extends runtime.Types.Ex
  */
 export type ClientCountOutputTypeCountWorkExperiencesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.ClientWorkExperienceWhereInput
+}
+
+/**
+ * ClientCountOutputType without action
+ */
+export type ClientCountOutputTypeCountTravelHistoryArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ClientTravelHistoryWhereInput
+}
+
+/**
+ * ClientCountOutputType without action
+ */
+export type ClientCountOutputTypeCountVisaRefusalsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ClientVisaRefusalWhereInput
 }
 
 /**
@@ -3662,6 +4186,8 @@ export type ClientSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   educationRecords?: boolean | Prisma.Client$educationRecordsArgs<ExtArgs>
   tests?: boolean | Prisma.Client$testsArgs<ExtArgs>
   workExperiences?: boolean | Prisma.Client$workExperiencesArgs<ExtArgs>
+  travelHistory?: boolean | Prisma.Client$travelHistoryArgs<ExtArgs>
+  visaRefusals?: boolean | Prisma.Client$visaRefusalsArgs<ExtArgs>
   passport?: boolean | Prisma.Client$passportArgs<ExtArgs>
   leads?: boolean | Prisma.Client$leadsArgs<ExtArgs>
   applications?: boolean | Prisma.Client$applicationsArgs<ExtArgs>
@@ -3761,6 +4287,8 @@ export type ClientInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   educationRecords?: boolean | Prisma.Client$educationRecordsArgs<ExtArgs>
   tests?: boolean | Prisma.Client$testsArgs<ExtArgs>
   workExperiences?: boolean | Prisma.Client$workExperiencesArgs<ExtArgs>
+  travelHistory?: boolean | Prisma.Client$travelHistoryArgs<ExtArgs>
+  visaRefusals?: boolean | Prisma.Client$visaRefusalsArgs<ExtArgs>
   passport?: boolean | Prisma.Client$passportArgs<ExtArgs>
   leads?: boolean | Prisma.Client$leadsArgs<ExtArgs>
   applications?: boolean | Prisma.Client$applicationsArgs<ExtArgs>
@@ -3787,6 +4315,8 @@ export type $ClientPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
     educationRecords: Prisma.$ClientEducationPayload<ExtArgs>[]
     tests: Prisma.$ClientTestPayload<ExtArgs>[]
     workExperiences: Prisma.$ClientWorkExperiencePayload<ExtArgs>[]
+    travelHistory: Prisma.$ClientTravelHistoryPayload<ExtArgs>[]
+    visaRefusals: Prisma.$ClientVisaRefusalPayload<ExtArgs>[]
     passport: Prisma.$ClientPassportPayload<ExtArgs> | null
     leads: Prisma.$LeadPayload<ExtArgs>[]
     applications: Prisma.$ApplicationPayload<ExtArgs>[]
@@ -4220,6 +4750,8 @@ export interface Prisma__ClientClient<T, Null = never, ExtArgs extends runtime.T
   educationRecords<T extends Prisma.Client$educationRecordsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Client$educationRecordsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ClientEducationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   tests<T extends Prisma.Client$testsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Client$testsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ClientTestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   workExperiences<T extends Prisma.Client$workExperiencesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Client$workExperiencesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ClientWorkExperiencePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  travelHistory<T extends Prisma.Client$travelHistoryArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Client$travelHistoryArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ClientTravelHistoryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  visaRefusals<T extends Prisma.Client$visaRefusalsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Client$visaRefusalsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ClientVisaRefusalPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   passport<T extends Prisma.Client$passportArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Client$passportArgs<ExtArgs>>): Prisma.Prisma__ClientPassportClient<runtime.Types.Result.GetResult<Prisma.$ClientPassportPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   leads<T extends Prisma.Client$leadsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Client$leadsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LeadPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   applications<T extends Prisma.Client$applicationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Client$applicationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ApplicationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -4817,6 +5349,54 @@ export type Client$workExperiencesArgs<ExtArgs extends runtime.Types.Extensions.
   take?: number
   skip?: number
   distinct?: Prisma.ClientWorkExperienceScalarFieldEnum | Prisma.ClientWorkExperienceScalarFieldEnum[]
+}
+
+/**
+ * Client.travelHistory
+ */
+export type Client$travelHistoryArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ClientTravelHistory
+   */
+  select?: Prisma.ClientTravelHistorySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ClientTravelHistory
+   */
+  omit?: Prisma.ClientTravelHistoryOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ClientTravelHistoryInclude<ExtArgs> | null
+  where?: Prisma.ClientTravelHistoryWhereInput
+  orderBy?: Prisma.ClientTravelHistoryOrderByWithRelationInput | Prisma.ClientTravelHistoryOrderByWithRelationInput[]
+  cursor?: Prisma.ClientTravelHistoryWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ClientTravelHistoryScalarFieldEnum | Prisma.ClientTravelHistoryScalarFieldEnum[]
+}
+
+/**
+ * Client.visaRefusals
+ */
+export type Client$visaRefusalsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ClientVisaRefusal
+   */
+  select?: Prisma.ClientVisaRefusalSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ClientVisaRefusal
+   */
+  omit?: Prisma.ClientVisaRefusalOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ClientVisaRefusalInclude<ExtArgs> | null
+  where?: Prisma.ClientVisaRefusalWhereInput
+  orderBy?: Prisma.ClientVisaRefusalOrderByWithRelationInput | Prisma.ClientVisaRefusalOrderByWithRelationInput[]
+  cursor?: Prisma.ClientVisaRefusalWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ClientVisaRefusalScalarFieldEnum | Prisma.ClientVisaRefusalScalarFieldEnum[]
 }
 
 /**

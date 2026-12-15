@@ -9,6 +9,7 @@ import {
   ClientFamilyRelationship,
   ClientGender,
   ClientTestType,
+  ClientVisaPurpose,
   Country,
   MaritalStatus,
 } from "@/prisma/generated/prisma/enums";
@@ -149,6 +150,31 @@ export const WORK_FIELDS: FieldDef[] = [
   { key: "endDate", label: "To", kind: "date", showIf: (values) => values.currentlyWorking !== true },
 ];
 
+const PURPOSE_OPTIONS = options(ClientVisaPurpose);
+
+export const TRAVEL_FIELDS: FieldDef[] = [
+  { key: "country", label: "Country", kind: "select", options: COUNTRY_OPTIONS },
+  { key: "otherCountry", label: "Country name", kind: "text", showIf: (values) => values.country === "OTHER" },
+  { key: "purpose", label: "Purpose", kind: "select", options: PURPOSE_OPTIONS },
+  { key: "visaType", label: "Visa type", kind: "text", placeholder: "e.g. B1/B2, Schengen C" },
+  { key: "fromDate", label: "Departure", kind: "date" },
+  { key: "toDate", label: "Return", kind: "date" },
+  { key: "notes", label: "Notes", kind: "textarea", span: 3 },
+];
+
+export const REFUSAL_FIELDS: FieldDef[] = [
+  { key: "country", label: "Country", kind: "select", options: COUNTRY_OPTIONS },
+  { key: "otherCountry", label: "Country name", kind: "text", showIf: (values) => values.country === "OTHER" },
+  { key: "purpose", label: "Visa type", kind: "select", options: PURPOSE_OPTIONS },
+  { key: "refusalYear", label: "Year", kind: "number", mono: true },
+  { key: "reason", label: "Reason given", kind: "textarea", span: 3, placeholder: "e.g. 214(b), insufficient funds" },
+];
+
+/** "United States" or the typed name for "Other". */
+export function countryName(row: Values): string {
+  return row.country === "OTHER" ? String(row.otherCountry ?? "Other") : enumLabel(row.country as string);
+}
+
 export const IDENTITY_FIELDS: FieldDef[] = [
   { key: "passport.passportNumber", label: "Passport number", kind: "text", mono: true },
   { key: "passport.nationality", label: "Passport nationality", kind: "select", options: COUNTRY_OPTIONS },
@@ -232,6 +258,10 @@ export function sectionValues(profile: ClientProfile, section: EditableSection):
       return { records: profile.background.tests };
     case "work":
       return { records: profile.background.work };
+    case "travel":
+      return { records: profile.background.travel };
+    case "refusals":
+      return { records: profile.background.refusals };
     case "identity":
       return (profile.identity ?? {}) as unknown as Values;
   }

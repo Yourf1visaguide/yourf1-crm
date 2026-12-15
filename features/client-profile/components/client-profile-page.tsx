@@ -3,7 +3,7 @@
 import * as React from "react";
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { BookOpen, BriefcaseBusiness, Compass, FileLock2, FolderOpen, GraduationCap, IdCard, KeyRound, Languages, Loader2, UserRound, Users } from "lucide-react";
+import { BookOpen, BriefcaseBusiness, Compass, FileLock2, FileX2, FolderOpen, GraduationCap, IdCard, KeyRound, Languages, Loader2, Plane, UserRound, Users } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -15,9 +15,12 @@ import {
   IDENTITY_FIELDS,
   PERSONAL_GROUPS,
   PLAN_FIELDS,
+  REFUSAL_FIELDS,
   TEST_FIELDS,
+  TRAVEL_FIELDS,
   WORK_FIELDS,
   cleanObject,
+  countryName,
   enumLabel,
   isEmptyObject,
   sectionValues,
@@ -220,6 +223,44 @@ function Overview({ data, lead }: { data: ProfileResponse; lead: ProfileLead }) 
             newRow={() => ({ currentlyWorking: false })}
             rowTitle={(row) => [row.jobTitle, row.companyName].filter(Boolean).join(" at ")}
             emptyText="No work experience recorded."
+          />
+        </div>
+        <div className="grid gap-6 lg:grid-cols-2">
+          <ProfileSection
+            {...common}
+            kind="list"
+            section="travel"
+            title="Travel history"
+            icon={Plane}
+            canEdit={canBackground}
+            version={versions.travel}
+            values={sectionValues(data, "travel")}
+            listKey="records"
+            fields={TRAVEL_FIELDS}
+            addLabel="Add trip"
+            newRow={() => ({ purpose: "TOURIST" })}
+            rowTitle={(row) => [row.country ? countryName(row) : null, row.purpose ? enumLabel(row.purpose as string) : null, typeof row.fromDate === "string" ? row.fromDate.slice(0, 4) : null].filter(Boolean).join(" · ")}
+            emptyText="No trips abroad recorded."
+          />
+          <ProfileSection
+            {...common}
+            kind="list"
+            section="refusals"
+            title="Visa refusals"
+            icon={FileX2}
+            canEdit={canBackground}
+            version={versions.refusals}
+            values={sectionValues(data, "refusals")}
+            listKey="records"
+            fields={REFUSAL_FIELDS}
+            addLabel="Add refusal"
+            newRow={() => ({ purpose: "STUDY" })}
+            rowTitle={(row) => [row.country ? countryName(row) : null, row.refusalYear ? String(row.refusalYear) : null, row.purpose ? enumLabel(row.purpose as string) : null].filter(Boolean).join(" · ")}
+            emptyText={
+              data.personal.isPreviousVisaRefusal
+                ? `Personal details say there was a refusal${data.personal.previousVisaRefusalDetails ? ` ("${data.personal.previousVisaRefusalDetails}")` : ""}. Add the country and year here.`
+                : "No visa refusals recorded."
+            }
           />
         </div>
       </div>

@@ -78,6 +78,8 @@ export const ModelName = {
   ClientFamilyMember: 'ClientFamilyMember',
   ClientEducation: 'ClientEducation',
   ClientTest: 'ClientTest',
+  ClientTravelHistory: 'ClientTravelHistory',
+  ClientVisaRefusal: 'ClientVisaRefusal',
   ClientWorkExperience: 'ClientWorkExperience',
   ClientPassport: 'ClientPassport',
   Application: 'Application',
@@ -592,6 +594,38 @@ export const ClientTestScalarFieldEnum = {
 } as const
 
 export type ClientTestScalarFieldEnum = (typeof ClientTestScalarFieldEnum)[keyof typeof ClientTestScalarFieldEnum]
+
+
+export const ClientTravelHistoryScalarFieldEnum = {
+  id: 'id',
+  clientId: 'clientId',
+  country: 'country',
+  otherCountry: 'otherCountry',
+  purpose: 'purpose',
+  visaType: 'visaType',
+  fromDate: 'fromDate',
+  toDate: 'toDate',
+  notes: 'notes',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ClientTravelHistoryScalarFieldEnum = (typeof ClientTravelHistoryScalarFieldEnum)[keyof typeof ClientTravelHistoryScalarFieldEnum]
+
+
+export const ClientVisaRefusalScalarFieldEnum = {
+  id: 'id',
+  clientId: 'clientId',
+  country: 'country',
+  otherCountry: 'otherCountry',
+  purpose: 'purpose',
+  refusalYear: 'refusalYear',
+  reason: 'reason',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ClientVisaRefusalScalarFieldEnum = (typeof ClientVisaRefusalScalarFieldEnum)[keyof typeof ClientVisaRefusalScalarFieldEnum]
 
 
 export const ClientWorkExperienceScalarFieldEnum = {

@@ -3,10 +3,11 @@
  * (notifications are only news). Client-safe types.
  */
 
-export type ActionTab = "calls" | "documents" | "followUps" | "issues" | "teaching";
+export type ActionTab = "calls" | "counselling" | "documents" | "followUps" | "issues" | "teaching";
 
 export const ACTION_TAB_LABEL: Record<ActionTab, string> = {
   calls: "Calls",
+  counselling: "Counselling",
   documents: "Documents",
   followUps: "Follow-ups",
   issues: "Office issues",
@@ -22,6 +23,24 @@ export type CallAction = {
   clientName: string;
   leadCode: string;
   assignee: string | null; // shown in team views (Admin / Reception)
+  link: string;
+};
+
+/**
+ * Counselling check-in (user's rule, 15 Dec): a lead the counsellor has not moved for 48 h
+ * (Settings → General) since being assigned or the last update. It repeats until the lead is
+ * cold, rejected or converted; "Continue" restarts the clock.
+ */
+export type CounsellingAction = {
+  leadId: string;
+  clientName: string;
+  leadCode: string;
+  status: "COUNSELORASSIGNED" | "COUNSELLING";
+  applicationType: "STUDY" | "TOURIST" | null; // the Convert dialog asks for it when missing
+  since: string; // assigned or last updated
+  dueAt: string;
+  assignee: string | null; // Admin view: whose lead it is
+  canAct: boolean; // only the assigned counsellor answers the check-in
   link: string;
 };
 
@@ -79,6 +98,7 @@ export type ActionCenterData = {
   tabs: { key: ActionTab; count: number }[];
   seesTeam: boolean; // Admin (and Reception / Filing for their team items): show who it is assigned to
   calls: CallAction[];
+  counselling: CounsellingAction[];
   documents: DocumentAction[];
   followUps: FollowUpAction[];
   issues: IssueAction[];
