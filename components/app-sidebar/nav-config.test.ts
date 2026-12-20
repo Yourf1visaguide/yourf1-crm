@@ -15,24 +15,24 @@ describe("sidebar per role (matches the approved visibility table)", () => {
   it("Admin sees everything", () => {
     const links = sidebarFor(ROLES.ADMIN);
     expect(links).toEqual(
-      expect.arrayContaining(["Dashboard", "Action center", "Clients", "Inbox", "Users", "Reports", "Branches", "Integrations", "Inbound events", "General", "Chat", "Telecalling", "Call performance", "Marketing (soon)"]),
+      expect.arrayContaining(["Dashboard", "Action center", "Clients", "Inbox (soon)", "Users", "Reports", "Branches", "Integrations", "Inbound events", "General", "Chat", "Telecalling", "Call performance", "Marketing (soon)"]),
     );
   });
 
   it("Reception: Clients, Inbox, Reports; no Users, no Settings (documents are in the client profile)", () => {
-    expect(sidebarFor(ROLES.RECEPTION)).toEqual(["Dashboard", "Action center", "Clients", "Inbox", "Notifications", "Chat", "Helpdesk (soon)", "Reports"]);
+    expect(sidebarFor(ROLES.RECEPTION)).toEqual(["Dashboard", "Action center", "Clients", "Inbox (soon)", "Notifications", "Chat", "Reports"]);
   });
 
   it("Telecaller: own section + inbox; no Clients", () => {
-    expect(sidebarFor(ROLES.TELECALLER)).toEqual(["Dashboard", "Action center", "Inbox", "Notifications", "Chat", "Telecalling", "Call performance"]);
+    expect(sidebarFor(ROLES.TELECALLER)).toEqual(["Dashboard", "Action center", "Inbox (soon)", "Notifications", "Chat", "Telecalling", "Call performance"]);
   });
 
   it("Counselor: own section + inbox; no Clients", () => {
-    expect(sidebarFor(ROLES.COUNSELOR)).toEqual(["Dashboard", "Action center", "Inbox", "Notifications", "Chat", "Counselling", "Students (soon)"]);
+    expect(sidebarFor(ROLES.COUNSELOR)).toEqual(["Dashboard", "Action center", "Inbox (soon)", "Notifications", "Chat", "Counselling", "Students (soon)"]);
   });
 
   it("HR: Users and HR pages only", () => {
-    expect(sidebarFor(ROLES.HR)).toEqual(["Dashboard", "Action center", "Notifications", "Chat", "Users", "Attendance (soon)", "Roles & Permissions (soon)"]);
+    expect(sidebarFor(ROLES.HR)).toEqual(["Dashboard", "Action center", "Notifications", "Chat", "Users", "Attendance (soon)", "Commissions (soon)", "Salary (soon)"]);
   });
 
   it("Marketing: no leads, no inbox; only its future report", () => {
@@ -40,9 +40,9 @@ describe("sidebar per role (matches the approved visibility table)", () => {
   });
 
   it("Filing, Teacher, Finance see only their parts", () => {
-    expect(sidebarFor(ROLES.FILING)).toEqual(["Dashboard", "Action center", "Inbox", "Notifications", "Chat", "Filing", "Students (soon)"]);
-    expect(sidebarFor(ROLES.TEACHER)).toEqual(["Dashboard", "Action center", "Inbox", "Notifications", "Chat", "Students (soon)", "Teaching"]);
-    expect(sidebarFor(ROLES.FINANCE)).toEqual(["Dashboard", "Action center", "Inbox", "Notifications", "Chat", "Payments (soon)", "Finance (soon)"]);
+    expect(sidebarFor(ROLES.FILING)).toEqual(["Dashboard", "Action center", "Inbox (soon)", "Notifications", "Chat", "Filing", "Students (soon)"]);
+    expect(sidebarFor(ROLES.TEACHER)).toEqual(["Dashboard", "Action center", "Inbox (soon)", "Notifications", "Chat", "Teaching", "Students (soon)"]);
+    expect(sidebarFor(ROLES.FINANCE)).toEqual(["Dashboard", "Action center", "Inbox (soon)", "Notifications", "Chat", "Payments (soon)", "Commissions (soon)", "Finance (soon)"]);
   });
 
   it("nobody but Admin sees Settings", () => {
