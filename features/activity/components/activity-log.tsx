@@ -1,7 +1,6 @@
 "use client";
 
 import * as React from "react";
-import { format, isToday, isYesterday } from "date-fns";
 import {
   AlertTriangle,
   Building2,
@@ -29,6 +28,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { cn } from "@/lib/utils";
 import { useBranchContext } from "@/providers/branch-provider";
 
+import { dayHeading, groupByDay, officeTime } from "../days";
 import { useActivity, useActivityActors, useActivitySummary, type ActivityFilters } from "../api/use-activity";
 import {
   ACTIVITY_GROUP_LABEL,
@@ -78,6 +78,7 @@ const COLUMNS = "xl:grid-cols-[8.5rem_minmax(10rem,1fr)_minmax(9rem,1fr)_minmax(
 /**
  * Activity (audit log): admin only. Dates come from the header date filter, the branch from the
  * header branch selector ("All branches" by default for admins, remembered per browser).
+ * The list has one heading per day (office time).
  */
 export function ActivityLog({ from, to }: { from: string; to: string }) {
   const { selectedBranch, selectedBranchId } = useBranchContext();
@@ -227,8 +228,13 @@ export function ActivityLog({ from, to }: { from: string; to: string }) {
           </div>
         ) : (
           <div className="divide-y">
-            {items.map((item) => (
-              <ActivityRow key={item.id} item={item} labels={labels} showBranch={allBranches} />
+            {groupByDay(items).map(({ day, items: dayItems }) => (
+              <section key={day} aria-label={dayHeading(day)} className="divide-y">
+                <h2 className="bg-muted/50 px-4 py-2 text-sm font-semibold">{dayHeading(day)}</h2>
+                {dayItems.map((item) => (
+                  <ActivityRow key={item.id} item={item} labels={labels} showBranch={allBranches} />
+                ))}
+              </section>
             ))}
           </div>
         )}
@@ -254,14 +260,6 @@ function Trend({ current, previous }: { current: number; previous: number }) {
       {change}% vs previous period
     </span>
   );
-}
-
-function timeLabel(iso: string) {
-  const date = new Date(iso);
-  const time = format(date, "hh:mm a");
-  if (isToday(date)) return `Today, ${time}`;
-  if (isYesterday(date)) return `Yesterday, ${time}`;
-  return `${format(date, "d MMM")}, ${time}`;
 }
 
 function SeverityBadge({ severity }: { severity: ActivitySeverity }) {
@@ -298,7 +296,7 @@ function ActivityRow({ item, labels, showBranch }: { item: ActivityItem; labels:
       >
         {/* Time */}
         <span className="order-3 col-span-2 text-xs text-muted-foreground xl:order-none xl:col-span-1 xl:text-sm xl:text-foreground">
-          {timeLabel(item.createdAt)}
+          {officeTime(item.createdAt)}
           <span className="xl:hidden">
             {showBranch && item.branchName && ` · ${item.branchName}`} · {source.label}
           </span>

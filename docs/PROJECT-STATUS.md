@@ -37,7 +37,7 @@ Workspace pages have individual browser tab titles. Settings pages identify thei
 | Field-level access on the client profile | ✅ | e.g. passport hidden from telecaller/counsellor; credentials Filing + Admin only |
 | Branches: selector, per-user access, inactive = read-only | ✅ | |
 | Users / employees: create, edit, roles, deactivate, password reset, salary history, work schedule | ✅ | Usernames from email for @mentions |
-| Audit of every change + Activity page (Admin) | ✅ | Sign-ins and failed sign-ins too |
+| Audit of every change + Activity page (Admin) | ✅ | Sign-ins and failed sign-ins too. **By date (21 Dec):** the list has one heading per day (India time). Header date picker, on every page that has it: one click = that one day, a second click = a range, and the button shows only the dates that are applied. Type "Teaching" no longer fails |
 | Notifications: bell, page, sidebar counts, configurable recipients | ✅ | Settings → Notifications |
 | Background jobs (reminders, retries) + `npm run jobs` | ✅ | Needs a scheduler when hosted 🔒 |
 | Office reports: **morning + evening** per branch, evening starts from the morning, same-day correction (audited), never deleted | ✅ | Needs migration `office_report_sessions_issues` |

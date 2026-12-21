@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-import type { ActivityLabels } from "./describe";
+import { ACTIVITY_GROUP_LABEL, type ActivityGroup, type ActivityLabels } from "./describe";
 
 const dateOnly = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Date must be in YYYY-MM-DD format");
 
@@ -9,7 +9,8 @@ const filters = {
   from: dateOnly,
   to: dateOnly,
   actorId: z.string().trim().max(64).optional().or(z.literal("")),
-  group: z.enum(["LEADS", "APPLICATIONS", "PEOPLE", "SIGN_IN", "MESSAGES", "SETTINGS", "OFFICE"]).optional(),
+  // Every type the page offers (one list, so a new type can't be refused here).
+  group: z.enum(Object.keys(ACTIVITY_GROUP_LABEL) as [ActivityGroup, ...ActivityGroup[]]).optional(),
   severity: z.enum(["sensitive", "failed"]).optional(),
 };
 const validRange = (data: { from: string; to: string }) => data.from <= data.to;

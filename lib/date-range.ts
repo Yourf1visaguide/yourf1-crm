@@ -154,6 +154,21 @@ export function resolveDateRange(
 }
 
 /**
+ * Clicks in the date picker: the first click selects that ONE day; the next click makes it a range
+ * (in either order). The click after that starts again with one day.
+ */
+export function pickDay(
+  draft: { from: Date; to: Date },
+  day: Date,
+  extending: boolean,
+): { from: Date; to: Date } {
+  if (!extending) return { from: day, to: day };
+  return day < draft.from
+    ? { from: day, to: draft.from }
+    : { from: draft.from, to: day };
+}
+
+/**
  * Format a Date object for use in the URL.
  */
 export function formatDateRangeValue(

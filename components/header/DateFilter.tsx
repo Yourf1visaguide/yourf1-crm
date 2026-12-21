@@ -11,14 +11,11 @@ import {
   useSearchParams,
 } from "next/navigation";
 import {
-  format,
   subDays,
   startOfMonth,
   endOfMonth,
   subMonths,
 } from "date-fns";
-import type { DateRange } from "react-day-picker";
-
 import {
   Popover,
   PopoverContent,
@@ -31,12 +28,17 @@ import { Button } from "@/components/ui/button";
 import {
   ALL_TIME_FROM,
   dateStringToLocalDate,
+  formatDateRangeLabel,
   formatDateRangeValue,
-  getDefaultDateRange,
   getOfficeToday,
+  isAllTime,
+  pickDay,
   resolveDateRange,
 } from "@/lib/date-range";
 import { defaultDateRangeKind, shouldShowDateFilter } from "@/lib/config/page-ui-config";
+
+type DayRange = { from: Date; to: Date };
+
 function DateFilter() {
   const params = useSearchParams();
   const router = useRouter();
@@ -54,7 +56,7 @@ function DateFilter() {
 
   const today = getOfficeToday();
 
-  const initialRange: DateRange = {
+  const initialRange: DayRange = {
     from: dateStringToLocalDate(
       dateRange.from,
     ),
@@ -63,10 +65,14 @@ function DateFilter() {
     ),
   };
 
+  // The dates being picked in the popover. Nothing changes on the page (or on the button) until
+  // Apply, so the button always shows the dates the page really uses.
   const [selectedDate, setSelectedDate] =
-    useState<DateRange | undefined>(
+    useState<DayRange>(
       initialRange,
     );
+  // true after one day was clicked: the next click makes it a range.
+  const [extending, setExtending] = useState(false);
 
   // The URL (or page) changed: show its range (render-time reset instead of an effect).
   const rangeKey = `${dateRange.from}|${dateRange.to}`;
@@ -76,21 +82,16 @@ function DateFilter() {
     setSelectedDate(initialRange);
   }
 
-  function updateUrl(
-    range: DateRange | undefined,
-  ) {
-    const defaults = getDefaultDateRange();
+  // Opening always starts from the applied dates (a cancelled pick is forgotten).
+  function changeOpen(next: boolean) {
+    if (next) {
+      setSelectedDate(initialRange);
+      setExtending(false);
+    }
+    setOpen(next);
+  }
 
-    const from =
-      range?.from ?? dateStringToLocalDate(
-        defaults.from,
-      );
-
-    const to =
-      range?.to ??
-      range?.from ??
-      dateStringToLocalDate(defaults.to);
-
+  function updateUrl({ from, to }: DayRange) {
     const searchParams =
       new URLSearchParams(
         params.toString(),
@@ -117,32 +118,17 @@ function DateFilter() {
     from: Date,
     to: Date = today,
   ) {
-    const range: DateRange = {
-      from,
-      to,
-    };
-
-    setSelectedDate(range);
-
-    updateUrl(range);
+    updateUrl({ from, to });
   }
 
-  const allTime =
-    selectedDate?.from !== undefined &&
-    formatDateRangeValue(selectedDate.from) === ALL_TIME_FROM;
+  const allTime = isAllTime(dateRange);
 
-  const dateLabel = allTime
-    ? "All time"
-    : selectedDate?.from &&
-    selectedDate?.to
-      ? `${format(
-          selectedDate.from,
-          "dd MMM",
-        )} – ${format(
-          selectedDate.to,
-          "dd MMM yyyy",
-        )}`
-      : "Select date range";
+  const dateLabel = formatDateRangeLabel(dateRange);
+
+  const draftLabel = formatDateRangeLabel({
+    from: formatDateRangeValue(selectedDate.from),
+    to: formatDateRangeValue(selectedDate.to),
+  });
   
       if (!showDateFilter) {
   return null;
@@ -150,7 +136,7 @@ function DateFilter() {
   return (
     <Popover
       open={open}
-      onOpenChange={setOpen}
+      onOpenChange={changeOpen}
     >
       <PopoverTrigger
         render={
@@ -281,13 +267,22 @@ function DateFilter() {
         <Calendar
           mode="range"
           selected={selectedDate}
-          onSelect={(range) =>
-            setSelectedDate(range)
-          }
+          onSelect={(_range, day) => {
+            setSelectedDate(
+              pickDay(selectedDate, day, extending),
+            );
+            setExtending(!extending);
+          }}
           numberOfMonths={2}
         />
 
-        <div className="mt-3 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
+        <div className="mt-3 flex flex-col-reverse gap-2 sm:flex-row sm:items-center sm:justify-end">
+          <p className="text-sm sm:mr-auto" aria-live="polite">
+            <span className="font-medium">{draftLabel}</span>
+            {extending && (
+              <span className="text-muted-foreground"> · click another day for a range</span>
+            )}
+          </p>
           <Button
             variant="outline"
             onClick={() =>
@@ -298,7 +293,6 @@ function DateFilter() {
           </Button>
 
           <Button
-            disabled={!selectedDate?.from}
             onClick={() =>
               updateUrl(selectedDate)
             }
